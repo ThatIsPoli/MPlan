@@ -116,6 +116,7 @@ public class EditorTelefoni extends VerticalLayout {
 
         Button rimuovi = new Button(IconeMPlan.cestino(), evento -> rimuoviRiga(riga, campo));
         rimuovi.addThemeVariants(ButtonVariant.TERTIARY);
+        rimuovi.addClassName("mplan-btn-icona");
         rimuovi.setAriaLabel("Rimuovi il numero");
         rimuovi.setTooltipText("Rimuovi il numero");
 

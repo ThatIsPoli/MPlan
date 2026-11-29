@@ -135,12 +135,14 @@ public class AgendaGiornalieraView extends VerticalLayout implements BeforeEnter
 
     private Card creaBarraGiorno() {
         Button precedente = new Button(IconeMPlan.chevronSinistra(16), evento -> giornoPrecedente());
+        precedente.addClassName("mplan-btn-icona");
         precedente.setAriaLabel("Giorno precedente");
         precedente.setTooltipText("Giorno precedente");
 
         Button oggi = new Button("Oggi", evento -> caricaGiorno(agendaService.oggi()));
 
         Button successivo = new Button(IconeMPlan.chevronDestra(16), evento -> giornoSuccessivo());
+        successivo.addClassName("mplan-btn-icona");
         successivo.setAriaLabel("Giorno successivo");
         successivo.setTooltipText("Giorno successivo");
 

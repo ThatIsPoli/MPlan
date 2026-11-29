@@ -146,8 +146,7 @@ public class LayoutPrincipale extends VerticalLayout implements RouterLayout, Af
 
     private Button creaPulsanteChiudi() {
         Button chiudi = new Button(IconeMPlan.spegni(), evento -> chiudiApplicazione());
-        chiudi.addThemeVariants(ButtonVariant.TERTIARY);
-        chiudi.addClassName("mplan-topbar-chiudi");
+        chiudi.addClassNames("mplan-btn-icona", "mplan-topbar-chiudi");
         chiudi.setAriaLabel("Chiudi applicazione");
         chiudi.setTooltipText("Chiudi applicazione");
         return chiudi;

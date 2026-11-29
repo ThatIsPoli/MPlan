@@ -213,7 +213,7 @@ public class SelettoreData extends CustomField<LocalDate> {
 
     private void configuraPulsanteCalendario() {
         pulsanteCalendario.addThemeVariants(ButtonVariant.TERTIARY);
-        pulsanteCalendario.addClassName("mplan-selettore-data-btn");
+        pulsanteCalendario.addClassNames("mplan-btn-icona", "mplan-selettore-data-btn");
         pulsanteCalendario.setAriaLabel("Apri calendario");
         pulsanteCalendario.setTooltipText("Apri calendario");
     }
@@ -246,14 +246,14 @@ public class SelettoreData extends CustomField<LocalDate> {
     private HorizontalLayout creaIntestazioneMese() {
         Button precedente = new Button(IconeMPlan.chevronSinistra(), evento -> spostaMese(-1));
         precedente.addThemeVariants(ButtonVariant.TERTIARY);
-        precedente.addClassName("mplan-cal-nav");
+        precedente.addClassNames("mplan-btn-icona", "mplan-cal-nav");
         precedente.setAriaLabel("Mese precedente");
 
         titoloMese.addClassName("mplan-cal-mese");
 
         Button successivo = new Button(IconeMPlan.chevronDestra(), evento -> spostaMese(1));
         successivo.addThemeVariants(ButtonVariant.TERTIARY);
-        successivo.addClassName("mplan-cal-nav");
+        successivo.addClassNames("mplan-btn-icona", "mplan-cal-nav");
         successivo.setAriaLabel("Mese successivo");
 
         HorizontalLayout intestazione = new HorizontalLayout(precedente, titoloMese, successivo);
@@ -334,7 +334,9 @@ public class SelettoreData extends CustomField<LocalDate> {
             LocalDate giorno = inizio.plusDays(i);
             Button cella = new Button(String.valueOf(giorno.getDayOfMonth()),
                     evento -> scegliDaCalendario(giorno));
-            cella.addThemeVariants(ButtonVariant.TERTIARY);
+            cella.addThemeVariants(giorno.equals(dataSelezionata)
+                    ? ButtonVariant.PRIMARY
+                    : ButtonVariant.TERTIARY);
             cella.addClassName("mplan-cal-day");
             if (giorno.getMonthValue() != meseVisualizzato.getMonthValue()) {
                 cella.addClassName("mplan-cal-day-outside");
