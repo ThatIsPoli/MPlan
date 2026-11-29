@@ -12,7 +12,6 @@ import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.customfield.CustomField;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Span;
-import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.popover.Popover;
@@ -37,7 +36,7 @@ public class SelettoreData extends CustomField<LocalDate> {
 
     private final TextField campoTesto = new TextField();
 
-    private final Button pulsanteCalendario = new Button(VaadinIcon.CALENDAR.create());
+    private final Button pulsanteCalendario = new Button(IconeMPlan.calendario());
 
     private final Popover popover = new Popover();
 
@@ -54,6 +53,8 @@ public class SelettoreData extends CustomField<LocalDate> {
     private boolean testoNonValido;
 
     private boolean aggiornandoDaModello;
+
+    private boolean solaLettura;
 
     /**
      * Crea un selettore di data usando la data di sistema come riferimento per il pulsante
@@ -119,12 +120,19 @@ public class SelettoreData extends CustomField<LocalDate> {
 
     @Override
     public void setReadOnly(boolean readOnly) {
-        super.setReadOnly(readOnly);
+        // Evita l'ambiguita' del compilatore Eclipse (ECJ) tra HasValue e HasValueAndElement su CustomField
+        this.solaLettura = readOnly;
+        getElement().setProperty("readonly", readOnly);
         campoTesto.setReadOnly(readOnly);
         pulsanteCalendario.setVisible(!readOnly);
         if (readOnly) {
             popover.close();
         }
+    }
+
+    @Override
+    public boolean isReadOnly() {
+        return solaLettura;
     }
 
     @Override
@@ -204,7 +212,7 @@ public class SelettoreData extends CustomField<LocalDate> {
     }
 
     private void configuraPulsanteCalendario() {
-        pulsanteCalendario.addThemeVariants(ButtonVariant.TERTIARY_INLINE);
+        pulsanteCalendario.addThemeVariants(ButtonVariant.TERTIARY);
         pulsanteCalendario.addClassName("mplan-selettore-data-btn");
         pulsanteCalendario.setAriaLabel("Apri calendario");
         pulsanteCalendario.setTooltipText("Apri calendario");
@@ -236,14 +244,14 @@ public class SelettoreData extends CustomField<LocalDate> {
     }
 
     private HorizontalLayout creaIntestazioneMese() {
-        Button precedente = new Button(VaadinIcon.ANGLE_LEFT.create(), evento -> spostaMese(-1));
+        Button precedente = new Button(IconeMPlan.chevronSinistra(), evento -> spostaMese(-1));
         precedente.addThemeVariants(ButtonVariant.TERTIARY);
         precedente.addClassName("mplan-cal-nav");
         precedente.setAriaLabel("Mese precedente");
 
         titoloMese.addClassName("mplan-cal-mese");
 
-        Button successivo = new Button(VaadinIcon.ANGLE_RIGHT.create(), evento -> spostaMese(1));
+        Button successivo = new Button(IconeMPlan.chevronDestra(), evento -> spostaMese(1));
         successivo.addThemeVariants(ButtonVariant.TERTIARY);
         successivo.addClassName("mplan-cal-nav");
         successivo.setAriaLabel("Mese successivo");
