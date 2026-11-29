@@ -10,8 +10,6 @@ import com.vaadin.flow.component.card.Card;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
-import com.vaadin.flow.component.icon.Icon;
-import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.ErrorParameter;
@@ -19,6 +17,7 @@ import com.vaadin.flow.router.HasErrorParameter;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.ParentLayout;
 
+import it.mpelettrica.mplan.ui.componenti.IconeMPlan;
 import it.mpelettrica.mplan.ui.navigazione.Navigatore;
 
 /**
@@ -85,8 +84,8 @@ public class VistaErrore extends VerticalLayout implements HasErrorParameter<Exc
         return riquadro;
     }
 
-    private static Icon creaIcona() {
-        Icon icona = VaadinIcon.WARNING.create();
+    private static Span creaIcona() {
+        Span icona = IconeMPlan.avviso();
         icona.addClassName("mplan-errore-icona");
         return icona;
     }

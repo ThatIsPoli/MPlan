@@ -1,5 +1,6 @@
 package it.mpelettrica.mplan.ui.infrastruttura;
 
+import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.HasElement;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
@@ -8,7 +9,6 @@ import com.vaadin.flow.component.html.Header;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.html.Main;
 import com.vaadin.flow.component.html.Span;
-import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
@@ -18,6 +18,7 @@ import com.vaadin.flow.router.AfterNavigationObserver;
 import com.vaadin.flow.router.RouterLayout;
 
 import it.mpelettrica.mplan.api.ChiusuraApplicazione;
+import it.mpelettrica.mplan.ui.componenti.IconeMPlan;
 import it.mpelettrica.mplan.ui.navigazione.Navigatore;
 
 /**
@@ -53,8 +54,8 @@ public class LayoutPrincipale extends VerticalLayout implements RouterLayout, Af
     public LayoutPrincipale(Navigatore navigatore, ChiusuraApplicazione chiusuraApplicazione) {
         this.navigatore = navigatore;
         this.chiusuraApplicazione = chiusuraApplicazione;
-        this.navRubrica = creaVoceNav("Rubrica", VaadinIcon.USERS, navigatore::vaiAHome);
-        this.navAgenda = creaVoceNav("Agenda", VaadinIcon.CALENDAR, this::apriAgenda);
+        this.navRubrica = creaVoceNav("Rubrica", IconeMPlan.utenti(), navigatore::vaiAHome);
+        this.navAgenda = creaVoceNav("Agenda", IconeMPlan.calendario(), this::apriAgenda);
         this.areaContenuto = creaAreaContenuto();
 
         addClassName("mplan-shell");
@@ -144,7 +145,7 @@ public class LayoutPrincipale extends VerticalLayout implements RouterLayout, Af
     }
 
     private Button creaPulsanteChiudi() {
-        Button chiudi = new Button(VaadinIcon.POWER_OFF.create(), evento -> chiudiApplicazione());
+        Button chiudi = new Button(IconeMPlan.spegni(), evento -> chiudiApplicazione());
         chiudi.addThemeVariants(ButtonVariant.TERTIARY);
         chiudi.addClassName("mplan-topbar-chiudi");
         chiudi.setAriaLabel("Chiudi applicazione");
@@ -152,8 +153,8 @@ public class LayoutPrincipale extends VerticalLayout implements RouterLayout, Af
         return chiudi;
     }
 
-    private static Button creaVoceNav(String testo, VaadinIcon icona, Runnable azione) {
-        Button voce = new Button(testo, icona.create(), evento -> azione.run());
+    private static Button creaVoceNav(String testo, Component icona, Runnable azione) {
+        Button voce = new Button(testo, icona, evento -> azione.run());
         voce.addThemeVariants(ButtonVariant.TERTIARY);
         voce.addClassName("mplan-nav-voce");
         return voce;
