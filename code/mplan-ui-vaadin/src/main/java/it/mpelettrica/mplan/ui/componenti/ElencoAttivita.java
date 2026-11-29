@@ -18,8 +18,6 @@ import com.vaadin.flow.component.badge.Badge;
 import com.vaadin.flow.component.card.Card;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Span;
-import com.vaadin.flow.component.icon.Icon;
-import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.virtuallist.VirtualList;
 import com.vaadin.flow.data.renderer.ComponentRenderer;
@@ -165,7 +163,7 @@ public class ElencoAttivita extends VerticalLayout {
         titolo.addClassName("mplan-riga-titolo");
         gruppo.add(titolo);
         if (voce.motivoAnnullamento() != null && !voce.motivoAnnullamento().isBlank()) {
-            Span motivo = new Span("Motivo: " + troncaMotivo(voce.motivoAnnullamento()));
+            Span motivo = new Span(troncaMotivo(voce.motivoAnnullamento()));
             motivo.addClassName("mplan-riga-motivo");
             motivo.getElement().setAttribute("title", voce.motivoAnnullamento());
             gruppo.add(motivo);
@@ -198,7 +196,7 @@ public class ElencoAttivita extends VerticalLayout {
     }
 
     private static Card creaMessaggioVuoto(Span testo) {
-        Icon icona = VaadinIcon.CALENDAR_O.create();
+        Span icona = IconeMPlan.calendario(22);
         icona.addClassName("mplan-vuoto-icona");
         testo.addClassName("mplan-vuoto-testo");
         Card messaggio = new Card();

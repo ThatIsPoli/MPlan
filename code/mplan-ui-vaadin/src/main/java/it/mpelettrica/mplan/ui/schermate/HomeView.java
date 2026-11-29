@@ -18,8 +18,6 @@ import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Span;
-import com.vaadin.flow.component.icon.Icon;
-import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -33,6 +31,7 @@ import com.vaadin.flow.router.Route;
 import it.mpelettrica.mplan.api.Contatto;
 import it.mpelettrica.mplan.api.ContattoService;
 import it.mpelettrica.mplan.api.TipoContatto;
+import it.mpelettrica.mplan.ui.componenti.IconeMPlan;
 import it.mpelettrica.mplan.ui.componenti.LocalizzazioneDate;
 import it.mpelettrica.mplan.ui.infrastruttura.LayoutPrincipale;
 import it.mpelettrica.mplan.ui.navigazione.Navigatore;
@@ -177,7 +176,7 @@ public class HomeView extends VerticalLayout implements BeforeEnterObserver {
         Div gruppoTitolo = new Div(titolo, contatoreContatti);
         gruppoTitolo.addClassName("mplan-titolo-gruppo");
 
-        Button nuovoContatto = new Button("Nuovo contatto", VaadinIcon.PLUS.create(),
+        Button nuovoContatto = new Button("Nuovo contatto", IconeMPlan.piu(),
                 evento -> navigatore.vaiANuovoContatto());
         nuovoContatto.addThemeVariants(ButtonVariant.PRIMARY);
 
@@ -204,7 +203,7 @@ public class HomeView extends VerticalLayout implements BeforeEnterObserver {
         ricerca.addClassName("mplan-ricerca");
         ricerca.setAriaLabel("Cerca contatti");
         ricerca.setPlaceholder("Cerca per nome, telefono, codice fiscale o partita IVA…");
-        ricerca.setPrefixComponent(VaadinIcon.SEARCH.create());
+        ricerca.setPrefixComponent(IconeMPlan.cerca());
         ricerca.setClearButtonVisible(true);
         ricerca.setValueChangeMode(ValueChangeMode.LAZY);
         ricerca.addValueChangeListener(evento -> filtraContatti(evento.getValue()));
@@ -217,6 +216,7 @@ public class HomeView extends VerticalLayout implements BeforeEnterObserver {
         tabella.setSelectionMode(Grid.SelectionMode.NONE);
         tabella.setEmptyStateComponent(creaStatoVuoto());
         tabella.addColumn(Contatto::nome).setHeader("Nome")
+                .setPartNameGenerator(contatto -> "mplan-col-nome")
                 .setComparator(Comparator.comparing(Contatto::nome, ORDINE_TESTO));
         tabella.addColumn(Contatto::cognome).setHeader("Cognome")
                 .setComparator(Comparator.comparing(Contatto::cognome, ORDINE_TESTO));
@@ -246,7 +246,7 @@ public class HomeView extends VerticalLayout implements BeforeEnterObserver {
     }
 
     private static Div creaStatoVuoto() {
-        Icon icona = VaadinIcon.USERS.create();
+        Span icona = IconeMPlan.utenti(22);
         icona.addClassName("mplan-vuoto-icona");
         Span testo = new Span("Nessun contatto trovato.");
         testo.addClassName("mplan-vuoto-testo");
