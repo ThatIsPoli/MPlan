@@ -12,7 +12,6 @@ import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.card.Card;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Span;
-import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -23,6 +22,7 @@ import com.vaadin.flow.router.Route;
 
 import it.mpelettrica.mplan.api.AgendaService;
 import it.mpelettrica.mplan.ui.componenti.ElencoAttivita;
+import it.mpelettrica.mplan.ui.componenti.IconeMPlan;
 import it.mpelettrica.mplan.ui.componenti.LocalizzazioneDate;
 import it.mpelettrica.mplan.ui.componenti.SelettoreData;
 import it.mpelettrica.mplan.ui.infrastruttura.LayoutPrincipale;
@@ -32,10 +32,10 @@ import it.mpelettrica.mplan.ui.navigazione.Navigatore;
  * Agenda giornaliera: le attivita' di tutti i contatti in un giorno (GUI.7, FUN.10, FUN.11).
  * <p>
  * Si apre sul giorno corrente (FUN.10.4); si passa al giorno precedente o successivo con le frecce
- * (FUN.10.1) oppure si salta a una data con "Vai a…", scrivendola nel formato {@code gg/mm/aaaa}
- * o scegliendola dal calendario a comparsa (GUI.7.3). Una data vuota o scritta male mostra
- * l'errore sul campo e lascia il giorno visualizzato (DAT.5). Tornando all'agenda da un'attivita'
- * si ritrova lo stesso giorno.
+ * (FUN.10.1) oppure si salta a una data dal selettore a destra, scrivendola nel formato
+ * {@code gg/mm/aaaa} o scegliendola dal calendario a comparsa (GUI.7.3). Una data vuota o scritta
+ * male mostra l'errore sul campo e lascia il giorno visualizzato (DAT.5). Tornando all'agenda da
+ * un'attivita' si ritrova lo stesso giorno.
  */
 @Route(value = Navigatore.ROTTA_AGENDA, layout = LayoutPrincipale.class)
 @PageTitle("MPlan – Agenda giornaliera")
@@ -100,7 +100,7 @@ public class AgendaGiornalieraView extends VerticalLayout implements BeforeEnter
     }
 
     /**
-     * Salta alla data scelta in "Vai a…" (FUN.11); se la data e' vuota o scritta male mostra
+     * Salta alla data scelta nel selettore (FUN.11); se la data e' vuota o scritta male mostra
      * l'errore sul campo e resta sul giorno visualizzato (DAT.5).
      */
     private void vaiAData() {
@@ -120,7 +120,7 @@ public class AgendaGiornalieraView extends VerticalLayout implements BeforeEnter
     }
 
     private HorizontalLayout creaIntestazione() {
-        Button indietro = new Button("Indietro", VaadinIcon.ARROW_LEFT.create(), evento -> navigatore.indietro());
+        Button indietro = new Button("Indietro", IconeMPlan.frecciaIndietro(), evento -> navigatore.indietro());
         indietro.addThemeVariants(ButtonVariant.TERTIARY);
 
         H1 titolo = new H1("Agenda giornaliera");
@@ -134,13 +134,13 @@ public class AgendaGiornalieraView extends VerticalLayout implements BeforeEnter
     }
 
     private Card creaBarraGiorno() {
-        Button precedente = new Button(VaadinIcon.ANGLE_LEFT.create(), evento -> giornoPrecedente());
+        Button precedente = new Button(IconeMPlan.chevronSinistra(16), evento -> giornoPrecedente());
         precedente.setAriaLabel("Giorno precedente");
         precedente.setTooltipText("Giorno precedente");
 
         Button oggi = new Button("Oggi", evento -> caricaGiorno(agendaService.oggi()));
 
-        Button successivo = new Button(VaadinIcon.ANGLE_RIGHT.create(), evento -> giornoSuccessivo());
+        Button successivo = new Button(IconeMPlan.chevronDestra(16), evento -> giornoSuccessivo());
         successivo.setAriaLabel("Giorno successivo");
         successivo.setTooltipText("Giorno successivo");
 
@@ -152,18 +152,13 @@ public class AgendaGiornalieraView extends VerticalLayout implements BeforeEnter
 
         HorizontalLayout barra = new HorizontalLayout(controlliGiorno, etichettaGiorno, selettoreData);
         barra.addClassName("mplan-giorno");
+        barra.setWidthFull();
         barra.setSpacing(false);
         barra.setAlignItems(FlexComponent.Alignment.CENTER);
         Card riquadro = new Card();
         riquadro.addClassName("mplan-card-giorno");
         riquadro.add(barra);
         return riquadro;
-    }
-
-    private static Span creaPrefissoVaiA() {
-        Span prefisso = new Span("Vai a…");
-        prefisso.addClassName("mplan-vai-a-prefisso");
-        return prefisso;
     }
 
     private static Span creaEtichettaGiorno() {
@@ -176,7 +171,6 @@ public class AgendaGiornalieraView extends VerticalLayout implements BeforeEnter
         SelettoreData selettore = new SelettoreData(agendaService::oggi);
         selettore.addClassName("mplan-vai-a");
         selettore.impostaAriaLabel("Vai a una data");
-        selettore.impostaPrefisso(creaPrefissoVaiA());
         selettore.addValueChangeListener(evento -> {
             if (evento.isFromClient()) {
                 vaiAData();
