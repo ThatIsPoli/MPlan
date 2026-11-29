@@ -164,6 +164,7 @@ html {
   --vaadin-input-field-placeholder-color: var(--mplan-colore-grafite);
   --vaadin-input-field-helper-color: var(--mplan-colore-grafite);
   --vaadin-input-field-error-color: var(--mplan-colore-errore);
+  --vaadin-input-field-icon-color: var(--mplan-colore-grafite);
 
   /* Pulsanti compatti e nitidi */
   --vaadin-button-height: var(--mplan-altezza-controllo);
@@ -281,6 +282,7 @@ vaadin-button[theme~="error"][theme~="primary"]:hover {
 vaadin-button[theme~="tertiary"] {
   --vaadin-button-text-color: var(--mplan-colore-carbone);
   --vaadin-button-background: transparent;
+  --vaadin-button-border-color: transparent;
 }
 
 vaadin-button[theme~="tertiary"]:hover {
@@ -309,6 +311,11 @@ vaadin-button[disabled] {
   --vaadin-input-field-border-color: var(--mplan-colore-errore);
 }
 
+:is(vaadin-text-field, vaadin-text-area)[readonly] {
+  --vaadin-input-field-background: var(--mplan-colore-nuvola);
+  --vaadin-input-field-value-color: var(--mplan-colore-carbone);
+}
+
 /* Tabella (Grid): superficie nitida stile Vercel/Cal.com */
 vaadin-grid {
   --vaadin-grid-background: var(--mplan-colore-tela);
@@ -332,6 +339,77 @@ vaadin-grid::part(header-cell) {
 
 vaadin-grid::part(body-cell) {
   cursor: pointer;
+  color: var(--mplan-colore-carbone);
+}
+
+vaadin-grid::part(mplan-col-nome) {
+  font-weight: var(--mplan-peso-medio);
+  color: var(--mplan-colore-inchiostro);
+}
+
+/* Notifiche toast scure in alto al centro */
+vaadin-notification-container[position="top-center"] {
+  padding-top: 66px;
+}
+
+vaadin-notification-card {
+  --vaadin-notification-background: var(--mplan-colore-primario);
+  --vaadin-notification-text-color: var(--mplan-colore-tela);
+  --vaadin-notification-border-color: transparent;
+  --vaadin-notification-border-width: 0px;
+  --vaadin-notification-border-radius: var(--mplan-raggio-controllo);
+  --vaadin-notification-padding: 10px 16px;
+  --vaadin-notification-font-size: var(--mplan-testo-didascalia);
+  --vaadin-notification-font-weight: var(--mplan-peso-medio);
+  --vaadin-notification-shadow: var(--mplan-ombra-modale);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+vaadin-notification-card::part(overlay) {
+  background: var(--mplan-colore-primario);
+  color: var(--mplan-colore-tela);
+  border: none;
+  border-radius: var(--mplan-raggio-controllo);
+  padding: 10px 16px;
+  box-shadow: var(--mplan-ombra-modale);
+}
+
+vaadin-notification-card::part(content) {
+  padding: 0;
+  color: var(--mplan-colore-tela);
+  font-size: var(--mplan-testo-didascalia);
+  font-weight: var(--mplan-peso-medio);
+}
+
+vaadin-notification-card[theme~="error"] {
+  --vaadin-notification-background: var(--mplan-colore-errore);
+  --vaadin-notification-text-color: var(--mplan-colore-tela);
+}
+
+vaadin-notification-card[theme~="error"]::part(overlay) {
+  background: var(--mplan-colore-errore);
+  color: var(--mplan-colore-tela);
+}
+
+/* Icone vettoriali uniformi */
+.mplan-icona-svg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.mplan-icona-svg > svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.mplan-ricerca .mplan-icona-svg {
+  color: var(--mplan-colore-grafite);
 }
 
 /* ------------------------------------------------------------------ */
@@ -379,6 +457,8 @@ vaadin-grid::part(body-cell) {
   --vaadin-button-height: 36px;
   --vaadin-button-padding: 0 var(--mplan-spazio-2);
   --vaadin-button-background: transparent;
+  --vaadin-button-border-color: transparent;
+  --vaadin-button-border-radius: var(--mplan-raggio-controllo);
 }
 
 .mplan-brand:hover {
@@ -421,9 +501,12 @@ vaadin-grid::part(body-cell) {
 .mplan-nav-voce {
   --vaadin-button-height: 34px;
   --vaadin-button-padding: 0 var(--mplan-spazio-3);
+  --vaadin-button-gap: 7px;
   --vaadin-button-font-size: var(--mplan-testo-didascalia);
   --vaadin-button-font-weight: var(--mplan-peso-medio);
   --vaadin-button-text-color: var(--mplan-colore-grafite);
+  --vaadin-button-background: transparent;
+  --vaadin-button-border-color: transparent;
   --vaadin-button-border-radius: 7px;
 }
 
@@ -442,17 +525,18 @@ vaadin-grid::part(body-cell) {
   --vaadin-button-height: 34px;
   --vaadin-button-padding: 0;
   --vaadin-button-background: transparent;
+  --vaadin-button-border-width: 1px;
+  --vaadin-button-border-color: transparent;
   --vaadin-button-text-color: var(--mplan-colore-grafite);
   --vaadin-button-border-radius: var(--mplan-raggio-controllo);
   width: 34px;
   min-width: 34px;
-  border: 1px solid transparent;
 }
 
 .mplan-topbar-chiudi:hover {
   --vaadin-button-background: var(--mplan-colore-errore-velo);
   --vaadin-button-text-color: var(--mplan-colore-errore);
-  border-color: var(--mplan-colore-errore-tenue);
+  --vaadin-button-border-color: var(--mplan-colore-errore-tenue);
 }
 
 .mplan-contenuto {
@@ -624,6 +708,10 @@ vaadin-grid::part(body-cell) {
   background: var(--mplan-colore-primario-velo);
   border: 1px solid var(--mplan-colore-hairline);
   color: var(--mplan-colore-carbone);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .mplan-vuoto-testo {
@@ -730,8 +818,14 @@ vaadin-grid::part(body-cell) {
 
 .mplan-telefoni-riga {
   width: 100%;
-  align-items: baseline;
+  align-items: center;
   gap: var(--mplan-spazio-2);
+}
+
+.mplan-telefoni-riga > vaadin-button {
+  --vaadin-button-padding: 0;
+  width: var(--mplan-altezza-controllo);
+  min-width: var(--mplan-altezza-controllo);
 }
 
 .mplan-telefoni-campo {
@@ -813,6 +907,7 @@ vaadin-grid::part(body-cell) {
   box-sizing: border-box;
   width: 100%;
   flex-shrink: 0;
+  --vaadin-card-padding: 0;
 }
 
 .mplan-elenco-vuoto::part(content) {
@@ -820,7 +915,7 @@ vaadin-grid::part(body-cell) {
   flex-direction: column;
   align-items: center;
   gap: var(--mplan-spazio-3);
-  padding: var(--mplan-spazio-7) 0;
+  padding: var(--mplan-spazio-ampio) var(--mplan-spazio-6);
   text-align: center;
 }
 
@@ -991,6 +1086,11 @@ vaadin-grid::part(body-cell) {
   --vaadin-card-padding: var(--mplan-spazio-3) var(--mplan-spazio-5);
 }
 
+.mplan-card-giorno::part(content) {
+  display: block;
+  width: 100%;
+}
+
 .mplan-giorno {
   box-sizing: border-box;
   width: 100%;
@@ -1004,16 +1104,27 @@ vaadin-grid::part(body-cell) {
   display: inline-flex;
   align-items: center;
   gap: var(--mplan-spazio-1);
+  flex: 0 0 auto;
+}
+
+.mplan-giorno-controlli > vaadin-button:first-child,
+.mplan-giorno-controlli > vaadin-button:last-child {
+  --vaadin-button-padding: 0;
+  width: var(--mplan-altezza-controllo);
+  min-width: var(--mplan-altezza-controllo);
 }
 
 .mplan-etichetta-giorno {
-  flex: 1 1 220px;
+  flex: 1 1 0%;
   min-width: 0;
   font-size: var(--mplan-testo-sottotitolo);
   font-weight: var(--mplan-peso-semigrassetto);
   letter-spacing: -0.015em;
   color: var(--mplan-colore-inchiostro);
   text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1021,20 +1132,34 @@ vaadin-grid::part(body-cell) {
   text-transform: uppercase;
 }
 
-.mplan-vai-a {
-  width: 15.5rem;
-}
-
-.mplan-vai-a-prefisso {
-  padding-right: var(--mplan-spazio-2);
-  color: var(--mplan-colore-grafite);
-  font-size: var(--mplan-testo-didascalia);
-  white-space: nowrap;
-}
-
 /* Selettore data personalizzato e calendario a comparsa con angoli 12px */
 .mplan-selettore-data {
   width: 100%;
+}
+
+.mplan-vai-a,
+.mplan-vai-a.mplan-selettore-data {
+  width: 151px;
+  min-width: 151px;
+  max-width: 151px;
+  flex: 0 0 151px;
+  margin-left: auto;
+  padding: 0;
+  align-self: center;
+  --vaadin-field-default-width: 100%;
+}
+
+.mplan-vai-a vaadin-text-field.mplan-selettore-data-input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  --vaadin-field-default-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.mplan-vai-a vaadin-text-field.mplan-selettore-data-input::part(input-field) {
+  padding-inline: 10px 4px;
+  gap: 4px;
 }
 
 .mplan-selettore-data-btn {
@@ -1053,6 +1178,7 @@ vaadin-grid::part(body-cell) {
 }
 
 vaadin-popover.mplan-calendario-popover::part(overlay) {
+  max-width: calc(100vw - 32px);
   border-radius: var(--mplan-raggio-card);
   border: 1px solid var(--mplan-colore-hairline);
   background: var(--mplan-colore-tela);
@@ -1062,7 +1188,8 @@ vaadin-popover.mplan-calendario-popover::part(overlay) {
 }
 
 .mplan-calendario {
-  width: 284px;
+  width: min(284px, calc(100vw - 48px));
+  box-sizing: border-box;
   padding: var(--mplan-spazio-3);
   display: flex;
   flex-direction: column;
@@ -1181,6 +1308,10 @@ vaadin-popover.mplan-calendario-popover::part(overlay) {
   background: var(--mplan-colore-errore-velo);
   border: 1px solid var(--mplan-colore-errore-tenue);
   color: var(--mplan-colore-errore);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .mplan-errore-card .mplan-titolo-pagina {
@@ -1200,6 +1331,25 @@ vaadin-popover.mplan-calendario-popover::part(overlay) {
 /* ------------------------------------------------------------------ */
 /* 7. Finestre strette                                                 */
 /* ------------------------------------------------------------------ */
+
+@media (max-width: 720px) {
+  .mplan-etichetta-giorno {
+    order: -1;
+    flex: 1 1 100%;
+    min-width: 0;
+    font-size: var(--mplan-testo-sezione);
+    text-align: left;
+    white-space: normal;
+  }
+
+  .mplan-vai-a,
+  .mplan-vai-a.mplan-selettore-data {
+    width: 151px;
+    min-width: 151px;
+    max-width: 151px;
+    margin-left: auto;
+  }
+}
 
 @media (max-width: 640px) {
   .mplan-topbar-interno {
@@ -1276,19 +1426,6 @@ vaadin-popover.mplan-calendario-popover::part(overlay) {
 
   .mplan-card-giorno {
     --vaadin-card-padding: var(--mplan-spazio-3) var(--mplan-spazio-4);
-  }
-
-  .mplan-etichetta-giorno {
-    order: -1;
-    flex: 1 1 100%;
-    min-width: 0;
-    font-size: var(--mplan-testo-sezione);
-    text-align: left;
-  }
-
-  .mplan-vai-a {
-    flex: 1 1 12rem;
-    width: auto;
   }
 
   .mplan-barra-stato-pulsanti {
