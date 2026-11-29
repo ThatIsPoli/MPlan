@@ -21,7 +21,6 @@ import com.vaadin.flow.component.card.Card;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.H2;
-import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
@@ -43,6 +42,7 @@ import it.mpelettrica.mplan.api.ErroreValidazione;
 import it.mpelettrica.mplan.api.TipoContatto;
 import it.mpelettrica.mplan.api.ValidazioneException;
 import it.mpelettrica.mplan.ui.componenti.EditorTelefoni;
+import it.mpelettrica.mplan.ui.componenti.IconeMPlan;
 import it.mpelettrica.mplan.ui.infrastruttura.LayoutPrincipale;
 import it.mpelettrica.mplan.ui.navigazione.Navigatore;
 
@@ -333,7 +333,7 @@ public class FormContattoView extends VerticalLayout implements BeforeEnterObser
     }
 
     private HorizontalLayout creaIntestazione() {
-        Button indietro = new Button("Indietro", VaadinIcon.ARROW_LEFT.create(), evento -> navigatore.indietro());
+        Button indietro = new Button("Indietro", IconeMPlan.frecciaIndietro(), evento -> navigatore.indietro());
         indietro.addThemeVariants(ButtonVariant.TERTIARY);
         titolo.addClassName("mplan-titolo-pagina");
         HorizontalLayout intestazione = new HorizontalLayout(indietro, titolo);

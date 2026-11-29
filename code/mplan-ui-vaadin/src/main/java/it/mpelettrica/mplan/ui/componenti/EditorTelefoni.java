@@ -12,7 +12,7 @@ import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Span;
-import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
@@ -112,8 +112,9 @@ public class EditorTelefoni extends VerticalLayout {
         riga.addClassName("mplan-telefoni-riga");
         riga.setPadding(false);
         riga.setSpacing(false);
+        riga.setAlignItems(FlexComponent.Alignment.CENTER);
 
-        Button rimuovi = new Button(VaadinIcon.TRASH.create(), evento -> rimuoviRiga(riga, campo));
+        Button rimuovi = new Button(IconeMPlan.cestino(), evento -> rimuoviRiga(riga, campo));
         rimuovi.addThemeVariants(ButtonVariant.TERTIARY);
         rimuovi.setAriaLabel("Rimuovi il numero");
         rimuovi.setTooltipText("Rimuovi il numero");
@@ -162,7 +163,7 @@ public class EditorTelefoni extends VerticalLayout {
     }
 
     private Button creaPulsanteAggiungi() {
-        Button aggiungi = new Button("Aggiungi telefono", VaadinIcon.PLUS.create(), evento -> aggiungiRiga(""));
+        Button aggiungi = new Button("Aggiungi telefono", IconeMPlan.piu(), evento -> aggiungiRiga(""));
         aggiungi.addThemeVariants(ButtonVariant.TERTIARY);
         return aggiungi;
     }

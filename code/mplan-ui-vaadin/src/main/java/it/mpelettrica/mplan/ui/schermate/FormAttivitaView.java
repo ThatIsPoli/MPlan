@@ -18,7 +18,6 @@ import com.vaadin.flow.component.card.Card;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H1;
-import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
@@ -43,6 +42,7 @@ import it.mpelettrica.mplan.api.ErroreValidazione;
 import it.mpelettrica.mplan.api.StatoAttivita;
 import it.mpelettrica.mplan.api.ValidazioneException;
 import it.mpelettrica.mplan.ui.componenti.BarraStatoAttivita;
+import it.mpelettrica.mplan.ui.componenti.IconeMPlan;
 import it.mpelettrica.mplan.ui.componenti.LocalizzazioneDate;
 import it.mpelettrica.mplan.ui.componenti.SelettoreData;
 import it.mpelettrica.mplan.ui.infrastruttura.LayoutPrincipale;
@@ -340,7 +340,7 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
     }
 
     private HorizontalLayout creaIntestazione() {
-        Button indietro = new Button("Indietro", VaadinIcon.ARROW_LEFT.create(), evento -> tornaIndietro());
+        Button indietro = new Button("Indietro", IconeMPlan.frecciaIndietro(), evento -> tornaIndietro());
         indietro.addThemeVariants(ButtonVariant.TERTIARY);
         titoloPagina.addClassName("mplan-titolo-pagina");
         HorizontalLayout intestazione = new HorizontalLayout(indietro, titoloPagina);

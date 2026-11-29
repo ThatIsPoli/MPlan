@@ -16,7 +16,6 @@ import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Span;
-import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
@@ -31,6 +30,7 @@ import it.mpelettrica.mplan.api.AttivitaService;
 import it.mpelettrica.mplan.api.Contatto;
 import it.mpelettrica.mplan.api.ContattoService;
 import it.mpelettrica.mplan.ui.componenti.ElencoAttivita;
+import it.mpelettrica.mplan.ui.componenti.IconeMPlan;
 import it.mpelettrica.mplan.ui.infrastruttura.LayoutPrincipale;
 import it.mpelettrica.mplan.ui.navigazione.Navigatore;
 
@@ -164,13 +164,13 @@ public class SchedaContattoView extends VerticalLayout implements BeforeEnterObs
     }
 
     private HorizontalLayout creaIntestazione() {
-        Button indietro = new Button("Indietro", VaadinIcon.ARROW_LEFT.create(), evento -> navigatore.indietro());
+        Button indietro = new Button("Indietro", IconeMPlan.frecciaIndietro(), evento -> navigatore.indietro());
         indietro.addThemeVariants(ButtonVariant.TERTIARY);
 
-        Button modifica = new Button("Modifica contatto", VaadinIcon.EDIT.create(),
+        Button modifica = new Button("Modifica contatto", IconeMPlan.modifica(),
                 evento -> navigatore.vaiAModificaContatto(idContatto));
 
-        Button nuovaAttivita = new Button("Nuova attività", VaadinIcon.PLUS.create(),
+        Button nuovaAttivita = new Button("Nuova attività", IconeMPlan.piu(),
                 evento -> navigatore.vaiANuovaAttivita(idContatto));
         nuovaAttivita.addThemeVariants(ButtonVariant.PRIMARY);
 
