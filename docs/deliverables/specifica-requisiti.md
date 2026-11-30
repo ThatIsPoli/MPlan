@@ -19,6 +19,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.4.3 | 16/11/2026 | Commit collegati all'ID tramite issue e branch (1.7); evento `modifica(dati)` al posto di `aggiorna(dati)` nella macchina a stati dell'attività, come il metodo del servizio (8.1) |
 | 0.4.4 | 19/11/2026 | Interfaccia grafica usata dal browser dello stesso PC (1.3, 3.1, A2); sicurezza riformulata: i dati non escono dal PC e l'applicazione accetta connessioni solo dallo stesso PC (NFR.7, 9.4, 10.2); criterio di portabilità con il browser già incluso in Windows 11 (10.1) |
 | 0.4.5 | 26/11/2026 | L'agenda giornaliera si apre con un pulsante della Home al posto del menu a tendina (GUI.2.2, scenario di UC6) |
+| 0.4.6 | 30/11/2026 | Aggiornate le Figure 4.1, 8.1 e 8.2 e, di conseguenza, le Tabelle 8.1 e 8.2: barra superiore presente in ogni schermata, ritorno dall'agenda alla schermata di provenienza. Bozze grafiche della scheda contatto e della Home al posto degli schemi indicativi (Figure 8.3 e 8.4) |
 
 ---
 
@@ -522,7 +523,7 @@ Le evoluzioni saranno specificate in dettaglio quando verranno pianificate.
 
 ## 8. Modelli di comportamento
 
-I diagrammi di stato (8.1 e 8.2) sono realizzati con StarUML, salvati in `docs/uml/` ed esportati in `docs/uml/export/`. Le figure 8.3 e 8.4 sono per ora schemi indicativi: le versioni definitive sono **[DA COMPLETARE]**. Gli altri diagrammi (classi, sequenza, comunicazione o timing, attività, componenti, package) fanno parte del Documento 4 (Design).
+I diagrammi di stato (8.1 e 8.2) sono realizzati con StarUML, salvati in `docs/uml/` ed esportati in `docs/uml/export/`. Le Figure 8.3 e 8.4 sono bozze di due schermate con dati di esempio, disponibili anche in [PDF](../mockup/mplan-mockup-schermate.pdf): il prodotto finale potrebbe discostarsene leggermente, ad esempio nei colori e nella posizione dei pulsanti. Gli altri diagrammi (classi, sequenza, comunicazione o timing, attività, componenti, package) fanno parte del Documento 4 (Design).
 
 ### 8.1 Stati di un'attività
 
@@ -534,7 +535,7 @@ I diagrammi di stato (8.1 e 8.2) sono realizzati con StarUML, salvati in `docs/u
 
 | Stato di origine | Evento [guardia] | Effetto | Stato di arrivo |
 |---|---|---|---|
-| (iniziale) | crea(dati) [titolo valido] | salva l'attività con stato *da fare* | Aperta (*da fare*) |
+| (iniziale) | crea(dati) [dati validi] | salva l'attività con stato *da fare* | Aperta (*da fare*) |
 | Aperta (*da fare*, *parziale*) | modifica(dati) [dati validi] | salva; registra la modifica | stato invariato |
 | *Da fare* | segnaParziale | salva lo stato *parziale*; registra il cambio di stato | *Parziale* |
 | Aperta (*da fare*, *parziale*) | segnaCompletata | salva lo stato *completata*; registra il cambio di stato | *Completata* |
@@ -548,7 +549,7 @@ Quando la guardia di un evento è falsa l'evento è scartato, lo stato non cambi
 
 ![Diagramma di navigazione tra le schermate della GUI](../uml/export/mplan-fsm-navigazione-gui.jpg)
 
-*Figura 8.2 – Schermate della GUI (illustra GUI.1, GUI.1.1 e DAT.5).* Ogni stato è una schermata e le transizioni usano la stessa notazione della Figura 8.1 (macchina di Mealy). I rombi sono nodi decisionali: dopo "salva" o "chiudi" riportano alla schermata da cui il form è stato aperto, come indicato nella Tabella 8.2. Per leggibilità la figura non mostra i casi con guardia falsa.
+*Figura 8.2 – Schermate della GUI (illustra GUI.1, GUI.1.1 e DAT.5).* Ogni stato è una schermata e le transizioni usano la stessa notazione della Figura 8.1 (macchina di Mealy). *MPlanAperta* è uno stato composto: le transizioni che partono dal suo bordo (`apriRubrica`, `apriAgenda`, `chiudi`) sono i comandi della barra superiore e valgono da ogni schermata. I rombi sono nodi decisionali: dopo "salva" o "indietro" riportano alla schermata da cui il form è stato aperto, come indicato nella Tabella 8.2. Per leggibilità la figura non mostra i casi con guardia falsa.
 
 *Tabella 8.2 – Casi particolari della navigazione.*
 
@@ -557,45 +558,21 @@ Quando la guardia di un evento è falsa l'evento è scartato, lo stato non cambi
 | `[aperto da Home]`, `[aperto da scheda]`, `[aperto da agenda]` | La schermata da cui è stato aperto il Form contatto o il Form attività, memorizzata all'apertura. Il Form contatto si apre dalla Home (`nuovoContatto`) o dalla Scheda contatto (`modificaContatto`); il Form attività dalla Scheda contatto (`nuovaAttivita`, `apriAttivita`) o dall'Agenda giornaliera (`apriAttivita`) |
 | `selezionaContatto(c)` | Memorizza il contatto scelto, mostrato poi nella Scheda contatto |
 | `salva(dati)` [dati non validi] | La guardia è falsa: l'evento è scartato, si resta nel Form contatto o nel Form attività e si mostrano gli errori (DAT.5) |
-| `chiudi` | Dal Form contatto o dal Form attività torna alla schermata di provenienza senza salvare; dalla Home chiude l'applicazione |
+| `apriRubrica`, `apriAgenda` | Aprono la Home e l'Agenda giornaliera dalla barra superiore. Se la schermata è già aperta, non cambia nulla |
+| `indietro` | Torna alla schermata di provenienza; dal Form contatto e dal Form attività torna senza salvare. Dall'Agenda giornaliera torna alla Home se è stata aperta da lì (`[aperta da Home]`), altrimenti alla schermata da cui è stata aperta. Se il Form attività è stato aperto direttamente dal suo indirizzo, si torna alla Scheda contatto |
+| `chiudi` | Chiude l'applicazione, da ogni schermata |
 
 ### 8.3 Bozza della scheda contatto
 
-**[DA COMPLETARE]** Versione definitiva della figura; per ora è presente lo schema indicativo.
+![Bozza della scheda contatto](../mockup/mplan-mockup-scheda-contatto.png)
 
-```
-+--------------------------------------------------------------+
-| [Indietro]   Rossi Mario                          [Modifica] |
-| Via Roma 1 · Tel. 333 0000000 · P.IVA 00000000000            |
-+--------------------------------------------------------------+
-| Storico attività                            (scorri su)  ^   |
-|  05/10/2026  --     Sopralluogo            annullata         |
-|  07/10/2026  08:30  Cancello               completata        |
-|  09/10/2026  --     Verifica quadro        completata        |
-|  09/10/2026  14:00  Cavi garage            parziale          |
-|  14/10/2026  09:00  Cavi garage            da fare           |
-|                                       [ + Nuova attività ]   |
-+--------------------------------------------------------------+
-```
+*Figura 8.3 – Bozza della scheda contatto (GUI.4, GUI.4.1, GUI.4.3, GUI.8, FUN.9, FUN.9.1, FUN.9.2).* In alto ci sono i dati compilati del contatto e, sotto, lo storico. Lo storico è un elenco in stile chat: le attività sono in ordine cronologico, dalla più vecchia (in alto) alla più recente (in basso); la scheda si apre in fondo all'elenco e scorrendo verso l'alto compaiono le attività precedenti. Le attività senza orario (`—`) precedono quelle con orario dello stesso giorno. Le attività annullate sono barrate e mostrano il motivo. Non è possibile selezionare mese e anno.
 
-*Figura 8.3 – Schema indicativo della scheda contatto (GUI.4, GUI.4.3, FUN.9, FUN.9.1, FUN.9.2).* Lo storico è un elenco in stile chat: le attività sono in ordine cronologico, dalla più vecchia (in alto) alla più recente (in basso); la scheda si apre in fondo all'elenco e scorrendo verso l'alto compaiono le attività precedenti. Rispetto alle versioni precedenti non è più possibile selezionare mese e anno. Il layout definitivo sarà deciso in fase di design.
+### 8.4 Bozza della Home
 
-### 8.4 Bozza dell'agenda giornaliera (calendario generale)
+![Bozza della Home con la rubrica](../mockup/mplan-mockup-home.png)
 
-**[DA COMPLETARE]** Versione definitiva della figura; per ora è presente lo schema indicativo.
-
-```
-+--------------------------------------------------------------+
-| [Indietro]  [<]  Lunedì 12/10/2026  [>]  [Vai a… gg/mm/aaaa] |
-+--------------------------------------------------------------+
-|  --     Sopralluogo - Bianchi                                |
-|  08:30  Cancello - Rossi Mario                               |
-|  14:00  Cavi garage - Verdi                                  |
-|                                                (scorri giù)  |
-+--------------------------------------------------------------+
-```
-
-*Figura 8.4 – Schema indicativo dell'agenda giornaliera (GUI.7, GUI.7.3, FUN.10, FUN.10.4, FUN.11).* È la schermata del calendario generale chiesto dal committente (D6.2), aperta dalla Home: mostra un giorno alla volta, le frecce `[<]` e `[>]` portano al giorno precedente o successivo (FUN.10.1) e non ci sono viste a settimana o a mese. Si apre sempre sul giorno corrente (FUN.10.4). Con `[Vai a…]` l'utente indica giorno, mese e anno (`gg/mm/aaaa`) e passa direttamente a quel giorno, da cui può continuare con le frecce (FUN.11, GUI.7.3). Le attività senza orario (`--`) compaiono in cima (FUN.10.3).
+*Figura 8.4 – Bozza della Home (GUI.2, GUI.2.1, GUI.2.2, GUI.2.3, FUN.3, FUN.3.1).* Mostra la rubrica, la ricerca e il pulsante per creare un contatto. La barra superiore, uguale in tutte le schermate, apre la rubrica e l'agenda e, con l'icona a destra, chiude l'applicazione. Un clic su una riga apre la scheda del contatto.
 
 ---
 
