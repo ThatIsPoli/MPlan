@@ -121,7 +121,7 @@ Sono dettagli normali in un class diagram di progetto; si riportano per complete
     - `BarraStatoAttivita` → `ValidazioneException`: l'errore del motivo lo gestisce `DialogoAnnullamento`;
     - `HomeView` → `ChiusuraApplicazione` (associazione del campo tolto, sezione 2bis), spostata in `LayoutPrincipale`;
     - `AgendaGiornalieraView` → `VoceAgenda`, che il codice non nomina;
-  - con la destinazione sbagliata: `TraduttoreEccezioni` nel diagramma punta al package `api` invece che a `PersistenzaException`.
+    - `TraduttoreEccezioni` → package `api`: è nel modello ma non è disegnata, quella corretta verso `PersistenzaException` c'è già.
 - **Getter e setter**: quelli di `DatiContatto` e `DatiAttivita`. Nel diagramma i campi sono privati e i metodi d'accesso sono sottintesi.
 - **Membri privati di supporto**: costanti `LOGGER` e metodi privati di supporto in quasi tutte le classi. L'elenco è nelle note di ogni modulo (`mplan-*.md` in questa cartella).
 - **Costruttori privati**: `RegoleStatoAttivita` e `OrdinamentoAttivita` sono `final` con costruttore privato, perché hanno solo membri statici.
@@ -151,7 +151,7 @@ Elenco completo delle modifiche a `mplan.mdj` perché il diagramma rispecchi il 
 7. **Dipendenze**:
    - da aggiungere: quelle elencate nella sezione 4 come presenti nel codice e non nel diagramma;
    - da togliere: `BarraStatoAttivita → ValidazioneException`, `HomeView → ChiusuraApplicazione`, `AgendaGiornalieraView → VoceAgenda`;
-   - da spostare: `TraduttoreEccezioni` deve puntare a `PersistenzaException`.
+   - da togliere dal modello (non è disegnata): `TraduttoreEccezioni → api`.
 
 **Facoltativo**
 
