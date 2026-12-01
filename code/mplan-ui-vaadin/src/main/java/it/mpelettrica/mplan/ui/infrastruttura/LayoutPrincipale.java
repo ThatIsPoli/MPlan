@@ -145,18 +145,10 @@ public class LayoutPrincipale extends VerticalLayout implements RouterLayout, Af
     }
 
     private Button creaPulsanteChiudi() {
-        Span etichetta = new Span("Chiudi applicazione");
-        etichetta.addClassName("mplan-topbar-chiudi-testo");
-
-        HorizontalLayout contenuto = new HorizontalLayout(IconeMPlan.spegni(), etichetta);
-        contenuto.addClassName("mplan-topbar-chiudi-contenuto");
-        contenuto.setPadding(false);
-        contenuto.setSpacing(false);
-        contenuto.setAlignItems(FlexComponent.Alignment.CENTER);
-
-        Button chiudi = new Button(contenuto, evento -> chiudiApplicazione());
+        Button chiudi = new Button(IconeMPlan.spegni(), evento -> chiudiApplicazione());
         chiudi.addClassNames("mplan-btn-icona", "mplan-topbar-chiudi");
         chiudi.setAriaLabel("Chiudi applicazione");
+        chiudi.setTooltipText("Chiudi applicazione");
         return chiudi;
     }
 

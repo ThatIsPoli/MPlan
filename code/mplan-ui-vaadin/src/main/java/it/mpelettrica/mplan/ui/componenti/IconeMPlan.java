@@ -69,16 +69,14 @@ public final class IconeMPlan {
     }
 
     /**
-     * Icona spegnimento barrato per il pulsante di chiusura nella barra superiore ({@value #DIMENSIONE_BARRA_ALTA} px).
+     * Icona spegnimento per il pulsante di chiusura nella barra superiore ({@value #DIMENSIONE_BARRA_ALTA} px).
      *
      * @return il componente icona
      */
     public static Span spegni() {
         return crea(DIMENSIONE_BARRA_ALTA, """
-                <path d="M18.36 6.64A9 9 0 0 1 20.77 15"/>\
-                <path d="M6.16 6.16a9 9 0 1 0 12.68 12.68"/>\
-                <path d="M12 2v4"/>\
-                <path d="m2 2 20 20"/>""");
+                <path d="M12 2v10"/>\
+                <path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>""");
     }
 
     /**
