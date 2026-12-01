@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -18,9 +19,11 @@ import com.vaadin.flow.component.HasValidation;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.card.Card;
+import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
@@ -31,6 +34,9 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
+import com.vaadin.flow.router.BeforeLeaveEvent;
+import com.vaadin.flow.router.BeforeLeaveEvent.ContinueNavigationAction;
+import com.vaadin.flow.router.BeforeLeaveObserver;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.router.RouteAlias;
@@ -60,7 +66,7 @@ import it.mpelettrica.mplan.ui.navigazione.Navigatore;
 @Route(value = Navigatore.ROTTA_NUOVO_CONTATTO, layout = LayoutPrincipale.class)
 @RouteAlias(value = Navigatore.ROTTA_MODIFICA_CONTATTO, layout = LayoutPrincipale.class)
 @PageTitle("MPlan – Form contatto")
-public class FormContattoView extends VerticalLayout implements BeforeEnterObserver {
+public class FormContattoView extends VerticalLayout implements BeforeEnterObserver, BeforeLeaveObserver {
 
     private static final long serialVersionUID = 1L;
 
@@ -71,6 +77,10 @@ public class FormContattoView extends VerticalLayout implements BeforeEnterObser
     private static final int DURATA_NOTIFICA_MS = 3000;
 
     private UUID idContatto;
+
+    private boolean esciSenzaConferma;
+
+    private StatoForm statoIniziale;
 
     private final H1 titolo = new H1();
 
@@ -122,6 +132,7 @@ public class FormContattoView extends VerticalLayout implements BeforeEnterObser
      */
     @Override
     public void beforeEnter(BeforeEnterEvent evento) {
+        esciSenzaConferma = false;
         pulisciErrori();
         idContatto = evento.getRouteParameters().get(Navigatore.PARAMETRO_CONTATTO)
                 .map(UUID::fromString).orElse(null);
@@ -132,12 +143,67 @@ public class FormContattoView extends VerticalLayout implements BeforeEnterObser
         Optional<Contatto> contatto = contattoService.trova(idContatto);
         if (contatto.isEmpty()) {
             Notification.show("Il contatto richiesto non esiste.", DURATA_NOTIFICA_MS, Notification.Position.TOP_CENTER);
+            esciSenzaConferma = true;
             evento.forwardTo(HomeView.class);
             return;
         }
         titolo.setText("Modifica contatto");
         binder.readBean(copiaInDati(contatto.get()));
         editorTelefoni.impostaNumeri(contatto.get().telefoni());
+        memorizzaStatoIniziale();
+    }
+
+    /**
+     * Se ci sono modifiche non salvate e l'uscita non e' passata da Salva o Indietro,
+     * rimanda la navigazione e chiede conferma prima di uscire.
+     *
+     * @param evento l'evento di uscita dalla schermata
+     */
+    @Override
+    public void beforeLeave(BeforeLeaveEvent evento) {
+        if (esciSenzaConferma || !haModificheNonSalvate()) {
+            return;
+        }
+        confermaUscitaConModifiche(evento);
+    }
+
+    /**
+     * Rimanda la navigazione e mostra un dialogo di conferma quando il form contiene modifiche
+     * non ancora salvate; usato anche dal form dell'attivita'.
+     *
+     * @param evento l'evento di uscita dalla schermata da rimandare
+     */
+    static void confermaUscitaConModifiche(BeforeLeaveEvent evento) {
+        ContinueNavigationAction azione = evento.postpone();
+        Dialog dialogo = new Dialog();
+        dialogo.addClassName("mplan-dialogo");
+        dialogo.setHeaderTitle("Modifiche non salvate");
+        dialogo.setCloseOnOutsideClick(false);
+
+        Paragraph messaggio = new Paragraph("Hai modifiche non salvate nel form. Se esci ora andranno perse.");
+        messaggio.addClassName("mplan-dialogo-testo");
+        dialogo.add(messaggio);
+
+        Button esci = new Button("Esci senza salvare", e -> {
+            dialogo.close();
+            azione.proceed();
+        });
+        esci.addThemeVariants(ButtonVariant.ERROR);
+
+        Button resta = new Button("Resta nel form", e -> {
+            dialogo.close();
+            azione.cancel();
+        });
+        resta.addThemeVariants(ButtonVariant.PRIMARY);
+        resta.setAutofocus(true);
+
+        dialogo.addDialogCloseActionListener(e -> {
+            dialogo.close();
+            azione.cancel();
+        });
+
+        dialogo.getFooter().add(esci, resta);
+        dialogo.open();
     }
 
     /**
@@ -224,6 +290,7 @@ public class FormContattoView extends VerticalLayout implements BeforeEnterObser
         titolo.setText("Nuovo contatto");
         binder.readBean(new DatiContatto());
         editorTelefoni.impostaNumeri(List.of());
+        memorizzaStatoIniziale();
     }
 
     private List<ErroreValidazione> validaCampi(DatiContatto dati) {
@@ -249,7 +316,35 @@ public class FormContattoView extends VerticalLayout implements BeforeEnterObser
             return;
         }
         Notification.show("Contatto salvato.", DURATA_NOTIFICA_MS, Notification.Position.TOP_CENTER);
+        tornaIndietro();
+    }
+
+    private void tornaIndietro() {
+        esciSenzaConferma = true;
         navigatore.indietro();
+    }
+
+    private void memorizzaStatoIniziale() {
+        statoIniziale = leggiStatoForm();
+    }
+
+    private boolean haModificheNonSalvate() {
+        return statoIniziale != null && !statoIniziale.equals(leggiStatoForm());
+    }
+
+    private StatoForm leggiStatoForm() {
+        return new StatoForm(
+                normalizza(campoNome.getValue()),
+                normalizza(campoCognome.getValue()),
+                normalizza(campoIndirizzo.getValue()),
+                normalizza(campoCodiceFiscale.getValue()),
+                normalizza(campoPartitaIva.getValue()),
+                campoTipo.getValue(),
+                editorTelefoni.getNumeri());
+    }
+
+    private static String normalizza(String testo) {
+        return testo == null ? "" : testo;
     }
 
     private DatiContatto leggiDati() {
@@ -333,7 +428,7 @@ public class FormContattoView extends VerticalLayout implements BeforeEnterObser
     }
 
     private HorizontalLayout creaIntestazione() {
-        Button indietro = new Button("Indietro", IconeMPlan.frecciaIndietro(), evento -> navigatore.indietro());
+        Button indietro = new Button("Indietro", IconeMPlan.frecciaIndietro(), evento -> tornaIndietro());
         indietro.addThemeVariants(ButtonVariant.TERTIARY);
         titolo.addClassName("mplan-titolo-pagina");
         HorizontalLayout intestazione = new HorizontalLayout(indietro, titolo);
@@ -363,7 +458,7 @@ public class FormContattoView extends VerticalLayout implements BeforeEnterObser
     }
 
     private HorizontalLayout creaPulsanti() {
-        Button indietro = new Button("Indietro", evento -> navigatore.indietro());
+        Button indietro = new Button("Indietro", evento -> tornaIndietro());
         indietro.addThemeVariants(ButtonVariant.TERTIARY);
         Button salva = new Button("Salva", evento -> salva());
         salva.addThemeVariants(ButtonVariant.PRIMARY);
@@ -371,5 +466,15 @@ public class FormContattoView extends VerticalLayout implements BeforeEnterObser
         pulsanti.addClassName("mplan-pulsanti");
         pulsanti.setSpacing(false);
         return pulsanti;
+    }
+
+    private record StatoForm(
+            String nome,
+            String cognome,
+            String indirizzo,
+            String codiceFiscale,
+            String partitaIva,
+            TipoContatto tipo,
+            List<String> telefoni) {
     }
 }
