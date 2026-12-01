@@ -1506,28 +1506,24 @@ vaadin-button.mplan-cal-nav {
 /* 7. Finestre strette                                                 */
 /* ------------------------------------------------------------------ */
 
-@media (max-width: 580px) {
-  .mplan-etichetta-giorno {
-    order: -1;
-    flex: 1 1 100%;
-    min-width: 0;
-    font-size: var(--mplan-testo-sezione);
-    text-align: left;
-    white-space: normal;
-  }
-
-  .mplan-vai-a,
-  .mplan-vai-a.mplan-selettore-data {
-    width: 154px;
-    min-width: 154px;
-    max-width: 154px;
-    margin-left: auto;
-  }
-}
-
 @media (max-width: 640px) {
+  html {
+    --mplan-altezza-controllo: 40px;
+  }
+
   .mplan-topbar-interno {
     padding: 0 var(--mplan-spazio-4);
+  }
+
+  .mplan-nav-voce {
+    --vaadin-button-height: 38px;
+  }
+
+  header vaadin-button.mplan-topbar-chiudi {
+    --vaadin-button-height: 36px;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
   }
 
   .mplan-pagina {
@@ -1553,6 +1549,19 @@ vaadin-button.mplan-cal-nav {
     flex: 1 1 auto;
   }
 
+  vaadin-grid {
+    --vaadin-grid-cell-padding: 11px var(--mplan-spazio-3);
+  }
+
+  .mplan-card-dati {
+    --vaadin-card-padding: var(--mplan-spazio-4);
+  }
+
+  .mplan-dati-contatto {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: var(--mplan-spazio-3);
+  }
+
   .mplan-card-form {
     --vaadin-card-padding: var(--mplan-spazio-5) var(--mplan-spazio-4);
   }
@@ -1562,6 +1571,14 @@ vaadin-button.mplan-cal-nav {
   .mplan-elenco-attivita {
     min-width: 0;
     max-width: 100%;
+  }
+
+  .mplan-elenco-lista {
+    max-height: min(55vh, 420px);
+  }
+
+  .mplan-elenco-lista.mplan-elenco-lungo {
+    height: min(55vh, 420px);
   }
 
   .mplan-riga {
@@ -1602,6 +1619,23 @@ vaadin-button.mplan-cal-nav {
     --vaadin-card-padding: var(--mplan-spazio-3) var(--mplan-spazio-4);
   }
 
+  vaadin-button.mplan-cal-nav {
+    --vaadin-button-height: 36px;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+  }
+
+  .mplan-cal-grid vaadin-button.mplan-cal-day {
+    --vaadin-button-height: 38px;
+    height: 38px;
+    min-height: 38px;
+  }
+
+  .mplan-cal-footer-btn {
+    --vaadin-button-height: 36px;
+  }
+
   .mplan-barra-stato-pulsanti {
     margin-left: 0;
   }
@@ -1609,5 +1643,96 @@ vaadin-button.mplan-cal-nav {
   .mplan-errore-card {
     margin-top: var(--mplan-spazio-4);
     --vaadin-card-padding: var(--mplan-spazio-6) var(--mplan-spazio-4);
+  }
+}
+
+@media (max-width: 580px) {
+  .mplan-etichetta-giorno {
+    order: -1;
+    flex: 1 1 100%;
+    min-width: 0;
+    font-size: var(--mplan-testo-sezione);
+    text-align: left;
+    white-space: normal;
+  }
+
+  .mplan-vai-a,
+  .mplan-vai-a.mplan-selettore-data {
+    width: 154px;
+    min-width: 154px;
+    max-width: 154px;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .mplan-topbar-interno {
+    padding: 0 var(--mplan-spazio-3);
+    gap: var(--mplan-spazio-2);
+  }
+
+  .mplan-topbar-sinistra {
+    gap: 6px;
+  }
+
+  .mplan-topbar-separatore {
+    display: none;
+  }
+
+  .mplan-brand {
+    --vaadin-button-padding: 0 4px;
+  }
+
+  .mplan-brand-contenuto {
+    gap: 6px;
+  }
+
+  .mplan-topbar-logo {
+    height: 20px;
+  }
+
+  .mplan-topbar-nome {
+    font-size: 14px;
+  }
+
+  .mplan-nav-voce {
+    --vaadin-button-padding: 0 8px;
+    --vaadin-button-gap: 5px;
+    --vaadin-button-font-size: 12px;
+  }
+
+  .mplan-card-giorno {
+    --vaadin-card-padding: var(--mplan-spazio-3);
+  }
+
+  .mplan-giorno {
+    gap: var(--mplan-spazio-2);
+  }
+
+  .mplan-giorno-controlli > vaadin-button.mplan-btn-icona,
+  html body .mplan-giorno-controlli > vaadin-button.mplan-btn-icona {
+    --vaadin-button-height: 38px;
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+  }
+
+  .mplan-giorno-controlli > vaadin-button:not(.mplan-btn-icona) {
+    --vaadin-button-height: 38px;
+    --vaadin-button-padding: 0 10px;
+  }
+
+  .mplan-vai-a,
+  .mplan-vai-a.mplan-selettore-data {
+    --vaadin-input-field-height: 38px;
+    width: 138px;
+    min-width: 138px;
+    max-width: 138px;
+    flex: 0 0 138px;
+  }
+
+  vaadin-text-field.mplan-selettore-data-input::part(input-field) {
+    padding-inline: 8px 3px;
+    gap: 2px;
   }
 }
