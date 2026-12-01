@@ -314,16 +314,32 @@ vaadin-button[disabled] {
   cursor: not-allowed;
 }
 
-/* Pulsanti solo-icona: azzera padding/gap di Aura senza nascondere gli slot */
-vaadin-button.mplan-btn-icona {
+/* Pulsanti solo-icona: azzera padding/gap di Aura (specificita' > 0,2,2) e centra l'icona */
+vaadin-button.mplan-btn-icona,
+html body vaadin-button.mplan-btn-icona.mplan-btn-icona,
+vaadin-popover vaadin-button.mplan-btn-icona.mplan-btn-icona {
   --vaadin-button-padding: 0;
   --vaadin-button-gap: 0;
   padding: 0;
+  padding-inline: 0;
+  line-height: 0;
+}
+
+vaadin-button.mplan-btn-icona::part(label) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  line-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
 }
 
 vaadin-button.mplan-btn-icona::part(prefix),
-vaadin-button.mplan-btn-icona::part(label),
 vaadin-button.mplan-btn-icona::part(suffix) {
+  display: none;
   margin: 0;
   padding: 0;
 }
@@ -561,62 +577,49 @@ header vaadin-button.mplan-topbar-chiudi {
   --vaadin-button-text-color: var(--mplan-colore-brand-rosso);
   --vaadin-button-border-radius: var(--mplan-raggio-controllo);
   color: var(--mplan-colore-brand-rosso);
-  width: auto;
+  width: 34px;
   min-width: 34px;
   height: 34px;
-  padding: 0 8px;
+  padding: 0;
+  padding-inline: 0;
   box-shadow: none;
   flex-shrink: 0;
-  transition: padding 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color var(--mplan-transizione), border-color var(--mplan-transizione);
-}
-
-header vaadin-button.mplan-topbar-chiudi::part(label) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  overflow: visible;
-}
-
-.mplan-topbar-chiudi-contenuto {
-  display: inline-flex;
-  align-items: center;
-  gap: 0;
-}
-
-.mplan-topbar-chiudi-testo {
-  display: inline-block;
-  max-width: 0;
-  opacity: 0;
-  margin-left: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  font-size: var(--mplan-testo-didascalia);
-  font-weight: var(--mplan-peso-semigrassetto);
-  color: var(--mplan-colore-brand-rosso);
-  transition: max-width 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 150ms ease, margin-left 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 header vaadin-button.mplan-topbar-chiudi:is(:hover, :focus-visible) {
   --vaadin-button-background: var(--mplan-colore-errore-velo);
-  --vaadin-button-text-color: var(--mplan-colore-brand-rosso);
   --vaadin-button-border-color: var(--mplan-colore-brand-rosso);
+  --vaadin-button-text-color: var(--mplan-colore-brand-rosso);
   color: var(--mplan-colore-brand-rosso);
-  padding: 0 12px 0 10px;
 }
 
-header vaadin-button.mplan-topbar-chiudi:is(:hover, :focus-visible) .mplan-topbar-chiudi-testo {
-  max-width: 160px;
-  opacity: 1;
-  margin-left: 7px;
+header vaadin-button.mplan-topbar-chiudi,
+header vaadin-button.mplan-topbar-chiudi vaadin-tooltip {
+  --vaadin-tooltip-background: var(--mplan-colore-tela);
+  --vaadin-tooltip-text-color: var(--mplan-colore-brand-rosso);
+  --vaadin-tooltip-border-color: var(--mplan-colore-errore-tenue);
+  --vaadin-tooltip-border-width: 1px;
+  --vaadin-tooltip-border-radius: var(--mplan-raggio-controllo);
+  --vaadin-tooltip-padding: 5px 10px;
+  --vaadin-tooltip-font-size: var(--mplan-testo-piccolo);
+  --vaadin-tooltip-font-weight: var(--mplan-peso-medio);
+  --vaadin-tooltip-shadow: var(--mplan-ombra-card);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  header vaadin-button.mplan-topbar-chiudi,
-  .mplan-topbar-chiudi-testo {
-    transition: none;
-  }
+header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(overlay) {
+  background: var(--mplan-colore-tela);
+  color: var(--mplan-colore-brand-rosso);
+  border: 1px solid var(--mplan-colore-errore-tenue);
+  border-radius: var(--mplan-raggio-controllo);
+  padding: 5px 10px;
+  box-shadow: var(--mplan-ombra-card);
+}
+
+header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
+  color: var(--mplan-colore-brand-rosso);
+  font-family: var(--mplan-font);
+  font-size: var(--mplan-testo-piccolo);
+  font-weight: var(--mplan-peso-medio);
 }
 
 .mplan-contenuto {
@@ -970,9 +973,11 @@ header vaadin-button.mplan-topbar-chiudi:is(:hover, :focus-visible) .mplan-topba
 .mplan-elenco-lista {
   box-sizing: border-box;
   width: 100%;
+  min-height: 0;
   height: auto;
   max-height: min(62vh, 560px);
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
   border: 1px solid var(--mplan-colore-hairline);
   border-radius: var(--mplan-raggio-card);
   background: var(--mplan-colore-tela);
@@ -1187,12 +1192,15 @@ header vaadin-button.mplan-topbar-chiudi:is(:hover, :focus-visible) .mplan-topba
   flex: 0 0 auto;
 }
 
-.mplan-giorno-controlli > vaadin-button.mplan-btn-icona {
+.mplan-giorno-controlli > vaadin-button.mplan-btn-icona,
+html body .mplan-giorno-controlli > vaadin-button.mplan-btn-icona {
   --vaadin-button-padding: 0;
   --vaadin-button-gap: 0;
   width: var(--mplan-altezza-controllo);
   min-width: var(--mplan-altezza-controllo);
+  height: var(--mplan-altezza-controllo);
   padding: 0;
+  padding-inline: 0;
 }
 
 .mplan-etichetta-giorno {
@@ -1428,6 +1436,27 @@ vaadin-button.mplan-cal-nav {
 }
 
 /* Dialogo di annullamento */
+.mplan-dialogo-testo {
+  margin: 0 0 var(--mplan-spazio-3);
+  color: var(--mplan-colore-inchiostro);
+  font-size: var(--mplan-testo-corpo);
+  line-height: var(--mplan-interlinea-corpo);
+}
+
+.mplan-avviso-non-salvato {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: min(520px, 75vw);
+  margin: 0 0 var(--mplan-spazio-3);
+  padding: var(--mplan-spazio-3) var(--mplan-spazio-4);
+  border: 1px solid var(--mplan-stato-parziale-bordo);
+  border-radius: var(--mplan-raggio-controllo);
+  background: var(--mplan-stato-parziale-sfondo);
+  color: var(--mplan-stato-parziale-testo);
+  font-size: var(--mplan-testo-didascalia);
+  line-height: var(--mplan-interlinea-didascalia);
+}
+
 .mplan-dialogo-campo {
   width: 100%;
   min-width: min(460px, 75vw);
@@ -1477,7 +1506,7 @@ vaadin-button.mplan-cal-nav {
 /* 7. Finestre strette                                                 */
 /* ------------------------------------------------------------------ */
 
-@media (max-width: 720px) {
+@media (max-width: 580px) {
   .mplan-etichetta-giorno {
     order: -1;
     flex: 1 1 100%;
@@ -1499,14 +1528,6 @@ vaadin-button.mplan-cal-nav {
 @media (max-width: 640px) {
   .mplan-topbar-interno {
     padding: 0 var(--mplan-spazio-4);
-  }
-
-  .mplan-topbar-chiudi-testo {
-    display: none;
-  }
-
-  header vaadin-button.mplan-topbar-chiudi:is(:hover, :focus-visible) {
-    padding: 0 8px;
   }
 
   .mplan-pagina {
