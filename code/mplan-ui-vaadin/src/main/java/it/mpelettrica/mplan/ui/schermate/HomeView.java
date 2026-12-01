@@ -202,7 +202,7 @@ public class HomeView extends VerticalLayout implements BeforeEnterObserver {
         TextField ricerca = new TextField();
         ricerca.addClassName("mplan-ricerca");
         ricerca.setAriaLabel("Cerca contatti");
-        ricerca.setPlaceholder("Cerca per nome, telefono, codice fiscale o partita IVA…");
+        ricerca.setPlaceholder("Cerca nome, telefono, CF o P.IVA…");
         ricerca.setPrefixComponent(IconeMPlan.cerca());
         ricerca.setClearButtonVisible(true);
         ricerca.setValueChangeMode(ValueChangeMode.LAZY);
@@ -216,15 +216,19 @@ public class HomeView extends VerticalLayout implements BeforeEnterObserver {
         tabella.setSelectionMode(Grid.SelectionMode.NONE);
         tabella.setEmptyStateComponent(creaStatoVuoto());
         tabella.addColumn(Contatto::nome).setHeader("Nome")
+                .setAutoWidth(true).setFlexGrow(1)
                 .setPartNameGenerator(contatto -> "mplan-col-nome")
                 .setComparator(Comparator.comparing(Contatto::nome, ORDINE_TESTO));
         tabella.addColumn(Contatto::cognome).setHeader("Cognome")
+                .setAutoWidth(true).setFlexGrow(1)
                 .setComparator(Comparator.comparing(Contatto::cognome, ORDINE_TESTO));
-        tabella.addComponentColumn(HomeView::creaTagTipo).setHeader("Tipo").setAutoWidth(true)
+        tabella.addComponentColumn(HomeView::creaTagTipo).setHeader("Tipo").setWidth("120px")
                 .setFlexGrow(0)
                 .setComparator(Comparator.comparing(contatto -> nomeTipo(contatto.tipo()), ORDINE_TESTO));
-        tabella.addColumn(HomeView::telefonoPrincipale).setHeader("Telefono");
-        tabella.addColumn(Contatto::indirizzo).setHeader("Indirizzo").setFlexGrow(2);
+        tabella.addColumn(HomeView::telefonoPrincipale).setHeader("Telefono")
+                .setAutoWidth(true).setFlexGrow(1);
+        tabella.addColumn(Contatto::indirizzo).setHeader("Indirizzo")
+                .setAutoWidth(true).setFlexGrow(2);
         tabella.addItemClickListener(evento -> navigatore.vaiASchedaContatto(evento.getItem().id()));
         tabella.addCellFocusListener(evento -> contattoConFocus = evento.getItem().orElse(null));
         Shortcuts.addShortcutListener(tabella, this::apriContattoConFocus, Key.ENTER).listenOn(tabella);
