@@ -5,6 +5,8 @@
 */
 package it.mpelettrica.mplan.ui.schermate;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,8 +27,12 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
+import com.vaadin.flow.data.binder.Result;
+import com.vaadin.flow.data.binder.ValueContext;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
+import com.vaadin.flow.router.BeforeLeaveEvent;
+import com.vaadin.flow.router.BeforeLeaveObserver;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.router.RouteAlias;
@@ -63,7 +69,7 @@ import it.mpelettrica.mplan.ui.navigazione.Navigatore;
 @Route(value = Navigatore.ROTTA_NUOVA_ATTIVITA, layout = LayoutPrincipale.class)
 @RouteAlias(value = Navigatore.ROTTA_ATTIVITA, layout = LayoutPrincipale.class)
 @PageTitle("MPlan – Form attività")
-public class FormAttivitaView extends VerticalLayout implements BeforeEnterObserver {
+public class FormAttivitaView extends VerticalLayout implements BeforeEnterObserver, BeforeLeaveObserver {
 
     private static final long serialVersionUID = 1L;
 
@@ -76,6 +82,10 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
     private UUID idAttivita;
 
     private StatoAttivita statoCorrente;
+
+    private boolean esciSenzaConferma;
+
+    private StatoForm statoIniziale;
 
     private final H1 titoloPagina = new H1();
 
@@ -123,6 +133,7 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
         this.navigatore = navigatore;
         this.campoData = new SelettoreData(agendaService::oggi);
         this.barraStato = new BarraStatoAttivita(attivitaService, this::aggiornaDopoCambioStato);
+        this.barraStato.impostaControlloModifiche(this::haModificheNonSalvate);
         this.btnSalva = new Button("Salva", evento -> salva());
         this.binder = new Binder<>();
         this.campiPerNome = mappaCampi();
@@ -141,6 +152,7 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
      */
     @Override
     public void beforeEnter(BeforeEnterEvent evento) {
+        esciSenzaConferma = false;
         pulisciErrori();
         RouteParameters parametri = evento.getRouteParameters();
         Optional<UUID> attivita = parametri.get(Navigatore.PARAMETRO_ATTIVITA).map(UUID::fromString);
@@ -148,6 +160,7 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
             if (!caricaAttivita(attivita.get())) {
                 Notification.show("L'attività richiesta non esiste.", DURATA_NOTIFICA_MS,
                         Notification.Position.TOP_CENTER);
+                esciSenzaConferma = true;
                 evento.forwardTo(HomeView.class);
             }
             return;
@@ -157,10 +170,25 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
         if (trovato.isEmpty()) {
             Notification.show("Il contatto richiesto non esiste.", DURATA_NOTIFICA_MS,
                     Notification.Position.TOP_CENTER);
+            esciSenzaConferma = true;
             evento.forwardTo(HomeView.class);
             return;
         }
         preparaNuovaAttivita(trovato.get());
+    }
+
+    /**
+     * Se ci sono modifiche non salvate e l'uscita non e' passata da Salva o Indietro,
+     * rimanda la navigazione e chiede conferma prima di uscire.
+     *
+     * @param evento l'evento di uscita dalla schermata
+     */
+    @Override
+    public void beforeLeave(BeforeLeaveEvent evento) {
+        if (esciSenzaConferma || !haModificheNonSalvate()) {
+            return;
+        }
+        FormContattoView.confermaUscitaConModifiche(evento);
     }
 
     private boolean caricaAttivita(UUID id) {
@@ -174,6 +202,7 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
         titoloPagina.setText(conContatto("Attività", idContatto));
         binder.readBean(copiaInDati(attivita));
         mostraStato(attivita);
+        memorizzaStatoIniziale();
         return true;
     }
 
@@ -188,6 +217,7 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
         barraStato.setVisible(false);
         riquadroMotivo.setVisible(false);
         aggiornaModificabilitaCampi();
+        memorizzaStatoIniziale();
         campoTitolo.focus();
     }
 
@@ -209,6 +239,7 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
             if (attivita.stato() == StatoAttivita.ANNULLATA) {
                 binder.readBean(copiaInDati(attivita));
                 pulisciErrori();
+                memorizzaStatoIniziale();
             }
             mostraStato(attivita);
         });
@@ -238,15 +269,15 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
 
     private void salva() {
         pulisciErrori();
-        if (!binder.validate().isOk()) {
-            evidenziaInputNonValido();
-            return;
-        }
-        DatiAttivita dati = new DatiAttivita();
-        binder.writeBeanIfValid(dati);
+        boolean binderValido = binder.validate().isOk();
+        DatiAttivita dati = leggiDati();
         List<ErroreValidazione> errori = validaCampi(dati);
-        if (!errori.isEmpty()) {
-            FormContattoView.mostraErroriSuiCampi(campiPerNome, errori);
+        List<ErroreValidazione> erroriDaMostrare = filtraErroriGiaSegnalati(errori);
+        if (!erroriDaMostrare.isEmpty()) {
+            FormContattoView.mostraErroriSuiCampi(campiPerNome, erroriDaMostrare);
+        }
+        if (!binderValido || !errori.isEmpty()) {
+            evidenziaInputNonValido();
             return;
         }
         try {
@@ -257,10 +288,37 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
             }
         } catch (ValidazioneException e) {
             FormContattoView.mostraErroriSuiCampi(campiPerNome, e.getErrori());
+            evidenziaInputNonValido();
             return;
         }
         Notification.show("Attività salvata.", DURATA_NOTIFICA_MS, Notification.Position.TOP_CENTER);
         tornaIndietro();
+    }
+
+    private DatiAttivita leggiDati() {
+        DatiAttivita dati = new DatiAttivita();
+        dati.setTitolo(nullSeVuoto(campoTitolo.getValue()));
+        dati.setData(campoData.isInvalid() ? null : campoData.getValue());
+        dati.setOra(campoOra.isInvalid() ? null : convertiOra(campoOra.getValue()));
+        dati.setDescrizione(nullSeVuoto(campoDescrizione.getValue()));
+        dati.setNote(nullSeVuoto(campoNote.getValue()));
+        return dati;
+    }
+
+    private LocalTime convertiOra(String testo) {
+        Result<LocalTime> esito = LocalizzazioneDate.convertitoreOra()
+                .convertToModel(testo, new ValueContext(binder, campoOra));
+        if (esito.isError()) {
+            return null;
+        }
+        return esito.getOrThrow(IllegalStateException::new);
+    }
+
+    private List<ErroreValidazione> filtraErroriGiaSegnalati(List<ErroreValidazione> errori) {
+        return errori.stream()
+                .filter(errore -> !(campoData.isInvalid() && "data".equals(errore.campo())))
+                .filter(errore -> !(campoOra.isInvalid() && "ora".equals(errore.campo())))
+                .toList();
     }
 
     /**
@@ -268,6 +326,7 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
      * torna alla scheda del contatto dell'attivita'.
      */
     private void tornaIndietro() {
+        esciSenzaConferma = true;
         navigatore.indietroOppureScheda(idContatto);
     }
 
@@ -276,7 +335,37 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
             campoData.focus();
         } else if (campoOra.isInvalid()) {
             campoOra.focus();
+        } else if (campoTitolo.isInvalid()) {
+            campoTitolo.focus();
+        } else if (campoDescrizione.isInvalid()) {
+            campoDescrizione.focus();
+        } else if (campoNote.isInvalid()) {
+            campoNote.focus();
         }
+    }
+
+    private void memorizzaStatoIniziale() {
+        statoIniziale = leggiStatoForm();
+    }
+
+    private boolean haModificheNonSalvate() {
+        if (statoCorrente == StatoAttivita.ANNULLATA || statoIniziale == null) {
+            return false;
+        }
+        return campoData.haTestoNonValido() || !statoIniziale.equals(leggiStatoForm());
+    }
+
+    private StatoForm leggiStatoForm() {
+        return new StatoForm(
+                campoData.getValue(),
+                testoOVuoto(campoOra.getValue()),
+                testoOVuoto(campoTitolo.getValue()),
+                testoOVuoto(campoDescrizione.getValue()),
+                testoOVuoto(campoNote.getValue()));
+    }
+
+    private static String nullSeVuoto(String valore) {
+        return valore == null || valore.isEmpty() ? null : valore;
     }
 
     private void pulisciErrori() {
@@ -377,5 +466,13 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
         pulsanti.addClassName("mplan-pulsanti");
         pulsanti.setSpacing(false);
         return pulsanti;
+    }
+
+    private record StatoForm(
+            LocalDate data,
+            String ora,
+            String titolo,
+            String descrizione,
+            String note) {
     }
 }
