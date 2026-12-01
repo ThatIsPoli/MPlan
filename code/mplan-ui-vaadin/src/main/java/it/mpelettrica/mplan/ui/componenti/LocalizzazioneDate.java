@@ -11,8 +11,6 @@ import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import com.vaadin.flow.component.datepicker.DatePicker;
-import com.vaadin.flow.component.datepicker.DatePicker.DatePickerI18n;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Result;
 import com.vaadin.flow.data.converter.Converter;
@@ -58,28 +56,10 @@ public final class LocalizzazioneDate {
             "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
             "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre");
 
-    private static final List<String> GIORNI = List.of(
-            "domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato");
-
     private static final List<String> GIORNI_BREVI = List.of(
             "dom", "lun", "mar", "mer", "gio", "ven", "sab");
 
-    private static final int LUNEDI = 1;
-
     private LocalizzazioneDate() {
-    }
-
-    /**
-     * Applica la localizzazione italiana a un {@link DatePicker}: nomi dei mesi e dei giorni,
-     * settimana che inizia il lunedi', formato {@code gg/mm/aaaa} e messaggio per una data
-     * scritta male.
-     *
-     * @param selettore il selettore di data da configurare; non {@code null}
-     */
-    public static void applica(DatePicker selettore) {
-        selettore.setLocale(ITALIANO);
-        selettore.setI18n(creaI18nData());
-        selettore.setPlaceholder("gg/mm/aaaa");
     }
 
     /**
@@ -170,20 +150,6 @@ public final class LocalizzazioneDate {
      */
     public static String formattaOra(LocalTime ora) {
         return FORMATO_ORA.format(ora);
-    }
-
-    private static DatePickerI18n creaI18nData() {
-        return new DatePickerI18n()
-                .setDateFormat(FORMATO_DATA)
-                .setMonthNames(MESI)
-                .setWeekdays(GIORNI)
-                .setWeekdaysShort(GIORNI_BREVI)
-                .setFirstDayOfWeek(LUNEDI)
-                .setToday("Oggi")
-                .setCancel("Annulla")
-                .setDialogAccessibleName("Calendario")
-                .setBadInputErrorMessage(DATA_NON_VALIDA)
-                .setRequiredErrorMessage("Inserisci una data.");
     }
 
     private static Result<LocalTime> leggiOra(String testo) {

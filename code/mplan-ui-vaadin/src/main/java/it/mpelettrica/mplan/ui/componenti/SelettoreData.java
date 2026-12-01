@@ -6,7 +6,6 @@ import java.time.YearMonth;
 import java.util.Optional;
 import java.util.function.Supplier;
 
-import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.customfield.CustomField;
@@ -57,14 +56,6 @@ public class SelettoreData extends CustomField<LocalDate> {
     private boolean solaLettura;
 
     /**
-     * Crea un selettore di data usando la data di sistema come riferimento per il pulsante
-     * {@code Oggi}; per l'agenda e il form conviene passare {@code agendaService::oggi}.
-     */
-    public SelettoreData() {
-        this(LocalDate::now);
-    }
-
-    /**
      * Crea un selettore di data con un fornitore esplicito della data odierna.
      *
      * @param fornitoreOggi funzione che restituisce la data corrente; non {@code null}
@@ -78,15 +69,6 @@ public class SelettoreData extends CustomField<LocalDate> {
         configuraPopover();
         add(campoTesto, popover);
         aggiornaCalendario();
-    }
-
-    /**
-     * Aggiunge un componente prefisso dentro il campo di testo (ad esempio {@code "Vai a…"}).
-     *
-     * @param prefisso il componente da mostrare all'inizio del campo
-     */
-    public void impostaPrefisso(Component prefisso) {
-        campoTesto.setPrefixComponent(prefisso);
     }
 
     /**
