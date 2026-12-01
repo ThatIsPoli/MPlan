@@ -6,6 +6,7 @@
 package it.mpelettrica.mplan.ui.componenti;
 
 import java.util.UUID;
+import java.util.function.BooleanSupplier;
 
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
@@ -35,6 +36,8 @@ public class BarraStatoAttivita extends HorizontalLayout {
     private StatoAttivita statoCorrente;
 
     private final Runnable alCambioStato;
+
+    private BooleanSupplier controlloModifiche = () -> false;
 
     private final Button btnParziale;
 
@@ -85,6 +88,17 @@ public class BarraStatoAttivita extends HorizontalLayout {
         aggiornaPulsanti();
     }
 
+    /**
+     * Imposta la funzione che verifica se il form sottostante ha modifiche non ancora salvate,
+     * cosi' da avvisare l'utente prima di confermare l'annullamento.
+     *
+     * @param controlloModifiche funzione che restituisce {@code true} se ci sono modifiche non
+     *                           salvate; se {@code null} si considera nessuna modifica
+     */
+    public void impostaControlloModifiche(BooleanSupplier controlloModifiche) {
+        this.controlloModifiche = controlloModifiche != null ? controlloModifiche : () -> false;
+    }
+
     private void aggiornaPulsanti() {
         contenitoreBadge.removeAll();
         if (statoCorrente != null) {
@@ -112,7 +126,8 @@ public class BarraStatoAttivita extends HorizontalLayout {
     }
 
     private void apriDialogoAnnullamento() {
-        new DialogoAnnullamento(idAttivita, attivitaService, alCambioStato).open();
+        new DialogoAnnullamento(idAttivita, attivitaService, alCambioStato,
+                controlloModifiche.getAsBoolean()).open();
     }
 
     private HorizontalLayout creaPulsanti() {
