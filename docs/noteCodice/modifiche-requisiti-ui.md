@@ -144,3 +144,40 @@ Questo documento tiene traccia delle scelte grafiche e strutturali apportate a `
 - **Diagrammi UML e regole di dominio:** invariati il Use Case Diagram e la macchina a stati dell'attività (`DA_FARE`, `PARZIALE`, `COMPLETATA`, `ANNULLATA` e relative transizioni).
 - **Funzionalità rinviate fuori perimetro UI:** l'eventuale vista settimanale o mensile dell'agenda richiede l'estensione di `AgendaService` (`mplan-api`), della logica applicativa (`mplan-core`), delle query (`mplan-persistence`) e dei requisiti `FUN.10` / `GUI.7`, per cui non è stata introdotta in questa fase dedicata alla sola grafica.
 
+---
+
+## 12. Audit di conformità e differenze aggiornate (01/12/2026)
+
+Verifica puntuale di `mplan-ui-vaadin` rispetto a `docs/deliverables/specifica-requisiti.md` (v0.4.8) e `docs/deliverables/design.md`: tutti i requisiti funzionali (`FUN.1`–`FUN.15`), sui dati (`DAT.1`–`DAT.5`), della GUI (`GUI.1`–`GUI.8`), non funzionali (`NFR.1`–`NFR.7`) e i vincoli architetturali (`mplan-ui-vaadin` dipende solo da `mplan-api`) risultano soddisfatti. Si registrano le seguenti differenze o precisazioni rispetto alla documentazione precedente:
+
+1. **Pulsante di chiusura in barra superiore (aggiornamento della Sezione 3, `GUI.1.2`, Figura 8.4):**
+   - Rispetto alla Sezione 3 (che descriveva `VaadinIcon.POWER_OFF` grigio a riposo), il pulsante usa l'icona vettoriale `IconeMPlan.spegni()` (`34×34 px`, `36×36 px` sotto `640 px`) con **bordo `1 px` e icona in rosso logo MP (`#dc0c15`) già a riposo su sfondo bianco**, sfondo rosso tenue (`#fef2f2`) all'hover e tooltip esterno `"Chiudi applicazione"` nello stesso rosso `#dc0c15` (nessuna espansione testuale dentro il pulsante).
+   - **Dove:** `LayoutPrincipale.java`, `IconeMPlan.java`, `tema.css`.
+
+2. **Conferma di uscita da form modificati tramite barra superiore (integrazione a `Tabella 8.2`, `GUI.1.1`):**
+   - `Tabella 8.2` prevede che `Indietro` esca dai form senza salvare (comportamento mantenuto invariato) e che `apriRubrica` / `apriAgenda` dalla barra superiore aprano la schermata richiesta.
+   - Nel codice, `FormContattoView` e `FormAttivitaView` implementano `BeforeLeaveObserver`: se ci sono modifiche non salvate e l'utente tenta di uscire tramite barra superiore o cambio indirizzo, la navigazione viene sospesa con il dialogo `"Modifiche non salvate"` (`Resta nel form` / `Esci senza salvare`) per prevenire perdite accidentali.
+   - **Dove:** `FormContattoView.java`, `FormAttivitaView.java`, `tema.css`.
+
+3. **Avviso di modifiche non salvate prima dell'annullamento attività (integrazione a `GUI.6`, `UC10`, `FUN.6.2`):**
+   - Se in `FormAttivitaView` sono presenti modifiche non salvate quando si preme `Annulla attività`, `DialogoAnnullamento` mostra un avviso esplicito (`.mplan-avviso-non-salvato`) prima del campo motivo, segnalando che le modifiche non salvate andranno perse perché un'attività annullata non è più modificabile.
+   - **Dove:** `FormAttivitaView.java`, `BarraStatoAttivita.java`, `DialogoAnnullamento.java`, `tema.css`.
+
+4. **Validazione completa al primo salvataggio in `FormAttivitaView` (`DAT.5`):**
+   - Anche quando `Data` o `Ora` hanno formato non valido nel `Binder`, `FormAttivitaView.salva()` esegue comunque `AttivitaService.valida(dati)` così da segnalare subito (al primo clic) anche il titolo vuoto o altri errori, senza sovrascrivere i messaggi specifici di data/ora.
+   - **Dove:** `FormAttivitaView.java`.
+
+5. **Selettore data in Agenda senza prefisso visibile `"Vai a…"` (precisazione su `GUI.7.3`, Sezione 10, `mplan-ui-vaadin.md`):**
+   - Il campo data a destra nella barra del giorno (`SelettoreData`) non mostra il prefisso testuale `"Vai a…"` (rimosso anche il metodo inutilizzato `SelettoreData.impostaPrefisso`), ma usa `aria-label="Vai a una data"`, placeholder `gg/mm/aaaa` e icona calendario integrata.
+   - **Dove:** `AgendaGiornalieraView.java`, `SelettoreData.java`.
+
+6. **Placeholder ricerca in Rubrica e adattamento responsive mobile (aggiornamento della Sezione 5, `GUI.2`, `GUI.4`, `GUI.7`, `FUT.1`):**
+   - Placeholder di ricerca in `HomeView` accorciato da `"Cerca per nome, telefono, codice fiscale o partita IVA…"` a `"Cerca nome, telefono, CF o P.IVA…"` per restare integro anche a `360 px`; colonne `Nome`, `Cognome`, `Telefono` e `Indirizzo` con `autoWidth` e colonna `Tipo` a larghezza fissa `120 px`.
+   - Aggiunte regole responsive mirate (`<= 640 px`, `<= 580 px` per la salita della data in Agenda, `<= 480 px` per topbar compatta e barra Agenda su 2 righe senza sovrapposizioni a `360 px`, scheda contatto a 2 colonne, touch target maggiorati) e abilitato lo scorrimento verticale (`overflow-y: auto`) in `.mplan-elenco-lista`.
+   - **Dove:** `HomeView.java`, `tema.css`.
+
+7. **Nota sui file storici in `docs/noteCodice/`:**
+   - `mplan-ui-vaadin.md` descrive ancora l'assetto precedente al restyling (tema blu, `icona.svg`, `DatePicker`, pulsanti in Home) e resta superato dalle sezioni 1–12 di questo documento.
+   - Le modifiche alle firme Java di `mplan-ui-vaadin` (rimozione di `LocalizzazioneDate.applica(DatePicker)`, `SelettoreData()` e `SelettoreData.impostaPrefisso(Component)`; aggiunta di `BeforeLeaveObserver`, `BarraStatoAttivita.impostaControlloModifiche(BooleanSupplier)` e del costruttore overload di `DialogoAnnullamento`) sono riportate in `docs/noteCodice/differenze-class-diagram.md`.
+
+
