@@ -148,7 +148,7 @@ Questo documento tiene traccia delle scelte grafiche e strutturali apportate a `
 
 ## 12. Audit di conformità e differenze aggiornate (01/12/2026)
 
-Verifica puntuale di `mplan-ui-vaadin` rispetto a `docs/deliverables/specifica-requisiti.md` (v0.4.8) e `docs/deliverables/design.md`: tutti i requisiti funzionali (`FUN.1`–`FUN.15`), sui dati (`DAT.1`–`DAT.5`), della GUI (`GUI.1`–`GUI.8`), non funzionali (`NFR.1`–`NFR.7`) e i vincoli architetturali (`mplan-ui-vaadin` dipende solo da `mplan-api`) risultano soddisfatti. Si registrano le seguenti differenze o precisazioni rispetto alla documentazione precedente:
+Verifica puntuale di `mplan-ui-vaadin` rispetto a `docs/deliverables/specifica-requisiti.md` (v0.4.8) e `docs/deliverables/design.md`: tutti i requisiti funzionali (`FUN.1`–`FUN.15`, tranne `FUN.14` che non è realizzato nella v1), sui dati (`DAT.1`–`DAT.5`), della GUI (`GUI.1`–`GUI.8`), non funzionali (`NFR.1`–`NFR.7`) e i vincoli architetturali (`mplan-ui-vaadin` dipende solo da `mplan-api`) risultano soddisfatti. Si registrano le seguenti differenze o precisazioni rispetto alla documentazione precedente:
 
 1. **Pulsante di chiusura in barra superiore (aggiornamento della Sezione 3, `GUI.1.2`, Figura 8.4):**
    - Rispetto alla Sezione 3 (che descriveva `VaadinIcon.POWER_OFF` grigio a riposo), il pulsante usa l'icona vettoriale `IconeMPlan.spegni()` (`34×34 px`, `36×36 px` sotto `640 px`) con **bordo `1 px` e icona in rosso logo MP (`#dc0c15`) già a riposo su sfondo bianco**, sfondo rosso tenue (`#fef2f2`) all'hover e tooltip esterno `"Chiudi applicazione"` nello stesso rosso `#dc0c15` (nessuna espansione testuale dentro il pulsante).
