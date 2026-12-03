@@ -1433,6 +1433,9 @@ vaadin-button.mplan-settimana-intestazione {
   --vaadin-button-font-weight: var(--mplan-peso-semigrassetto);
   --vaadin-button-text-color: var(--mplan-colore-carbone);
   --vaadin-button-background: var(--mplan-colore-nuvola);
+  background: var(--mplan-colore-nuvola);
+  color: var(--mplan-colore-carbone);
+  border-radius: 0;
   width: 100%;
   min-width: 0;
   margin: 0;
@@ -1443,12 +1446,16 @@ vaadin-button.mplan-settimana-intestazione {
 vaadin-button.mplan-settimana-intestazione:hover {
   --vaadin-button-background: var(--mplan-colore-hover);
   --vaadin-button-text-color: var(--mplan-colore-inchiostro);
+  background: var(--mplan-colore-hover);
+  color: var(--mplan-colore-inchiostro);
 }
 
 .mplan-agenda-oggi vaadin-button.mplan-settimana-intestazione {
   --vaadin-button-background: var(--mplan-colore-primario-velo);
   --vaadin-button-text-color: var(--mplan-colore-inchiostro);
   --vaadin-button-font-weight: var(--mplan-peso-grassetto);
+  background: var(--mplan-colore-primario-velo);
+  color: var(--mplan-colore-inchiostro);
   box-shadow: inset 0 2px 0 var(--mplan-colore-primario);
 }
 
@@ -1456,11 +1463,15 @@ vaadin-button.mplan-settimana-intestazione:hover {
   --vaadin-button-background: var(--mplan-colore-primario);
   --vaadin-button-text-color: var(--mplan-colore-tela);
   --vaadin-button-font-weight: var(--mplan-peso-semigrassetto);
+  background: var(--mplan-colore-primario);
+  color: var(--mplan-colore-tela);
 }
 
 .mplan-agenda-selezionato vaadin-button.mplan-settimana-intestazione:hover {
   --vaadin-button-background: var(--mplan-colore-primario-chiaro);
   --vaadin-button-text-color: var(--mplan-colore-tela);
+  background: var(--mplan-colore-primario-chiaro);
+  color: var(--mplan-colore-tela);
 }
 
 .mplan-agenda-oggi.mplan-agenda-selezionato vaadin-button.mplan-settimana-intestazione {
@@ -2278,6 +2289,9 @@ vaadin-button.mplan-cal-nav {
     --vaadin-button-border-radius: var(--mplan-raggio-badge);
     --vaadin-button-font-size: 11px;
     --vaadin-button-font-weight: var(--mplan-peso-semigrassetto);
+    background: var(--mplan-colore-primario);
+    color: var(--mplan-colore-tela);
+    border-radius: var(--mplan-raggio-badge);
     display: inline-flex;
     min-width: 24px;
     height: 22px;
@@ -2288,11 +2302,15 @@ vaadin-button.mplan-cal-nav {
   vaadin-button.mplan-mese-conteggio-mobile:hover {
     --vaadin-button-background: var(--mplan-colore-primario-chiaro);
     --vaadin-button-text-color: var(--mplan-colore-tela);
+    background: var(--mplan-colore-primario-chiaro);
+    color: var(--mplan-colore-tela);
   }
 
   .mplan-mese-fuori vaadin-button.mplan-mese-conteggio-mobile {
     --vaadin-button-background: var(--mplan-colore-primario-tenue);
     --vaadin-button-text-color: var(--mplan-colore-carbone);
+    background: var(--mplan-colore-primario-tenue);
+    color: var(--mplan-colore-carbone);
   }
 }
 
