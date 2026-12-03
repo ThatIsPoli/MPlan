@@ -19,8 +19,9 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.3.7 | 19/11/2026 | GUI web con Vaadin al posto di Swing: scheda D7, scenari Q2, Q3, Q6 e Q8, D2, D4 e D8; librerie (2.3), vista a moduli con `mplan-ui-vaadin` (2.4), componenti e connettori (2.5), deployment (2.6) e tracciabilità (2.7) aggiornati |
 | 0.3.8 | 19/11/2026 | Contratto di `mplan-api` completato con il suo class diagram: entità come record di Java (D3), errori per campo dentro `ValidazioneException` (D4), interfaccia `ChiusuraApplicazione` per il comando `chiudi` della Home (D2, D7, 2.4) |
 | 0.3.9 | 19/11/2026 | Class diagram di `mplan-app`: classi per l'avvio, la configurazione, la chiusura e l'apertura del browser (D2, D7, 2.4); percorso del database in `application.properties` (2.6) |
+| 0.4.0 | 03/12/2026 | Sezione 1: diagramma di sequenza della creazione di un contatto azienda (1.1) |
 
-> **Stato:** bozza. È compilata solo la sezione 2 (architettura). Le sezioni 1 e 3 sono **[DA COMPLETARE]**.
+> **Stato:** bozza. È compilata la sezione 2 (architettura); la sezione 1 contiene per ora solo il diagramma di sequenza (1.1). Le sezioni 1 e 3 sono **[DA COMPLETARE]**.
 
 ---
 
@@ -35,6 +36,12 @@ Corso di Ingegneria del Software, A.A. 2026/27
 ## 1. Modelling
 
 **[DA COMPLETARE]**
+
+### 1.1 Creare un contatto azienda
+
+![Diagramma di sequenza della creazione di un contatto azienda](../uml/export/mplan-sequence-contatto-azienda.jpg)
+
+*Figura 1.1 – Creare un contatto azienda (UC2, diagramma di sequenza).* L'utente sceglie il tipo *azienda* (FUN.1.4): se codice fiscale e partita IVA sono già scritti e diversi il form li lascia separati, altrimenti usa un solo campo (primo `alt`). Al salvataggio il form chiama prima `valida()`: il validatore controlla ogni telefono (`loop`) e poi i codici in base al tipo (secondo `alt`). Se ci sono errori il form li mostra e si ferma (primo `break`, DAT.5). Altrimenti chiama `crea()`, che valida di nuovo e, se rifiuta i dati, lancia `ValidazioneException` (secondo `break`, D4). Il contatto è costruito e salvato con i suoi telefoni dentro una transazione (`critical`, D5); se per un'azienda è compilato un solo codice, viene copiato nell'altro campo (`opt`). Il messaggio che termina nel punto nero è la scrittura nel log, che non ha risposta. Il ritorno alla schermata precedente non è dettagliato qui (`ref`).
 
 ---
 
