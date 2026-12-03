@@ -119,9 +119,7 @@ public class AttivitaServiceImpl extends OsservabileAttivita implements Attivita
         DatiAttivita completi = esigiValidi(dati);
         Attivita aggiornata = transazioni.inTransazione(() -> {
             Attivita attuale = carica(id);
-            if (!RegoleStatoAttivita.modificabile(attuale.stato())) {
-                throw new IllegalStateException("L'attività è annullata e non si può modificare: " + id);
-            }
+            esigiModificabile(attuale);
             Attivita nuova = daDati(id, attuale.idContatto(), completi, attuale.stato(),
                     attuale.motivoAnnullamento());
             attivita.aggiorna(nuova);
@@ -131,6 +129,50 @@ public class AttivitaServiceImpl extends OsservabileAttivita implements Attivita
             return nuova;
         });
         LOG.info("Attività modificata: {}", id);
+        return aggiornata;
+    }
+
+    /**
+     * Aggiorna i dati dell'attività e ne cambia eventualmente lo stato in una sola transazione.
+     * Se lo stato non cambia, il motivo dell'annullamento resta quello attuale; se passa ad
+     * {@link StatoAttivita#ANNULLATA}, il motivo viene validato. Le notifiche agli osservatori
+     * (FUN.13) vengono emesse solo per ciò che è effettivamente cambiato.
+     *
+     * @param id identificativo dell'attività
+     * @param dati nuovi dati scritti dall'utente
+     * @param nuovoStato stato finale richiesto
+     * @param motivoAnnullamento motivo dell'annullamento, usato solo se lo stato passa ad
+     *     {@link StatoAttivita#ANNULLATA}
+     * @return l'attività aggiornata
+     * @throws ValidazioneException se i dati o il motivo dell'annullamento non sono validi
+     * @throws IllegalArgumentException se l'attività non esiste
+     * @throws IllegalStateException se l'attività è annullata o la transizione non è ammessa
+     * @throws NullPointerException se {@code id}, {@code dati} o {@code nuovoStato} sono {@code null}
+     */
+    @Override
+    public Attivita modifica(UUID id, DatiAttivita dati, StatoAttivita nuovoStato, String motivoAnnullamento) {
+        Objects.requireNonNull(id, "id");
+        Objects.requireNonNull(dati, "dati");
+        Objects.requireNonNull(nuovoStato, "nuovoStato");
+        DatiAttivita completi = esigiValidi(dati);
+        Attivita aggiornata = transazioni.inTransazione(() -> {
+            Attivita attuale = carica(id);
+            esigiModificabile(attuale);
+            boolean statoCambiato = nuovoStato != attuale.stato();
+            if (statoCambiato) {
+                esigiTransizione(attuale, nuovoStato);
+            }
+            Attivita conNuoviDati = daDati(id, attuale.idContatto(), completi, attuale.stato(),
+                    attuale.motivoAnnullamento());
+            Attivita nuova = statoCambiato
+                    ? copiaConStato(conNuoviDati, nuovoStato,
+                            risolviMotivo(attuale, nuovoStato, motivoAnnullamento))
+                    : conNuoviDati;
+            attivita.aggiorna(nuova);
+            notificaCambiamenti(attuale, nuova, !conNuoviDati.equals(attuale), statoCambiato);
+            return nuova;
+        });
+        LOG.info("Attività modificata: {} (stato: {})", id, aggiornata.stato());
         return aggiornata;
     }
 
@@ -215,6 +257,28 @@ public class AttivitaServiceImpl extends OsservabileAttivita implements Attivita
         return validatore.valida(conDataPredefinita(dati));
     }
 
+    private String risolviMotivo(Attivita attuale, StatoAttivita nuovoStato, String motivoAnnullamento) {
+        if (nuovoStato != attuale.stato() && nuovoStato == StatoAttivita.ANNULLATA) {
+            return esigiMotivoValido(motivoAnnullamento);
+        }
+        return attuale.motivoAnnullamento();
+    }
+
+    private void notificaCambiamenti(Attivita attuale, Attivita nuova,
+            boolean datiCambiati, boolean statoCambiato) {
+        if (datiCambiati) {
+            notificaModifica(nuova);
+        }
+        if (!statoCambiato) {
+            return;
+        }
+        if (nuova.stato() == StatoAttivita.ANNULLATA) {
+            notificaAnnullamento(nuova, nuova.motivoAnnullamento());
+        } else {
+            notificaCambioStato(nuova, attuale.stato());
+        }
+    }
+
     private Attivita cambiaStato(UUID id, StatoAttivita nuovoStato) {
         Objects.requireNonNull(id, "id");
         Attivita aggiornata = transazioni.inTransazione(() -> {
@@ -237,6 +301,12 @@ public class AttivitaServiceImpl extends OsservabileAttivita implements Attivita
     private void esigiContattoEsistente(UUID idContatto) {
         if (contatti.trova(idContatto).isEmpty()) {
             throw new IllegalArgumentException("Contatto inesistente: " + idContatto);
+        }
+    }
+
+    private void esigiModificabile(Attivita attuale) {
+        if (!RegoleStatoAttivita.modificabile(attuale.stato())) {
+            throw new IllegalStateException("L'attività è annullata e non si può modificare: " + attuale.id());
         }
     }
 

@@ -13,6 +13,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
+import com.vaadin.flow.component.Focusable;
 import com.vaadin.flow.component.HasValidation;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
@@ -132,8 +133,7 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
         this.agendaService = agendaService;
         this.navigatore = navigatore;
         this.campoData = new SelettoreData(agendaService::oggi);
-        this.barraStato = new BarraStatoAttivita(attivitaService, this::aggiornaDopoCambioStato);
-        this.barraStato.impostaControlloModifiche(this::haModificheNonSalvate);
+        this.barraStato = new BarraStatoAttivita(this::aggiornaAnteprimaStato);
         this.btnSalva = new Button("Salva", evento -> salva());
         this.binder = new Binder<>();
         this.campiPerNome = mappaCampi();
@@ -188,7 +188,7 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
         if (esciSenzaConferma || !haModificheNonSalvate()) {
             return;
         }
-        FormContattoView.confermaUscitaConModifiche(evento);
+        SupportoForm.confermaUscitaConModifiche(evento);
     }
 
     private boolean caricaAttivita(UUID id) {
@@ -214,8 +214,11 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
         DatiAttivita dati = new DatiAttivita();
         dati.setData(agendaService.oggi());
         binder.readBean(dati);
+        barraStato.impostaStatoSalvato(StatoAttivita.DA_FARE);
         barraStato.setVisible(false);
+        riquadroMotivo.removeClassName("mplan-motivo-bozza");
         riquadroMotivo.setVisible(false);
+        riquadroMotivo.setText("");
         aggiornaModificabilitaCampi();
         memorizzaStatoIniziale();
         campoTitolo.focus();
@@ -231,27 +234,35 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
     }
 
     /**
-     * Dopo un cambio di stato rilegge l'attivita' e aggiorna stato, barra e modificabilita',
-     * senza perdere le modifiche non salvate ai testi; se e' stata annullata rilegge anche i testi.
+     * Aggiorna l'anteprima del motivo di annullamento quando l'utente cambia in bozza lo stato
+     * nella barra; campi e pulsante Salva restano attivi fino al salvataggio.
      */
-    private void aggiornaDopoCambioStato() {
-        attivitaService.trova(idAttivita).ifPresent(attivita -> {
-            if (attivita.stato() == StatoAttivita.ANNULLATA) {
-                binder.readBean(copiaInDati(attivita));
-                pulisciErrori();
-                memorizzaStatoIniziale();
-            }
-            mostraStato(attivita);
-        });
+    private void aggiornaAnteprimaStato() {
+        if (statoCorrente == StatoAttivita.ANNULLATA) {
+            return;
+        }
+        if (barraStato.getStatoScelto() == StatoAttivita.ANNULLATA) {
+            riquadroMotivo.addClassName("mplan-motivo-bozza");
+            riquadroMotivo.setVisible(true);
+            riquadroMotivo.setText("Motivo dell'annullamento (da salvare): "
+                    + testoOVuoto(barraStato.getMotivoAnnullamentoScelto()));
+        } else {
+            riquadroMotivo.removeClassName("mplan-motivo-bozza");
+            riquadroMotivo.setVisible(false);
+            riquadroMotivo.setText("");
+        }
     }
 
     private void mostraStato(Attivita attivita) {
         statoCorrente = attivita.stato();
         barraStato.setVisible(true);
-        barraStato.impostaAttivita(attivita.id(), attivita.stato());
+        barraStato.impostaStatoSalvato(attivita.stato());
+        riquadroMotivo.removeClassName("mplan-motivo-bozza");
         boolean annullata = attivita.stato() == StatoAttivita.ANNULLATA;
         riquadroMotivo.setVisible(annullata);
-        riquadroMotivo.setText(annullata ? "Motivo dell'annullamento: " + testoOVuoto(attivita.motivoAnnullamento()) : "");
+        riquadroMotivo.setText(annullata
+                ? "Motivo dell'annullamento: " + testoOVuoto(attivita.motivoAnnullamento())
+                : "");
         aggiornaModificabilitaCampi();
     }
 
@@ -263,36 +274,39 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
         btnSalva.setVisible(modificabile);
     }
 
-    private List<ErroreValidazione> validaCampi(DatiAttivita dati) {
-        return attivitaService.valida(dati);
-    }
-
     private void salva() {
         pulisciErrori();
         boolean binderValido = binder.validate().isOk();
         DatiAttivita dati = leggiDati();
-        List<ErroreValidazione> errori = validaCampi(dati);
+        List<ErroreValidazione> errori = attivitaService.valida(dati);
         List<ErroreValidazione> erroriDaMostrare = filtraErroriGiaSegnalati(errori);
         if (!erroriDaMostrare.isEmpty()) {
-            FormContattoView.mostraErroriSuiCampi(campiPerNome, erroriDaMostrare);
+            SupportoForm.mostraErroriSuiCampi(campiPerNome, erroriDaMostrare);
         }
         if (!binderValido || !errori.isEmpty()) {
             evidenziaInputNonValido();
             return;
         }
         try {
-            if (idAttivita == null) {
-                attivitaService.crea(idContatto, dati);
-            } else {
-                attivitaService.modifica(idAttivita, dati);
-            }
+            StatoAttivita statoSalvato = eseguiSalvataggio(dati);
+            String messaggio = statoSalvato == StatoAttivita.ANNULLATA
+                    ? "Attività annullata."
+                    : "Attività salvata.";
+            Notification.show(messaggio, DURATA_NOTIFICA_MS, Notification.Position.TOP_CENTER);
+            tornaIndietro();
         } catch (ValidazioneException e) {
-            FormContattoView.mostraErroriSuiCampi(campiPerNome, e.getErrori());
+            SupportoForm.mostraErroriSuiCampi(campiPerNome, e.getErrori());
             evidenziaInputNonValido();
-            return;
         }
-        Notification.show("Attività salvata.", DURATA_NOTIFICA_MS, Notification.Position.TOP_CENTER);
-        tornaIndietro();
+    }
+
+    private StatoAttivita eseguiSalvataggio(DatiAttivita dati) {
+        if (idAttivita == null) {
+            attivitaService.crea(idContatto, dati);
+            return statoCorrente;
+        }
+        return attivitaService.modifica(idAttivita, dati,
+                barraStato.getStatoScelto(), barraStato.getMotivoAnnullamentoScelto()).stato();
     }
 
     private DatiAttivita leggiDati() {
@@ -331,16 +345,11 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
     }
 
     private void evidenziaInputNonValido() {
-        if (campoData.isInvalid()) {
-            campoData.focus();
-        } else if (campoOra.isInvalid()) {
-            campoOra.focus();
-        } else if (campoTitolo.isInvalid()) {
-            campoTitolo.focus();
-        } else if (campoDescrizione.isInvalid()) {
-            campoDescrizione.focus();
-        } else if (campoNote.isInvalid()) {
-            campoNote.focus();
+        for (HasValidation campo : campiPerNome.values()) {
+            if (campo.isInvalid() && campo instanceof Focusable<?> daEvidenziare) {
+                daEvidenziare.focus();
+                return;
+            }
         }
     }
 
@@ -352,7 +361,9 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
         if (statoCorrente == StatoAttivita.ANNULLATA || statoIniziale == null) {
             return false;
         }
-        return campoData.haTestoNonValido() || !statoIniziale.equals(leggiStatoForm());
+        return barraStato.haCambioStatoPendente()
+                || campoData.haTestoNonValido()
+                || !statoIniziale.equals(leggiStatoForm());
     }
 
     private StatoForm leggiStatoForm() {
@@ -369,7 +380,7 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
     }
 
     private void pulisciErrori() {
-        FormContattoView.pulisciErroriSuiCampi(campiPerNome);
+        SupportoForm.pulisciErroriSuiCampi(campiPerNome);
     }
 
     private static DatiAttivita copiaInDati(Attivita attivita) {
@@ -388,9 +399,9 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
 
     private Map<String, HasValidation> mappaCampi() {
         Map<String, HasValidation> campi = new LinkedHashMap<>();
-        campi.put("titolo", campoTitolo);
         campi.put("data", campoData);
         campi.put("ora", campoOra);
+        campi.put("titolo", campoTitolo);
         campi.put("descrizione", campoDescrizione);
         campi.put("note", campoNote);
         return campi;
@@ -440,21 +451,21 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
     }
 
     private Card creaForm() {
-        FormLayout quando = FormContattoView.creaSezione();
+        FormLayout quando = SupportoForm.creaSezione();
         quando.addFormRow(campoData, campoOra);
 
-        FormLayout cosa = FormContattoView.creaSezione();
+        FormLayout cosa = SupportoForm.creaSezione();
         cosa.add(campoTitolo, 2);
         cosa.add(campoDescrizione, 2);
 
-        FormLayout note = FormContattoView.creaSezione();
+        FormLayout note = SupportoForm.creaSezione();
         note.add(campoNote, 2);
 
-        return FormContattoView.creaRiquadroForm(
+        return SupportoForm.creaRiquadroForm(
                 barraStato, riquadroMotivo,
-                FormContattoView.creaTitoloSezione("Quando"), quando,
-                FormContattoView.creaTitoloSezione("Cosa"), cosa,
-                FormContattoView.creaTitoloSezione("Note e materiali"), note,
+                SupportoForm.creaTitoloSezione("Quando"), quando,
+                SupportoForm.creaTitoloSezione("Cosa"), cosa,
+                SupportoForm.creaTitoloSezione("Note e materiali"), note,
                 creaPulsanti());
     }
 

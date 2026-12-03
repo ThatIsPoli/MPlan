@@ -12,7 +12,8 @@ import java.time.LocalTime;
  * Dati di un'attività scritti dall'utente nel form, anche se non validi.
  *
  * <p>Non contengono lo stato, che cambia solo con {@link AttivitaService#segnaParziale},
- * {@link AttivitaService#segnaCompletata} e {@link AttivitaService#annulla}, né il contatto,
+ * {@link AttivitaService#segnaCompletata}, {@link AttivitaService#annulla} e
+ * {@link AttivitaService#modifica(java.util.UUID, DatiAttivita, StatoAttivita, String)}, né il contatto,
  * che si passa a parte in {@link AttivitaService#crea}. I campi facoltativi vuoti sono
  * {@code null}.
  */

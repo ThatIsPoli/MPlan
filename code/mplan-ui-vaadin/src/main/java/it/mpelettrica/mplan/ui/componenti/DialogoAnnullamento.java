@@ -5,27 +5,23 @@
 */
 package it.mpelettrica.mplan.ui.componenti;
 
-import java.util.UUID;
+import java.util.Objects;
+import java.util.function.Consumer;
 
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.dialog.Dialog;
-import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Paragraph;
-import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.textfield.TextArea;
 
-import it.mpelettrica.mplan.api.AttivitaService;
-import it.mpelettrica.mplan.api.ErroreValidazione;
-import it.mpelettrica.mplan.api.ValidazioneException;
-
 /**
- * Finestra che chiede il motivo e la conferma prima di annullare un'attivita' (GUI.6).
+ * Finestra che chiede il motivo e la conferma prima di impostare l'annullamento di un'attivita'
+ * (GUI.6).
  * <p>
- * L'annullamento e' definitivo: l'attivita' resta nello storico ma non si puo' piu' modificare.
- * Se il motivo manca o e' troppo lungo la finestra resta aperta e mostra l'errore sul campo:
- * la lunghezza la controlla il servizio, il campo non tronca il testo. All'apertura il cursore
- * e' gia' nel campo del motivo.
+ * L'annullamento diventa definitivo solo quando l'utente preme Salva nel form sottostante: fino ad
+ * allora si puo' riaprire il dialogo per correggere il motivo o cambiare stato. Se il motivo manca
+ * o supera i 1000 caratteri la finestra resta aperta e mostra l'errore sul campo; il campo non
+ * tronca il testo. All'apertura il cursore e' gia' nel campo del motivo.
  */
 public class DialogoAnnullamento extends Dialog {
 
@@ -33,69 +29,52 @@ public class DialogoAnnullamento extends Dialog {
 
     private static final int LUNGHEZZA_MASSIMA_MOTIVO = 1000;
 
-    private static final int DURATA_NOTIFICA_MS = 3000;
-
-    private final UUID idAttivita;
-
-    private final Runnable alCompletamento;
+    private final Consumer<String> allaConferma;
 
     private final TextArea campoMotivo;
 
-    private final AttivitaService attivitaService;
-
     /**
-     * Crea la finestra di annullamento; per mostrarla chiamare {@link #open()}.
+     * Crea la finestra di annullamento con il campo vuoto; per mostrarla chiamare {@link #open()}.
      *
-     * @param idAttivita      identificativo dell'attivita' da annullare; non {@code null}
-     * @param attivitaService servizio che esegue l'annullamento; non {@code null}
-     * @param alCompletamento azione eseguita dopo un annullamento riuscito; non {@code null}
+     * @param allaConferma azione eseguita con il motivo ripulito alla conferma; non {@code null}
      */
-    public DialogoAnnullamento(UUID idAttivita, AttivitaService attivitaService, Runnable alCompletamento) {
-        this(idAttivita, attivitaService, alCompletamento, false);
+    public DialogoAnnullamento(Consumer<String> allaConferma) {
+        this(null, allaConferma);
     }
 
     /**
-     * Crea la finestra di annullamento; per mostrarla chiamare {@link #open()}.
-     * Quando {@code modificheNonSalvate} e' {@code true}, mostra un avviso evidenziato per
-     * ricordare che le modifiche non ancora salvate nel form andranno perse.
+     * Crea la finestra di annullamento precompilando eventualmente il motivo scelto in precedenza;
+     * per mostrarla chiamare {@link #open()}.
      *
-     * @param idAttivita          identificativo dell'attivita' da annullare; non {@code null}
-     * @param attivitaService     servizio che esegue l'annullamento; non {@code null}
-     * @param alCompletamento     azione eseguita dopo un annullamento riuscito; non {@code null}
-     * @param modificheNonSalvate {@code true} se nel form sottostante ci sono modifiche non salvate
+     * @param motivoIniziale eventuale motivo gia' scelto in bozza; puo' essere {@code null}
+     * @param allaConferma   azione eseguita con il motivo ripulito alla conferma; non {@code null}
      */
-    public DialogoAnnullamento(UUID idAttivita, AttivitaService attivitaService,
-            Runnable alCompletamento, boolean modificheNonSalvate) {
-        this.idAttivita = idAttivita;
-        this.attivitaService = attivitaService;
-        this.alCompletamento = alCompletamento;
+    public DialogoAnnullamento(String motivoIniziale, Consumer<String> allaConferma) {
+        this.allaConferma = Objects.requireNonNull(allaConferma, "allaConferma");
         this.campoMotivo = creaCampoMotivo();
+        if (motivoIniziale != null && !motivoIniziale.isBlank()) {
+            campoMotivo.setValue(motivoIniziale);
+        }
         addClassName("mplan-dialogo");
         setHeaderTitle("Annulla attività");
         setCloseOnOutsideClick(false);
-        add(creaAvviso());
-        if (modificheNonSalvate) {
-            add(creaAvvisoModificheNonSalvate());
-        }
-        add(campoMotivo);
+        add(creaAvviso(), campoMotivo);
         creaPulsanti();
     }
 
     private void confermaAnnullamento() {
-        String motivo = campoMotivo.getValue().strip();
+        String valore = campoMotivo.getValue();
+        String motivo = valore == null ? "" : valore.strip();
         if (motivo.isEmpty()) {
             mostraErrore("Indica il motivo dell'annullamento.");
             return;
         }
-        try {
-            attivitaService.annulla(idAttivita, motivo);
-        } catch (ValidazioneException e) {
-            mostraErrore(String.join(" ", e.getErrori().stream().map(ErroreValidazione::motivo).toList()));
+        if (motivo.length() > LUNGHEZZA_MASSIMA_MOTIVO) {
+            mostraErrore("Motivo: al massimo " + LUNGHEZZA_MASSIMA_MOTIVO + " caratteri");
             return;
         }
         close();
-        Notification.show("Attività annullata.", DURATA_NOTIFICA_MS, Notification.Position.TOP_CENTER);
-        alCompletamento.run();
+        allaConferma.accept(motivo);
     }
 
     private void mostraErrore(String messaggio) {
@@ -105,15 +84,10 @@ public class DialogoAnnullamento extends Dialog {
     }
 
     private static Paragraph creaAvviso() {
-        return new Paragraph("L'attività resterà nello storico come annullata e non sarà più modificabile.");
-    }
-
-    private static Div creaAvvisoModificheNonSalvate() {
-        Div avviso = new Div();
-        avviso.addClassName("mplan-avviso-non-salvato");
-        avviso.setText("Attenzione: hai modifiche non salvate in questa attività. "
-                + "Se confermi l'annullamento andranno perse, perché un'attività annullata "
-                + "non è più modificabile. Premi Indietro e poi Salva se vuoi prima conservarle.");
+        Paragraph avviso = new Paragraph(
+                "L'attività resterà nello storico come annullata e non sarà più modificabile. "
+                        + "L'annullamento diventerà definitivo quando premerai Salva.");
+        avviso.addClassName("mplan-dialogo-testo");
         return avviso;
     }
 
