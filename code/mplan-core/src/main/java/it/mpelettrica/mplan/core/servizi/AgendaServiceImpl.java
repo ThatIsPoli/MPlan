@@ -21,7 +21,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Agenda giornaliera: le attività di tutti i contatti in un giorno, con il nome del contatto
+ * Agenda: le attività di tutti i contatti in un periodo, con il nome del contatto
  * (FUN.10, FUN.10.4). Operazioni di sola lettura, senza transazione.
  */
 public class AgendaServiceImpl implements AgendaService {
@@ -45,20 +45,27 @@ public class AgendaServiceImpl implements AgendaService {
     }
 
     /**
-     * Restituisce le attività di un giorno, senza orario per prime e poi per orario.
+     * Restituisce le attività di un periodo (estremi compresi), ordinate per data crescente e,
+     * nello stesso giorno, senza orario per prime e poi per orario.
      *
-     * @param giorno giorno richiesto
+     * @param da primo giorno del periodo, incluso
+     * @param a ultimo giorno del periodo, incluso
      * @return una voce per ogni attività, non modificabile
+     * @throws NullPointerException se {@code da} o {@code a} è {@code null}
+     * @throws IllegalArgumentException se {@code a} precede {@code da}
      * @throws IllegalStateException se un'attività appartiene a un contatto che non esiste
-     * @throws NullPointerException se {@code giorno} è {@code null}
      */
     @Override
-    public List<VoceAgenda> attivitaDelGiorno(LocalDate giorno) {
-        Objects.requireNonNull(giorno, "giorno");
+    public List<VoceAgenda> attivitaDelPeriodo(LocalDate da, LocalDate a) {
+        Objects.requireNonNull(da, "da");
+        Objects.requireNonNull(a, "a");
+        if (a.isBefore(da)) {
+            throw new IllegalArgumentException("La data finale " + a + " precede la data iniziale " + da);
+        }
         Map<UUID, String> nomi = new HashMap<>();
-        return attivita.perGiorno(giorno).stream()
+        return attivita.perPeriodo(da, a).stream()
                 .sorted(OrdinamentoAttivita.PER_AGENDA)
-                .map(a -> new VoceAgenda(nomi.computeIfAbsent(a.idContatto(), this::nomeDelContatto), a))
+                .map(att -> new VoceAgenda(nomi.computeIfAbsent(att.idContatto(), this::nomeDelContatto), att))
                 .toList();
     }
 

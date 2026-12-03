@@ -1,7 +1,9 @@
 package it.mpelettrica.mplan.ui.componenti;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
@@ -43,6 +45,9 @@ public final class LocalizzazioneDate {
     private static final DateTimeFormatter FORMATO_DATA_ESTESA =
             DateTimeFormatter.ofPattern("EEEE dd/MM/yyyy", ITALIANO);
 
+    private static final DateTimeFormatter FORMATO_GIORNO_MESE =
+            DateTimeFormatter.ofPattern("dd/MM", ITALIANO);
+
     private static final DateTimeFormatter FORMATO_ORA =
             DateTimeFormatter.ofPattern("HH:mm", ITALIANO);
 
@@ -55,6 +60,10 @@ public final class LocalizzazioneDate {
     private static final List<String> MESI = List.of(
             "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
             "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre");
+
+    private static final List<String> MESI_BREVI = List.of(
+            "gen", "feb", "mar", "apr", "mag", "giu",
+            "lug", "ago", "set", "ott", "nov", "dic");
 
     private static final List<String> GIORNI_BREVI = List.of(
             "dom", "lun", "mar", "mer", "gio", "ven", "sab");
@@ -140,6 +149,60 @@ public final class LocalizzazioneDate {
      */
     public static String formattaDataEstesa(LocalDate data) {
         return FORMATO_DATA_ESTESA.format(data);
+    }
+
+    /**
+     * Formatta mese e anno in italiano, ad esempio {@code dicembre 2026}.
+     *
+     * @param mese mese e anno da formattare; non {@code null}
+     * @return nome del mese e anno
+     */
+    public static String formattaMeseAnno(YearMonth mese) {
+        return MESI.get(mese.getMonthValue() - 1) + " " + mese.getYear();
+    }
+
+    /**
+     * Formatta l'abbreviazione del giorno della settimana con iniziale maiuscola, ad esempio {@code Lun}.
+     *
+     * @param giorno giorno della settimana; non {@code null}
+     * @return abbreviazione italiana di tre lettere
+     */
+    public static String formattaGiornoSettimanaBreve(DayOfWeek giorno) {
+        String breve = GIORNI_BREVI.get(giorno.getValue() % 7);
+        return Character.toUpperCase(breve.charAt(0)) + breve.substring(1);
+    }
+
+    /**
+     * Formatta una data in forma compatta per l'intestazione settimanale, ad esempio {@code Lun 03/12}.
+     *
+     * @param data la data da formattare; non {@code null}
+     * @return giorno abbreviato e {@code gg/mm}
+     */
+    public static String formattaGiornoBreve(LocalDate data) {
+        return formattaGiornoSettimanaBreve(data.getDayOfWeek()) + " " + FORMATO_GIORNO_MESE.format(data);
+    }
+
+    /**
+     * Formatta l'intervallo di una settimana dal lunedi' alla domenica.
+     *
+     * @param lunedi primo giorno della settimana; non {@code null}
+     * @param domenica ultimo giorno della settimana; non {@code null}
+     * @return intervallo compatto, ad esempio {@code 1 – 7 dic 2026}, {@code 30 nov – 6 dic 2026}
+     *     o {@code 28 dic 2026 – 3 gen 2027}
+     */
+    public static String formattaIntervalloSettimana(LocalDate lunedi, LocalDate domenica) {
+        String meseFine = MESI_BREVI.get(domenica.getMonthValue() - 1);
+        if (lunedi.getYear() == domenica.getYear() && lunedi.getMonth() == domenica.getMonth()) {
+            return lunedi.getDayOfMonth() + " – " + domenica.getDayOfMonth()
+                    + " " + meseFine + " " + domenica.getYear();
+        }
+        String meseInizio = MESI_BREVI.get(lunedi.getMonthValue() - 1);
+        if (lunedi.getYear() == domenica.getYear()) {
+            return lunedi.getDayOfMonth() + " " + meseInizio
+                    + " – " + domenica.getDayOfMonth() + " " + meseFine + " " + domenica.getYear();
+        }
+        return lunedi.getDayOfMonth() + " " + meseInizio + " " + lunedi.getYear()
+                + " – " + domenica.getDayOfMonth() + " " + meseFine + " " + domenica.getYear();
     }
 
     /**

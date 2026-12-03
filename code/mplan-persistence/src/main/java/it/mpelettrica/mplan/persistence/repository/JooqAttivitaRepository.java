@@ -63,15 +63,18 @@ public class JooqAttivitaRepository implements AttivitaRepository {
     }
 
     /**
-     * Restituisce le attività di un giorno, senza ordine.
+     * Restituisce le attività di un periodo (estremi compresi), senza ordine.
      *
-     * @param giorno giorno richiesto
-     * @return le attività del giorno
+     * @param da primo giorno del periodo, incluso
+     * @param a ultimo giorno del periodo, incluso
+     * @return le attività del periodo
      */
     @Override
-    public List<Attivita> perGiorno(LocalDate giorno) {
+    public List<Attivita> perPeriodo(LocalDate da, LocalDate a) {
+        String inizio = DateTimeFormatter.ISO_LOCAL_DATE.format(da);
+        String fine = DateTimeFormatter.ISO_LOCAL_DATE.format(a);
         return contesto.dslCorrente().selectFrom(ATTIVITA)
-                .where(ATTIVITA.DATA.eq(DateTimeFormatter.ISO_LOCAL_DATE.format(giorno)))
+                .where(ATTIVITA.DATA.between(inizio, fine))
                 .fetch(AttivitaMapper::daRecord);
     }
 
