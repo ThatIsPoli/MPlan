@@ -19,6 +19,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.1.11 | 26/11/2026 | Sprint 8: Implementazione del codice |
 | 0.1.12 | 30/11/2026 | Gestione di una change request con un diagramma di sequenza realizzato in StarUML (3.2, Figura 3.1) |
 | 0.1.13 | 30/11/2026 | Differenze tra processo previsto ed effettivo (2.6) e stato della milestone M2 (2.3); sprint backlog dello sprint 8 aggiornato (2.4); generazione e scrittura del codice (2.5); valutazione dell'impatto nel flusso di lavoro (3.2); attività svolte dai membri e schema organizzativo (4.1, 4.2); comunicazione (4.4) |
+| 0.1.14 | 03/12/2026 | Chiusura dello sprint 8 e sprint backlog dello sprint 9 (2.4) |
 
 > **Stato:** bozza. I punti segnati **[DA COMPLETARE]** richiedono dati che il team deve ancora inserire.
 
@@ -96,11 +97,15 @@ Lo sprint backlog di ogni sprint è una tabella, compilata all'inizio dello spri
 | Sprint 7 | 19/11/2026 – 26/11/2026 | Diagrammi delle classi di `mplan-api` e `mplan-app` in StarUML | Product Owner | Completato |
 | | | Diagramma delle classi di `mplan-ui-vaadin` in StarUML | Scrum Master | Completato |
 | | | Passaggio della GUI da Swing a Vaadin nei documenti e nei moduli Maven | Product Owner | Completato |
-| Sprint 8 | 26/11/2026 – 03/12/2026 | Scrittura del codice | Product Owner e Scrum Master | In corso |
-| | | Grafica dell'interfaccia, con selettore e validazione delle date | Scrum Master | In corso |
-| | | Revisione della specifica dei requisiti (Documento 3) e di questo documento, allineati al codice e alla grafica | Product Owner | In corso |
-| | | Diagramma di sequenza della change request in StarUML (3.2) | Product Owner | In corso |
-| Sprint 9 e successivi | Dal 03/12/2026, ogni giovedì | Da compilare all'inizio di ogni sprint | Assegnato a inizio sprint | – |
+| Sprint 8 | 26/11/2026 – 03/12/2026 | Scrittura del codice | Product Owner e Scrum Master | Completato |
+| | | Grafica dell'interfaccia, con selettore e validazione delle date | Scrum Master | Completato |
+| | | Revisione della specifica dei requisiti (Documento 3) e di questo documento, allineati al codice e alla grafica | Product Owner | Completato |
+| | | Diagramma di sequenza della change request in StarUML (3.2) | Product Owner | Completato |
+| Sprint 9 | 03/12/2026 – 10/12/2026 | Modifiche al codice richieste nell'issue #85 | Scrum Master | In corso |
+| | | Correzione dei documenti dopo le modifiche | Scrum Master | In corso |
+| | | Diagramma di sequenza dell'applicazione in StarUML | Product Owner | In corso |
+| | | Completamento del Documento 4 (Design) | Product Owner | In corso |
+| Sprint 10 e successivi | Dal 10/12/2026, ogni giovedì | Da compilare all'inizio di ogni sprint | Assegnato a inizio sprint | – |
 
 ### 2.5 Approccio basato su modelli (MDA)
 
