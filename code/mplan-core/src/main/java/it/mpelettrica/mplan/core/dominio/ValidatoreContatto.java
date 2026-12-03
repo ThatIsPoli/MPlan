@@ -7,6 +7,7 @@ package it.mpelettrica.mplan.core.dominio;
 
 import it.mpelettrica.mplan.api.DatiContatto;
 import it.mpelettrica.mplan.api.ErroreValidazione;
+import it.mpelettrica.mplan.api.TipoContatto;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -31,14 +32,14 @@ public class ValidatoreContatto implements Validatore<DatiContatto> {
     private static final int MAX_NOME = 100;
     private static final int MAX_COGNOME = 100;
     private static final int MAX_INDIRIZZO = 200;
-    private static final int MAX_TELEFONO = 20;
 
+    private static final Pattern FORMATO_TELEFONO = Pattern.compile("\\+?[0-9]{6,15}");
     private static final Pattern FORMATO_CODICE_FISCALE = Pattern.compile("[A-Za-z0-9]{16}|[0-9]{11}");
     private static final Pattern FORMATO_PARTITA_IVA = Pattern.compile("[0-9]{11}");
 
     /**
      * Controlla obbligatorietà, lunghezze e formati dei dati del contatto, compresi i numeri
-     * di telefono ripetuti.
+     * di telefono ripetuti e la coerenza dei dati fiscali per le aziende.
      *
      * @param dati dati scritti dall'utente
      * @return la lista degli errori; vuota se i dati sono validi
@@ -52,9 +53,8 @@ public class ValidatoreContatto implements Validatore<DatiContatto> {
         ControlliTesto.facoltativo(errori, CAMPO_COGNOME, "Cognome", dati.getCognome(), MAX_COGNOME);
         ControlliTesto.facoltativo(errori, CAMPO_INDIRIZZO, "Indirizzo", dati.getIndirizzo(), MAX_INDIRIZZO);
         controllaTelefoni(errori, dati.getTelefoni());
-        controllaCodiceFiscale(errori, dati.getCodiceFiscale());
-        controllaPartitaIva(errori, dati.getPartitaIva());
-        return errori;
+        controllaDatiFiscali(errori, dati.getTipo(), dati.getCodiceFiscale(), dati.getPartitaIva());
+        return List.copyOf(errori);
     }
 
     private void controllaTelefoni(List<ErroreValidazione> errori, List<String> telefoni) {
@@ -68,15 +68,42 @@ public class ValidatoreContatto implements Validatore<DatiContatto> {
     }
 
     private void controllaNumero(List<ErroreValidazione> errori, String numero, Set<String> visti) {
-        if (numero.isEmpty()) {
+        if (numero == null || numero.isEmpty()) {
             errori.add(new ErroreValidazione(CAMPO_TELEFONI, "Telefono: il numero non può essere vuoto"));
-        } else if (numero.length() > MAX_TELEFONO) {
-            errori.add(new ErroreValidazione(CAMPO_TELEFONI, "Telefono \"" + numero
-                    + "\": al massimo " + MAX_TELEFONO + " caratteri"));
-        } else if (!visti.add(numero)) {
+            return;
+        }
+        String senzaSpazi = numero.replace(" ", "");
+        if (!FORMATO_TELEFONO.matcher(senzaSpazi).matches()) {
+            errori.add(new ErroreValidazione(CAMPO_TELEFONI,
+                    "Telefono \"" + numero + "\": da 6 a 15 cifre, solo numeri, spazi e + iniziale"));
+        } else if (!visti.add(senzaSpazi)) {
             errori.add(new ErroreValidazione(CAMPO_TELEFONI,
                     "Telefono \"" + numero + "\": numero ripetuto"));
         }
+    }
+
+    private void controllaDatiFiscali(List<ErroreValidazione> errori, TipoContatto tipo,
+            String codiceFiscale, String partitaIva) {
+        if (tipo == TipoContatto.AZIENDA) {
+            ControlliTesto.formato(errori, CAMPO_CODICE_FISCALE, codiceFiscale, FORMATO_PARTITA_IVA,
+                    "Codice fiscale: 11 cifre per un'azienda");
+            controllaPartitaIva(errori, partitaIva);
+            String cfPulito = ControlliTesto.pulisci(codiceFiscale);
+            String pivaPulita = ControlliTesto.pulisci(partitaIva);
+            if (nonVuoto(cfPulito) && nonVuoto(pivaPulita)
+                    && FORMATO_PARTITA_IVA.matcher(pivaPulita).matches()
+                    && !cfPulito.equalsIgnoreCase(pivaPulita)) {
+                errori.add(new ErroreValidazione(CAMPO_PARTITA_IVA,
+                        "Per un'azienda codice fiscale e partita IVA devono coincidere"));
+            }
+            return;
+        }
+        controllaCodiceFiscale(errori, codiceFiscale);
+        controllaPartitaIva(errori, partitaIva);
+    }
+
+    private static boolean nonVuoto(String valore) {
+        return valore != null && !valore.isEmpty();
     }
 
     private void controllaCodiceFiscale(List<ErroreValidazione> errori, String codiceFiscale) {

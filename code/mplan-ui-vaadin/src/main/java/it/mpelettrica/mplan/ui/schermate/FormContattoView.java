@@ -12,19 +12,13 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
-import com.vaadin.flow.component.Component;
-import com.vaadin.flow.component.Focusable;
 import com.vaadin.flow.component.HasValidation;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.card.Card;
-import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.H1;
-import com.vaadin.flow.component.html.H2;
-import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.notification.Notification;
-import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -34,7 +28,6 @@ import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.BeforeLeaveEvent;
-import com.vaadin.flow.router.BeforeLeaveEvent.ContinueNavigationAction;
 import com.vaadin.flow.router.BeforeLeaveObserver;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
@@ -89,10 +82,6 @@ public class FormContattoView extends VerticalLayout implements BeforeEnterObser
 
     private final TextField campoIndirizzo = new TextField("Indirizzo");
 
-    private final TextField campoCodiceFiscale = new TextField("Codice fiscale");
-
-    private final TextField campoPartitaIva = new TextField("Partita IVA");
-
     private final Select<TipoContatto> campoTipo = new Select<>();
 
     private final ContattoService contattoService;
@@ -100,6 +89,8 @@ public class FormContattoView extends VerticalLayout implements BeforeEnterObser
     private final Navigatore navigatore;
 
     private final EditorTelefoni editorTelefoni;
+
+    private final SezioneFiscaleContatto sezioneFiscale;
 
     private final Binder<DatiContatto> binder;
 
@@ -115,6 +106,7 @@ public class FormContattoView extends VerticalLayout implements BeforeEnterObser
         this.contattoService = contattoService;
         this.navigatore = navigatore;
         this.editorTelefoni = new EditorTelefoni();
+        this.sezioneFiscale = new SezioneFiscaleContatto();
         this.binder = new Binder<>();
         this.campiPerNome = mappaCampi();
         configuraPagina();
@@ -147,7 +139,9 @@ public class FormContattoView extends VerticalLayout implements BeforeEnterObser
             return;
         }
         titolo.setText("Modifica contatto");
-        binder.readBean(copiaInDati(contatto.get()));
+        DatiContatto dati = copiaInDati(contatto.get());
+        binder.readBean(dati);
+        sezioneFiscale.inizializza(dati.getTipo(), dati.getCodiceFiscale(), dati.getPartitaIva());
         editorTelefoni.impostaNumeri(contatto.get().telefoni());
         memorizzaStatoIniziale();
     }
@@ -163,143 +157,22 @@ public class FormContattoView extends VerticalLayout implements BeforeEnterObser
         if (esciSenzaConferma || !haModificheNonSalvate()) {
             return;
         }
-        confermaUscitaConModifiche(evento);
-    }
-
-    /**
-     * Rimanda la navigazione e mostra un dialogo di conferma quando il form contiene modifiche
-     * non ancora salvate; usato anche dal form dell'attivita'.
-     *
-     * @param evento l'evento di uscita dalla schermata da rimandare
-     */
-    static void confermaUscitaConModifiche(BeforeLeaveEvent evento) {
-        ContinueNavigationAction azione = evento.postpone();
-        Dialog dialogo = new Dialog();
-        dialogo.addClassName("mplan-dialogo");
-        dialogo.setHeaderTitle("Modifiche non salvate");
-        dialogo.setCloseOnOutsideClick(false);
-
-        Paragraph messaggio = new Paragraph("Hai modifiche non salvate nel form. Se esci ora andranno perse.");
-        messaggio.addClassName("mplan-dialogo-testo");
-        dialogo.add(messaggio);
-
-        Button esci = new Button("Esci senza salvare", e -> {
-            dialogo.close();
-            azione.proceed();
-        });
-        esci.addThemeVariants(ButtonVariant.ERROR);
-
-        Button resta = new Button("Resta nel form", e -> {
-            dialogo.close();
-            azione.cancel();
-        });
-        resta.addThemeVariants(ButtonVariant.PRIMARY);
-        resta.setAutofocus(true);
-
-        dialogo.addDialogCloseActionListener(e -> {
-            dialogo.close();
-            azione.cancel();
-        });
-
-        dialogo.getFooter().add(esci, resta);
-        dialogo.open();
-    }
-
-    /**
-     * Mostra ogni errore sotto il campo a cui si riferisce e porta il focus sul primo campo in errore;
-     * gli errori che non corrispondono a nessun campo compaiono in una notifica (DAT.5). Usato anche
-     * dal form dell'attivita'.
-     *
-     * @param campi  i campi del form, indicizzati per nome del campo nel servizio
-     * @param errori gli errori restituiti dal servizio
-     */
-    static void mostraErroriSuiCampi(Map<String, HasValidation> campi, List<ErroreValidazione> errori) {
-        List<String> senzaCampo = new ArrayList<>();
-        HasValidation primo = null;
-        for (ErroreValidazione errore : errori) {
-            HasValidation campo = campi.get(errore.campo());
-            if (campo == null) {
-                senzaCampo.add(errore.motivo());
-                continue;
-            }
-            campo.setErrorMessage(errore.motivo());
-            campo.setInvalid(true);
-            primo = primo == null ? campo : primo;
-        }
-        if (primo instanceof Focusable<?> daEvidenziare) {
-            daEvidenziare.focus();
-        }
-        if (!senzaCampo.isEmpty()) {
-            Notification.show(String.join(" ", senzaCampo), DURATA_NOTIFICA_MS, Notification.Position.TOP_CENTER)
-                    .addThemeVariants(NotificationVariant.ERROR);
-        }
-    }
-
-    /**
-     * Toglie l'evidenza di errore da tutti i campi; usato anche dal form dell'attivita'.
-     *
-     * @param campi i campi del form
-     */
-    static void pulisciErroriSuiCampi(Map<String, HasValidation> campi) {
-        campi.values().forEach(campo -> campo.setInvalid(false));
-    }
-
-    /**
-     * Crea il titoletto di una sezione del form; usato anche dal form dell'attivita'.
-     *
-     * @param testo il titolo della sezione
-     * @return il titoletto
-     */
-    static H2 creaTitoloSezione(String testo) {
-        H2 titoloSezione = new H2(testo);
-        titoloSezione.addClassName("mplan-sezione-titolo");
-        return titoloSezione;
-    }
-
-    /**
-     * Crea una sezione del form: due colonne su una finestra larga, una su una finestra stretta.
-     * Usato anche dal form dell'attivita'.
-     *
-     * @return la sezione, ancora vuota
-     */
-    static FormLayout creaSezione() {
-        FormLayout sezione = new FormLayout();
-        sezione.addClassName("mplan-form");
-        sezione.setAutoResponsive(true);
-        sezione.setExpandColumns(true);
-        sezione.setExpandFields(true);
-        return sezione;
-    }
-
-    /**
-     * Raccoglie titoletti, sezioni e pulsanti di un form in un riquadro bianco; usato anche dal
-     * form dell'attivita'.
-     *
-     * @param contenuto il contenuto del riquadro, nell'ordine in cui va mostrato
-     * @return il riquadro del form
-     */
-    static Card creaRiquadroForm(Component... contenuto) {
-        Card riquadro = new Card();
-        riquadro.addClassName("mplan-card-form");
-        riquadro.add(contenuto);
-        return riquadro;
+        SupportoForm.confermaUscitaConModifiche(evento);
     }
 
     private void preparaNuovoContatto() {
         titolo.setText("Nuovo contatto");
         binder.readBean(new DatiContatto());
+        sezioneFiscale.inizializza(null, null, null);
         editorTelefoni.impostaNumeri(List.of());
         memorizzaStatoIniziale();
-    }
-
-    private List<ErroreValidazione> validaCampi(DatiContatto dati) {
-        return contattoService.valida(dati);
+        campoNome.focus();
     }
 
     private void salva() {
         pulisciErrori();
         DatiContatto dati = leggiDati();
-        List<ErroreValidazione> errori = validaCampi(dati);
+        List<ErroreValidazione> errori = contattoService.valida(dati);
         if (!errori.isEmpty()) {
             mostraErrori(errori);
             return;
@@ -336,8 +209,8 @@ public class FormContattoView extends VerticalLayout implements BeforeEnterObser
                 normalizza(campoNome.getValue()),
                 normalizza(campoCognome.getValue()),
                 normalizza(campoIndirizzo.getValue()),
-                normalizza(campoCodiceFiscale.getValue()),
-                normalizza(campoPartitaIva.getValue()),
+                sezioneFiscale.codiceFiscalePerStato(),
+                sezioneFiscale.partitaIvaPerStato(),
                 campoTipo.getValue(),
                 editorTelefoni.getNumeri());
     }
@@ -349,24 +222,31 @@ public class FormContattoView extends VerticalLayout implements BeforeEnterObser
     private DatiContatto leggiDati() {
         DatiContatto dati = new DatiContatto();
         binder.writeBeanIfValid(dati);
+        sezioneFiscale.applicaADati(dati);
         dati.setTelefoni(new ArrayList<>(editorTelefoni.getNumeri()));
         return dati;
     }
 
     private void mostraErrori(List<ErroreValidazione> errori) {
         List<ErroreValidazione> suiCampi = new ArrayList<>();
+        boolean fiscaleAziendaSegnalato = false;
         for (ErroreValidazione errore : errori) {
             if (CAMPO_TELEFONI.equals(errore.campo())) {
                 editorTelefoni.mostraErrore(errore.motivo());
+            } else if (sezioneFiscale.isModalitaUnificata() && SezioneFiscaleContatto.isCampoFiscale(errore.campo())) {
+                if (!fiscaleAziendaSegnalato) {
+                    suiCampi.add(sezioneFiscale.adattaErroreUnificato(errore));
+                    fiscaleAziendaSegnalato = true;
+                }
             } else {
                 suiCampi.add(errore);
             }
         }
-        mostraErroriSuiCampi(campiPerNome, suiCampi);
+        SupportoForm.mostraErroriSuiCampi(campiPerNome, suiCampi);
     }
 
     private void pulisciErrori() {
-        pulisciErroriSuiCampi(campiPerNome);
+        SupportoForm.pulisciErroriSuiCampi(campiPerNome);
         editorTelefoni.pulisciErrore();
     }
 
@@ -387,8 +267,7 @@ public class FormContattoView extends VerticalLayout implements BeforeEnterObser
         campi.put("nome", campoNome);
         campi.put("cognome", campoCognome);
         campi.put("indirizzo", campoIndirizzo);
-        campi.put("codiceFiscale", campoCodiceFiscale);
-        campi.put("partitaIva", campoPartitaIva);
+        sezioneFiscale.registraCampi(campi);
         return campi;
     }
 
@@ -401,8 +280,6 @@ public class FormContattoView extends VerticalLayout implements BeforeEnterObser
     private void configuraCampi() {
         campoNome.setRequiredIndicatorVisible(true);
         campoNome.setHelperText("Per un'azienda o un cantiere, la denominazione.");
-        campoCodiceFiscale.setHelperText("16 caratteri, oppure 11 cifre per un'azienda.");
-        campoPartitaIva.setHelperText("11 cifre.");
         campoTipo.setLabel("Tipo");
         campoTipo.setItems(TipoContatto.values());
         campoTipo.setItemLabelGenerator(HomeView::nomeTipo);
@@ -410,6 +287,12 @@ public class FormContattoView extends VerticalLayout implements BeforeEnterObser
         campoTipo.setEmptySelectionAllowed(true);
         campoTipo.setEmptySelectionCaption(TIPO_NON_INDICATO);
         campoTipo.setPlaceholder(TIPO_NON_INDICATO);
+        campoTipo.setHelperText("Ditta individuale: scegli Privato.");
+        campoTipo.addValueChangeListener(evento -> {
+            if (evento.isFromClient()) {
+                sezioneFiscale.alCambioTipo(evento.getOldValue(), evento.getValue());
+            }
+        });
     }
 
     private void configuraBinder() {
@@ -419,10 +302,7 @@ public class FormContattoView extends VerticalLayout implements BeforeEnterObser
                 .bind(DatiContatto::getCognome, DatiContatto::setCognome);
         binder.forField(campoIndirizzo).withNullRepresentation("")
                 .bind(DatiContatto::getIndirizzo, DatiContatto::setIndirizzo);
-        binder.forField(campoCodiceFiscale).withNullRepresentation("")
-                .bind(DatiContatto::getCodiceFiscale, DatiContatto::setCodiceFiscale);
-        binder.forField(campoPartitaIva).withNullRepresentation("")
-                .bind(DatiContatto::getPartitaIva, DatiContatto::setPartitaIva);
+        sezioneFiscale.collegaBinder(binder);
         binder.forField(campoTipo).bind(DatiContatto::getTipo, DatiContatto::setTipo);
     }
 
@@ -438,21 +318,18 @@ public class FormContattoView extends VerticalLayout implements BeforeEnterObser
     }
 
     private Card creaForm() {
-        FormLayout anagrafica = creaSezione();
+        FormLayout anagrafica = SupportoForm.creaSezione();
         anagrafica.addFormRow(campoNome, campoCognome);
         anagrafica.addFormRow(campoTipo);
 
-        FormLayout recapiti = creaSezione();
+        FormLayout recapiti = SupportoForm.creaSezione();
         recapiti.add(campoIndirizzo, 2);
         recapiti.add(editorTelefoni, 2);
 
-        FormLayout fiscali = creaSezione();
-        fiscali.addFormRow(campoCodiceFiscale, campoPartitaIva);
-
-        return creaRiquadroForm(
-                creaTitoloSezione("Dati anagrafici"), anagrafica,
-                creaTitoloSezione("Recapiti"), recapiti,
-                creaTitoloSezione("Dati fiscali"), fiscali,
+        return SupportoForm.creaRiquadroForm(
+                SupportoForm.creaTitoloSezione("Dati anagrafici"), anagrafica,
+                SupportoForm.creaTitoloSezione("Recapiti"), recapiti,
+                SupportoForm.creaTitoloSezione("Dati fiscali"), sezioneFiscale.componente(),
                 creaPulsanti());
     }
 

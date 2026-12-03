@@ -44,7 +44,7 @@ public class EditorTelefoni extends VerticalLayout {
         addClassName("mplan-editor-telefoni");
         setPadding(false);
         setSpacing(false);
-        add(creaTitolo(), righe, areaErrori, creaPulsanteAggiungi());
+        add(creaTitolo(), creaAiuto(), righe, areaErrori, creaPulsanteAggiungi());
         aggiungiRiga("");
     }
 
@@ -136,7 +136,7 @@ public class EditorTelefoni extends VerticalLayout {
     private void evidenziaCampiCitati(String messaggio) {
         for (TextField campo : campiNumero) {
             String numero = campo.getValue().strip();
-            if (!numero.isEmpty() && messaggio.contains(numero)) {
+            if (!numero.isEmpty() && messaggio.contains("\"" + numero + "\"")) {
                 campo.setInvalid(true);
             }
         }
@@ -148,11 +148,17 @@ public class EditorTelefoni extends VerticalLayout {
         return titolo;
     }
 
+    private static Span creaAiuto() {
+        Span aiuto = new Span("Da 6 a 15 cifre; puoi usare spazi e un + iniziale per i numeri esteri.");
+        aiuto.addClassName("mplan-telefoni-aiuto");
+        return aiuto;
+    }
+
     private static VerticalLayout creaContenitoreRighe() {
         VerticalLayout contenitore = new VerticalLayout();
         contenitore.setPadding(false);
         contenitore.setSpacing(false);
-        contenitore.addClassName("mplan-editor-telefoni");
+        contenitore.addClassName("mplan-telefoni-righe");
         return contenitore;
     }
 
