@@ -31,7 +31,7 @@ import it.mpelettrica.mplan.ui.navigazione.Navigatore;
  */
 @ParentLayout(LayoutPrincipale.class)
 @PageTitle("MPlan – Errore")
-public class VistaErrore extends VerticalLayout implements HasErrorParameter<Exception> {
+public final class VistaErrore extends VerticalLayout implements HasErrorParameter<Exception> {
 
     private static final long serialVersionUID = 1L;
 

@@ -25,7 +25,7 @@ import it.mpelettrica.mplan.ui.navigazione.Navigatore;
  * Cornice comune a tutte le schermate di MPlan: barra superiore persistente con logo MP elettrica,
  * navigazione rapida (Rubrica e Agenda) e pulsante discreto di chiusura dell'applicazione.
  */
-public class LayoutPrincipale extends VerticalLayout implements RouterLayout, AfterNavigationObserver {
+public final class LayoutPrincipale extends VerticalLayout implements RouterLayout, AfterNavigationObserver {
 
     private static final long serialVersionUID = 1L;
 

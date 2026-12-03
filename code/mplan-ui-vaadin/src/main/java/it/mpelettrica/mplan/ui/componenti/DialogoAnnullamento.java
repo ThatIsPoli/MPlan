@@ -23,7 +23,7 @@ import com.vaadin.flow.component.textfield.TextArea;
  * o supera i 1000 caratteri la finestra resta aperta e mostra l'errore sul campo; il campo non
  * tronca il testo. All'apertura il cursore e' gia' nel campo del motivo.
  */
-public class DialogoAnnullamento extends Dialog {
+public final class DialogoAnnullamento extends Dialog {
 
     private static final long serialVersionUID = 1L;
 

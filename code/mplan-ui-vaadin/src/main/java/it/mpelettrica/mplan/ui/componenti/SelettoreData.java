@@ -25,7 +25,7 @@ import com.vaadin.flow.component.textfield.TextField;
  * chiudere il riquadro: il calendario si chiude solo cliccando fuori, premendo {@code Esc}
  * o usando il pulsante {@code Chiudi}.
  */
-public class SelettoreData extends CustomField<LocalDate> {
+public final class SelettoreData extends CustomField<LocalDate> {
 
     private static final long serialVersionUID = 1L;
 

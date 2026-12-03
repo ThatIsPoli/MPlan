@@ -28,7 +28,7 @@ import it.mpelettrica.mplan.api.VoceAgenda;
  * Su desktop ogni cella mostra fino a tre attivita' e l'eventuale collegamento alle altre;
  * su schermi stretti mostra un badge numerico tattile oltre al pulsante del giorno.
  */
-public class VistaMeseAgenda extends Div {
+public final class VistaMeseAgenda extends Div {
 
     private static final long serialVersionUID = 1L;
 

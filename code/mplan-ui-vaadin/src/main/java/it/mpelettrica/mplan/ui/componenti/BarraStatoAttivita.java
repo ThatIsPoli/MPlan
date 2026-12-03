@@ -24,7 +24,7 @@ import it.mpelettrica.mplan.api.StatoAttivita;
  * non salva nel form, la scelta resta in bozza, viene segnalata sul badge come "da salvare" e puo'
  * essere cambiata o annullata.
  */
-public class BarraStatoAttivita extends HorizontalLayout {
+public final class BarraStatoAttivita extends HorizontalLayout {
 
     private static final long serialVersionUID = 1L;
 

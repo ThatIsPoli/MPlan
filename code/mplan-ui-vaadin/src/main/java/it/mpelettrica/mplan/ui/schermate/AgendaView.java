@@ -40,7 +40,7 @@ import it.mpelettrica.mplan.ui.navigazione.VistaAgenda;
  */
 @Route(value = Navigatore.ROTTA_AGENDA, layout = LayoutPrincipale.class)
 @PageTitle("MPlan – Agenda")
-public class AgendaView extends VerticalLayout implements BeforeEnterObserver {
+public final class AgendaView extends VerticalLayout implements BeforeEnterObserver {
 
     private static final long serialVersionUID = 1L;
 

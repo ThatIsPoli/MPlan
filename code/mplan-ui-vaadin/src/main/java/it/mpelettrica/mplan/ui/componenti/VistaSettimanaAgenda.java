@@ -27,7 +27,7 @@ import it.mpelettrica.mplan.api.VoceAgenda;
  * Cliccando sull'intestazione di un giorno si passa alla vista Giorno su quella data; cliccando
  * su una scheda o attivandola da tastiera (Invio o Spazio) si apre l'attivita' corrispondente.
  */
-public class VistaSettimanaAgenda extends Div {
+public final class VistaSettimanaAgenda extends Div {
 
     private static final long serialVersionUID = 1L;
 

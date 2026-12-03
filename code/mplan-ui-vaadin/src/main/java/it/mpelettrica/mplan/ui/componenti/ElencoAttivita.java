@@ -39,7 +39,7 @@ import it.mpelettrica.mplan.api.VoceAgenda;
  * il focus, apre l'attivita'. Le colonne hanno larghezze fisse, cosi' le righe restano
  * allineate anche con titoli molto lunghi.
  */
-public class ElencoAttivita extends VerticalLayout {
+public final class ElencoAttivita extends VerticalLayout {
 
     private static final long serialVersionUID = 1L;
 

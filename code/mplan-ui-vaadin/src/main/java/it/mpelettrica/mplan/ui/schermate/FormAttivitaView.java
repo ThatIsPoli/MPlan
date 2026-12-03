@@ -70,7 +70,7 @@ import it.mpelettrica.mplan.ui.navigazione.Navigatore;
 @Route(value = Navigatore.ROTTA_NUOVA_ATTIVITA, layout = LayoutPrincipale.class)
 @RouteAlias(value = Navigatore.ROTTA_ATTIVITA, layout = LayoutPrincipale.class)
 @PageTitle("MPlan – Form attività")
-public class FormAttivitaView extends VerticalLayout implements BeforeEnterObserver, BeforeLeaveObserver {
+public final class FormAttivitaView extends VerticalLayout implements BeforeEnterObserver, BeforeLeaveObserver {
 
     private static final long serialVersionUID = 1L;
 
@@ -418,7 +418,6 @@ public class FormAttivitaView extends VerticalLayout implements BeforeEnterObser
     private void configuraCampi() {
         campoTitolo.setRequiredIndicatorVisible(true);
         campoData.setLabel("Data");
-        campoData.setHelperText("Formato gg/mm/aaaa. Se la lasci vuota, vale la data di oggi.");
         LocalizzazioneDate.applicaOra(campoOra);
         campoOra.setHelperText("Facoltativa, nel formato hh:mm.");
         campoDescrizione.setHelperText("Al massimo " + LUNGHEZZA_TESTO + " caratteri.");

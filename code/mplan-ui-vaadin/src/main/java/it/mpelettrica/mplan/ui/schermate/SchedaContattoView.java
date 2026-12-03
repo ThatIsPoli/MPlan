@@ -44,7 +44,7 @@ import it.mpelettrica.mplan.ui.navigazione.Navigatore;
  */
 @Route(value = Navigatore.ROTTA_SCHEDA_CONTATTO, layout = LayoutPrincipale.class)
 @PageTitle("MPlan – Scheda contatto")
-public class SchedaContattoView extends VerticalLayout implements BeforeEnterObserver {
+public final class SchedaContattoView extends VerticalLayout implements BeforeEnterObserver {
 
     private static final long serialVersionUID = 1L;
 

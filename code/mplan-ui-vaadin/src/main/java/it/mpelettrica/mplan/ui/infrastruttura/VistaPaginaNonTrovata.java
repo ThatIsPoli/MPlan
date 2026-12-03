@@ -30,7 +30,7 @@ import it.mpelettrica.mplan.ui.navigazione.Navigatore;
  */
 @ParentLayout(LayoutPrincipale.class)
 @PageTitle("MPlan – Pagina non trovata")
-public class VistaPaginaNonTrovata extends VerticalLayout implements HasErrorParameter<NotFoundException> {
+public final class VistaPaginaNonTrovata extends VerticalLayout implements HasErrorParameter<NotFoundException> {
 
     private static final long serialVersionUID = 1L;
 

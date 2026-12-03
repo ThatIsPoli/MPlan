@@ -58,7 +58,7 @@ import it.mpelettrica.mplan.ui.navigazione.Navigatore;
 @Route(value = Navigatore.ROTTA_NUOVO_CONTATTO, layout = LayoutPrincipale.class)
 @RouteAlias(value = Navigatore.ROTTA_MODIFICA_CONTATTO, layout = LayoutPrincipale.class)
 @PageTitle("MPlan – Form contatto")
-public class FormContattoView extends VerticalLayout implements BeforeEnterObserver, BeforeLeaveObserver {
+public final class FormContattoView extends VerticalLayout implements BeforeEnterObserver, BeforeLeaveObserver {
 
     private static final long serialVersionUID = 1L;
 

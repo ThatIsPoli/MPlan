@@ -24,7 +24,7 @@ import com.vaadin.flow.component.textfield.TextField;
  * aggiungerne un altro. Sotto i campi elenca gli errori di validazione sui telefoni:
  * possono essere piu' di uno, uno per ogni numero non valido o ripetuto.
  */
-public class EditorTelefoni extends VerticalLayout {
+public final class EditorTelefoni extends VerticalLayout {
 
     private static final long serialVersionUID = 1L;
 

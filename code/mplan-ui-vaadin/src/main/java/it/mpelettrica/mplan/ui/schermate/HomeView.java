@@ -46,7 +46,7 @@ import it.mpelettrica.mplan.ui.navigazione.Navigatore;
  */
 @Route(value = Navigatore.ROTTA_HOME, layout = LayoutPrincipale.class)
 @PageTitle("MPlan – Rubrica")
-public class HomeView extends VerticalLayout implements BeforeEnterObserver {
+public final class HomeView extends VerticalLayout implements BeforeEnterObserver {
 
     private static final long serialVersionUID = 1L;
 
