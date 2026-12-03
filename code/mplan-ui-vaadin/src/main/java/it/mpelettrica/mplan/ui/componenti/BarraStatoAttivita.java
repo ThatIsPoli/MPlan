@@ -6,13 +6,14 @@
 package it.mpelettrica.mplan.ui.componenti;
 
 import java.util.UUID;
+import java.util.function.BooleanSupplier;
 
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
-import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 
 import it.mpelettrica.mplan.api.AttivitaService;
 import it.mpelettrica.mplan.api.StatoAttivita;
@@ -24,7 +25,7 @@ import it.mpelettrica.mplan.api.StatoAttivita;
  * da "da fare" si passa a parziale, completata o annullata; da "parziale" a completata
  * o annullata; da completata o annullata non si cambia piu' stato.
  */
-public class BarraStatoAttivita extends VerticalLayout {
+public class BarraStatoAttivita extends HorizontalLayout {
 
     private static final long serialVersionUID = 1L;
 
@@ -35,6 +36,8 @@ public class BarraStatoAttivita extends VerticalLayout {
     private StatoAttivita statoCorrente;
 
     private final Runnable alCambioStato;
+
+    private BooleanSupplier controlloModifiche = () -> false;
 
     private final Button btnParziale;
 
@@ -59,13 +62,16 @@ public class BarraStatoAttivita extends VerticalLayout {
         this.attivitaService = attivitaService;
         this.alCambioStato = alCambioStato;
         this.contenitoreBadge = new Div();
+        this.contenitoreBadge.addClassName("mplan-barra-stato-badge");
         this.btnParziale = creaPulsante("Segna parziale", null);
         this.btnCompletata = creaPulsante("Segna completata", null);
         this.btnAnnulla = creaPulsante("Annulla attività", ButtonVariant.ERROR);
         this.pulsanti = creaPulsanti();
         addClassName("mplan-barra-stato");
+        setWidthFull();
         setPadding(false);
         setSpacing(false);
+        setAlignItems(FlexComponent.Alignment.CENTER);
         add(contenitoreBadge, pulsanti);
         aggiornaPulsanti();
     }
@@ -80,6 +86,17 @@ public class BarraStatoAttivita extends VerticalLayout {
         this.idAttivita = idAttivita;
         this.statoCorrente = stato;
         aggiornaPulsanti();
+    }
+
+    /**
+     * Imposta la funzione che verifica se il form sottostante ha modifiche non ancora salvate,
+     * cosi' da avvisare l'utente prima di confermare l'annullamento.
+     *
+     * @param controlloModifiche funzione che restituisce {@code true} se ci sono modifiche non
+     *                           salvate; se {@code null} si considera nessuna modifica
+     */
+    public void impostaControlloModifiche(BooleanSupplier controlloModifiche) {
+        this.controlloModifiche = controlloModifiche != null ? controlloModifiche : () -> false;
     }
 
     private void aggiornaPulsanti() {
@@ -109,7 +126,8 @@ public class BarraStatoAttivita extends VerticalLayout {
     }
 
     private void apriDialogoAnnullamento() {
-        new DialogoAnnullamento(idAttivita, attivitaService, alCambioStato).open();
+        new DialogoAnnullamento(idAttivita, attivitaService, alCambioStato,
+                controlloModifiche.getAsBoolean()).open();
     }
 
     private HorizontalLayout creaPulsanti() {

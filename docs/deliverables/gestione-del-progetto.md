@@ -17,6 +17,8 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.1.9 | 19/11/2026 | Chiusura dello sprint 6 e sprint backlog dello sprint 7; attività svolte dai membri aggiornate (4.1); piccole correzioni (2.4, 2.5, 3.1, 3.3) |
 | 0.1.10 | 19/11/2026 | Sprint 7: GUI con Vaadin al posto di Swing (2.4) |
 | 0.1.11 | 26/11/2026 | Sprint 8: Implementazione del codice |
+| 0.1.12 | 30/11/2026 | Gestione di una change request con un diagramma di sequenza realizzato in StarUML (3.2, Figura 3.1) |
+| 0.1.13 | 30/11/2026 | Differenze tra processo previsto ed effettivo (2.6) e stato della milestone M2 (2.3); sprint backlog dello sprint 8 aggiornato (2.4); generazione e scrittura del codice (2.5); valutazione dell'impatto nel flusso di lavoro (3.2); attività svolte dai membri e schema organizzativo (4.1, 4.2); comunicazione (4.4) |
 
 > **Stato:** bozza. I punti segnati **[DA COMPLETARE]** richiedono dati che il team deve ancora inserire.
 
@@ -65,7 +67,7 @@ Le milestone sono su GitHub con le loro scadenze (Project Plan, 2.3):
 
 - **M0 – Setup del repository** (01/10/2026 – 08/10/2026): creazione e configurazione del repository GitHub, con la struttura delle cartelle `code/` e `docs/`, il `.gitignore`, la licenza MIT e il `README`.
 - **M1 – Ingegneria dei requisiti** (08/10/2026 – 22/10/2026): intervista al committente e documenti che la raccolgono; specifica dei requisiti (Documento 3), con casi d'uso e diagramma UML in StarUML, pubblicata nel repository. Nello stesso periodo si produce anche il Project Plan.
-- **M2 – Design** (22/10/2026 – 26/11/2026): tutti i diagrammi UML richiesti (casi d'uso, classi, stati, sequenza, comunicazione o timing, attività, componenti, package) e il Documento di Design, con architettura (almeno due viste) e design pattern, nel repository e approvati dall'altro membro.
+- **M2 – Design** (22/10/2026 – 26/11/2026): tutti i diagrammi UML richiesti (casi d'uso, classi, stati, sequenza, comunicazione o timing, attività, componenti, package) e il Documento di Design, con architettura (almeno due viste) e design pattern, nel repository e approvati dall'altro membro. Alla scadenza mancano alcuni diagrammi (2.6).
 - **M3 – Sviluppo del codice** (19/11/2026 – 09/12/2026): i casi d'uso UC2–UC10 funzionano dall'interfaccia grafica; il codice, con una prima versione generata dal diagramma delle classi con StarUML e completata a mano, è unito in `main` e compila con Maven.
 - **M4 – Sviluppo dei test** (19/11/2026 – 16/12/2026): test JUnit di unità superati e Documento di Testing con la descrizione dei test, la misura di copertura (se generata) e la tracciabilità requisito → test (specifica, 9.4).
 - **M5 – Manutenzione** (16/12/2026 – 23/12/2026): una modifica applicata al software con la procedura di 3.2, test ancora superati e Documento di Maintenance, con le attività di refactoring svolte.
@@ -94,16 +96,33 @@ Lo sprint backlog di ogni sprint è una tabella, compilata all'inizio dello spri
 | Sprint 7 | 19/11/2026 – 26/11/2026 | Diagrammi delle classi di `mplan-api` e `mplan-app` in StarUML | Product Owner | Completato |
 | | | Diagramma delle classi di `mplan-ui-vaadin` in StarUML | Scrum Master | Completato |
 | | | Passaggio della GUI da Swing a Vaadin nei documenti e nei moduli Maven | Product Owner | Completato |
-| Sprint 8 | 26/11/2026 – 3/12/2026 | Scrittura del codice | Product Owner e Scrum Master | In corso |
+| Sprint 8 | 26/11/2026 – 03/12/2026 | Scrittura del codice | Product Owner e Scrum Master | In corso |
+| | | Grafica dell'interfaccia, con selettore e validazione delle date | Scrum Master | In corso |
+| | | Revisione della specifica dei requisiti (Documento 3) e di questo documento, allineati al codice e alla grafica | Product Owner | In corso |
+| | | Diagramma di sequenza della change request in StarUML (3.2) | Product Owner | In corso |
 | Sprint 9 e successivi | Dal 03/12/2026, ogni giovedì | Da compilare all'inizio di ogni sprint | Assegnato a inizio sprint | – |
 
 ### 2.5 Approccio basato su modelli (MDA)
 
 Per questo progetto utilizziamo il modello MDA basato sullo sviluppo della documentazione in maniera circolare.
 
-Il design parte dai diagrammi UML realizzati con StarUML v5.1.0 con estensione Javazzar (prima chiamata Rebel) per la conversione in codice Java. Dal diagramma delle classi si genera una prima versione del codice Java, poi completata a mano. Le classi generate e quelle modificate saranno indicate nella relazione.
+Il design parte dai diagrammi UML realizzati con StarUML v5.1.0 con estensione Javazzar (prima chiamata Rebel) per la conversione in codice Java. Dal diagramma delle classi si genera con Javazzar una prima versione del codice Java, poi completata dal team. Per la scrittura del codice il team si è basato sulle proprie conoscenze e ha usato in modo mirato anche strumenti di intelligenza artificiale (AI), solo per facilitare il lavoro pratico: le scelte di progetto sono state prese dal team, che ha guidato e supervisionato l'uso di questi strumenti. Le classi generate e quelle modificate saranno indicate nel Documento 4 (Design).
 
 Se il codice generato presenta problemi strutturali, di progettazione o di requisiti, il team deve aggiornare la documentazione al fine di raggiungere gli obiettivi prestabiliti ed infine ricreare il codice.
+
+### 2.6 Differenze tra processo previsto ed effettivo
+
+Il processo seguito è quello previsto dal Project Plan, con queste differenze:
+
+| Aspetto | Previsto (Project Plan) | Effettivo |
+|---|---|---|
+| Daily scrum | Allineamento quotidiano di 15 minuti (2.2) | Svolto nella maggior parte dei giorni di lezione, non nel fine settimana né nella settimana delle prove parziali; quando non era possibile incontrarsi, il team si è allineato tramite messaggi |
+| Incontro del giovedì e retrospettiva | Ogni settimana (2.2) | Svolti ogni settimana, tranne quella delle prove parziali |
+| Board Kanban | Monitoraggio dell'avanzamento con issue e board (2.2) | Usata durante il progetto; in alcuni periodi l'aggiornamento non è stato puntuale |
+| Revisione delle pull request | Revisione incrociata a ogni pull request (2.2) | Svolta di norma; per le modifiche minori l'approvazione è stata concordata direttamente tra i due membri, senza una revisione dettagliata |
+| Richieste di modifica | Valutazione dell'impatto e approvazione di entrambi (12) | Svolte, nei commenti delle issue oppure di persona |
+| Milestone M2 – Design | Tutti i diagrammi UML entro il 26/11/2026 (2.3) | Mancano i diagrammi di sequenza dell'applicazione, comunicazione o timing, attività, componenti e package: si realizzano man mano che gli argomenti sono trattati a lezione |
+| Interfaccia grafica | Swing, scelta iniziale del team | Sostituita con Vaadin nello Sprint 7, in vista dell'uso futuro da cellulare (specifica dei requisiti, FUT.1; Documento 4, D7) |
 
 ---
 
@@ -124,26 +143,15 @@ Il repository è condiviso con il docente e con l'esercitatrice.
 ### 3.2 Flusso di lavoro
 
 1. **Issue.** Per ogni compito, o richiesta di modifica, si crea una issue con un'etichetta di tipo, collegata a una milestone. Le etichette usate su GitHub sono `documentation`, per documenti e diagrammi UML, e `implementation`, per il codice. Una delle due persone ne è la responsabile; l'altra può lavorarci e dare consigli.
-2. **Branch.** Si lavora sul branch della issue, il cui nome inizia con il numero della issue seguito da un nome breve (ad esempio `12-nome-del-branch`). Una persona può avere più issue, quindi più branch attivi contemporaneamente.
+2. **Branch.** Si lavora sul branch della issue, il cui nome inizia con il numero della issue seguito da un nome breve (ad esempio `12-nome-del-branch`). Una persona può avere più issue, quindi più branch attivi contemporaneamente. Per una richiesta di modifica, prima di iniziare si valuta l'impatto su requisiti, UML, codice e test, nei commenti della issue o di persona.
 3. **Commit.** Il lavoro è salvato con commit sul branch. Anche l'altro membro può aggiungerne, per piccole correzioni.
 4. **Pull request.** Quando il lavoro è finito si apre una pull request verso il ramo principale e si indica l'altro membro come reviewer.
 5. **Revisione.** Il reviewer scrive gli eventuali commenti nella pull request; se non servono commenti, si completa insieme il lavoro rimasto. Il confronto può avvenire anche nei commenti della issue.
 6. **Merge e chiusura.** Dopo l'approvazione la pull request è unita al ramo principale e la issue è chiusa.
 
-```mermaid
-sequenceDiagram
-    actor A as Assegnatario
-    participant GH as GitHub
-    actor R as Reviewer
+![Diagramma di sequenza della gestione di una change request](../uml/export/mplan-sequence-change-request.jpg)
 
-    A->>GH: prende in carico issue (CR)
-    A->>GH: aggiorna baseline (commit su branch)
-    A->>GH: apre PR
-    GH-->>R: richiesta review
-    R->>GH: approva PR
-    R->>GH: merge su main
-    GH-->>A: issue chiusa
-```
+*Figura 3.1 – Gestione di una change request (diagramma di sequenza).* I due ruoli sono svolti dai membri del team e cambiano da una issue all'altra. Prima di modificare, l'assegnatario valuta l'impatto della richiesta su requisiti, UML, codice e test (Project Plan, 12). Il blocco `loop` si ripete finché il reviewer chiede correzioni; se non ne servono si passa subito all'approvazione.
 
 Il ramo principale `main` è protetto: non si fa push diretto e ogni modifica entra con una pull request approvata dall'altro membro su un branch separato.
 
@@ -187,10 +195,12 @@ Le richieste al docente si fanno con una issue a lui assegnata, come previsto da
 
 | Membro | Ruolo in Scrum | Ruolo di sviluppo | Attività svolte finora |
 |---|---|---|---|
-| Matteo Poli | Product Owner / Customer Representative | Sviluppatore | Specifica dei requisiti; gestione del progetto; bozza del diagramma delle classi; qualità ISO/IEC 9126 nella specifica e nel Project Plan; macchine a stati; diagramma delle classi di `mplan-core`; controllo incrociato dei documenti; implementazione del codice; diagramma delle classi `mplan-app` e `mplan-api` |
-| Michele Bisignano | Scrum Master / Agile Coordinator | Sviluppatore | Diagramma UML dei casi d'uso; Project Plan; controllo generale dei documenti; Software Architecture (Documento 4, sezione 2); scheletro dei moduli Maven; diagramma delle classi di `mplan-persistence`; controllo incrociato dei documenti; diagramma delle classi di `mplan-persistence`;  |
+| Matteo Poli | Product Owner / Customer Representative | Sviluppatore | Specifica dei requisiti; gestione del progetto; bozza del diagramma delle classi; qualità ISO/IEC 9126 nella specifica e nel Project Plan; macchine a stati; diagramma delle classi di `mplan-core`; controllo incrociato dei documenti; implementazione del codice; diagramma delle classi `mplan-app` e `mplan-api`; diagramma di sequenza della change request; revisione della specifica dei requisiti |
+| Michele Bisignano | Scrum Master / Agile Coordinator | Sviluppatore | Diagramma UML dei casi d'uso; Project Plan; controllo generale dei documenti; Software Architecture (Documento 4, sezione 2); scheletro dei moduli Maven; diagramma delle classi di `mplan-persistence`; controllo incrociato dei documenti; diagramma delle classi di `mplan-ui-vaadin`; implementazione del codice; grafica dell'interfaccia |
 
 ### 4.2 Schema organizzativo
+
+Tra gli schemi organizzativi del libro di testo (van Vliet, capitolo 5) il team segue quello **agile** (*agile team*), organizzato con Scrum: due persone con uguali responsabilità, che si coordinano direttamente e decidono insieme, senza una gerarchia.
 
 Il team è composto da due persone con responsabilità condivise: ogni compito ha un solo responsabile ed è sempre rivisto dall'altro membro, ma entrambi possono contribuire alla stessa issue. I ruoli organizzativi sono adattati alle dimensioni ridotte del team e non implicano una separazione rigida delle responsabilità (Project Plan, 3.2).
 
@@ -200,4 +210,4 @@ Ogni sprint il lavoro si divide in compiti individuali, ciascuno con la propria 
 
 ### 4.4 Comunicazione
 
-Il team si incontra di persona ogni giovedì (2.1) e prevede un allineamento quotidiano di 15 minuti (2.2) svolto di persona in Università. Lo strumento di comunicazione virtuale è GitHub tramite i commenti delle issue e delle pull request.
+Il team si incontra di persona ogni giovedì (2.1) e prevede un allineamento quotidiano di 15 minuti (2.2) svolto di persona in Università, oppure tramite messaggi quando non è possibile incontrarsi. Lo strumento di comunicazione virtuale è GitHub tramite i commenti delle issue e delle pull request.

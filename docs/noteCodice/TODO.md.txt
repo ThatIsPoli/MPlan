@@ -1,0 +1,16 @@
+1) AGIGUNGERE COME REQUISITO SHOULD la grafica già compatibile per cellulare.
+
+2) sistemare il class- diagram
+
+3) CONTROLLI VARI:
+- 1 lunghezza num telefono
+- 2 c.f. e p.iva coincidono per le aziende. Per aziende solo un campo con scritto p.iva  con NON INDICATO E PRIVATO lascia com'è, 2 campi.
+nel db le 2 voci saranno uguali.
+- 3 aggiungere vista per calendario giorno per giorno, settimana e mese (come google calendar). per farlo basta cambiare attività del giorno in "attività del periodo" che come input riceve un intervallo di tempo e la funzione restituirà tutte le attività i quell intervallo. sara la grafica a passare come intervalli. giorno, settimana e mese. lo stess ovale per il presistence e per le api.
+
+- 4 valutare se ha senso collegare a google calendar
+- 5 aggiungere tastino copia di fianco a indirizzo così lo può copiare in maps
+- 6 pulsantino "chiama" di fianco a "telefono" (ricordati il prefisso che può variare).
+- 7 valujate di collegare "maps" a indirizzo per associare un indirizzo vero.
+- 8 per quanto riguarda vista attività in basso ci sono 2 pulsanti 
+le 3 voci degli stati dell'attività si salvano solo quado si preme salva (non auqndo si preme indietro) anche sen on risponde ai requisiti. quindi c'è da cancellare quel requisito.

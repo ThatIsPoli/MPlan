@@ -9,15 +9,16 @@ import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.card.Card;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Paragraph;
-import com.vaadin.flow.component.icon.Icon;
-import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.ErrorParameter;
 import com.vaadin.flow.router.HasErrorParameter;
 import com.vaadin.flow.router.NotFoundException;
 import com.vaadin.flow.router.PageTitle;
+import com.vaadin.flow.router.ParentLayout;
 
+import it.mpelettrica.mplan.ui.componenti.IconeMPlan;
 import it.mpelettrica.mplan.ui.navigazione.Navigatore;
 
 /**
@@ -27,6 +28,7 @@ import it.mpelettrica.mplan.ui.navigazione.Navigatore;
  * dell'eccezione piu' specifica, quindi {@link VistaErrore}, che gestisce {@link Exception},
  * non basterebbe per {@link NotFoundException}.
  */
+@ParentLayout(LayoutPrincipale.class)
 @PageTitle("MPlan – Pagina non trovata")
 public class VistaPaginaNonTrovata extends VerticalLayout implements HasErrorParameter<NotFoundException> {
 
@@ -71,8 +73,8 @@ public class VistaPaginaNonTrovata extends VerticalLayout implements HasErrorPar
         return riquadro;
     }
 
-    private static Icon creaIcona() {
-        Icon icona = VaadinIcon.SEARCH.create();
+    private static Span creaIcona() {
+        Span icona = IconeMPlan.cerca(22);
         icona.addClassName("mplan-errore-icona");
         return icona;
     }

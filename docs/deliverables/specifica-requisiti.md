@@ -19,6 +19,9 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.4.3 | 16/11/2026 | Commit collegati all'ID tramite issue e branch (1.7); evento `modifica(dati)` al posto di `aggiorna(dati)` nella macchina a stati dell'attività, come il metodo del servizio (8.1) |
 | 0.4.4 | 19/11/2026 | Interfaccia grafica usata dal browser dello stesso PC (1.3, 3.1, A2); sicurezza riformulata: i dati non escono dal PC e l'applicazione accetta connessioni solo dallo stesso PC (NFR.7, 9.4, 10.2); criterio di portabilità con il browser già incluso in Windows 11 (10.1) |
 | 0.4.5 | 26/11/2026 | L'agenda giornaliera si apre con un pulsante della Home al posto del menu a tendina (GUI.2.2, scenario di UC6) |
+| 0.4.6 | 30/11/2026 | Aggiornate le Figure 4.1, 8.1 e 8.2 e, di conseguenza, le Tabelle 8.1 e 8.2: barra superiore presente in ogni schermata, ritorno dall'agenda alla schermata di provenienza. Bozze grafiche della scheda contatto e della Home al posto degli schemi indicativi (Figure 8.3 e 8.4) |
+| 0.4.7 | 30/11/2026 | Tolta la Figura 3.1 (l'architettura è nel Documento 4); scenari allineati all'applicazione: tolto quello di UC1, caso d'uso astratto, e aggiornati UC3, UC4, UC6, UC7, UC8, UC9 e UC10 (4, 4.1) |
+| 0.4.8 | 30/11/2026 | Requisiti allineati all'applicazione: barra superiore e chiusura (GUI.1.1, GUI.1.2, GUI.2.2, glossario), attività negli elenchi e nel form (GUI.4.3, GUI.5, GUI.7.1), agenda (FUN.10.4, GUI.7.3), ricerca (FUN.3.1), formati e valori ammessi (DAT.1.4, DAT.2.2, DAT.2.3, DAT.5); FUN.14 non realizzato nella v1; riferimenti alle bozze nel piano di validazione (12.1) |
 
 ---
 
@@ -85,7 +88,8 @@ MPlan è un'applicazione per tenere traccia dei **clienti e dei cantieri** di un
 | Form contatto | Modulo per inserire un nuovo contatto o modificarne uno esistente |
 | Form attività | Modulo per inserire una nuova attività o modificarne una esistente, compreso il cambio di stato |
 | Agenda giornaliera | Schermata che mostra le attività di tutti i contatti relative a un singolo giorno, in un elenco a scorrimento verticale ordinato per orario, che si apre sul giorno corrente; con frecce si passa al giorno precedente o successivo e, indicando giorno, mese e anno, si va direttamente a un giorno specifico. Realizza il "calendario generale" chiesto dal committente (D6.2) con la sola vista giornaliera |
-| Home | Schermata iniziale: contiene la rubrica e i pulsanti per aprire l'agenda giornaliera e per chiudere l'applicazione |
+| Home | Schermata iniziale: contiene la rubrica |
+| Barra superiore | Barra presente in ogni schermata, con i comandi per aprire la rubrica e l'agenda giornaliera e per chiudere l'applicazione |
 | Registro delle modifiche | Elenco delle modifiche e degli annullamenti delle attività, con data, tipo e motivo |
 | CF / P.IVA | Codice fiscale / Partita IVA |
 | GUI | Interfaccia grafica dell'applicazione, che si usa dal browser del PC |
@@ -219,20 +223,7 @@ La fattura mensile non è prodotta dal sistema: l'utente la compila a mano scorr
 
 ### 3.1 Prospettiva del prodotto
 
-MPlan è un'applicazione autonoma per PC. Non dipende da servizi esterni e conserva i dati sul computer su cui è installata. È composta da un'interfaccia grafica, dalla logica dell'applicazione e da un archivio dati locale. L'interfaccia grafica si usa dal browser dello stesso PC: l'applicazione la rende disponibile solo a quel PC e non ad altri computer.
-
-```mermaid
-flowchart LR
-    U([Utente]) <--> G[GUI]
-    G <--> L[Logica applicativa]
-    L <--> D[(Archivio dati)]
-    subgraph Futuro
-        M[Altri dispositivi]
-    end
-    M -.-> L
-```
-
-*Figura 3.1 – Architettura ad alto livello. La parte tratteggiata è un'evoluzione futura.*
+MPlan è un'applicazione autonoma per PC. Non dipende da servizi esterni e conserva i dati sul computer su cui è installata. È composta da un'interfaccia grafica, dalla logica dell'applicazione e da un archivio dati locale. L'interfaccia grafica si usa dal browser dello stesso PC: l'applicazione la rende disponibile solo a quel PC e non ad altri computer. L'architettura è descritta nel Documento 4 (Design), sezione 2; le evoluzioni verso altri dispositivi sono in 7.1.
 
 **Contesto attuale.** Il flusso di lavoro che MPlan sostituisce è stato ricostruito solo in parte:
 
@@ -297,32 +288,31 @@ I casi d'uso sono descritti con i soli termini del glossario (1.3). La colonna *
 | **UC3** | Modificare contatto | L'utente corregge o aggiorna le informazioni anagrafiche di un contatto selezionato dalla rubrica. | FUN.2, DAT.1, DAT.5, GUI.3, GUI.3.1 |
 | **UC4** | Selezionare contatto | L'utente individua e seleziona un contatto dalla rubrica (Home) per visualizzarne la scheda, modificarne i dati o associargli una nuova attività. | FUN.3, FUN.3.1, GUI.2, GUI.2.3 |
 | **UC5** | Consultare storico contatto | Dalla scheda di un contatto selezionato, l'utente consulta l'elenco cronologico (in stile chat) delle attività svolte e programmate. | FUN.9, FUN.9.1, FUN.9.2, GUI.4, GUI.4.2, GUI.4.3 |
-| **UC6** | Consultare agenda giornaliera | Dalla Home, l'utente apre l'agenda per visualizzare le attività di tutti i contatti pianificate in un determinato giorno, navigando con le frecce tra le date o andando direttamente a una data. | FUN.10, FUN.10.1, FUN.10.2, FUN.10.3, FUN.10.4, FUN.11, DAT.5, GUI.2.2, GUI.7, GUI.7.1, GUI.7.2, GUI.7.3 |
+| **UC6** | Consultare agenda giornaliera | Da qualunque schermata, l'utente apre l'agenda per visualizzare le attività di tutti i contatti pianificate in un determinato giorno, navigando con le frecce tra le date o andando direttamente a una data. | FUN.10, FUN.10.1, FUN.10.2, FUN.10.3, FUN.10.4, FUN.11, DAT.5, GUI.2.2, GUI.7, GUI.7.1, GUI.7.2, GUI.7.3 |
 | **UC7** | Creare attività | L'utente inserisce un nuovo intervento associato a un contatto selezionato, specificando titolo, data, orario indicativo ed eventuali note/materiali. | FUN.4, FUN.4.1, FUN.4.2, FUN.4.3, FUN.7, FUN.8, FUN.8.1, DAT.2, DAT.3, DAT.5, GUI.4.1, GUI.5, GUI.5.1 |
-| **UC8** | Modificare attività | L'utente apre un'attività esistente e ne aggiorna i contenuti testuali (descrizione dell'intervento svolto, note e materiali necessari). | FUN.5, FUN.5.1, FUN.8, FUN.8.1, FUN.13, DAT.2, DAT.4, DAT.5, GUI.4.2, GUI.5, GUI.7.2 |
+| **UC8** | Modificare attività | L'utente apre un'attività esistente e ne aggiorna i dati, di solito la descrizione dell'intervento svolto e le note con i materiali necessari. | FUN.5, FUN.5.1, FUN.8, FUN.8.1, FUN.13, DAT.2, DAT.4, DAT.5, GUI.4.2, GUI.5, GUI.7.2 |
 | **UC9** | Aggiornare stato attività | *Estensione di UC8:* quando un'attività è in stato *da fare* o *parziale*, l'utente ne fa avanzare lo stato contrassegnandola come *parziale* o *completata*. | FUN.6, FUN.6.1, FUN.6.3, DAT.3, GUI.5.2 |
-| **UC10** | Annullare attività | *Estensione di UC8:* quando un'attività non è conclusa, l'utente la marca in modo permanente come *annullata*, inserendo obbligatoriamente il motivo. | FUN.6.2, FUN.6.3, FUN.12, FUN.12.1, FUN.12.2, FUN.13, DAT.3, DAT.3.1, DAT.4, GUI.6, GUI.8 |
+| **UC10** | Annullare attività | *Estensione di UC8:* quando un'attività è in stato *da fare* o *parziale*, l'utente la marca in modo permanente come *annullata*, inserendo obbligatoriamente il motivo. | FUN.6.2, FUN.6.3, FUN.12, FUN.12.1, FUN.12.2, FUN.13, DAT.3, DAT.3.1, DAT.4, GUI.6, GUI.8 |
 
-> **Nota:** `FUN.11` (andare direttamente a una data) fa parte di UC6 come flusso alternativo dello scenario. `FUN.14` (notifica serale di promemoria) ha priorità *Could* e non costituisce un caso d'uso a sé stante, perché è un servizio in background. I requisiti `FUN.15`, `NFR.*`, `VIN.*`, `GUI.1` e `GUI.1.1` sono requisiti architetturali e non funzionali trasversali a tutti i casi d'uso.
+> **Nota:** `FUN.11` (andare direttamente a una data) fa parte di UC6 come flusso alternativo dello scenario. `FUN.14` (notifica serale di promemoria) ha priorità *Could* e non costituisce un caso d'uso a sé stante, perché è un servizio in background. I requisiti `FUN.15`, `NFR.*`, `VIN.*`, `GUI.1`, `GUI.1.1` e `GUI.1.2` sono requisiti architetturali e non funzionali trasversali a tutti i casi d'uso.
 
 ---
 
 ### 4.1 Scenari principali
 
-Gli scenari descrivono il flusso nominale di interazione per ciascun caso d'uso e costituiscono la base per i criteri di accettazione (sezione 12).
+Gli scenari descrivono il flusso nominale di interazione per ciascun caso d'uso, escluso UC1 che è astratto e si realizza con UC2 e UC3, e costituiscono la base per i criteri di accettazione (sezione 12).
 
 | ID | Scenario principale | Risultato atteso |
 |---|---|---|
-| **UC1** | *(Caso d'uso astratto)* Non invocabile direttamente: si concretizza nell'esecuzione di UC2 o UC3. | – |
 | **UC2** | 1. Dalla Home l'utente seleziona "Nuovo contatto".<br>2. Compila i dati anagrafici inserendo almeno la denominazione/nome obbligatorio (DAT.1.1).<br>3. Conferma il salvataggio.<br>*Flusso alternativo:* se uno o più campi obbligatori mancano o hanno formato errato (DAT.5), il sistema segnala l'errore e mantiene i dati inseriti senza salvare. | Il nuovo contatto viene memorizzato con persistenza e compare nell'elenco della rubrica. |
-| **UC3** | 1. L'utente individua il contatto tramite la rubrica (include UC4).<br>2. Dalla scheda contatto seleziona "Modifica".<br>3. Aggiorna i campi anagrafici desiderati e conferma il salvataggio. | La scheda e la rubrica mostrano i dati del contatto aggiornati. |
-| **UC4** | 1. Dalla schermata Home l'utente visualizza l'elenco della rubrica.<br>2. Scorre l'elenco (o ne filtra i nominativi) e clicca sulla riga del contatto desiderato. | Il contatto viene selezionato, rendendo disponibili le sue informazioni per l'apertura della scheda (UC5), la modifica anagrafica (UC3) o la creazione di attività (UC7). |
+| **UC3** | 1. L'utente individua il contatto tramite la rubrica (include UC4).<br>2. Dalla scheda contatto seleziona "Modifica contatto".<br>3. Aggiorna i campi anagrafici desiderati e conferma il salvataggio.<br>*Flusso alternativo:* se un campo obbligatorio manca o un formato è errato (DAT.5), il sistema segnala l'errore e mantiene i dati inseriti senza salvare. | La scheda e la rubrica mostrano i dati del contatto aggiornati. |
+| **UC4** | 1. Dalla schermata Home l'utente visualizza l'elenco della rubrica.<br>2. Scorre l'elenco (o lo restringe con la ricerca, FUN.3.1) e clicca sulla riga del contatto desiderato. | Il contatto viene selezionato, rendendo disponibili le sue informazioni per l'apertura della scheda (UC5), la modifica anagrafica (UC3) o la creazione di attività (UC7). |
 | **UC5** | 1. L'utente seleziona un contatto dalla rubrica (include UC4).<br>2. Si apre la scheda contatto: in alto compaiono i dati anagrafici, sotto lo storico degli interventi, posizionato sulle attività più recenti (in fondo all'elenco).<br>3. L'utente scorre l'elenco verso l'alto per vedere man mano le attività precedenti. | Sono consultabili tutte e sole le attività del contatto, in ordine cronologico dalla più vecchia (in alto) alla più recente (in basso), come i messaggi di una chat. |
-| **UC6** | 1. Dalla Home l'utente preme il pulsante "Agenda giornaliera".<br>2. L'applicazione mostra il giorno corrente con le attività di tutti i contatti ordinate per orario di inizio (e quelle senza orario in cima).<br>3. L'utente preme i pulsanti freccia per passare al giorno precedente o successivo.<br>*Flusso alternativo (giorno lontano):* 3a. L'utente indica giorno, mese e anno e conferma; l'agenda mostra quel giorno, da cui l'utente può continuare con le frecce. Se la data non è valida, il sistema segnala l'errore e resta sul giorno visualizzato (DAT.5). | L'agenda si aggiorna mostrando la lista delle attività del giorno visualizzato. |
-| **UC7** | 1. L'utente seleziona il contatto per cui creare l'attività (include UC4).<br>2. Dalla scheda contatto seleziona "Nuova attività".<br>3. Inserisce il titolo obbligatorio dell'intervento; data odierna preimpostata, orario e note facoltativi.<br>4. Conferma il salvataggio. | L'attività nasce con stato *da fare* e viene registrata sia nello storico del contatto sia nell'agenda del giorno corrispondente. |
-| **UC8** | 1. L'utente apre un'attività esistente tramite lo storico (UC5) o tramite l'agenda (UC6).<br>2. Compila o aggiorna il testo della descrizione dei lavori svolti e/o le note sui materiali mancanti.<br>3. Conferma il salvataggio. | Le informazioni descrittive dell'attività vengono memorizzate e rimangono consultabili. |
-| **UC9** | *(Punto di estensione: cambio stato in UC8)*<br>1. In fase di modifica di un'attività con stato *da fare* o *parziale*, l'utente seleziona il nuovo stato operativo (*parziale* o *completata*).<br>2. Salva l'attività. | Lo stato dell'attività viene aggiornato e recepito sia nello storico che nell'agenda del giorno. |
-| **UC10** | *(Punto di estensione: annullamento in UC8)*<br>1. In fase di apertura/modifica di un'attività non completata, l'utente seleziona "Annulla attività".<br>2. Il sistema richiede la motivazione obbligatoria dell'annullamento e una conferma esplicita (GUI.6).<br>3. L'utente inserisce la motivazione e conferma. | L'attività viene contrassegnata in modo definitivo come *annullata* con la relativa motivazione; non viene eliminata ma resta visibile con marcatura grafica dedicata (GUI.8). |
+| **UC6** | 1. Da qualunque schermata l'utente seleziona "Agenda" nella barra superiore.<br>2. L'applicazione mostra il giorno corrente con le attività di tutti i contatti ordinate per orario di inizio (e quelle senza orario in cima).<br>3. L'utente preme i pulsanti freccia per passare al giorno precedente o successivo.<br>*Flusso alternativo (giorno lontano):* 3a. L'utente indica giorno, mese e anno nel campo della data; l'agenda mostra quel giorno, da cui l'utente può continuare con le frecce. Se la data non è valida, il sistema segnala l'errore e resta sul giorno visualizzato (DAT.5). | L'agenda si aggiorna mostrando la lista delle attività del giorno visualizzato. |
+| **UC7** | 1. L'utente seleziona il contatto per cui creare l'attività (include UC4).<br>2. Dalla scheda contatto seleziona "Nuova attività".<br>3. Inserisce il titolo obbligatorio dell'intervento; data odierna preimpostata, orario, descrizione e note facoltativi.<br>4. Conferma il salvataggio.<br>*Flusso alternativo:* se un campo obbligatorio manca o un formato è errato (DAT.5), il sistema segnala l'errore e mantiene i dati inseriti senza salvare. | L'attività nasce con stato *da fare* e viene registrata sia nello storico del contatto sia nell'agenda del giorno corrispondente. |
+| **UC8** | 1. L'utente apre un'attività esistente e non annullata tramite lo storico (UC5) o tramite l'agenda (UC6).<br>2. Compila o aggiorna la descrizione dei lavori svolti e le note sui materiali mancanti; se serve corregge anche titolo, data e orario.<br>3. Conferma il salvataggio.<br>*Flusso alternativo:* se un campo obbligatorio manca o un formato è errato (DAT.5), il sistema segnala l'errore e mantiene i dati inseriti senza salvare. Se l'attività è annullata si può solo consultare (FUN.6.2). | I dati aggiornati dell'attività vengono memorizzati e rimangono consultabili. |
+| **UC9** | *(Punto di estensione: cambio stato in UC8)*<br>1. L'utente apre un'attività con stato *da fare* o *parziale*; il sistema mostra lo stato e i pulsanti dei soli cambi ammessi (FUN.6.3).<br>2. L'utente preme "Segna parziale" (solo da *da fare*) o "Segna completata".<br>3. Il sistema salva subito il nuovo stato e lo conferma con un messaggio. | Lo stato dell'attività viene aggiornato e recepito sia nello storico che nell'agenda del giorno. |
+| **UC10** | *(Punto di estensione: annullamento in UC8)*<br>1. L'utente apre un'attività con stato *da fare* o *parziale* e seleziona "Annulla attività".<br>2. Il sistema richiede la motivazione obbligatoria dell'annullamento e una conferma esplicita (GUI.6).<br>3. L'utente inserisce la motivazione e conferma.<br>*Flusso alternativo:* se la motivazione è vuota il sistema segnala l'errore e non annulla; se l'utente torna indietro l'attività resta com'era. | L'attività viene contrassegnata in modo definitivo come *annullata* con la relativa motivazione; non viene eliminata ma resta visibile con marcatura grafica dedicata (GUI.8). |
 
 ---
 
@@ -343,7 +333,7 @@ Coprono la rubrica, le attività, i materiali, lo storico, l'agenda giornaliera,
 | FUN.1.4 | Il sistema potrebbe permettere di indicare con un flag se il contatto è un privato o un'azienda.<br>*Rationale:* distinzione utile ma non fondamentale. | C | D2.3 |
 | **FUN.2** | Il sistema deve permettere di modificare i dati di un contatto esistente.<br>*Rationale:* necessario per correggere i dati (UC3, GUI.3); non discusso esplicitamente. | M | Impl. |
 | **FUN.3** | Il sistema deve mostrare la rubrica: l'elenco di tutti i contatti salvati (clienti e cantieri). | M | D5.3 |
-| FUN.3.1 | Il sistema potrebbe permettere di cercare un contatto per nome.<br>*Rationale:* la rubrica cresce negli anni; non discusso. | C | Impl. |
+| FUN.3.1 | Il sistema potrebbe permettere di cercare un contatto per nome, cognome, telefono, codice fiscale o partita IVA.<br>*Rationale:* la rubrica cresce negli anni; non discusso. | C | Impl. |
 | **FUN.4** | Il sistema deve permettere di creare un'attività associata a un contatto. | M | D3.1, D5.1 |
 | FUN.4.1 | Un'attività deve poter contenere titolo, data, orario indicativo, descrizione, note e il contatto a cui appartiene; obbligatorietà e formati sono in DAT.2 (5.2). | M | D3.1 |
 | FUN.4.2 | Per creare un'attività deve bastare inserire il titolo: la data ha un valore predefinito (DAT.2.2), l'orario è facoltativo (DAT.2.3), il contatto è quello della scheda aperta, e descrizione e note si compilano dopo.<br>*Rationale:* il titolo dice cosa c'è da fare, il resto si scrive a lavoro svolto. | M | D3.3 |
@@ -364,13 +354,13 @@ Coprono la rubrica, le attività, i materiali, lo storico, l'agenda giornaliera,
 | FUN.10.1 | L'utente deve poter passare al giorno precedente o successivo con apposite frecce, senza limiti né nel passato né nel futuro. | M | D6.1, Team |
 | FUN.10.2 | Le attività del giorno devono essere mostrate in un elenco a scorrimento verticale, in ordine crescente di orario. | M | D6.1, Team |
 | FUN.10.3 | Le attività senza orario devono essere mostrate all'inizio del giorno, prima di quelle con orario. L'ordine tra attività senza orario, o con lo stesso orario, non è vincolato.<br>*Rationale:* l'orario è facoltativo (DAT.2.3): un'attività senza orario non ha una posizione nell'ordine per orario e va collocata in un punto prevedibile. | M | Impl. |
-| FUN.10.4 | A ogni apertura l'agenda deve mostrare il giorno corrente (data del PC); da questo l'utente si sposta con le frecce (FUN.10.1) o con la scelta diretta della data (FUN.11). | M | Team |
+| FUN.10.4 | A ogni apertura l'agenda deve mostrare il giorno corrente (data del PC); da questo l'utente si sposta con le frecce (FUN.10.1) o con la scelta diretta della data (FUN.11). Quando si torna all'agenda da un'attività aperta dall'agenda, deve essere mostrato il giorno che si stava guardando. | M | Team |
 | **FUN.11** | Il sistema deve permettere di andare direttamente a un giorno specifico dell'agenda indicando giorno, mese e anno. Dal giorno raggiunto l'utente deve poter continuare a spostarsi con le frecce (FUN.10.1). Una data non valida è trattata come in DAT.5.<br>*Rationale:* con le sole frecce l'utente dovrebbe premerle molte volte per raggiungere giorni lontani. | M | Team |
 | **FUN.12** | Il sistema deve permettere di annullare un'attività *da fare* o *parziale* indicando un motivo. | M | D7.1 |
 | FUN.12.1 | Un'attività annullata deve restare nello storico e nell'agenda, contrassegnata come annullata e con il motivo registrato. | M | D7.1 |
 | FUN.12.2 | Il sistema non deve permettere di eliminare definitivamente un'attività.<br>*Rationale:* lo storico deve restare completo per ritrovare gli interventi da fatturare e per la consultazione negli anni. | M | D7.1 |
 | **FUN.13** | Il sistema dovrebbe registrare le modifiche e gli annullamenti delle attività, con data, tipo di modifica e motivo.<br>*Rationale:* nella v1, senza account distinti, l'autore non si può registrare (vedi FUT.4). | S | D7.2 |
-| **FUN.14** | Il sistema potrebbe mostrare una notifica a fine giornata per ricordare di compilare le note.<br>*Rationale:* il committente la considera opzionale. | C | D9.3 |
+| **FUN.14** | Il sistema potrebbe mostrare una notifica a fine giornata per ricordare di compilare le note.<br>*Rationale:* il committente la considera opzionale. Non è realizzato nella v1. | C | D9.3 |
 | **FUN.15** | Il sistema deve salvare i dati in modo persistente e ritrovarli alla riapertura dell'applicazione. | M | D9.2 |
 | FUN.15.1 | Lo storico deve restare consultabile per anni: nessun dato deve essere cancellato automaticamente. | M | D9.2 |
 
@@ -384,21 +374,21 @@ Definiscono attributi, formati e valori ammessi. Dove un campo è indicato come 
 | DAT.1.1 | *Nome* (o denominazione, per aziende e cantieri). | Testo, obbligatorio, massimo 100 caratteri | M | Impl. |
 | DAT.1.2 | *Cognome*. | Testo, facoltativo, massimo 100 caratteri | M | D2.1, Impl. |
 | DAT.1.3 | *Indirizzo*. | Testo, facoltativo, massimo 200 caratteri | M | D2.1, Impl. |
-| DAT.1.4 | *Telefono*: uno o più numeri. | Facoltativo; ogni numero al massimo 20 caratteri | M | D2.1, Impl. |
+| DAT.1.4 | *Telefono*: uno o più numeri. | Facoltativo; ogni numero al massimo 20 caratteri; lo stesso numero non può essere ripetuto nel contatto | M | D2.1, Impl. |
 | DAT.1.5 | *Codice fiscale*. | Facoltativo; 16 caratteri alfanumerici (persone fisiche) oppure 11 cifre (aziende ed enti) | M | D2.1 |
 | DAT.1.6 | *Partita IVA*. | Facoltativa; 11 cifre | M | D2.1 |
 | DAT.1.7 | *Tipo*: privato oppure azienda. | Facoltativo; nessun valore predefinito | C | D2.3 |
 | **DAT.2** | **Attività.** Il sistema deve poter memorizzare per ogni attività gli attributi seguenti. | – | M | D3.1 |
 | DAT.2.1 | *Titolo*. | Testo breve, obbligatorio, massimo 100 caratteri | M | D3.1, D3.3 |
-| DAT.2.2 | *Data*. | Data di calendario, obbligatoria; predefinita: data corrente | M | D3.1, Impl. |
-| DAT.2.3 | *Orario indicativo* di inizio. Non è previsto un orario di fine. | Ora del giorno (hh:mm), facoltativa; predefinita: vuota | M | D3.2, Team |
+| DAT.2.2 | *Data*. | Data di calendario (gg/mm/aaaa), obbligatoria; predefinita: data corrente, che vale anche se il campo è lasciato vuoto | M | D3.1, Impl. |
+| DAT.2.3 | *Orario indicativo* di inizio. Non è previsto un orario di fine. | Ora del giorno (hh:mm), facoltativa; predefinita: vuota. In inserimento sono ammessi anche l'ora a una cifra e il punto al posto dei due punti (ad esempio 9.30) | M | D3.2, Team |
 | DAT.2.4 | *Descrizione*. | Testo libero, facoltativo alla creazione, massimo 5000 caratteri | M | D3.3, Impl. |
 | DAT.2.5 | *Note*: vi si annotano anche i materiali (FUN.8). | Testo libero, facoltativo, massimo 5000 caratteri | M | D3.1, D4.1 |
 | DAT.2.6 | *Contatto* a cui appartiene l'attività. | Riferimento obbligatorio a un contatto esistente | M | D5.1 |
 | **DAT.3** | **Stato.** Lo stato di un'attività deve assumere uno dei valori *da fare*, *parziale*, *completata*, *annullata*. | Predefinito alla creazione: *da fare* | M | D3.5, Impl. |
 | DAT.3.1 | Il *motivo di annullamento* è obbligatorio quando lo stato è *annullata*, altrimenti vuoto. | Testo, massimo 1000 caratteri | M | D7.1 |
 | **DAT.4** | **Registro modifiche.** Ogni voce dovrebbe contenere data e ora, attività interessata, tipo di modifica e motivo (se presente). | Motivo facoltativo | S | D7.2 |
-| **DAT.5** | **Dati non validi.** Quando un dato inserito non rispetta i vincoli di questa sezione (campo obbligatorio vuoto, lunghezza oltre il massimo, formato non valido di codice fiscale, partita IVA, data o orario), il sistema non deve salvarlo, deve mostrare un messaggio che indica il campo e il motivo e deve conservare gli altri dati inseriti nel modulo perché possano essere corretti. | – | M | Impl. |
+| **DAT.5** | **Dati non validi.** Quando un dato inserito non rispetta i vincoli di questa sezione (campo obbligatorio vuoto, lunghezza oltre il massimo, numero di telefono ripetuto, formato non valido di codice fiscale, partita IVA, data o orario), il sistema non deve salvarlo, deve mostrare un messaggio che indica il campo e il motivo e deve conservare gli altri dati inseriti nel modulo perché possano essere corretti. | – | M | Impl. |
 
 ### 5.3 Requisiti della GUI (GUI)
 
@@ -407,25 +397,26 @@ Le schermate e le transizioni sono illustrate nelle Figure 8.2, 8.3 e 8.4. La co
 | ID | Requisito / Rationale | Pri. | Fonte |
 |---|---|---|---|
 | **GUI.1** | L'applicazione deve avere le schermate: *Home* (rubrica), *Form contatto*, *Scheda contatto*, *Form attività*, *Agenda giornaliera*. | M | D5.3, D5.1, D6.2; FUN.3, FUN.9, FUN.10 |
-| GUI.1.1 | La navigazione deve rispettare queste regole: dalla Home si accede alla Scheda contatto, al Form contatto (nuovo contatto) e all'Agenda giornaliera; dalla Scheda contatto si accede al Form contatto (modifica) e al Form attività; dall'Agenda giornaliera si accede al Form attività; da ogni schermata si torna alla schermata di provenienza e, passando per le schermate intermedie, alla Home.<br>*Rationale:* la Figura 8.2 illustra queste regole. | M | Impl. |
+| GUI.1.1 | La navigazione deve rispettare queste regole: dalla barra superiore, presente in ogni schermata, si accede alla Home e all'Agenda giornaliera; dalla Home si accede alla Scheda contatto e al Form contatto (nuovo contatto); dalla Scheda contatto si accede al Form contatto (modifica) e al Form attività; dall'Agenda giornaliera si accede al Form attività; da ogni schermata si torna alla schermata di provenienza e, passando per le schermate intermedie, alla Home.<br>*Rationale:* la Figura 8.2 illustra queste regole. | M | Impl. |
+| GUI.1.2 | Da ogni schermata deve essere possibile chiudere l'applicazione.<br>*Rationale:* chiudere la scheda del browser non ferma il programma. | M | Impl. |
 | **GUI.2** | **Home.** La schermata iniziale deve mostrare la rubrica: l'elenco di tutti i contatti e cantieri salvati. | M | D5.3; FUN.3 |
 | GUI.2.1 | Dalla Home deve essere possibile creare un nuovo contatto. | M | D2.2; FUN.1 |
-| GUI.2.2 | Dalla Home un pulsante sempre visibile deve permettere di aprire l'agenda giornaliera.<br>*Rationale:* nell'intervista il committente ha indicato un menu a tendina (D6.2); il team ha scelto un pulsante, più rapido da trovare e da usare (NFR.1). | M | D6.2, Team; FUN.10 |
+| GUI.2.2 | Una voce della barra superiore, visibile dalla Home e da ogni altra schermata, deve permettere di aprire l'agenda giornaliera.<br>*Rationale:* nell'intervista il committente ha indicato un menu a tendina (D6.2); il team ha scelto una voce sempre visibile, più rapida da trovare e da usare (NFR.1). | M | D6.2, Team; FUN.10 |
 | GUI.2.3 | La selezione di un contatto nella rubrica deve aprirne la scheda. | M | D5.1; FUN.9 |
 | **GUI.3** | **Form contatto.** Un modulo deve permettere di inserire o modificare i dati di un contatto. | M | D2.1, D2.2; FUN.1, FUN.2 |
 | GUI.3.1 | I campi facoltativi non devono impedire il salvataggio se vuoti. | M | D2.1; FUN.1.2, DAT.1 |
 | **GUI.4** | **Scheda contatto.** In alto devono comparire il nome e gli altri dati del contatto (DAT.1) che sono stati compilati e, subito sotto, il suo storico (FUN.9). La scheda non deve offrire la selezione di mese o anno. | M | D5.1, Team; FUN.9 |
 | GUI.4.1 | La scheda deve offrire l'opzione di creare una nuova attività con i campi di DAT.2. | M | D5.1; FUN.4 |
 | GUI.4.2 | Dallo storico deve essere possibile aprire un'attività per consultarla o modificarla. | M | Impl.; FUN.5 |
-| GUI.4.3 | Ogni attività nello storico dovrebbe mostrare data, orario (se presente), titolo e stato. | S | Impl.; FUN.9 |
-| **GUI.5** | **Form attività.** Un modulo deve permettere di inserire o modificare titolo, data, orario, descrizione, note e stato. | M | D3.1, D3.2; FUN.4, FUN.5 |
+| GUI.4.3 | Ogni attività nello storico dovrebbe mostrare data, orario (se presente), titolo e stato; se è annullata, anche il motivo. | S | Impl.; FUN.9 |
+| **GUI.5** | **Form attività.** Un modulo deve permettere di inserire o modificare titolo, data, orario, descrizione e note. Per un'attività esistente il modulo deve mostrare anche lo stato, che si cambia con i comandi di GUI.5.2 e GUI.6. | M | D3.1, D3.2; FUN.4, FUN.5 |
 | GUI.5.1 | Per salvare una nuova attività il form deve applicare le regole di FUN.4.2. | M | D3.3; FUN.4.2 |
 | GUI.5.2 | Dal form deve essere possibile segnare l'attività come *parziale* o *completata*. | M | D3.5; FUN.6.1 |
 | **GUI.6** | **Annullamento.** L'opzione di annullamento deve chiedere il motivo (DAT.3.1) e una conferma prima di procedere. | M | D7.1; FUN.12 |
 | **GUI.7** | **Agenda giornaliera.** La schermata deve realizzare l'agenda giornaliera (FUN.10) e mostrare le frecce per cambiare giorno (FUN.10.1). | M | D6.2; FUN.10 |
-| GUI.7.1 | Ogni attività nell'agenda dovrebbe mostrare l'orario, il contatto e il titolo. | S | Impl.; FUN.10 |
+| GUI.7.1 | Ogni attività nell'agenda dovrebbe mostrare orario (se presente), contatto, titolo e stato; se è annullata, anche il motivo. | S | Impl.; FUN.10 |
 | GUI.7.2 | Dall'agenda deve essere possibile aprire un'attività per consultarla o modificarla. | M | Impl.; FUN.5 |
-| GUI.7.3 | L'agenda deve offrire, accanto alle frecce, un comando per indicare giorno, mese e anno e andare a quel giorno; il comando propone come valore iniziale il giorno visualizzato. | M | Team; FUN.11 |
+| GUI.7.3 | L'agenda deve offrire, accanto alle frecce, un comando per indicare giorno, mese e anno e andare a quel giorno; il comando propone come valore iniziale il giorno visualizzato. Un pulsante deve riportare al giorno corrente. | M | Team; FUN.11 |
 | **GUI.8** | Le attività annullate devono essere distinguibili visivamente dalle altre nell'agenda e nello storico. | M | D7.1; FUN.12.1 |
 
 ### 5.4 Requisiti non funzionali (NFR)
@@ -482,11 +473,11 @@ Nel testo dei requisiti il verbo segue la priorità: *deve* per i Must, *dovrebb
 |---|---|---|---|---|---|
 | FUN – Funzionali | 33 | 1 | 3 | – | 37 |
 | DAT – Dati | 17 | 1 | 1 | – | 19 |
-| GUI – Interfaccia | 19 | 2 | – | – | 21 |
+| GUI – Interfaccia | 20 | 2 | – | – | 22 |
 | NFR – Non funzionali | 8 | 1 | – | – | 9 |
 | VIN – Vincoli | 8 | – | – | – | 8 |
 | FUT – Futuri | – | – | – | 4 | 4 |
-| **Totale** | **85** | **5** | **4** | **4** | **98** |
+| **Totale** | **86** | **5** | **4** | **4** | **99** |
 
 ---
 
@@ -522,7 +513,7 @@ Le evoluzioni saranno specificate in dettaglio quando verranno pianificate.
 
 ## 8. Modelli di comportamento
 
-I diagrammi di stato (8.1 e 8.2) sono realizzati con StarUML, salvati in `docs/uml/` ed esportati in `docs/uml/export/`. Le figure 8.3 e 8.4 sono per ora schemi indicativi: le versioni definitive sono **[DA COMPLETARE]**. Gli altri diagrammi (classi, sequenza, comunicazione o timing, attività, componenti, package) fanno parte del Documento 4 (Design).
+I diagrammi di stato (8.1 e 8.2) sono realizzati con StarUML, salvati in `docs/uml/` ed esportati in `docs/uml/export/`. Le Figure 8.3 e 8.4 sono bozze di due schermate con dati di esempio, disponibili anche in [PDF](../mockup/mplan-mockup-schermate.pdf): il prodotto finale potrebbe discostarsene leggermente, ad esempio nei colori e nella posizione dei pulsanti. Gli altri diagrammi (classi, sequenza, comunicazione o timing, attività, componenti, package) fanno parte del Documento 4 (Design).
 
 ### 8.1 Stati di un'attività
 
@@ -534,7 +525,7 @@ I diagrammi di stato (8.1 e 8.2) sono realizzati con StarUML, salvati in `docs/u
 
 | Stato di origine | Evento [guardia] | Effetto | Stato di arrivo |
 |---|---|---|---|
-| (iniziale) | crea(dati) [titolo valido] | salva l'attività con stato *da fare* | Aperta (*da fare*) |
+| (iniziale) | crea(dati) [dati validi] | salva l'attività con stato *da fare* | Aperta (*da fare*) |
 | Aperta (*da fare*, *parziale*) | modifica(dati) [dati validi] | salva; registra la modifica | stato invariato |
 | *Da fare* | segnaParziale | salva lo stato *parziale*; registra il cambio di stato | *Parziale* |
 | Aperta (*da fare*, *parziale*) | segnaCompletata | salva lo stato *completata*; registra il cambio di stato | *Completata* |
@@ -548,7 +539,7 @@ Quando la guardia di un evento è falsa l'evento è scartato, lo stato non cambi
 
 ![Diagramma di navigazione tra le schermate della GUI](../uml/export/mplan-fsm-navigazione-gui.jpg)
 
-*Figura 8.2 – Schermate della GUI (illustra GUI.1, GUI.1.1 e DAT.5).* Ogni stato è una schermata e le transizioni usano la stessa notazione della Figura 8.1 (macchina di Mealy). I rombi sono nodi decisionali: dopo "salva" o "chiudi" riportano alla schermata da cui il form è stato aperto, come indicato nella Tabella 8.2. Per leggibilità la figura non mostra i casi con guardia falsa.
+*Figura 8.2 – Schermate della GUI (illustra GUI.1, GUI.1.1, GUI.1.2, GUI.2.2 e DAT.5).* Ogni stato è una schermata e le transizioni usano la stessa notazione della Figura 8.1 (macchina di Mealy). *MPlanAperta* è uno stato composto: le transizioni che partono dal suo bordo (`apriRubrica`, `apriAgenda`, `chiudi`) sono i comandi della barra superiore e valgono da ogni schermata. I rombi sono nodi decisionali: dopo "salva" o "indietro" riportano alla schermata da cui il form è stato aperto, come indicato nella Tabella 8.2. Per leggibilità la figura non mostra i casi con guardia falsa.
 
 *Tabella 8.2 – Casi particolari della navigazione.*
 
@@ -557,45 +548,21 @@ Quando la guardia di un evento è falsa l'evento è scartato, lo stato non cambi
 | `[aperto da Home]`, `[aperto da scheda]`, `[aperto da agenda]` | La schermata da cui è stato aperto il Form contatto o il Form attività, memorizzata all'apertura. Il Form contatto si apre dalla Home (`nuovoContatto`) o dalla Scheda contatto (`modificaContatto`); il Form attività dalla Scheda contatto (`nuovaAttivita`, `apriAttivita`) o dall'Agenda giornaliera (`apriAttivita`) |
 | `selezionaContatto(c)` | Memorizza il contatto scelto, mostrato poi nella Scheda contatto |
 | `salva(dati)` [dati non validi] | La guardia è falsa: l'evento è scartato, si resta nel Form contatto o nel Form attività e si mostrano gli errori (DAT.5) |
-| `chiudi` | Dal Form contatto o dal Form attività torna alla schermata di provenienza senza salvare; dalla Home chiude l'applicazione |
+| `apriRubrica`, `apriAgenda` | Aprono la Home e l'Agenda giornaliera dalla barra superiore. Se la schermata è già aperta, non cambia nulla |
+| `indietro` | Torna alla schermata di provenienza; dal Form contatto e dal Form attività torna senza salvare. Dall'Agenda giornaliera torna alla Home se è stata aperta da lì (`[aperta da Home]`), altrimenti alla schermata da cui è stata aperta. Se il Form attività è stato aperto direttamente dal suo indirizzo, si torna alla Scheda contatto |
+| `chiudi` | Chiude l'applicazione, da ogni schermata |
 
 ### 8.3 Bozza della scheda contatto
 
-**[DA COMPLETARE]** Versione definitiva della figura; per ora è presente lo schema indicativo.
+![Bozza della scheda contatto](../mockup/mplan-mockup-scheda-contatto.png)
 
-```
-+--------------------------------------------------------------+
-| [Indietro]   Rossi Mario                          [Modifica] |
-| Via Roma 1 · Tel. 333 0000000 · P.IVA 00000000000            |
-+--------------------------------------------------------------+
-| Storico attività                            (scorri su)  ^   |
-|  05/10/2026  --     Sopralluogo            annullata         |
-|  07/10/2026  08:30  Cancello               completata        |
-|  09/10/2026  --     Verifica quadro        completata        |
-|  09/10/2026  14:00  Cavi garage            parziale          |
-|  14/10/2026  09:00  Cavi garage            da fare           |
-|                                       [ + Nuova attività ]   |
-+--------------------------------------------------------------+
-```
+*Figura 8.3 – Bozza della scheda contatto (GUI.4, GUI.4.1, GUI.4.3, GUI.8, FUN.9, FUN.9.1, FUN.9.2).* In alto ci sono i dati compilati del contatto e, sotto, lo storico. Lo storico è un elenco in stile chat: le attività sono in ordine cronologico, dalla più vecchia (in alto) alla più recente (in basso); la scheda si apre in fondo all'elenco e scorrendo verso l'alto compaiono le attività precedenti. Le attività senza orario (`—`) precedono quelle con orario dello stesso giorno. Le attività annullate sono barrate e mostrano il motivo. Non è possibile selezionare mese e anno.
 
-*Figura 8.3 – Schema indicativo della scheda contatto (GUI.4, GUI.4.3, FUN.9, FUN.9.1, FUN.9.2).* Lo storico è un elenco in stile chat: le attività sono in ordine cronologico, dalla più vecchia (in alto) alla più recente (in basso); la scheda si apre in fondo all'elenco e scorrendo verso l'alto compaiono le attività precedenti. Rispetto alle versioni precedenti non è più possibile selezionare mese e anno. Il layout definitivo sarà deciso in fase di design.
+### 8.4 Bozza della Home
 
-### 8.4 Bozza dell'agenda giornaliera (calendario generale)
+![Bozza della Home con la rubrica](../mockup/mplan-mockup-home.png)
 
-**[DA COMPLETARE]** Versione definitiva della figura; per ora è presente lo schema indicativo.
-
-```
-+--------------------------------------------------------------+
-| [Indietro]  [<]  Lunedì 12/10/2026  [>]  [Vai a… gg/mm/aaaa] |
-+--------------------------------------------------------------+
-|  --     Sopralluogo - Bianchi                                |
-|  08:30  Cancello - Rossi Mario                               |
-|  14:00  Cavi garage - Verdi                                  |
-|                                                (scorri giù)  |
-+--------------------------------------------------------------+
-```
-
-*Figura 8.4 – Schema indicativo dell'agenda giornaliera (GUI.7, GUI.7.3, FUN.10, FUN.10.4, FUN.11).* È la schermata del calendario generale chiesto dal committente (D6.2), aperta dalla Home: mostra un giorno alla volta, le frecce `[<]` e `[>]` portano al giorno precedente o successivo (FUN.10.1) e non ci sono viste a settimana o a mese. Si apre sempre sul giorno corrente (FUN.10.4). Con `[Vai a…]` l'utente indica giorno, mese e anno (`gg/mm/aaaa`) e passa direttamente a quel giorno, da cui può continuare con le frecce (FUN.11, GUI.7.3). Le attività senza orario (`--`) compaiono in cima (FUN.10.3).
+*Figura 8.4 – Bozza della Home (GUI.2, GUI.2.1, GUI.2.2, GUI.2.3, FUN.3, FUN.3.1).* Mostra la rubrica, la ricerca e il pulsante per creare un contatto. La barra superiore, uguale in tutte le schermate, apre la rubrica e l'agenda e, con l'icona a destra, chiude l'applicazione. Un clic su una riga apre la scheda del contatto.
 
 ---
 
@@ -642,7 +609,7 @@ Quando la guardia di un evento è falsa l'evento è scartato, lo stato non cambi
 |---|---|
 | Regolamento del progetto (`Reg.`) | VIN.1, VIN.2, VIN.3, VIN.4, VIN.5, VIN.6, VIN.7, VIN.8 |
 | Decisione del team (`Team`) | FUN.10.4, FUN.11, GUI.7.3, NFR.2, NFR.3 |
-| Requisito implicito (`Impl.`) | DAT.1.1, DAT.5, FUN.2, FUN.3.1, FUN.6.2, FUN.6.3, FUN.9.2, FUN.10.3, GUI.1.1, GUI.4.2, GUI.4.3, GUI.7.1, GUI.7.2 |
+| Requisito implicito (`Impl.`) | DAT.1.1, DAT.5, FUN.2, FUN.3.1, FUN.6.2, FUN.6.3, FUN.9.2, FUN.10.3, GUI.1.1, GUI.1.2, GUI.4.2, GUI.4.3, GUI.7.1, GUI.7.2 |
 
 ### 9.3 Casi d'uso → requisiti
 
@@ -688,7 +655,7 @@ Ogni requisito ha un identificatore di test segnaposto `T-<ID requisito>` e un m
 | FUN.12.1 | T-FUN.12.1 | Test di sistema |
 | FUN.12.2 | T-FUN.12.2 | Test di sistema |
 | FUN.13 | T-FUN.13 | Test di sistema |
-| FUN.14 | T-FUN.14 | Test di sistema |
+| FUN.14 | T-FUN.14 | Nessuno: non realizzato nella v1 |
 | FUN.15 | T-FUN.15 | Test di sistema |
 | FUN.15.1 | T-FUN.15.1 | Test di sistema |
 | DAT.1 | T-DAT.1 | Test di unità |
@@ -712,6 +679,7 @@ Ogni requisito ha un identificatore di test segnaposto `T-<ID requisito>` e un m
 | DAT.5 | T-DAT.5 | Test di unità |
 | GUI.1 | T-GUI.1 | Prova d'uso |
 | GUI.1.1 | T-GUI.1.1 | Prova d'uso |
+| GUI.1.2 | T-GUI.1.2 | Prova d'uso |
 | GUI.2 | T-GUI.2 | Prova d'uso |
 | GUI.2.1 | T-GUI.2.1 | Prova d'uso |
 | GUI.2.2 | T-GUI.2.2 | Prova d'uso |
@@ -792,8 +760,8 @@ Per validare si controlla con il committente che i requisiti siano quelli giusti
 | Attività | Come | Con chi | Quando |
 |---|---|---|---|
 | Revisione dei requisiti | Si presentano al committente il riassunto delle esigenze e le priorità (sezione 6) | Committente e due membri del team | Prima di iniziare il Design |
-| Prova su carta | Si mostrano le bozze delle schermate (8.3 e 8.4) e il modulo cartaceo di esempio, e si percorrono gli scenari di UC2–UC10 | Committente e due membri del team | Dopo la revisione dei requisiti |
-| Accettazione finale | Si eseguono sul software gli scenari della sezione 4.1 | Committente e team | Alla consegna |
+| Prova su carta | Si mostrano le bozze delle schermate e il modulo cartaceo di esempio, e si percorrono gli scenari di UC2–UC10 | Committente e due membri del team | Dopo la revisione dei requisiti |
+| Accettazione finale | Si eseguono sul software gli scenari della sezione 4.1 e si confermano le modifiche alle schermate successive alla revisione (GUI.1.1, GUI.2.2) | Committente e team | Alla consegna |
 
 ### 12.2 Criteri di accettazione
 

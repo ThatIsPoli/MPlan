@@ -10,6 +10,7 @@ import java.util.UUID;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.textfield.TextArea;
@@ -50,6 +51,21 @@ public class DialogoAnnullamento extends Dialog {
      * @param alCompletamento azione eseguita dopo un annullamento riuscito; non {@code null}
      */
     public DialogoAnnullamento(UUID idAttivita, AttivitaService attivitaService, Runnable alCompletamento) {
+        this(idAttivita, attivitaService, alCompletamento, false);
+    }
+
+    /**
+     * Crea la finestra di annullamento; per mostrarla chiamare {@link #open()}.
+     * Quando {@code modificheNonSalvate} e' {@code true}, mostra un avviso evidenziato per
+     * ricordare che le modifiche non ancora salvate nel form andranno perse.
+     *
+     * @param idAttivita          identificativo dell'attivita' da annullare; non {@code null}
+     * @param attivitaService     servizio che esegue l'annullamento; non {@code null}
+     * @param alCompletamento     azione eseguita dopo un annullamento riuscito; non {@code null}
+     * @param modificheNonSalvate {@code true} se nel form sottostante ci sono modifiche non salvate
+     */
+    public DialogoAnnullamento(UUID idAttivita, AttivitaService attivitaService,
+            Runnable alCompletamento, boolean modificheNonSalvate) {
         this.idAttivita = idAttivita;
         this.attivitaService = attivitaService;
         this.alCompletamento = alCompletamento;
@@ -57,7 +73,11 @@ public class DialogoAnnullamento extends Dialog {
         addClassName("mplan-dialogo");
         setHeaderTitle("Annulla attività");
         setCloseOnOutsideClick(false);
-        add(creaAvviso(), campoMotivo);
+        add(creaAvviso());
+        if (modificheNonSalvate) {
+            add(creaAvvisoModificheNonSalvate());
+        }
+        add(campoMotivo);
         creaPulsanti();
     }
 
@@ -86,6 +106,15 @@ public class DialogoAnnullamento extends Dialog {
 
     private static Paragraph creaAvviso() {
         return new Paragraph("L'attività resterà nello storico come annullata e non sarà più modificabile.");
+    }
+
+    private static Div creaAvvisoModificheNonSalvate() {
+        Div avviso = new Div();
+        avviso.addClassName("mplan-avviso-non-salvato");
+        avviso.setText("Attenzione: hai modifiche non salvate in questa attività. "
+                + "Se confermi l'annullamento andranno perse, perché un'attività annullata "
+                + "non è più modificabile. Premi Indietro e poi Salva se vuoi prima conservarle.");
+        return avviso;
     }
 
     private static TextArea creaCampoMotivo() {

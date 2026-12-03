@@ -9,7 +9,6 @@ import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.URI;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.boot.SpringApplication;
@@ -17,7 +16,6 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.event.ApplicationEnvironmentPreparedEvent;
 import org.springframework.context.ApplicationListener;
 import org.springframework.core.env.Environment;
-
 import com.vaadin.flow.component.dependency.StyleSheet;
 import com.vaadin.flow.component.page.AppShellConfigurator;
 import com.vaadin.flow.component.page.ColorScheme;
@@ -32,11 +30,12 @@ import com.vaadin.flow.theme.aura.Aura;
  * Se MPlan è già aperto (la porta è occupata), il nuovo avvio apre solo il
  * browser sull'indirizzo dell'applicazione e termina, senza errori.
  */
-@SpringBootApplication(scanBasePackages = {"it.mpelettrica.mplan.app", "it.mpelettrica.mplan.ui"})
-@EnableVaadin({"it.mpelettrica.mplan.app", "it.mpelettrica.mplan.ui"})
+@SpringBootApplication(scanBasePackages = { "it.mpelettrica.mplan.app", "it.mpelettrica.mplan.ui" })
+@EnableVaadin({ "it.mpelettrica.mplan.app", "it.mpelettrica.mplan.ui" })
 @StyleSheet(Aura.STYLESHEET)
 @StyleSheet("mplan-tema/tema.css")
 @ColorScheme(ColorScheme.Value.LIGHT)
+@StyleSheet("styles.css")
 public class MPlanApplication implements AppShellConfigurator {
 
     private static final Logger LOGGER = LogManager.getLogger(MPlanApplication.class);
@@ -45,7 +44,7 @@ public class MPlanApplication implements AppShellConfigurator {
 
     private static final String PROPRIETA_PORTA = "server.port";
 
-    private static final String ICONA = "mplan-tema/icona.svg";
+    private static final String ICONA = "mplan-tema/icona.png";
 
     /**
      * Avvia MPlan. La grafica resta attiva, perché senza Java non può aprire il browser.
@@ -57,6 +56,7 @@ public class MPlanApplication implements AppShellConfigurator {
         app.setHeadless(false);
         // Classe anonima e non lambda: Spring non ricava il tipo dell'evento dal tipo generico di una lambda
         app.addListeners(new ApplicationListener<ApplicationEnvironmentPreparedEvent>() {
+
             @Override
             public void onApplicationEvent(ApplicationEnvironmentPreparedEvent evento) {
                 verificaPrimoAvvio(evento.getEnvironment());
@@ -72,7 +72,7 @@ public class MPlanApplication implements AppShellConfigurator {
      */
     @Override
     public void configurePage(AppShellSettings impostazioni) {
-        impostazioni.addFavIcon("icon", ICONA, "any");
+        impostazioni.addFavIcon("icon", ICONA, "1254x1254");
     }
 
     /**
