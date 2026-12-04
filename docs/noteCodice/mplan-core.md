@@ -10,7 +10,10 @@ Nei file generati da Javazzar sono stati tolti i marcatori, le annotazioni segna
 
 | File | Cosa è stato scritto |
 |---|---|
-| `Validatore<T>` | Aggiunti import e Javadoc |
+- `AttivitaRepository.perPeriodo(LocalDate inizio, LocalDate fine)`: recupera le attività pianificate nell'intervallo di date.
+- `ContattoServiceImpl` / `ValidatoreContatto`: gestione rigorosa dei telefoni con prefisso `+` obbligatorio e deduplica senza spazi, unificazione Partita IVA / Codice Fiscale per le aziende, e ordinamento alfabetico tramite `Collator`.
+- `AttivitaServiceImpl`: overload del metodo `modifica` e logica di notifica al registro basata esclusivamente sull'effettiva modifica dei dati.
+- `OrdinamentoAttivita`, `ControlliTesto`, `Testi`: supporto per le regole di ordinamento e validazione testuale condivisa.
 | `ValidatoreContatto` | `implements Validatore<DatiContatto>`. Nome obbligatorio (100); cognome (100), indirizzo (200) facoltativi; ogni telefono non vuoto, al massimo 20 caratteri e senza doppioni (come la chiave primaria di `TELEFONO_CONTATTO`); codice fiscale di 16 caratteri alfanumerici o 11 cifre; partita IVA di 11 cifre. Il tipo non genera errori |
 | `ValidatoreAttivita` | `implements Validatore<DatiAttivita>`. Titolo obbligatorio (100); data obbligatoria; descrizione e note facoltative (5000). L'ora non genera errori |
 | `RegoleStatoAttivita` | Classe `final` con costruttore privato. Tabella delle transizioni in una `EnumMap`: da fare verso parziale, completata e annullata; parziale verso completata e annullata; tutto il resto vietato. `modificabile` è falso solo per annullata: la completata si modifica nei testi (Tabella 8.1) |

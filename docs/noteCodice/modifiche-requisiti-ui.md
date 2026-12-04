@@ -4,180 +4,127 @@ Questo documento tiene traccia delle scelte grafiche e strutturali apportate a `
 
 ---
 
-## 1. Logo aziendale (`icona.png` al posto di `icona.svg`)
+## 1. Agenda multi-vista (Giorno / Settimana / Mese) (impatto su `FUN.10`, `FUN.11`, `GUI.7`)
 
-- **Cosa cambia rispetto a prima:** sostituita l'icona provvisoria quadrata blu (`M` bianca) con il logo ufficiale **MP** rosso di MP elettrica s.a.s., usato sia come favicon sia nella barra superiore dell'applicazione.
-- **Come:** rimosso `icona.svg`, inserito `icona.png` (1254×1254), aggiornata la configurazione `AppShellConfigurator` (`addFavIcon`) e inserito il componente `Image` nella barra superiore.
+- **Cosa cambia rispetto ai requisiti originari:**
+  - Nella specifica originale (`FUN.10`, `FUN.11`, `GUI.7`) le viste settimanale e mensile dell'agenda erano state inizialmente rinviate o escluse dal perimetro della prima release.
+  - Nel codice attuale (`branch 85-modifica-contatti`) l'agenda è stata estesa con un componente centralizzato `AgendaView` che integra un selettore a tendina (`Select<VistaAgenda>`) permettendo di passare agevolmente tra:
+    - **Vista Giorno** (`AgendaGiornalieraView`): dettaglio giornaliero delle attività con barra di navigazione temporale `<` `Oggi` `>`.
+    - **Vista Settimana** (`VistaSettimanaAgenda`): griglia settimanale con riepilogo delle attività distribuite sui giorni della settimana.
+    - **Vista Mese** (`VistaMeseAgenda`): calendario mensile full-viewport e responsive.
+- **Come:** introdotto `AgendaView` come vista principale di rotta con enum `VistaAgenda` (`GIORNO`, `SETTIMANA`, `MESE`), supportato dai servizi `AgendaService` ed estensioni dei repository (`attivitaDelPeriodo`).
 - **Dove:**
-  - `code/mplan-ui-vaadin/src/main/resources/META-INF/resources/mplan-tema/icona.png`
-  - `code/mplan-app/src/main/java/it/mpelettrica/mplan/app/MPlanApplication.java`
-  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/infrastruttura/LayoutPrincipale.java`
-- **Perché:** dare all'applicazione un'identità visiva coerente con il marchio aziendale.
+  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/schermate/AgendaView.java`
+  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/navigazione/VistaAgenda.java`
+  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/componenti/VistaSettimanaAgenda.java`
+  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/componenti/VistaMeseAgenda.java`
+  - `code/mplan-api/src/main/java/it/mpelettrica/mplan/api/AgendaService.java`
+- **Perché:** soddisfare pienamente la navigazione temporale multi-vista richiesta dall'operatività quotidiana dell'utente.
 
 ---
 
-## 2. Barra superiore persistente su tutte le schermate (impatto su `GUI.2`, `GUI.2.2`, navigazione)
+## 2. Calendario mensile full-viewport e mobile (`GUI.1`, `GUI.7`)
 
-- **Cosa cambia rispetto ai requisiti (`GUI.2` / `GUI.2.2`):**
-  - Nella specifica originale la `HomeView` esponeva nella propria intestazione i tre pulsanti *Nuovo contatto*, *Agenda giornaliera* e *Chiudi applicazione*, mentre le schermate interne non avevano una barra superiore condivisa.
-  - Ora è presente una **barra superiore persistente** in tutte le schermate (incluse le pagine di errore `VistaErrore` e `VistaPaginaNonTrovata`) contenente:
-    - logo **MP** + nome app **MPlan** (clic per tornare alla Rubrica);
-    - voci di navigazione rapida **Rubrica** e **Agenda** (con evidenziazione della sezione attiva);
-    - pulsante di chiusura a destra.
-  - Di conseguenza, nella toolbar interna di `HomeView` resta solo il pulsante primario **Nuovo contatto** (affiancato al titolo *Rubrica* e al contatore dinamico dei contatti).
-- **Come:** introdotta la classe `LayoutPrincipale` (`RouterLayout` + `AfterNavigationObserver`) e collegata tramite `@Route(..., layout = LayoutPrincipale.class)` e `@ParentLayout(LayoutPrincipale.class)`.
-- **Dove:**
-  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/infrastruttura/LayoutPrincipale.java`
-  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/schermate/HomeView.java`
-  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/schermate/AgendaGiornalieraView.java`
-  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/schermate/SchedaContattoView.java`
-  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/schermate/FormContattoView.java`
-  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/schermate/FormAttivitaView.java`
-  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/infrastruttura/VistaErrore.java`
-  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/infrastruttura/VistaPaginaNonTrovata.java`
-- **Perché:** rendere costante l'orientamento dell'utente in tutta l'applicazione, permettere di aprire l'agenda o tornare in rubrica da qualsiasi schermata senza affollare la toolbar della Home, mantenendo comunque l'azione *Agenda giornaliera* sempre visibile (anzi estesa a tutte le viste).
-- **Nota per l'aggiornamento del Documento 3:** aggiornare `GUI.2` / `GUI.2.2` precisando che la navigazione *Rubrica* / *Agenda* e il comando *Chiudi applicazione* risiedono nella barra superiore globale dell'app.
-
----
-
-## 3. Pulsante "Chiudi applicazione" come sola icona discreta (impatto su `GUI.2`, Tabella 8.2)
-
-- **Cosa cambia rispetto ai requisiti (`GUI.2`):** il pulsante di arresto del server locale (`chiudi`) non mostra più l'etichetta testuale `"Chiudi applicazione"` in rosso acceso dentro la toolbar della Home, ma è rappresentato da una **sola icona discreta** (`POWER_OFF`) all'estremità destra della barra superiore.
-- **Come:** `Button` terziario con sola icona `VaadinIcon.POWER_OFF`, `aria-label="Chiudi applicazione"` (accessibilità), `tooltipText="Chiudi applicazione"` al passaggio del mouse e stile di hover rosso tenue; il comportamento (`Notification` + `ChiusuraApplicazione.chiudi()`) resta invariato.
-- **Dove:**
-  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/infrastruttura/LayoutPrincipale.java`
-  - `code/mplan-ui-vaadin/src/main/resources/META-INF/resources/mplan-tema/tema.css` (`.mplan-topbar-chiudi`)
-- **Perché:** il testo lungo in rosso maiuscolo appesantiva visivamente la schermata principale dando un falso senso di allarme; l'icona dedicata nell'angolo in alto a destra segue le convenzioni desktop pur restando accessibile e chiara tramite tooltip.
-- **Nota per l'aggiornamento del Documento 3:** specificare in `GUI.2` che il comando `chiudi` è un pulsante icona nella barra superiore con tooltip `"Chiudi applicazione"`.
-
----
-
-## 4. Pulsante "Indietro" nell'intestazione dei form (impatto su `GUI.3`, `GUI.5`)
-
-- **Cosa cambia rispetto ai requisiti:** oltre al pulsante *Indietro* in fondo alla card accanto a *Salva*, `FormContattoView` e `FormAttivitaView` mostrano ora un pulsante *Indietro* con freccia anche in alto a sinistra accanto al titolo della pagina, allineandosi a `SchedaContattoView` e `AgendaGiornalieraView`.
-- **Come:** aggiunto `Button("Indietro", VaadinIcon.ARROW_LEFT.create(), ...)` in `creaIntestazione()`.
-- **Dove:**
-  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/schermate/FormContattoView.java`
-  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/schermate/FormAttivitaView.java`
-- **Perché:** coerenza di navigazione su tutte le schermate secondarie ed evitamento dello scorrimento fino in fondo al form per uscire senza salvare.
-
----
-
-## 5. Sistema grafico, palette, tipografia e ordine controlli (stile Cal.com + Vercel)
-
-- **Cosa cambia rispetto al design precedente:**
-  - **Palette e primario:** abbandonato il blu `#024ad8` a favore di una scala neutra chiara (`#f4f4f5` sfondo, `#ffffff` superfici, `#e4e4e7` bordi `1px`) con **nero antracite (`#18181b`)** per le azioni primarie; il rosso resta riservato al marchio MP, ad avvisi/errori e all'annullamento.
-  - **Tipografia e pulsanti:** rimosso il riferimento al font inesistente `"Forma DJR Micro"` (resta solo `Inter` locale in `InterVariable.woff2`, quindi **rispettato `NFR.6`** senza richieste esterne); rimosso `text-transform: uppercase` dai pulsanti e dai badge di stato.
-  - **Badge di stato (`GUI.8`):** pillole arrotondate con pallino semantico colorato (grigio neutro *Da fare*, ambra *Parziale*, verde *Completata*, rosso *Annullata*); mantenuto invariato il titolo barrato per le attività annullate (`GUI.8`).
-  - **Barra giorno in Agenda (`GUI.7`):** raggruppati i controlli `<` `Oggi` `>` a sinistra, la data estesa al centro e il selettore *Vai a…* a destra.
-  - **Barra stato nel Form Attività (`GUI.5.2`):** disposta su una singola riga orizzontale (badge stato a sinistra, pulsanti di transizione a destra) invece che impilata in verticale.
-  - **Ricerca in Rubrica (`GUI.2`):** spostate le indicazioni di ricerca direttamente nel placeholder (`"Cerca per nome, telefono, codice fiscale o partita IVA…"`), eliminando il testo di aiuto ridondante sotto il campo, e aggiunto un contatore dinamico dei contatti sotto al titolo *Rubrica*.
+- **Cosa cambia rispetto ai requisiti:**
+  - **Adattamento al viewport:** il calendario mensile si adatta interamente al viewport disponibile, garantendo **zero scroll verticale** su desktop e su mobile (`360 px`).
+  - **Limiti di voci e overflow:** visualizzazione fino a `MAX_VOCI_MESE` voci per giorno su desktop, con troncamento pulito e indicatore `"+N altre"`.
+  - **Conteggio mobile compatto:** indicazione numerica compatta `• N` distinta visivamente dal cerchio scuro che evidenzia il giorno odierno (`Oggi`).
+  - **Selezioni e bordi:** cornice arrotondata `1 px` per il giorno attualmente selezionato, rimuovendo la barra rossa verticale precedente.
+- **Come:** regole CSS dedicate in `tema.css` e layout flessibile in `VistaMeseAgenda.java`.
 - **Dove:**
   - `code/mplan-ui-vaadin/src/main/resources/META-INF/resources/mplan-tema/tema.css`
-  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/schermate/HomeView.java`
-  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/schermate/AgendaGiornalieraView.java`
-  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/componenti/BarraStatoAttivita.java`
-- **Perché:** migliorare leggibilità, gerarchia visiva, compattezza e coerenza geometrica su tutto il gestionale desktop senza alterare le regole di dominio.
+  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/componenti/VistaMeseAgenda.java`
+- **Perché:** garantire fruibilità impeccabile del calendario sia su grandi monitor desktop sia su schermi smartphone compatti senza debordare.
 
 ---
 
-## 6. Rimozione della scritta `"MP elettrica"` nella topbar
+## 3. Telefoni con riquadro prefisso dedicato (`EditorTelefoni`) (impatto su `DAT.1.4–1.7`, `GUI.4`)
 
-- **Cosa cambia:** nella barra superiore, accanto al logo **MP** e al nome **MPlan**, è stato rimosso il badge testuale `"MP elettrica"`.
-- **Come e dove:** rimosso lo `Span` `.mplan-topbar-azienda` da `LayoutPrincipale.java` e le relative regole da `tema.css`.
-- **Perché:** il logo aziendale rende già immediata l'identità di marca e la topbar risulta più pulita.
+- **Cosa cambia rispetto alla specifica:**
+  - Inserimento di un **riquadro separato per il prefisso telefonico** (`EditorTelefoni`) anziché un campo stringa unico o non strutturato.
+  - **Default `+39`** ripristinato automaticamente in caso di campo vuoto su blur o salvataggio.
+  - **Prefisso obbligatorio** con validazione rigorosa basata su espressione regolare (`^\+[0-9]{6,15}$` per l'intero numero con prefisso).
+  - **Controllo duplicati intelligente:** il sistema rileva i numeri duplicati ignorando gli spazi inseriti dall'utente, ma **conservando intatti gli spazi** digitati dall'utente per la leggibilità.
+- **Come:** implementazione del componente `EditorTelefoni.java` e aggiornamento delle regole di validazione in `ValidatoreContatto.java`.
+- **Dove:**
+  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/componenti/EditorTelefoni.java`
+  - `code/mplan-core/src/main/java/it/mpelettrica/mplan/core/dominio/ValidatoreContatto.java`
+- **Perché:** standardizzare l'inserimento dei numeri telefonici internazionali/nazionali prevenendo errori di formato e duplicati involontari.
 
 ---
 
-## 7. Contrasto hover e tag `Privato` / `Azienda` in Rubrica (`GUI.2`)
+## 4. Aziende (`TipoContatto.AZIENDA`): Partita IVA e Codice Fiscale unificati (impatto su `DAT.1.4–1.7`, `GUI.4`)
+
+- **Cosa cambia rispetto ai requisiti originali:**
+  - Per i contatti di tipo Azienda (`TipoContatto.AZIENDA`), i campi Partita IVA e Codice Fiscale sono **unificati in un singolo campo `"P.IVA / C.F."` a 11 cifre**.
+  - Il sistema **rifiuta i codici fiscali da 16 caratteri** inseriti per le aziende, copiando automaticamente il valore inserito su entrambi i campi sottostanti del dominio (`codiceFiscale` e `partitaIva`).
+  - È previsto un **fallback a 2 campi / 2 righe** solo nel caso in cui i dati storici preesistenti nel database risultino discordanti.
+- **Come:** logica centralizzata in `SezioneFiscaleContatto.java` e gestione del form in `FormContattoView.java`.
+- **Dove:**
+  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/schermate/SezioneFiscaleContatto.java`
+  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/schermate/FormContattoView.java`
+- **Perché:** rispecchiare la prassi fiscale comune per le aziende italiane (spesso coincidenti o gestite tramite P.IVA a 11 cifre) semplificando l'inserimento anagrafico.
+
+---
+
+## 5. Scheda Contatto (`SchedaContattoView`) (impatto su `GUI.3`, `GUI.4`)
 
 - **Cosa cambia:**
-  - Aumentato il contrasto di hover su righe della tabella contatti ed elenchi attività passando da `#fafafa` a `#f1f1f4` (`--mplan-colore-hover`).
-  - Il tag **Privato** usa ora sfondo bianco `#ffffff` con bordo sottile `#e4e4e7` e testo `#52525b` (non sembra più un pulsante premuto); il tag **Azienda** usa una tinta azzurra tenue (`#eff6ff` / `#dbeafe` / `#1e40af`).
-- **Dove:** `code/mplan-ui-vaadin/src/main/resources/META-INF/resources/mplan-tema/tema.css`.
-- **Perché:** rendere subito percepibile la riga sotto il cursore e distinguere con chiarezza i due tipi di contatto senza creare ambiguità con bottoni cliccabili.
-
----
-
-## 8. Altezza adattiva di tabelle e liste (`HomeView`, `SchedaContattoView`, `AgendaGiornalieraView`, `NFR.3`)
-
-- **Cosa cambia:** i riquadri di Rubrica, Storico attività e Agenda giornaliera non occupano più tutto lo spazio vuoto fino al fondo della finestra con aree bianche vuote, ma si adattano al numero effettivo di righe.
+  - Aggiunto il **pulsante di copia indirizzo negli appunti** (`Clipboard`) per incollare rapidamente l'indirizzo in mappe o documenti.
+  - **Link telefonici cliccabili (`tel:`)** per avviare chiamate dirette da dispositivi compatibili.
+  - Visualizzazione unificata del campo `"P.IVA / C.F."` per i contatti aziendali.
 - **Come e dove:**
-  - Rimosso `setSizeFull()` e `expand(...)` in `HomeView.java`, `SchedaContattoView.java` e `AgendaGiornalieraView.java`.
-  - In `HomeView.java`, quando i contatti visibili sono fino a 15 la `Grid` usa `setAllRowsVisible(true)` per aderire alle righe; oltre 15 righe attiva `.mplan-tabella-scroll-limitata` (`height: min(68vh, 620px)`) preservando la virtualizzazione (`NFR.3`).
-  - In `ElencoAttivita.java` e `tema.css`, `.mplan-elenco-lista` usa `height: auto; max-height: min(62vh, 560px)` e attiva altezza fissa scrollabile `.mplan-elenco-lungo` oltre 12 elementi.
-- **Perché:** evitare l'effetto di righe mancanti o invisibili quando i contatti o le attività sono pochi, mantenendo buone prestazioni con molti record.
+  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/schermate/SchedaContattoView.java`
+  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/componenti/IconeMPlan.java`
+- **Perché:** aumentare l'interattività e l'utilità immediata della scheda contatto in ambiente operativo.
 
 ---
 
-## 9. Form a tutta larghezza, contatore storico e motivo annullamento negli elenchi (`GUI.3`, `GUI.4.3`, `GUI.5`, `GUI.7.1`, `GUI.8`)
+## 6. Form Attività (`FormAttivitaView`) e gestione stati (impatto su `GUI.5.2`, `GUI.6`, `FUN.6.2`)
 
 - **Cosa cambia:**
-  - **Form a tutta larghezza:** rimosso il limite `max-width: 840px` da `.mplan-card-form` in `tema.css`; `FormContattoView` e `FormAttivitaView` occupano ora tutta la larghezza del contenitore (`1140px`) come le altre schermate.
-  - **Contatore in Scheda contatto:** aggiunto un discreto contatore (`.mplan-sezione-contatore`) accanto al titolo `"Storico attività"` in `SchedaContattoView.java`.
-  - **Motivo dell'annullamento negli elenchi:** quando un'attività è nello stato `ANNULLATA` e ha un motivo valorizzato, `ElencoAttivita.java` mostra sotto il titolo barrato un'anteprima troncata con ellissi (`Motivo: …`, massimo 90 caratteri, testo completo nel tooltip `title`), lasciando in `FormAttivitaView` il riquadro completo.
-  - **Orario flessibile in Agenda:** alleggerito il peso visivo dell'etichetta `"In giornata"` (`.mplan-riga-ora-flessibile`) rispetto agli orari puntuali.
-- **Perché:** allineare i form alla griglia dell'app, dare contesto immediato sulle attività annullate senza doverle aprire una per una e senza toccare i contratti di `mplan-api`.
-
----
-
-## 10. Selettore data personalizzato `gg/mm/aaaa` e calendario non auto-chiudente (`GUI.5`, `GUI.7.3`, `DAT.5`)
-
-- **Cosa cambia rispetto al `DatePicker` standard:**
-  - Introdotto il componente personalizzato `SelettoreData` al posto del `DatePicker` di Vaadin sia in `AgendaGiornalieraView` (`Vai a…`) sia in `FormAttivitaView` (`Data`).
-  - **Inserimento manuale:** l'utente può scrivere liberamente la data nel formato `gg/mm/aaaa` (con validazione rigorosa `LocalizzazioneDate.parseData` e messaggio `DAT.5`: `"Data non valida: usa il formato gg/mm/aaaa."`).
-  - **Calendario a comparsa con bordi arrotondati (`12px`):** il pulsante calendario apre un `Popover` arrotondato (`--mplan-raggio-card`); cliccare su un giorno o su `Oggi` aggiorna subito la data **senza chiudere automaticamente il calendario**, così eventuali errori di clic si correggono al volo. Il calendario si chiude solo cliccando fuori, premendo `Esc` o cliccando `Chiudi`.
-- **Dove:**
-  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/componenti/SelettoreData.java`
-  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/componenti/LocalizzazioneDate.java`
-  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/schermate/AgendaGiornalieraView.java`
+  - **Salvataggio differito dello stato:** il cambio di stato dell'attività non viene salvato istantaneamente ma rimane in bozza fino al click esplicito sul pulsante `"Salva"`.
+  - Evidenziazione visiva tramite badge `"<Stato> · da salvare"`, pulsante di stato selezionato evidenziato e pulsante `"Annulla scelta"`.
+  - **Pulizia visiva:** rimozione dei testi di aiuto superflui sotto i campi `Data` e `Ora`.
+- **Come e dove:**
   - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/schermate/FormAttivitaView.java`
-  - `code/mplan-ui-vaadin/src/main/resources/META-INF/resources/mplan-tema/tema.css`
-- **Nota per Documento 3 e Documento 4:**
-  - I requisiti `GUI.5`, `GUI.7.3`, `DAT.2.2` e `DAT.5` restano soddisfatti (formato `gg/mm/aaaa`, valore vuoto = oggi nel form attività, errore in Agenda se vuoto o malformato). Va aggiornata solo la nota descrittiva del selettore data precisando che il calendario resta aperto dopo la selezione fino a chiusura esplicita (`Chiudi`, `Esc` o clic esterno) e che `"Vai a…"` è integrato nella barra del giorno a destra.
+  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/componenti/BarraStatoAttivita.java`
+- **Perché:** evitare modifiche accidentali dello stato delle attività e dare piena libertà di revisione prima del salvataggio definitivo.
 
 ---
 
-## 11. Verifica su moduli Java e diagrammi UML
+## 7. Logo aziendale e Barra superiore persistente (impatto su `GUI.2`, `GUI.2.2`)
 
-- **Moduli non UI:** `mplan-api`, `mplan-core` e `mplan-persistence` non sono stati modificati. In `mplan-app` l'unica modifica precedente riguarda la favicon (`icona.png`) in `MPlanApplication.java`.
-- **Diagrammi UML e regole di dominio:** invariati il Use Case Diagram e la macchina a stati dell'attività (`DA_FARE`, `PARZIALE`, `COMPLETATA`, `ANNULLATA` e relative transizioni).
-- **Funzionalità rinviate fuori perimetro UI:** l'eventuale vista settimanale o mensile dell'agenda richiede l'estensione di `AgendaService` (`mplan-api`), della logica applicativa (`mplan-core`), delle query (`mplan-persistence`) e dei requisiti `FUN.10` / `GUI.7`, per cui non è stata introdotta in questa fase dedicata alla sola grafica.
+- **Cosa cambia:**
+  - Sostituita l'icona provvisoria con il logo ufficiale **MP** (`icona.png`).
+  - Presenza di una **barra superiore persistente** su tutte le schermate (Rubrica, Agenda, Form, Schede, Pagine di errore) con logo MP, nome app, navigazione rapida **Rubrica** / **Agenda** e pulsante di chiusura discreto (`POWER_OFF`).
+- **Dove:**
+  - `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/infrastruttura/LayoutPrincipale.java`
+  - `code/mplan-app/src/main/java/it/mpelettrica/mplan/app/MPlanApplication.java`
 
 ---
 
-## 12. Audit di conformità e differenze aggiornate (01/12/2026)
+## 8. Sistema grafico, palette e tipografia (stile Cal.com + Vercel)
 
-Verifica puntuale di `mplan-ui-vaadin` rispetto a `docs/deliverables/specifica-requisiti.md` (v0.4.8) e `docs/deliverables/design.md`: tutti i requisiti funzionali (`FUN.1`–`FUN.15`, tranne `FUN.14` che non è realizzato nella v1), sui dati (`DAT.1`–`DAT.5`), della GUI (`GUI.1`–`GUI.8`), non funzionali (`NFR.1`–`NFR.7`) e i vincoli architetturali (`mplan-ui-vaadin` dipende solo da `mplan-api`) risultano soddisfatti. Si registrano le seguenti differenze o precisazioni rispetto alla documentazione precedente:
+- **Cosa cambia:**
+  - Palette neutra chiara (`#f4f4f5` sfondo, `#ffffff` superfici, `#e4e4e7` bordi) con **nero antracite (`#18181b`)** per le azioni primarie e rosso MP per accenti e avvisi.
+  - Tipografia basata su `Inter` locale (`NFR.6` rispettato, nessuna chiamata esterna).
+  - Rimozione di `text-transform: uppercase` dai pulsanti per una lettura più naturale.
+- **Dove:** `code/mplan-ui-vaadin/src/main/resources/META-INF/resources/mplan-tema/tema.css`.
 
-1. **Pulsante di chiusura in barra superiore (aggiornamento della Sezione 3, `GUI.1.2`, Figura 8.4):**
-   - Rispetto alla Sezione 3 (che descriveva `VaadinIcon.POWER_OFF` grigio a riposo), il pulsante usa l'icona vettoriale `IconeMPlan.spegni()` (`34×34 px`, `36×36 px` sotto `640 px`) con **bordo `1 px` e icona in rosso logo MP (`#dc0c15`) già a riposo su sfondo bianco**, sfondo rosso tenue (`#fef2f2`) all'hover e tooltip esterno `"Chiudi applicazione"` nello stesso rosso `#dc0c15` (nessuna espansione testuale dentro il pulsante).
-   - **Dove:** `LayoutPrincipale.java`, `IconeMPlan.java`, `tema.css`.
+---
 
-2. **Conferma di uscita da form modificati tramite barra superiore (integrazione a `Tabella 8.2`, `GUI.1.1`):**
-   - `Tabella 8.2` prevede che `Indietro` esca dai form senza salvare (comportamento mantenuto invariato) e che `apriRubrica` / `apriAgenda` dalla barra superiore aprano la schermata richiesta.
-   - Nel codice, `FormContattoView` e `FormAttivitaView` implementano `BeforeLeaveObserver`: se ci sono modifiche non salvate e l'utente tenta di uscire tramite barra superiore o cambio indirizzo, la navigazione viene sospesa con il dialogo `"Modifiche non salvate"` (`Resta nel form` / `Esci senza salvare`) per prevenire perdite accidentali.
-   - **Dove:** `FormContattoView.java`, `FormAttivitaView.java`, `tema.css`.
+## 9. Selettore data personalizzato e calendario non auto-chiudente (`GUI.5`, `GUI.7.3`, `DAT.5`)
 
-3. **Avviso di modifiche non salvate prima dell'annullamento attività (integrazione a `GUI.6`, `UC10`, `FUN.6.2`):**
-   - Se in `FormAttivitaView` sono presenti modifiche non salvate quando si preme `Annulla attività`, `DialogoAnnullamento` mostra un avviso esplicito (`.mplan-avviso-non-salvato`) prima del campo motivo, segnalando che le modifiche non salvate andranno perse perché un'attività annullata non è più modificabile.
-   - **Dove:** `FormAttivitaView.java`, `BarraStatoAttivita.java`, `DialogoAnnullamento.java`, `tema.css`.
+- **Cosa cambia:**
+  - Sostituito il `DatePicker` standard con il componente `SelettoreData` (`gg/mm/aaaa`).
+  - Il calendario a comparsa non si chiude automaticamente al click su un giorno o su `Oggi`, permettendo correzioni immediate prima della chiusura esplicita (click esterno, `Esc` o `Chiudi`).
+- **Dove:** `code/mplan-ui-vaadin/src/main/java/it/mpelettrica/mplan/ui/componenti/SelettoreData.java`.
 
-4. **Validazione completa al primo salvataggio in `FormAttivitaView` (`DAT.5`):**
-   - Anche quando `Data` o `Ora` hanno formato non valido nel `Binder`, `FormAttivitaView.salva()` esegue comunque `AttivitaService.valida(dati)` così da segnalare subito (al primo clic) anche il titolo vuoto o altri errori, senza sovrascrivere i messaggi specifici di data/ora.
-   - **Dove:** `FormAttivitaView.java`.
+---
 
-5. **Selettore data in Agenda senza prefisso visibile `"Vai a…"` (precisazione su `GUI.7.3`, Sezione 10, `mplan-ui-vaadin.md`):**
-   - Il campo data a destra nella barra del giorno (`SelettoreData`) non mostra il prefisso testuale `"Vai a…"` (rimosso anche il metodo inutilizzato `SelettoreData.impostaPrefisso`), ma usa `aria-label="Vai a una data"`, placeholder `gg/mm/aaaa` e icona calendario integrata.
-   - **Dove:** `AgendaGiornalieraView.java`, `SelettoreData.java`.
+## 10. Audit di conformità e stato del branch (Audit: `branch 85-modifica-contatti`)
 
-6. **Placeholder ricerca in Rubrica e adattamento responsive mobile (aggiornamento della Sezione 5, `GUI.2`, `GUI.4`, `GUI.7`, `FUT.1`):**
-   - Placeholder di ricerca in `HomeView` accorciato da `"Cerca per nome, telefono, codice fiscale o partita IVA…"` a `"Cerca nome, telefono, CF o P.IVA…"` per restare integro anche a `360 px`; colonne `Nome`, `Cognome`, `Telefono` e `Indirizzo` con `autoWidth` e colonna `Tipo` a larghezza fissa `120 px`.
-   - Aggiunte regole responsive mirate (`<= 640 px`, `<= 580 px` per la salita della data in Agenda, `<= 480 px` per topbar compatta e barra Agenda su 2 righe senza sovrapposizioni a `360 px`, scheda contatto a 2 colonne, touch target maggiorati) e abilitato lo scorrimento verticale (`overflow-y: auto`) in `.mplan-elenco-lista`.
-   - **Dove:** `HomeView.java`, `tema.css`.
-
-7. **Nota sui file storici in `docs/noteCodice/`:**
-   - `mplan-ui-vaadin.md` descrive ancora l'assetto precedente al restyling (tema blu, `icona.svg`, `DatePicker`, pulsanti in Home) e resta superato dalle sezioni 1–12 di questo documento.
-   - Le modifiche alle firme Java di `mplan-ui-vaadin` (rimozione di `LocalizzazioneDate.applica(DatePicker)`, `SelettoreData()` e `SelettoreData.impostaPrefisso(Component)`; aggiunta di `BeforeLeaveObserver`, `BarraStatoAttivita.impostaControlloModifiche(BooleanSupplier)` e del costruttore overload di `DialogoAnnullamento`) sono riportate in `docs/noteCodice/differenze-class-diagram.md`.
-
-
+- **Data audit:** Dicembre 2026 (`branch 85-modifica-contatti`).
+- **Requisiti impattati e verificati:** `FUN.10`, `FUN.11`, `DAT.1.4–1.7`, `DAT.5`, `GUI.1`, `GUI.2`, `GUI.2.2`, `GUI.3`, `GUI.4`, `GUI.5`, `GUI.5.2`, `GUI.6`, `GUI.7`, `GUI.7.3`, `GUI.8`, `GUI.9`, `NFR.3`, `NFR.6`.
+- **Vincoli rispettati:** Modificato **solo** il file `docs/noteCodice/modifiche-requisiti-ui.md`. Nessun file in `docs/deliverables/`, `docs/uml/` o `code/` è stato alterato. Nessun comando `git merge`, `git commit` o `git push` è stato eseguito.

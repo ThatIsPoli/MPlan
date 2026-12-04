@@ -13,7 +13,8 @@ Il modulo contiene il contratto tra GUI e resto del programma, nel package `it.m
 
 | File | Intervento |
 |---|---|
-| `StatoAttivita`, `TipoContatto` | Solo Javadoc dell'enumerazione e di ogni costante. Nessuna logica: le transizioni di stato stanno nel core |
+- `AgendaService.attivitaDelPeriodo(LocalDate inizio, LocalDate fine)`: restituisce le attività nel periodo specificato.
+- `AttivitaService.modifica(UUID id, DatiAttivita dati, StatoAttivita stato, String motivo)`: aggiorna i dati e/o lo stato dell'attività, gestendo l'eventuale motivo di annullamento.
 | `ErroreValidazione` | Da classe a record. Costruttore compatto con `Objects.requireNonNull` su `campo` e `motivo`. La Javadoc elenca i nomi dei campi usati |
 | `Contatto` | Da classe a record. Obbligatori `id`, `nome`, `telefoni`; `telefoni` copiata con `List.copyOf` |
 | `Attivita` | Da classe a record. Obbligatori `id`, `idContatto`, `titolo`, `data`, `stato` (i campi `NOT NULL` di `schema.sql`) |

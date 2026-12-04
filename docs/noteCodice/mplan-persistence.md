@@ -12,7 +12,8 @@ Tutti i file: tolti i marcatori Javazzar (resta l'intestazione), import esplicit
 
 | File | Cosa è stato fatto |
 |---|---|
-| `PersistenzaFactory` | Costruttore che configura SQLite (`SQLiteConfig`: chiavi esterne attive, `busy_timeout` 5 secondi, transazioni `BEGIN IMMEDIATE`), il dialetto jOOQ, il `TraduttoreEccezioni` e crea `ContestoTransazione` e `InizializzatoreSchema`. I cinque metodi `crea...` e `inizializzaSchema` delegano ai collaboratori. |
+- `JooqAttivitaRepository.perPeriodo(LocalDate inizio, LocalDate fine)`: implementazione jOOQ per il recupero delle attività nel periodo.
+- Comportamento del metodo `aggiorna`: lancia un'eccezione se il numero di righe modificate è pari a 0 (id inesistente).
 | `infrastruttura/ContestoTransazione` | `ThreadLocal` inizializzato; `<T>` aggiunto a `eseguiConContesto`; al termine ripristina il canale precedente, quindi le chiamate annidate sono coerenti. |
 | `infrastruttura/GestoreTransazioniJooq` | `<T>` aggiunto a `inTransazione`; usa `transactionResult` di jOOQ (annidamento nativo con savepoint). Le eccezioni dell'operazione passano invariate dopo il rollback; solo `DataAccessException` diventa `PersistenzaException`. |
 | `infrastruttura/InizializzatoreSchema` | Legge `/schema.sql` dal classpath, toglie i commenti, divide sugli `;` ed esegue gli statement in un'unica transazione. |

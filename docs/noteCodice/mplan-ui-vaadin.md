@@ -15,7 +15,10 @@ Regole valide per tutti i file generati da Javazzar:
 
 Le classi file per file:
 
-- **`navigazione/Navigatore`.** È un bean `@Component @UIScope`, cioè uno per scheda del browser.
+- Sostituzione della precedente `AgendaGiornalieraView` con la nuova `AgendaView` (supporto multi-vista `VistaAgenda`: giorno/settimana/mese, incluse `VistaSettimanaAgenda` e `VistaMeseAgenda`).
+- `EditorTelefoni` (gestione prefisso `+39`), `SezioneFiscaleContatto`, `SupportoForm`, `DialogoAnnullamento`, `BarraStatoAttivita`, `ElementoAttivabile`, `SupportoAttivita`.
+- `SchedaContattoView` (copia indirizzo con `Clipboard` e link `tel:`), `FormAttivitaView` (salvataggio differito dello stato, assenza di helper text su Data/Ora), classi foglia `final`.
+- Viste e componenti dell'infrastruttura: `LayoutPrincipale`, `VistaErrore`, `VistaPaginaNonTrovata`, `SelettoreData`, `LocalizzazioneDate`, `IconeMPlan`.
   - Prima di ogni `vaiA…` mette in una pila l'indirizzo corrente; `indietro()` lo riprende, oppure va alla Home se la pila è vuota. Prima di riprenderlo scarta le voci uguali alla schermata attuale (`UI.getActiveViewLocation()`): restano in cima quando l'utente usa il pulsante indietro del browser, e senza questo controllo il primo "Indietro" dell'app non cambierebbe schermata. `indietroOppureScheda(idContatto)` fa lo stesso ma, a pila vuota, apre la scheda del contatto: la usa il form dell'attività aperto scrivendone l'indirizzo.
   - `vaiAHome()` svuota la pila; `vaiAAgenda()` dimentica il giorno memorizzato, perché l'agenda si apre su oggi. `dataAgenda` conserva il giorno dell'agenda quando si torna indietro da un'attività.
   - Naviga per indirizzo e non importa le schermate, così il package `ui.navigazione` non dipende da `ui.schermate` (niente ciclo tra package). I modelli delle rotte sono costanti pubbliche (`ROTTA_HOME`, `ROTTA_SCHEDA_CONTATTO`, `ROTTA_NUOVO_CONTATTO`, `ROTTA_MODIFICA_CONTATTO`, `ROTTA_NUOVA_ATTIVITA`, `ROTTA_ATTIVITA`, `ROTTA_AGENDA`), usate anche nelle `@Route` e `@RouteAlias` delle schermate; l'indirizzo concreto si ottiene mettendo l'identificativo al posto del parametro. Restano le costanti `PARAMETRO_CONTATTO`, `PARAMETRO_ATTIVITA` e `FORMATO_UUID`.
