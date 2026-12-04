@@ -114,31 +114,26 @@ public final class AgendaView extends VerticalLayout implements BeforeEnterObser
         navigatore.aggiornaDataAgenda(dataCorrente);
         navigatore.aggiornaVistaAgenda(vistaCorrente);
 
+        setClassName("mplan-pagina-agenda-mese", vistaCorrente == VistaAgenda.MESE);
         elencoAttivita.setVisible(vistaCorrente == VistaAgenda.GIORNO);
-        vistaSettimana.setVisible(vistaCorrente == VistaAgenda.SETTIMANA);
-        vistaMese.setVisible(vistaCorrente == VistaAgenda.MESE);
 
         switch (vistaCorrente) {
             case GIORNO -> caricaVistaGiorno();
-            case SETTIMANA -> {
-                vistaMese.removeAll();
-                caricaVistaSettimana();
-            }
-            case MESE -> {
-                vistaSettimana.removeAll();
-                caricaVistaMese();
-            }
+            case SETTIMANA -> caricaVistaSettimana();
+            case MESE -> caricaVistaMese();
         }
     }
 
     private void caricaVistaGiorno() {
-        vistaSettimana.removeAll();
-        vistaMese.removeAll();
+        vistaSettimana.nascondi();
+        vistaMese.nascondi();
         etichettaPeriodo.setText(LocalizzazioneDate.formattaDataEstesa(dataCorrente));
         elencoAttivita.mostraAgenda(agendaService.attivitaDelPeriodo(dataCorrente, dataCorrente));
     }
 
     private void caricaVistaSettimana() {
+        vistaMese.nascondi();
+        vistaSettimana.setVisible(true);
         LocalDate lunedi = dataCorrente.with(DayOfWeek.MONDAY);
         LocalDate domenica = lunedi.plusDays(GIORNI_SETTIMANA - 1L);
         etichettaPeriodo.setText(LocalizzazioneDate.formattaIntervalloSettimana(lunedi, domenica));
@@ -147,6 +142,8 @@ public final class AgendaView extends VerticalLayout implements BeforeEnterObser
     }
 
     private void caricaVistaMese() {
+        vistaSettimana.nascondi();
+        vistaMese.setVisible(true);
         YearMonth mese = YearMonth.from(dataCorrente);
         etichettaPeriodo.setText(LocalizzazioneDate.formattaMeseAnno(mese));
         LocalDate inizio = VistaMeseAgenda.inizioGriglia(mese);
@@ -156,11 +153,7 @@ public final class AgendaView extends VerticalLayout implements BeforeEnterObser
     }
 
     private void spostaPeriodo(int direzione) {
-        dataCorrente = switch (vistaCorrente) {
-            case GIORNO -> dataCorrente.plusDays(direzione);
-            case SETTIMANA -> dataCorrente.plusWeeks(direzione);
-            case MESE -> dataCorrente.plusMonths(direzione);
-        };
+        dataCorrente = vistaCorrente.sposta(dataCorrente, direzione);
         caricaAgenda();
     }
 
@@ -191,16 +184,8 @@ public final class AgendaView extends VerticalLayout implements BeforeEnterObser
     }
 
     private void aggiornaFrecce() {
-        String etichettaPrec = switch (vistaCorrente) {
-            case GIORNO -> "Giorno precedente";
-            case SETTIMANA -> "Settimana precedente";
-            case MESE -> "Mese precedente";
-        };
-        String etichettaSucc = switch (vistaCorrente) {
-            case GIORNO -> "Giorno successivo";
-            case SETTIMANA -> "Settimana successiva";
-            case MESE -> "Mese successivo";
-        };
+        String etichettaPrec = vistaCorrente.etichettaPrecedente();
+        String etichettaSucc = vistaCorrente.etichettaSuccessivo();
         precedente.setAriaLabel(etichettaPrec);
         precedente.setTooltipText(etichettaPrec);
         successivo.setAriaLabel(etichettaSucc);
@@ -274,7 +259,7 @@ public final class AgendaView extends VerticalLayout implements BeforeEnterObser
         select.addClassName("mplan-agenda-vista");
         select.setAriaLabel("Vista agenda");
         select.setItems(VistaAgenda.values());
-        select.setItemLabelGenerator(AgendaView::nomeVista);
+        select.setItemLabelGenerator(VistaAgenda::etichetta);
         select.addValueChangeListener(evento -> {
             if (evento.isFromClient() && evento.getValue() != null) {
                 cambiaVista(evento.getValue());
@@ -293,13 +278,5 @@ public final class AgendaView extends VerticalLayout implements BeforeEnterObser
             }
         });
         return selettore;
-    }
-
-    private static String nomeVista(VistaAgenda vista) {
-        return switch (vista) {
-            case GIORNO -> "Giorno";
-            case SETTIMANA -> "Settimana";
-            case MESE -> "Mese";
-        };
     }
 }

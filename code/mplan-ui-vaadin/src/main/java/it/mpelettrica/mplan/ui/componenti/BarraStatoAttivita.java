@@ -116,13 +116,21 @@ public final class BarraStatoAttivita extends HorizontalLayout {
     }
 
     private void aggiornaVista() {
-        contenitoreBadge.removeAll();
         boolean pendente = haCambioStatoPendente();
+        aggiornaBadge(pendente);
+        aggiornaPulsanti(pendente);
+    }
+
+    private void aggiornaBadge(boolean pendente) {
+        contenitoreBadge.removeAll();
         if (pendente) {
-            contenitoreBadge.add(ElencoAttivita.creaBadgeStatoDaSalvare(statoScelto));
+            contenitoreBadge.add(SupportoAttivita.creaBadgeStatoDaSalvare(statoScelto));
         } else if (statoSalvato != null) {
-            contenitoreBadge.add(ElencoAttivita.creaBadgeStato(statoSalvato));
+            contenitoreBadge.add(SupportoAttivita.creaBadgeStato(statoSalvato));
         }
+    }
+
+    private void aggiornaPulsanti(boolean pendente) {
         // Stesse transizioni di RegoleStatoAttivita nel core, che la UI non puo' importare.
         boolean daFare = statoSalvato == StatoAttivita.DA_FARE;
         boolean parziale = statoSalvato == StatoAttivita.PARZIALE;
@@ -132,9 +140,10 @@ public final class BarraStatoAttivita extends HorizontalLayout {
         btnAnnulla.setVisible(modificabileStato);
         btnAnnullaScelta.setVisible(modificabileStato && pendente);
         pulsanti.setVisible(modificabileStato);
-        aggiornaStatoPulsante(btnParziale, pendente && statoScelto == StatoAttivita.PARZIALE);
-        aggiornaStatoPulsante(btnCompletata, pendente && statoScelto == StatoAttivita.COMPLETATA);
-        aggiornaStatoPulsante(btnAnnulla, pendente && statoScelto == StatoAttivita.ANNULLATA);
+        StatoAttivita sceltoInBozza = pendente ? statoScelto : null;
+        aggiornaStatoPulsante(btnParziale, sceltoInBozza == StatoAttivita.PARZIALE);
+        aggiornaStatoPulsante(btnCompletata, sceltoInBozza == StatoAttivita.COMPLETATA);
+        aggiornaStatoPulsante(btnAnnulla, sceltoInBozza == StatoAttivita.ANNULLATA);
     }
 
     private void scegliStato(StatoAttivita nuovoStato) {

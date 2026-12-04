@@ -6,14 +6,8 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
 
-import com.vaadin.flow.component.Focusable;
-import com.vaadin.flow.component.HasAriaLabel;
-import com.vaadin.flow.component.HasAriaRole;
-import com.vaadin.flow.component.Key;
-import com.vaadin.flow.component.Shortcuts;
-import com.vaadin.flow.component.button.Button;
-import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.NativeButton;
 import com.vaadin.flow.component.html.Span;
 
 import it.mpelettrica.mplan.api.Attivita;
@@ -60,12 +54,20 @@ public final class VistaSettimanaAgenda extends Div {
      * @param voci        tutte le voci della settimana; non {@code null}
      */
     public void mostra(LocalDate lunedi, LocalDate oggi, LocalDate selezionata, List<VoceAgenda> voci) {
-        Map<LocalDate, List<VoceAgenda>> perGiorno = ElencoAttivita.raggruppaPerGiorno(voci);
+        Map<LocalDate, List<VoceAgenda>> perGiorno = SupportoAttivita.raggruppaPerGiorno(voci);
         removeAll();
         for (int i = 0; i < GIORNI_SETTIMANA; i++) {
             LocalDate giorno = lunedi.plusDays(i);
             add(creaColonna(giorno, oggi, selezionata, perGiorno.getOrDefault(giorno, List.of())));
         }
+    }
+
+    /**
+     * Nasconde la vista settimanale e ne rimuove i componenti dal DOM.
+     */
+    public void nascondi() {
+        setVisible(false);
+        removeAll();
     }
 
     private Div creaColonna(LocalDate giorno, LocalDate oggi, LocalDate selezionata, List<VoceAgenda> voci) {
@@ -77,10 +79,16 @@ public final class VistaSettimanaAgenda extends Div {
         return colonna;
     }
 
-    private Button creaIntestazioneGiorno(LocalDate giorno) {
-        Button intestazione = new Button(LocalizzazioneDate.formattaGiornoBreve(giorno),
-                evento -> suApriGiorno.accept(giorno));
-        intestazione.addThemeVariants(ButtonVariant.TERTIARY);
+    private NativeButton creaIntestazioneGiorno(LocalDate giorno) {
+        Span nomeGiorno = new Span(LocalizzazioneDate.formattaGiornoSettimanaBreve(giorno.getDayOfWeek()));
+        nomeGiorno.addClassName("mplan-settimana-giorno-nome");
+
+        Span dataBreve = new Span(LocalizzazioneDate.formattaGiornoMese(giorno));
+        dataBreve.addClassName("mplan-settimana-giorno-data");
+
+        NativeButton intestazione = new NativeButton();
+        intestazione.add(nomeGiorno, dataBreve);
+        intestazione.addClickListener(evento -> suApriGiorno.accept(giorno));
         intestazione.addClassName("mplan-settimana-intestazione");
         intestazione.setAriaLabel("Apri " + LocalizzazioneDate.formattaDataEstesa(giorno));
         return intestazione;
@@ -103,10 +111,12 @@ public final class VistaSettimanaAgenda extends Div {
 
     private ElementoAttivabile creaVoce(VoceAgenda voce) {
         Attivita att = voce.attivita();
-        ElementoAttivabile card = creaElementoAttivabile(att.id(), ElencoAttivita.descrizioneAccessibileAgenda(voce));
-        card.addClassNames("mplan-settimana-voce", ElencoAttivita.classeStato(att.stato()));
+        ElementoAttivabile card = ElementoAttivabile.crea(
+                () -> suApriAttivita.accept(att.id()),
+                SupportoAttivita.descrizioneAccessibileAgenda(voce));
+        card.addClassNames("mplan-settimana-voce", SupportoAttivita.classeStato(att.stato()));
         card.setClassName("mplan-attivita-annullata", att.stato() == StatoAttivita.ANNULLATA);
-        card.setTitle(ElencoAttivita.formattaOraAgenda(att) + " · " + voce.nomeContatto() + " – " + att.titolo());
+        card.setTitle(SupportoAttivita.tooltipAgenda(voce));
 
         Span titolo = new Span(att.titolo());
         titolo.addClassName("mplan-settimana-titolo");
@@ -122,34 +132,11 @@ public final class VistaSettimanaAgenda extends Div {
         Div meta = new Div();
         meta.addClassName("mplan-settimana-meta");
 
-        Span ora = new Span(ElencoAttivita.formattaOraAgenda(att));
+        Span ora = new Span(SupportoAttivita.formattaOraAgenda(att));
         ora.addClassName("mplan-settimana-ora");
         ora.setClassName("mplan-riga-ora-flessibile", att.ora() == null);
 
-        meta.add(ora, ElencoAttivita.creaPuntoStato(att.stato()));
+        meta.add(ora, SupportoAttivita.creaPuntoStato(att.stato()));
         return meta;
-    }
-
-    private ElementoAttivabile creaElementoAttivabile(UUID idAttivita, String ariaLabel) {
-        ElementoAttivabile elemento = new ElementoAttivabile();
-        elemento.setTabIndex(0);
-        elemento.setAriaRole("button");
-        elemento.setAriaLabel(ariaLabel);
-        elemento.addClickListener(evento -> suApriAttivita.accept(idAttivita));
-        Shortcuts.addShortcutListener(elemento, () -> suApriAttivita.accept(idAttivita), Key.ENTER)
-                .listenOn(elemento);
-        Shortcuts.addShortcutListener(elemento, () -> suApriAttivita.accept(idAttivita), Key.SPACE)
-                .listenOn(elemento);
-        return elemento;
-    }
-
-    /**
-     * Contenitore attivabile da tastiera e con il puntatore, esposto alle tecnologie assistive
-     * come un pulsante.
-     */
-    private static final class ElementoAttivabile extends Div
-            implements Focusable<ElementoAttivabile>, HasAriaRole, HasAriaLabel {
-
-        private static final long serialVersionUID = 1L;
     }
 }

@@ -177,24 +177,10 @@ public final class SchedaContattoView extends VerticalLayout implements BeforeEn
         }
         Div elenco = new Div();
         elenco.addClassName("mplan-elenco-telefoni-scheda");
-        for (String numero : telefoni) {
-            if (!nonVuoto(numero)) {
-                continue;
-            }
-            Span testoNumero = new Span(numero);
-            testoNumero.addClassName("mplan-valore");
-
-            Anchor chiama = new Anchor("tel:" + numero.replace(" ", ""),
-                    IconeMPlan.telefono(), new Span("Chiama"));
-            chiama.addClassName("mplan-link-chiama");
-            chiama.setRouterIgnore(true);
-            chiama.setAriaLabel("Chiama " + numero);
-            chiama.setTitle("Chiama " + numero);
-
-            Div riga = new Div(testoNumero, chiama);
-            riga.addClassName("mplan-valore-con-azione");
-            elenco.add(riga);
-        }
+        telefoni.stream()
+                .filter(SchedaContattoView::nonVuoto)
+                .map(SchedaContattoView::creaRigaTelefono)
+                .forEach(elenco::add);
         if (elenco.getComponentCount() == 0) {
             return;
         }
@@ -202,6 +188,22 @@ public final class SchedaContattoView extends VerticalLayout implements BeforeEn
         Div coppia = new Div(creaEtichetta(etichetta), elenco);
         coppia.addClassName("mplan-coppia");
         grigliaDati.add(coppia);
+    }
+
+    private static Div creaRigaTelefono(String numero) {
+        Span testoNumero = new Span(numero);
+        testoNumero.addClassName("mplan-valore");
+
+        Anchor chiama = new Anchor("tel:" + numero.replace(" ", ""),
+                IconeMPlan.telefono(), new Span("Chiama"));
+        chiama.addClassName("mplan-link-chiama");
+        chiama.setRouterIgnore(true);
+        chiama.setAriaLabel("Chiama " + numero);
+        chiama.setTitle("Chiama " + numero);
+
+        Div riga = new Div(testoNumero, chiama);
+        riga.addClassName("mplan-valore-con-azione");
+        return riga;
     }
 
     private void aggiungiDatiFiscali(Contatto contatto) {

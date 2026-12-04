@@ -1,5 +1,10 @@
 package it.mpelettrica.mplan.ui.schermate;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
 import com.vaadin.flow.component.HasValidation;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.textfield.TextField;
@@ -9,8 +14,6 @@ import it.mpelettrica.mplan.api.DatiContatto;
 import it.mpelettrica.mplan.api.ErroreValidazione;
 import it.mpelettrica.mplan.api.TipoContatto;
 
-import java.util.Map;
-
 /**
  * Gestisce i campi fiscali del form contatto (DAT.1.5, DAT.1.6, DAT.1.7): due campi distinti
  * ("Codice fiscale" e "Partita IVA") per Privato e Non indicato, oppure un solo campo
@@ -18,11 +21,13 @@ import java.util.Map;
  */
 final class SezioneFiscaleContatto {
 
-    static final String CAMPO_CODICE_FISCALE = "codiceFiscale";
+    private static final String CAMPO_CODICE_FISCALE = "codiceFiscale";
 
-    static final String CAMPO_PARTITA_IVA = "partitaIva";
+    private static final String CAMPO_PARTITA_IVA = "partitaIva";
 
-    static final String CAMPO_FISCALE_AZIENDA = "fiscaleAzienda";
+    private static final String CAMPO_FISCALE_AZIENDA = "fiscaleAzienda";
+
+    private static final Set<String> CAMPI_FISCALI = Set.of(CAMPO_CODICE_FISCALE, CAMPO_PARTITA_IVA);
 
     private boolean modalitaUnificata;
 
@@ -123,16 +128,29 @@ final class SezioneFiscaleContatto {
                 : normalizza(campoPartitaIva.getValue());
     }
 
-    boolean isModalitaUnificata() {
-        return modalitaUnificata;
-    }
-
-    static boolean isCampoFiscale(String campo) {
-        return CAMPO_CODICE_FISCALE.equals(campo) || CAMPO_PARTITA_IVA.equals(campo);
-    }
-
-    ErroreValidazione adattaErroreUnificato(ErroreValidazione errore) {
-        return new ErroreValidazione(CAMPO_FISCALE_AZIENDA, adattaMessaggio(errore.motivo()));
+    /**
+     * Adatta gli errori restituiti dal servizio alla modalita' corrente della sezione: quando e'
+     * visibile il campo unico aziendale {@code P.IVA / C.F.}, mantiene al piu' un solo errore
+     * fiscale e lo indirizza al campo unificato.
+     *
+     * @param errori gli errori restituiti dal servizio; non {@code null}
+     * @return gli errori filtrati e adattati per i campi visibili
+     */
+    List<ErroreValidazione> filtraEAdattaErrori(List<ErroreValidazione> errori) {
+        if (!modalitaUnificata) {
+            return errori;
+        }
+        List<ErroreValidazione> adattati = new ArrayList<>();
+        boolean fiscaleSegnalato = false;
+        for (ErroreValidazione errore : errori) {
+            if (!CAMPI_FISCALI.contains(errore.campo())) {
+                adattati.add(errore);
+            } else if (!fiscaleSegnalato) {
+                adattati.add(new ErroreValidazione(CAMPO_FISCALE_AZIENDA, adattaMessaggio(errore.motivo())));
+                fiscaleSegnalato = true;
+            }
+        }
+        return adattati;
     }
 
     private void entraModalitaAzienda() {
@@ -170,14 +188,10 @@ final class SezioneFiscaleContatto {
         campoFiscaleAzienda.setInvalid(false);
     }
 
+    // ValidatoreContatto nel core prefissa i messaggi con "Codice fiscale: " o "Partita IVA: ";
+    // in modalita' unificata li sostituiamo con il prefisso dell'unico campo "P.IVA / C.F.".
     private static String adattaMessaggio(String motivo) {
-        if (motivo.startsWith("Codice fiscale: ")) {
-            return "P.IVA / C.F.: " + motivo.substring("Codice fiscale: ".length());
-        }
-        if (motivo.startsWith("Partita IVA: ")) {
-            return "P.IVA / C.F.: " + motivo.substring("Partita IVA: ".length());
-        }
-        return motivo;
+        return motivo.replaceFirst("^(?:Codice fiscale|Partita IVA): ", "P.IVA / C.F.: ");
     }
 
     private static boolean sonoDiversiEntrambiCompilati(String codiceFiscale, String partitaIva) {

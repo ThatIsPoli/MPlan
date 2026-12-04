@@ -173,13 +173,23 @@ public final class LocalizzazioneDate {
     }
 
     /**
+     * Formatta giorno e mese in forma compatta ({@code gg/mm}), ad esempio {@code 03/12}.
+     *
+     * @param data la data da formattare; non {@code null}
+     * @return giorno e mese nel formato {@code gg/mm}
+     */
+    public static String formattaGiornoMese(LocalDate data) {
+        return FORMATO_GIORNO_MESE.format(data);
+    }
+
+    /**
      * Formatta una data in forma compatta per l'intestazione settimanale, ad esempio {@code Lun 03/12}.
      *
      * @param data la data da formattare; non {@code null}
      * @return giorno abbreviato e {@code gg/mm}
      */
     public static String formattaGiornoBreve(LocalDate data) {
-        return formattaGiornoSettimanaBreve(data.getDayOfWeek()) + " " + FORMATO_GIORNO_MESE.format(data);
+        return formattaGiornoSettimanaBreve(data.getDayOfWeek()) + " " + formattaGiornoMese(data);
     }
 
     /**

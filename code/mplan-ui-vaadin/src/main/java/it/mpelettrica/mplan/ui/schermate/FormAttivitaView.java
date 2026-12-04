@@ -13,17 +13,13 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
-import com.vaadin.flow.component.Focusable;
 import com.vaadin.flow.component.HasValidation;
 import com.vaadin.flow.component.button.Button;
-import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.card.Card;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.notification.Notification;
-import com.vaadin.flow.component.orderedlayout.FlexComponent;
-import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
@@ -49,7 +45,6 @@ import it.mpelettrica.mplan.api.ErroreValidazione;
 import it.mpelettrica.mplan.api.StatoAttivita;
 import it.mpelettrica.mplan.api.ValidazioneException;
 import it.mpelettrica.mplan.ui.componenti.BarraStatoAttivita;
-import it.mpelettrica.mplan.ui.componenti.IconeMPlan;
 import it.mpelettrica.mplan.ui.componenti.LocalizzazioneDate;
 import it.mpelettrica.mplan.ui.componenti.SelettoreData;
 import it.mpelettrica.mplan.ui.infrastruttura.LayoutPrincipale;
@@ -140,7 +135,7 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
         configuraPagina();
         configuraCampi();
         configuraBinder();
-        add(creaIntestazione(), creaForm());
+        add(SupportoForm.creaIntestazioneForm(titoloPagina, this::tornaIndietro), creaForm());
     }
 
     /**
@@ -284,7 +279,7 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
             SupportoForm.mostraErroriSuiCampi(campiPerNome, erroriDaMostrare);
         }
         if (!binderValido || !errori.isEmpty()) {
-            evidenziaInputNonValido();
+            SupportoForm.evidenziaPrimoNonValido(campiPerNome.values());
             return;
         }
         try {
@@ -296,7 +291,7 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
             tornaIndietro();
         } catch (ValidazioneException e) {
             SupportoForm.mostraErroriSuiCampi(campiPerNome, e.getErrori());
-            evidenziaInputNonValido();
+            SupportoForm.evidenziaPrimoNonValido(campiPerNome.values());
         }
     }
 
@@ -342,15 +337,6 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
     private void tornaIndietro() {
         esciSenzaConferma = true;
         navigatore.indietroOppureScheda(idContatto);
-    }
-
-    private void evidenziaInputNonValido() {
-        for (HasValidation campo : campiPerNome.values()) {
-            if (campo.isInvalid() && campo instanceof Focusable<?> daEvidenziare) {
-                daEvidenziare.focus();
-                return;
-            }
-        }
     }
 
     private void memorizzaStatoIniziale() {
@@ -419,7 +405,6 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
         campoTitolo.setRequiredIndicatorVisible(true);
         campoData.setLabel("Data");
         LocalizzazioneDate.applicaOra(campoOra);
-        campoOra.setHelperText("Facoltativa, nel formato hh:mm.");
         campoDescrizione.setHelperText("Al massimo " + LUNGHEZZA_TESTO + " caratteri.");
         campoNote.setHelperText("Anche i materiali necessari. Al massimo " + LUNGHEZZA_TESTO + " caratteri.");
     }
@@ -438,17 +423,6 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
                 .bind(DatiAttivita::getNote, DatiAttivita::setNote);
     }
 
-    private HorizontalLayout creaIntestazione() {
-        Button indietro = new Button("Indietro", IconeMPlan.frecciaIndietro(), evento -> tornaIndietro());
-        indietro.addThemeVariants(ButtonVariant.TERTIARY);
-        titoloPagina.addClassName("mplan-titolo-pagina");
-        HorizontalLayout intestazione = new HorizontalLayout(indietro, titoloPagina);
-        intestazione.addClassName("mplan-toolbar");
-        intestazione.setSpacing(false);
-        intestazione.setAlignItems(FlexComponent.Alignment.CENTER);
-        return intestazione;
-    }
-
     private Card creaForm() {
         FormLayout quando = SupportoForm.creaSezione();
         quando.addFormRow(campoData, campoOra);
@@ -465,17 +439,7 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
                 SupportoForm.creaTitoloSezione("Quando"), quando,
                 SupportoForm.creaTitoloSezione("Cosa"), cosa,
                 SupportoForm.creaTitoloSezione("Note e materiali"), note,
-                creaPulsanti());
-    }
-
-    private HorizontalLayout creaPulsanti() {
-        Button indietro = new Button("Indietro", evento -> tornaIndietro());
-        indietro.addThemeVariants(ButtonVariant.TERTIARY);
-        btnSalva.addThemeVariants(ButtonVariant.PRIMARY);
-        HorizontalLayout pulsanti = new HorizontalLayout(indietro, btnSalva);
-        pulsanti.addClassName("mplan-pulsanti");
-        pulsanti.setSpacing(false);
-        return pulsanti;
+                SupportoForm.creaPulsantiForm(btnSalva, this::tornaIndietro));
     }
 
     private record StatoForm(

@@ -5,20 +5,11 @@
 */
 package it.mpelettrica.mplan.ui.componenti;
 
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
 
 import com.vaadin.flow.component.Component;
-import com.vaadin.flow.component.Focusable;
-import com.vaadin.flow.component.HasAriaRole;
-import com.vaadin.flow.component.Key;
-import com.vaadin.flow.component.Shortcuts;
-import com.vaadin.flow.component.badge.Badge;
 import com.vaadin.flow.component.card.Card;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Span;
@@ -44,8 +35,6 @@ public final class ElencoAttivita extends VerticalLayout {
     private static final long serialVersionUID = 1L;
 
     private static final String SENZA_ORA_STORICO = "—";
-
-    private static final String SENZA_ORA_AGENDA = "In giornata";
 
     private static final int SOGLIA_LISTA_LUNGA = 12;
 
@@ -85,7 +74,7 @@ public final class ElencoAttivita extends VerticalLayout {
     public void mostraStorico(List<Attivita> attivita) {
         List<VoceElenco> voci = attivita.stream()
                 .map(a -> new VoceElenco(a.id(), a.stato(), LocalizzazioneDate.formattaData(a.data()),
-                        formattaOra(a, SENZA_ORA_STORICO), a.ora() == null, null, a.titolo(),
+                        SupportoAttivita.formattaOra(a, SENZA_ORA_STORICO), a.ora() == null, null, a.titolo(),
                         motivoSeAnnullata(a)))
                 .toList();
         impostaTipo("mplan-elenco-storico");
@@ -104,35 +93,11 @@ public final class ElencoAttivita extends VerticalLayout {
     public void mostraAgenda(List<VoceAgenda> voci) {
         List<VoceElenco> righe = voci.stream()
                 .map(v -> new VoceElenco(v.attivita().id(), v.attivita().stato(), null,
-                        formattaOraAgenda(v.attivita()), v.attivita().ora() == null,
+                        SupportoAttivita.formattaOraAgenda(v.attivita()), v.attivita().ora() == null,
                         v.nomeContatto(), v.attivita().titolo(), motivoSeAnnullata(v.attivita())))
                 .toList();
         impostaTipo("mplan-elenco-agenda");
         mostra(righe, "Nessuna attività in questo giorno.");
-    }
-
-    /**
-     * Crea il badge che mostra lo stato di un'attivita', colorato solo tramite le classi del tema.
-     *
-     * @param stato lo stato da mostrare; non {@code null}
-     * @return il badge con il nome dello stato in italiano
-     */
-    static Badge creaBadgeStato(StatoAttivita stato) {
-        Badge badge = new Badge(nomeStato(stato));
-        badge.addClassNames("mplan-stato-badge", classeStato(stato));
-        return badge;
-    }
-
-    /**
-     * Crea il badge che mostra uno stato scelto in bozza ma non ancora salvato.
-     *
-     * @param stato lo stato scelto dall'utente; non {@code null}
-     * @return il badge con il nome dello stato in italiano e l'indicazione "da salvare"
-     */
-    static Badge creaBadgeStatoDaSalvare(StatoAttivita stato) {
-        Badge badge = new Badge(nomeStato(stato) + " · da salvare");
-        badge.addClassNames("mplan-stato-badge", classeStato(stato), "mplan-stato-da-salvare");
-        return badge;
     }
 
     private void impostaTipo(String classe) {
@@ -149,8 +114,8 @@ public final class ElencoAttivita extends VerticalLayout {
     }
 
     private Component creaRiga(VoceElenco voce) {
-        Riga riga = new Riga();
-        riga.addClassNames("mplan-riga", classeStato(voce.stato()));
+        ElementoAttivabile riga = ElementoAttivabile.crea(() -> alClick.accept(voce.idAttivita()));
+        riga.addClassNames("mplan-riga", SupportoAttivita.classeStato(voce.stato()));
         if (voce.stato() == StatoAttivita.ANNULLATA) {
             riga.addClassName("mplan-attivita-annullata");
         }
@@ -158,8 +123,7 @@ public final class ElencoAttivita extends VerticalLayout {
         aggiungiOra(riga, voce);
         aggiungiParte(riga, voce.contatto(), "mplan-riga-contatto");
         aggiungiTitolo(riga, voce);
-        riga.add(creaBadgeStato(voce.stato()));
-        rendiAttivabile(riga, voce.idAttivita());
+        riga.add(SupportoAttivita.creaBadgeStato(voce.stato()));
         return riga;
     }
 
@@ -185,14 +149,6 @@ public final class ElencoAttivita extends VerticalLayout {
             gruppo.add(motivo);
         }
         riga.add(gruppo);
-    }
-
-    private void rendiAttivabile(Riga riga, UUID idAttivita) {
-        riga.setTabIndex(0);
-        riga.setAriaRole("button");
-        riga.addClickListener(evento -> alClick.accept(idAttivita));
-        Shortcuts.addShortcutListener(riga, () -> alClick.accept(idAttivita), Key.ENTER).listenOn(riga);
-        Shortcuts.addShortcutListener(riga, () -> alClick.accept(idAttivita), Key.SPACE).listenOn(riga);
     }
 
     private static void aggiungiParte(Div riga, String testo, String classe) {
@@ -232,7 +188,7 @@ public final class ElencoAttivita extends VerticalLayout {
         if (voce.contatto() != null) {
             testo.append(voce.contatto()).append(", ");
         }
-        testo.append(voce.titolo()).append(", ").append(nomeStato(voce.stato()));
+        testo.append(voce.titolo()).append(", ").append(SupportoAttivita.nomeStato(voce.stato()));
         if (voce.motivoAnnullamento() != null && !voce.motivoAnnullamento().isBlank()) {
             testo.append(", motivo: ").append(voce.motivoAnnullamento());
         }
@@ -254,103 +210,10 @@ public final class ElencoAttivita extends VerticalLayout {
         return unaRiga.substring(0, LUNGHEZZA_SNIPPET_MOTIVO).stripTrailing() + "…";
     }
 
-    private static String formattaOra(Attivita attivita, String seAssente) {
-        return attivita.ora() == null ? seAssente : LocalizzazioneDate.formattaOra(attivita.ora());
-    }
-
-    /**
-     * Formatta l'ora di un'attivita' per le viste dell'agenda, mostrando {@code "In giornata"}
-     * quando l'orario non e' impostato.
-     *
-     * @param attivita l'attivita' da formattare; non {@code null}
-     * @return l'ora formattata oppure {@code "In giornata"}
-     */
-    static String formattaOraAgenda(Attivita attivita) {
-        return formattaOra(attivita, SENZA_ORA_AGENDA);
-    }
-
-    /**
-     * Restituisce il nome italiano dello stato di un'attivita'.
-     *
-     * @param stato lo stato; non {@code null}
-     * @return la descrizione leggibile dello stato
-     */
-    static String nomeStato(StatoAttivita stato) {
-        return switch (stato) {
-            case DA_FARE -> "Da fare";
-            case PARZIALE -> "Parziale";
-            case COMPLETATA -> "Completata";
-            case ANNULLATA -> "Annullata";
-        };
-    }
-
-    /**
-     * Restituisce la classe CSS associata allo stato di un'attivita'.
-     *
-     * @param stato lo stato; non {@code null}
-     * @return la classe CSS del tema
-     */
-    static String classeStato(StatoAttivita stato) {
-        return switch (stato) {
-            case DA_FARE -> "mplan-stato-da-fare";
-            case PARZIALE -> "mplan-stato-parziale";
-            case COMPLETATA -> "mplan-stato-completata";
-            case ANNULLATA -> "mplan-stato-annullata";
-        };
-    }
-
-    /**
-     * Crea il pallino colorato puramente decorativo che rappresenta lo stato nelle viste calendario.
-     *
-     * @param stato lo stato dell'attivita'; non {@code null}
-     * @return il componente decorativo dello stato
-     */
-    static Span creaPuntoStato(StatoAttivita stato) {
-        Span punto = new Span();
-        punto.addClassNames("mplan-stato-punto", classeStato(stato));
-        punto.getElement().setAttribute("aria-hidden", "true");
-        return punto;
-    }
-
-    /**
-     * Raggruppa le voci dell'agenda per data mantenendo l'ordine ricevuto.
-     *
-     * @param voci le voci da raggruppare; non {@code null}
-     * @return mappa dalla data alle voci corrispondenti
-     */
-    static Map<LocalDate, List<VoceAgenda>> raggruppaPerGiorno(List<VoceAgenda> voci) {
-        Map<LocalDate, List<VoceAgenda>> mappa = new LinkedHashMap<>();
-        for (VoceAgenda voce : voci) {
-            mappa.computeIfAbsent(voce.attivita().data(), ignored -> new ArrayList<>()).add(voce);
-        }
-        return mappa;
-    }
-
-    /**
-     * Compone la descrizione accessibile di una voce nelle viste calendario dell'agenda.
-     *
-     * @param voce la voce dell'agenda; non {@code null}
-     * @return etichetta completa per screen reader
-     */
-    static String descrizioneAccessibileAgenda(VoceAgenda voce) {
-        Attivita att = voce.attivita();
-        return LocalizzazioneDate.formattaData(att.data()) + ", " + formattaOraAgenda(att) + ", "
-                + voce.nomeContatto() + ", " + att.titolo() + ", " + nomeStato(att.stato());
-    }
-
     /**
      * Dati gia' formattati di una riga dell'elenco; i campi {@code null} non vengono mostrati.
      */
     private record VoceElenco(UUID idAttivita, StatoAttivita stato, String data, String ora,
             boolean senzaOra, String contatto, String titolo, String motivoAnnullamento) {
-    }
-
-    /**
-     * Riga dell'elenco: un contenitore che puo' ricevere il focus da tastiera e si presenta
-     * alle tecnologie assistive come un pulsante.
-     */
-    private static final class Riga extends Div implements Focusable<Riga>, HasAriaRole {
-
-        private static final long serialVersionUID = 1L;
     }
 }

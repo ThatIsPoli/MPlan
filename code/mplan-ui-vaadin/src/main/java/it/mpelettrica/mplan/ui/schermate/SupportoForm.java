@@ -1,6 +1,7 @@
 package it.mpelettrica.mplan.ui.schermate;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 
@@ -12,14 +13,18 @@ import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.card.Card;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.formlayout.FormLayout;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
+import com.vaadin.flow.component.orderedlayout.FlexComponent;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.router.BeforeLeaveEvent;
 import com.vaadin.flow.router.BeforeLeaveEvent.ContinueNavigationAction;
 
 import it.mpelettrica.mplan.api.ErroreValidazione;
+import it.mpelettrica.mplan.ui.componenti.IconeMPlan;
 
 /**
  * Metodi di supporto condivisi tra i form della rubrica e delle attivita': impaginazione delle
@@ -108,6 +113,55 @@ final class SupportoForm {
      */
     static void pulisciErroriSuiCampi(Map<String, HasValidation> campi) {
         campi.values().forEach(campo -> campo.setInvalid(false));
+    }
+
+    /**
+     * Porta il focus sul primo campo attualmente in errore fra quelli indicati.
+     *
+     * @param campi i campi da ispezionare nell'ordine preferito; non {@code null}
+     */
+    static void evidenziaPrimoNonValido(Collection<HasValidation> campi) {
+        for (HasValidation campo : campi) {
+            if (campo.isInvalid() && campo instanceof Focusable<?> daEvidenziare) {
+                daEvidenziare.focus();
+                return;
+            }
+        }
+    }
+
+    /**
+     * Crea l'intestazione standard dei form con il pulsante "Indietro" e il titolo della pagina.
+     *
+     * @param titolo     il titolo della schermata; non {@code null}
+     * @param suIndietro azione eseguita al clic su "Indietro"; non {@code null}
+     * @return il layout dell'intestazione
+     */
+    static HorizontalLayout creaIntestazioneForm(H1 titolo, Runnable suIndietro) {
+        Button indietro = new Button("Indietro", IconeMPlan.frecciaIndietro(), evento -> suIndietro.run());
+        indietro.addThemeVariants(ButtonVariant.TERTIARY);
+        titolo.addClassName("mplan-titolo-pagina");
+        HorizontalLayout intestazione = new HorizontalLayout(indietro, titolo);
+        intestazione.addClassName("mplan-toolbar");
+        intestazione.setSpacing(false);
+        intestazione.setAlignItems(FlexComponent.Alignment.CENTER);
+        return intestazione;
+    }
+
+    /**
+     * Crea la barra dei pulsanti in fondo a un form con "Indietro" e il pulsante di salvataggio.
+     *
+     * @param salva      pulsante principale di salvataggio; non {@code null}
+     * @param suIndietro azione eseguita al clic su "Indietro"; non {@code null}
+     * @return il layout dei pulsanti
+     */
+    static HorizontalLayout creaPulsantiForm(Button salva, Runnable suIndietro) {
+        Button indietro = new Button("Indietro", evento -> suIndietro.run());
+        indietro.addThemeVariants(ButtonVariant.TERTIARY);
+        salva.addThemeVariants(ButtonVariant.PRIMARY);
+        HorizontalLayout pulsanti = new HorizontalLayout(indietro, salva);
+        pulsanti.addClassName("mplan-pulsanti");
+        pulsanti.setSpacing(false);
+        return pulsanti;
     }
 
     /**

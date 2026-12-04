@@ -14,13 +14,10 @@ import java.util.UUID;
 
 import com.vaadin.flow.component.HasValidation;
 import com.vaadin.flow.component.button.Button;
-import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.card.Card;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.notification.Notification;
-import com.vaadin.flow.component.orderedlayout.FlexComponent;
-import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.select.Select;
 import com.vaadin.flow.component.textfield.TextField;
@@ -40,7 +37,6 @@ import it.mpelettrica.mplan.api.ErroreValidazione;
 import it.mpelettrica.mplan.api.TipoContatto;
 import it.mpelettrica.mplan.api.ValidazioneException;
 import it.mpelettrica.mplan.ui.componenti.EditorTelefoni;
-import it.mpelettrica.mplan.ui.componenti.IconeMPlan;
 import it.mpelettrica.mplan.ui.infrastruttura.LayoutPrincipale;
 import it.mpelettrica.mplan.ui.navigazione.Navigatore;
 
@@ -112,7 +108,7 @@ public final class FormContattoView extends VerticalLayout implements BeforeEnte
         configuraPagina();
         configuraCampi();
         configuraBinder();
-        add(creaIntestazione(), creaForm());
+        add(SupportoForm.creaIntestazioneForm(titolo, this::tornaIndietro), creaForm());
     }
 
     /**
@@ -229,15 +225,9 @@ public final class FormContattoView extends VerticalLayout implements BeforeEnte
 
     private void mostraErrori(List<ErroreValidazione> errori) {
         List<ErroreValidazione> suiCampi = new ArrayList<>();
-        boolean fiscaleAziendaSegnalato = false;
-        for (ErroreValidazione errore : errori) {
+        for (ErroreValidazione errore : sezioneFiscale.filtraEAdattaErrori(errori)) {
             if (CAMPO_TELEFONI.equals(errore.campo())) {
                 editorTelefoni.mostraErrore(errore.motivo());
-            } else if (sezioneFiscale.isModalitaUnificata() && SezioneFiscaleContatto.isCampoFiscale(errore.campo())) {
-                if (!fiscaleAziendaSegnalato) {
-                    suiCampi.add(sezioneFiscale.adattaErroreUnificato(errore));
-                    fiscaleAziendaSegnalato = true;
-                }
             } else {
                 suiCampi.add(errore);
             }
@@ -306,17 +296,6 @@ public final class FormContattoView extends VerticalLayout implements BeforeEnte
         binder.forField(campoTipo).bind(DatiContatto::getTipo, DatiContatto::setTipo);
     }
 
-    private HorizontalLayout creaIntestazione() {
-        Button indietro = new Button("Indietro", IconeMPlan.frecciaIndietro(), evento -> tornaIndietro());
-        indietro.addThemeVariants(ButtonVariant.TERTIARY);
-        titolo.addClassName("mplan-titolo-pagina");
-        HorizontalLayout intestazione = new HorizontalLayout(indietro, titolo);
-        intestazione.addClassName("mplan-toolbar");
-        intestazione.setSpacing(false);
-        intestazione.setAlignItems(FlexComponent.Alignment.CENTER);
-        return intestazione;
-    }
-
     private Card creaForm() {
         FormLayout anagrafica = SupportoForm.creaSezione();
         anagrafica.addFormRow(campoNome, campoCognome);
@@ -330,18 +309,7 @@ public final class FormContattoView extends VerticalLayout implements BeforeEnte
                 SupportoForm.creaTitoloSezione("Dati anagrafici"), anagrafica,
                 SupportoForm.creaTitoloSezione("Recapiti"), recapiti,
                 SupportoForm.creaTitoloSezione("Dati fiscali"), sezioneFiscale.componente(),
-                creaPulsanti());
-    }
-
-    private HorizontalLayout creaPulsanti() {
-        Button indietro = new Button("Indietro", evento -> tornaIndietro());
-        indietro.addThemeVariants(ButtonVariant.TERTIARY);
-        Button salva = new Button("Salva", evento -> salva());
-        salva.addThemeVariants(ButtonVariant.PRIMARY);
-        HorizontalLayout pulsanti = new HorizontalLayout(indietro, salva);
-        pulsanti.addClassName("mplan-pulsanti");
-        pulsanti.setSpacing(false);
-        return pulsanti;
+                SupportoForm.creaPulsantiForm(new Button("Salva", evento -> salva()), this::tornaIndietro));
     }
 
     private record StatoForm(

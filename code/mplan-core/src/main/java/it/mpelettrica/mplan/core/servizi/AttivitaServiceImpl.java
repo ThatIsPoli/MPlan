@@ -258,7 +258,7 @@ public class AttivitaServiceImpl extends OsservabileAttivita implements Attivita
     }
 
     private String risolviMotivo(Attivita attuale, StatoAttivita nuovoStato, String motivoAnnullamento) {
-        if (nuovoStato != attuale.stato() && nuovoStato == StatoAttivita.ANNULLATA) {
+        if (nuovoStato == StatoAttivita.ANNULLATA) {
             return esigiMotivoValido(motivoAnnullamento);
         }
         return attuale.motivoAnnullamento();
