@@ -186,10 +186,14 @@ public final class VistaMeseAgenda extends Div {
         return altre;
     }
 
-    private Button creaConteggioMobile(LocalDate giorno, int numeroAttivita) {
-        Button conteggioMobile = new Button(String.valueOf(numeroAttivita),
-                evento -> suApriGiorno.accept(giorno));
-        conteggioMobile.addThemeVariants(ButtonVariant.TERTIARY);
+    private NativeButton creaConteggioMobile(LocalDate giorno, int numeroAttivita) {
+        Span punto = new Span();
+        punto.addClassName("mplan-mese-conteggio-punto");
+        Span valore = new Span(String.valueOf(numeroAttivita));
+        valore.addClassName("mplan-mese-conteggio-valore");
+        NativeButton conteggioMobile = new NativeButton();
+        conteggioMobile.add(punto, valore);
+        conteggioMobile.addClickListener(evento -> suApriGiorno.accept(giorno));
         conteggioMobile.addClassName("mplan-mese-conteggio-mobile");
         conteggioMobile.setTabIndex(-1);
         conteggioMobile.getElement().setAttribute("aria-hidden", "true");
