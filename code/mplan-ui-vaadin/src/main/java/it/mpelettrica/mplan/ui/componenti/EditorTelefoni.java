@@ -22,10 +22,10 @@ import com.vaadin.flow.component.textfield.TextField;
 /**
  * Editor dell'elenco dei numeri di telefono di un contatto.
  * <p>
- * Mostra un riquadro per il prefisso (predefinito {@code +39}) e uno per il numero per ciascuna
- * riga, con un pulsante per toglierla e un pulsante per aggiungerne un'altra. Sotto i campi elenca
- * gli errori di validazione sui telefoni: possono essere piu' di uno, uno per ogni numero non
- * valido o ripetuto.
+ * Mostra un riquadro per il prefisso (obbligatorio, predefinito {@code +39} e ripristinato
+ * automaticamente se svuotato) e uno per il numero per ciascuna riga, con un pulsante per toglierla
+ * e un pulsante per aggiungerne un'altra. Sotto i campi elenca gli errori di validazione sui
+ * telefoni: possono essere piu' di uno, uno per ogni numero non valido o ripetuto.
  */
 public final class EditorTelefoni extends VerticalLayout {
 
@@ -33,7 +33,7 @@ public final class EditorTelefoni extends VerticalLayout {
 
     private static final String PREFISSO_PREDEFINITO = "+39";
 
-    private static final Pattern FORMATO_PREFISSO = Pattern.compile("\\+?[0-9]*");
+    private static final Pattern FORMATO_PREFISSO = Pattern.compile("\\+[0-9]+");
 
     private final List<RigaTelefono> righeTelefono;
 
@@ -131,15 +131,22 @@ public final class EditorTelefoni extends VerticalLayout {
                 return;
             }
         }
-        aggiungiRiga("", testo);
+        aggiungiRiga(PREFISSO_PREDEFINITO, testo);
     }
 
     private void aggiungiRiga(String valorePrefisso, String valoreNumero) {
         TextField campoPrefisso = new TextField();
         campoPrefisso.setAriaLabel("Prefisso telefonico");
         campoPrefisso.setPlaceholder(PREFISSO_PREDEFINITO);
-        campoPrefisso.setValue(valorePrefisso == null ? "" : valorePrefisso);
+        campoPrefisso.setValue(valorePrefisso == null || valorePrefisso.isBlank()
+                ? PREFISSO_PREDEFINITO
+                : valorePrefisso);
         campoPrefisso.addClassName("mplan-telefoni-prefisso");
+        campoPrefisso.addBlurListener(evento -> {
+            if (campoPrefisso.getValue().isBlank()) {
+                campoPrefisso.setValue(PREFISSO_PREDEFINITO);
+            }
+        });
 
         TextField campoNumero = new TextField();
         campoNumero.setAriaLabel("Numero di telefono");
@@ -196,7 +203,8 @@ public final class EditorTelefoni extends VerticalLayout {
             return numero;
         }
         String prefisso = riga.prefisso().getValue().strip();
-        return prefisso.isEmpty() ? numero : prefisso + " " + numero;
+        String prefissoEffettivo = prefisso.isEmpty() ? PREFISSO_PREDEFINITO : prefisso;
+        return prefissoEffettivo + " " + numero;
     }
 
     private static Span creaTitolo() {
@@ -206,7 +214,7 @@ public final class EditorTelefoni extends VerticalLayout {
     }
 
     private static Span creaAiuto() {
-        Span aiuto = new Span("Da 6 a 15 cifre incluso il prefisso; puoi usare spazi.");
+        Span aiuto = new Span("Prefisso con + (predefinito +39) e da 6 a 15 cifre; puoi usare spazi.");
         aiuto.addClassName("mplan-telefoni-aiuto");
         return aiuto;
     }

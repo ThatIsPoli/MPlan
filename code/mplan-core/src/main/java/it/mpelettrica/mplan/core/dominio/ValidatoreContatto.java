@@ -17,8 +17,10 @@ import java.util.regex.Pattern;
 
 /**
  * Applica le regole di DAT.1 e DAT.5 ai dati del contatto. Il tipo (DAT.1.7) è facoltativo
- * e non genera mai errori. Il campo {@code telefoni} può comparire più volte nella lista degli
- * errori, uno per ogni numero non valido o ripetuto.
+ * e non genera mai errori. Ogni numero di telefono deve includere il prefisso internazionale
+ * con {@code +} iniziale e da 6 a 15 cifre complessive (spazi ammessi). Il campo
+ * {@code telefoni} può comparire più volte nella lista degli errori, uno per ogni numero non
+ * valido o ripetuto.
  */
 public class ValidatoreContatto implements Validatore<DatiContatto> {
 
@@ -33,7 +35,7 @@ public class ValidatoreContatto implements Validatore<DatiContatto> {
     private static final int MAX_COGNOME = 100;
     private static final int MAX_INDIRIZZO = 200;
 
-    private static final Pattern FORMATO_TELEFONO = Pattern.compile("\\+?[0-9]{6,15}");
+    private static final Pattern FORMATO_TELEFONO = Pattern.compile("\\+[0-9]{6,15}");
     private static final Pattern FORMATO_CODICE_FISCALE = Pattern.compile("[A-Za-z0-9]{16}|[0-9]{11}");
     private static final Pattern FORMATO_PARTITA_IVA = Pattern.compile("[0-9]{11}");
 
@@ -75,7 +77,7 @@ public class ValidatoreContatto implements Validatore<DatiContatto> {
         String senzaSpazi = numero.replace(" ", "");
         if (!FORMATO_TELEFONO.matcher(senzaSpazi).matches()) {
             errori.add(new ErroreValidazione(CAMPO_TELEFONI,
-                    "Telefono \"" + numero + "\": da 6 a 15 cifre, solo numeri, spazi e + iniziale"));
+                    "Telefono \"" + numero + "\": prefisso con + e da 6 a 15 cifre, solo numeri e spazi"));
         } else if (!visti.add(senzaSpazi)) {
             errori.add(new ErroreValidazione(CAMPO_TELEFONI,
                     "Telefono \"" + numero + "\": numero ripetuto"));
