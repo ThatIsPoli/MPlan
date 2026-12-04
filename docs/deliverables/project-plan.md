@@ -16,6 +16,7 @@
 | **0.3.2** | 16/11/2026 | Aggiunto jOOQ per l'accesso ai dati (8.3, 10.1). |
 | **0.3.3** | 19/11/2026 | GUI web con Vaadin e Spring Boot al posto di Swing (1.3, 6.4, 8.3, 10.1); sicurezza allineata alla specifica (9.1). |
 | **1.0.0** | 19/11/2026  | Rimozione di contenuti superflui. Aggiunto Vaadin |
+| **1.0.1** | 04/12/2026 | Sicurezza spostata sotto la funzionalità come nella ISO/IEC 9126; nella qualità in uso la sicurezza riguarda i danni al lavoro della ditta (9.1). |
 
 ---
 
@@ -266,6 +267,7 @@ Gli obiettivi di qualità sono definiti secondo le caratteristiche di qualità d
 - *Accuratezza*: il sistema deve memorizzare correttamente ogni attività.
 - *Adeguatezza*: il sistema deve soddisfare i requisiti specificati.
 - *Integrità dei dati*: durante qualsiasi operazione deve essere preservata la coerenza dei dati e impedire modifiche incompatibili con le regole di business.
+- *Sicurezza*: solo il team di lavoro del committente deve poter accedere ai dati; nella versione 1 i dati restano solo sul PC e l'applicazione accetta connessioni solo dallo stesso PC.
 
 **Affidabilità**
 
@@ -295,7 +297,7 @@ Gli obiettivi di qualità sono definiti secondo le caratteristiche di qualità d
 
 - *Efficacia*: l'utente deve riuscire a registrare e a ritrovare ciò che ha fatto, eseguendo senza assistenza gli scenari principali dei casi d'uso.
 - *Produttività*: registrare il lavoro deve costare poco tempo: creare un'attività dalla Home richiede al massimo 6 click e i casi d'uso principali si completano in al massimo 2 minuti.
-- *Sicurezza*: solo il team di lavoro del committente deve poter accedere ai dati; nella versione 1 i dati restano solo sul PC e l'applicazione accetta connessioni solo dallo stesso PC.
+- *Sicurezza*: usare l'applicazione non deve causare danni al lavoro della ditta: un'attività registrata non deve andare persa né sparire dallo storico, perché serve per la fattura.
 - *Soddisfazione*: il committente deve ritenere l'applicazione adatta al proprio lavoro e confermarlo all'accettazione finale.
 
 ### 9.2 Organizzazione della qualità

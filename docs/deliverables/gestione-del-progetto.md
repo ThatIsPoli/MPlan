@@ -20,6 +20,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.1.12 | 30/11/2026 | Gestione di una change request con un diagramma di sequenza realizzato in StarUML (3.2, Figura 3.1) |
 | 0.1.13 | 30/11/2026 | Differenze tra processo previsto ed effettivo (2.6) e stato della milestone M2 (2.3); sprint backlog dello sprint 8 aggiornato (2.4); generazione e scrittura del codice (2.5); valutazione dell'impatto nel flusso di lavoro (3.2); attività svolte dai membri e schema organizzativo (4.1, 4.2); comunicazione (4.4) |
 | 0.1.14 | 03/12/2026 | Chiusura dello sprint 8 e sprint backlog dello sprint 9 (2.4) |
+| 0.1.15 | 04/12/2026 | Figura 3.1 corretta: ritorno con nome di ogni chiamata sincrona, barre di attivazione e chiusura della issue come avviso all'assegnatario (3.2); diagramma di sequenza dell'applicazione completato nello Sprint 9 (2.4, 2.6); rimando alla generazione del codice nel Documento 4 (2.5); attività svolte (4.1) |
 
 > **Stato:** bozza. I punti segnati **[DA COMPLETARE]** richiedono dati che il team deve ancora inserire.
 
@@ -103,7 +104,7 @@ Lo sprint backlog di ogni sprint è una tabella, compilata all'inizio dello spri
 | | | Diagramma di sequenza della change request in StarUML (3.2) | Product Owner | Completato |
 | Sprint 9 | 03/12/2026 – 10/12/2026 | Modifiche al codice richieste nell'issue #85 | Scrum Master | In corso |
 | | | Correzione dei documenti dopo le modifiche | Scrum Master | In corso |
-| | | Diagramma di sequenza dell'applicazione in StarUML | Product Owner | In corso |
+| | | Diagramma di sequenza dell'applicazione in StarUML (Documento 4, 1.1) e notazione corretta in quello della change request (3.2) | Product Owner | Completato |
 | | | Completamento del Documento 4 (Design) | Product Owner | In corso |
 | Sprint 10 e successivi | Dal 10/12/2026, ogni giovedì | Da compilare all'inizio di ogni sprint | Assegnato a inizio sprint | – |
 
@@ -111,7 +112,7 @@ Lo sprint backlog di ogni sprint è una tabella, compilata all'inizio dello spri
 
 Per questo progetto utilizziamo il modello MDA basato sullo sviluppo della documentazione in maniera circolare.
 
-Il design parte dai diagrammi UML realizzati con StarUML v5.1.0 con estensione Javazzar (prima chiamata Rebel) per la conversione in codice Java. Dal diagramma delle classi si genera con Javazzar una prima versione del codice Java, poi completata dal team. Per la scrittura del codice il team si è basato sulle proprie conoscenze e ha usato in modo mirato anche strumenti di intelligenza artificiale (AI), solo per facilitare il lavoro pratico: le scelte di progetto sono state prese dal team, che ha guidato e supervisionato l'uso di questi strumenti. Le classi generate e quelle modificate saranno indicate nel Documento 4 (Design).
+Il design parte dai diagrammi UML realizzati con StarUML v5.1.0 con estensione Javazzar (prima chiamata Rebel) per la conversione in codice Java. Dal diagramma delle classi si genera con Javazzar una prima versione del codice Java, poi completata dal team. Per la scrittura del codice il team si è basato sulle proprie conoscenze e ha usato in modo mirato anche strumenti di intelligenza artificiale (AI), solo per facilitare il lavoro pratico: le scelte di progetto sono state prese dal team, che ha guidato e supervisionato l'uso di questi strumenti. La generazione del codice e il suo completamento a mano sono descritti nel Documento 4 (Design, 3.1).
 
 Se il codice generato presenta problemi strutturali, di progettazione o di requisiti, il team deve aggiornare la documentazione al fine di raggiungere gli obiettivi prestabiliti ed infine ricreare il codice.
 
@@ -126,7 +127,7 @@ Il processo seguito è quello previsto dal Project Plan, con queste differenze:
 | Board Kanban | Monitoraggio dell'avanzamento con issue e board (2.2) | Usata durante il progetto; in alcuni periodi l'aggiornamento non è stato puntuale |
 | Revisione delle pull request | Revisione incrociata a ogni pull request (2.2) | Svolta di norma; per le modifiche minori l'approvazione è stata concordata direttamente tra i due membri, senza una revisione dettagliata |
 | Richieste di modifica | Valutazione dell'impatto e approvazione di entrambi (12) | Svolte, nei commenti delle issue oppure di persona |
-| Milestone M2 – Design | Tutti i diagrammi UML entro il 26/11/2026 (2.3) | Mancano i diagrammi di sequenza dell'applicazione, comunicazione o timing, attività, componenti e package: si realizzano man mano che gli argomenti sono trattati a lezione |
+| Milestone M2 – Design | Tutti i diagrammi UML entro il 26/11/2026 (2.3) | Alla scadenza mancavano i diagrammi di sequenza dell'applicazione, comunicazione o timing, attività, componenti e package, che si realizzano man mano che gli argomenti sono trattati a lezione. Il diagramma di sequenza è stato completato nello Sprint 9 (Documento 4, 1.1) |
 | Interfaccia grafica | Swing, scelta iniziale del team | Sostituita con Vaadin nello Sprint 7, in vista dell'uso futuro da cellulare (specifica dei requisiti, FUT.1; Documento 4, D7) |
 
 ---
@@ -156,7 +157,7 @@ Il repository è condiviso con il docente e con l'esercitatrice.
 
 ![Diagramma di sequenza della gestione di una change request](../uml/export/mplan-sequence-change-request.jpg)
 
-*Figura 3.1 – Gestione di una change request (diagramma di sequenza).* I due ruoli sono svolti dai membri del team e cambiano da una issue all'altra. Prima di modificare, l'assegnatario valuta l'impatto della richiesta su requisiti, UML, codice e test (Project Plan, 12). Il blocco `loop` si ripete finché il reviewer chiede correzioni; se non ne servono si passa subito all'approvazione.
+*Figura 3.1 – Gestione di una change request (diagramma di sequenza).* I due ruoli sono svolti dai membri del team e cambiano da una issue all'altra. Prima di modificare, l'assegnatario valuta l'impatto della richiesta su requisiti, UML, codice e test (Project Plan, 12). Il blocco `loop` si ripete finché il reviewer chiede correzioni; se non ne servono si passa subito all'approvazione. Ogni operazione che una persona fa su GitHub è una chiamata sincrona (punta piena) con il suo ritorno tratteggiato, che dice cosa restituisce GitHub; gli avvisi che GitHub manda alle persone sono messaggi asincroni (punta aperta).
 
 Il ramo principale `main` è protetto: non si fa push diretto e ogni modifica entra con una pull request approvata dall'altro membro su un branch separato.
 
@@ -200,7 +201,7 @@ Le richieste al docente si fanno con una issue a lui assegnata, come previsto da
 
 | Membro | Ruolo in Scrum | Ruolo di sviluppo | Attività svolte finora |
 |---|---|---|---|
-| Matteo Poli | Product Owner / Customer Representative | Sviluppatore | Specifica dei requisiti; gestione del progetto; bozza del diagramma delle classi; qualità ISO/IEC 9126 nella specifica e nel Project Plan; macchine a stati; diagramma delle classi di `mplan-core`; controllo incrociato dei documenti; implementazione del codice; diagramma delle classi `mplan-app` e `mplan-api`; diagramma di sequenza della change request; revisione della specifica dei requisiti |
+| Matteo Poli | Product Owner / Customer Representative | Sviluppatore | Specifica dei requisiti; gestione del progetto; bozza del diagramma delle classi; qualità ISO/IEC 9126 nella specifica e nel Project Plan; macchine a stati; diagramma delle classi di `mplan-core`; controllo incrociato dei documenti; implementazione del codice; diagramma delle classi `mplan-app` e `mplan-api`; diagramma di sequenza della change request; revisione della specifica dei requisiti; diagramma di sequenza della creazione di un contatto azienda; Modelling e Software Design (Documento 4, sezioni 1 e 3) |
 | Michele Bisignano | Scrum Master / Agile Coordinator | Sviluppatore | Diagramma UML dei casi d'uso; Project Plan; controllo generale dei documenti; Software Architecture (Documento 4, sezione 2); scheletro dei moduli Maven; diagramma delle classi di `mplan-persistence`; controllo incrociato dei documenti; diagramma delle classi di `mplan-ui-vaadin`; implementazione del codice; grafica dell'interfaccia |
 
 ### 4.2 Schema organizzativo
