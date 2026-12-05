@@ -129,7 +129,7 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
         this.navigatore = navigatore;
         this.campoData = new SelettoreData(agendaService::oggi);
         this.barraStato = new BarraStatoAttivita(this::aggiornaAnteprimaStato);
-        this.btnSalva = new Button("Salva", evento -> salva());
+        this.btnSalva = new Button("Salva", _ -> salva());
         this.binder = new Binder<>();
         this.campiPerNome = mappaCampi();
         configuraPagina();
@@ -411,16 +411,16 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
 
     private void configuraBinder() {
         binder.forField(campoTitolo).withNullRepresentation("")
-                .bind(DatiAttivita::getTitolo, DatiAttivita::setTitolo);
+                .bind(dati -> dati.getTitolo(), (dati, valore) -> dati.setTitolo(valore));
         binder.forField(campoData)
-                .withValidator(data -> !campoData.haTestoNonValido(), LocalizzazioneDate.DATA_NON_VALIDA)
-                .bind(DatiAttivita::getData, DatiAttivita::setData);
+                .withValidator(_ -> !campoData.haTestoNonValido(), LocalizzazioneDate.DATA_NON_VALIDA)
+                .bind(dati -> dati.getData(), (dati, valore) -> dati.setData(valore));
         binder.forField(campoOra).withConverter(LocalizzazioneDate.convertitoreOra())
-                .bind(DatiAttivita::getOra, DatiAttivita::setOra);
+                .bind(dati -> dati.getOra(), (dati, valore) -> dati.setOra(valore));
         binder.forField(campoDescrizione).withNullRepresentation("")
-                .bind(DatiAttivita::getDescrizione, DatiAttivita::setDescrizione);
+                .bind(dati -> dati.getDescrizione(), (dati, valore) -> dati.setDescrizione(valore));
         binder.forField(campoNote).withNullRepresentation("")
-                .bind(DatiAttivita::getNote, DatiAttivita::setNote);
+                .bind(dati -> dati.getNote(), (dati, valore) -> dati.setNote(valore));
     }
 
     private Card creaForm() {

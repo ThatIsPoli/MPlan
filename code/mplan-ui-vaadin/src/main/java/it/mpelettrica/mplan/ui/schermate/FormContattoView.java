@@ -287,13 +287,13 @@ public final class FormContattoView extends VerticalLayout implements BeforeEnte
 
     private void configuraBinder() {
         binder.forField(campoNome).withNullRepresentation("")
-                .bind(DatiContatto::getNome, DatiContatto::setNome);
+                .bind(dati -> dati.getNome(), (dati, valore) -> dati.setNome(valore));
         binder.forField(campoCognome).withNullRepresentation("")
-                .bind(DatiContatto::getCognome, DatiContatto::setCognome);
+                .bind(dati -> dati.getCognome(), (dati, valore) -> dati.setCognome(valore));
         binder.forField(campoIndirizzo).withNullRepresentation("")
-                .bind(DatiContatto::getIndirizzo, DatiContatto::setIndirizzo);
+                .bind(dati -> dati.getIndirizzo(), (dati, valore) -> dati.setIndirizzo(valore));
         sezioneFiscale.collegaBinder(binder);
-        binder.forField(campoTipo).bind(DatiContatto::getTipo, DatiContatto::setTipo);
+        binder.forField(campoTipo).bind(dati -> dati.getTipo(), (dati, valore) -> dati.setTipo(valore));
     }
 
     private Card creaForm() {
@@ -309,7 +309,7 @@ public final class FormContattoView extends VerticalLayout implements BeforeEnte
                 SupportoForm.creaTitoloSezione("Dati anagrafici"), anagrafica,
                 SupportoForm.creaTitoloSezione("Recapiti"), recapiti,
                 SupportoForm.creaTitoloSezione("Dati fiscali"), sezioneFiscale.componente(),
-                SupportoForm.creaPulsantiForm(new Button("Salva", evento -> salva()), this::tornaIndietro));
+                SupportoForm.creaPulsantiForm(new Button("Salva", _ -> salva()), this::tornaIndietro));
     }
 
     private record StatoForm(

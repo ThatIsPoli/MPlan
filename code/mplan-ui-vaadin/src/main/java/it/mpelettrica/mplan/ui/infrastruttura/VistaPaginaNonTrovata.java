@@ -92,7 +92,7 @@ public final class VistaPaginaNonTrovata extends VerticalLayout implements HasEr
     }
 
     private Button creaPulsanteHome() {
-        Button home = new Button("Torna alla Home", evento -> navigatore.vaiAHome());
+        Button home = new Button("Torna alla Home", _ -> navigatore.vaiAHome());
         home.addThemeVariants(ButtonVariant.PRIMARY);
         return home;
     }

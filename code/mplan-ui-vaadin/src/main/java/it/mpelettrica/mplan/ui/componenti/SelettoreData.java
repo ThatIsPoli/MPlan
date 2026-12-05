@@ -226,14 +226,14 @@ public final class SelettoreData extends CustomField<LocalDate> {
     }
 
     private HorizontalLayout creaIntestazioneMese() {
-        Button precedente = new Button(IconeMPlan.chevronSinistra(), evento -> spostaMese(-1));
+        Button precedente = new Button(IconeMPlan.chevronSinistra(), _ -> spostaMese(-1));
         precedente.addThemeVariants(ButtonVariant.TERTIARY);
         precedente.addClassNames("mplan-btn-icona", "mplan-cal-nav");
         precedente.setAriaLabel("Mese precedente");
 
         titoloMese.addClassName("mplan-cal-mese");
 
-        Button successivo = new Button(IconeMPlan.chevronDestra(), evento -> spostaMese(1));
+        Button successivo = new Button(IconeMPlan.chevronDestra(), _ -> spostaMese(1));
         successivo.addThemeVariants(ButtonVariant.TERTIARY);
         successivo.addClassNames("mplan-btn-icona", "mplan-cal-nav");
         successivo.setAriaLabel("Mese successivo");
@@ -261,11 +261,11 @@ public final class SelettoreData extends CustomField<LocalDate> {
     }
 
     private HorizontalLayout creaFooterCalendario() {
-        Button oggi = new Button("Oggi", evento -> scegliDaCalendario(fornitoreOggi.get()));
+        Button oggi = new Button("Oggi", _ -> scegliDaCalendario(fornitoreOggi.get()));
         oggi.addThemeVariants(ButtonVariant.TERTIARY);
         oggi.addClassName("mplan-cal-footer-btn");
 
-        Button chiudi = new Button("Chiudi", evento -> popover.close());
+        Button chiudi = new Button("Chiudi", _ -> popover.close());
         chiudi.addThemeVariants(ButtonVariant.TERTIARY);
         chiudi.addClassName("mplan-cal-footer-btn");
 
@@ -315,7 +315,7 @@ public final class SelettoreData extends CustomField<LocalDate> {
         for (int i = 0; i < CELLE_GRIGLIA; i++) {
             LocalDate giorno = inizio.plusDays(i);
             Button cella = new Button(String.valueOf(giorno.getDayOfMonth()),
-                    evento -> scegliDaCalendario(giorno));
+                    _ -> scegliDaCalendario(giorno));
             cella.addThemeVariants(giorno.equals(dataSelezionata)
                     ? ButtonVariant.PRIMARY
                     : ButtonVariant.TERTIARY);

@@ -121,7 +121,7 @@ public final class LayoutPrincipale extends VerticalLayout implements RouterLayo
         contenutoBrand.setSpacing(false);
         contenutoBrand.setAlignItems(FlexComponent.Alignment.CENTER);
 
-        Button brand = new Button(contenutoBrand, evento -> navigatore.vaiAHome());
+        Button brand = new Button(contenutoBrand, _ -> navigatore.vaiAHome());
         brand.addThemeVariants(ButtonVariant.TERTIARY);
         brand.addClassName("mplan-brand");
         brand.setAriaLabel("MPlan – Torna alla Rubrica");
@@ -145,7 +145,7 @@ public final class LayoutPrincipale extends VerticalLayout implements RouterLayo
     }
 
     private Button creaPulsanteChiudi() {
-        Button chiudi = new Button(IconeMPlan.spegni(), evento -> chiudiApplicazione());
+        Button chiudi = new Button(IconeMPlan.spegni(), _ -> chiudiApplicazione());
         chiudi.addClassNames("mplan-btn-icona", "mplan-topbar-chiudi");
         chiudi.setAriaLabel("Chiudi applicazione");
         chiudi.setTooltipText("Chiudi applicazione");
@@ -153,7 +153,7 @@ public final class LayoutPrincipale extends VerticalLayout implements RouterLayo
     }
 
     private static Button creaVoceNav(String testo, Component icona, Runnable azione) {
-        Button voce = new Button(testo, icona, evento -> azione.run());
+        Button voce = new Button(testo, icona, _ -> azione.run());
         voce.addThemeVariants(ButtonVariant.TERTIARY);
         voce.addClassName("mplan-nav-voce");
         return voce;

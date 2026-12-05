@@ -140,7 +140,7 @@ public final class VistaMeseAgenda extends Div {
         numero.addClassName("mplan-mese-giorno-numero");
         NativeButton pulsanteGiorno = new NativeButton();
         pulsanteGiorno.add(numero);
-        pulsanteGiorno.addClickListener(evento -> suApriGiorno.accept(giorno));
+        pulsanteGiorno.addClickListener(_ -> suApriGiorno.accept(giorno));
         pulsanteGiorno.addClassName("mplan-mese-giorno-btn");
         pulsanteGiorno.setAriaLabel(descrizioneGiorno(giorno, numeroAttivita));
         return pulsanteGiorno;
@@ -178,7 +178,7 @@ public final class VistaMeseAgenda extends Div {
     private Button creaPulsanteAltre(LocalDate giorno, int totale) {
         int extra = totale - MAX_VOCI_MESE;
         String testoExtra = "+" + extra + (extra == 1 ? " altra" : " altre");
-        Button altre = new Button(testoExtra, evento -> suApriGiorno.accept(giorno));
+        Button altre = new Button(testoExtra, _ -> suApriGiorno.accept(giorno));
         altre.addThemeVariants(ButtonVariant.TERTIARY);
         altre.addClassName("mplan-mese-altre");
         altre.setAriaLabel("Mostra tutte le " + totale + " attività di "
@@ -193,7 +193,7 @@ public final class VistaMeseAgenda extends Div {
         valore.addClassName("mplan-mese-conteggio-valore");
         NativeButton conteggioMobile = new NativeButton();
         conteggioMobile.add(punto, valore);
-        conteggioMobile.addClickListener(evento -> suApriGiorno.accept(giorno));
+        conteggioMobile.addClickListener(_ -> suApriGiorno.accept(giorno));
         conteggioMobile.addClassName("mplan-mese-conteggio-mobile");
         conteggioMobile.setTabIndex(-1);
         conteggioMobile.getElement().setAttribute("aria-hidden", "true");

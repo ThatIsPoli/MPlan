@@ -76,9 +76,9 @@ final class SezioneFiscaleContatto {
 
     void collegaBinder(Binder<DatiContatto> binder) {
         binder.forField(campoCodiceFiscale).withNullRepresentation("")
-                .bind(DatiContatto::getCodiceFiscale, DatiContatto::setCodiceFiscale);
+                .bind(dati -> dati.getCodiceFiscale(), (dati, valore) -> dati.setCodiceFiscale(valore));
         binder.forField(campoPartitaIva).withNullRepresentation("")
-                .bind(DatiContatto::getPartitaIva, DatiContatto::setPartitaIva);
+                .bind(dati -> dati.getPartitaIva(), (dati, valore) -> dati.setPartitaIva(valore));
     }
 
     void inizializza(TipoContatto tipo, String codiceFiscale, String partitaIva) {

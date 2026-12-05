@@ -142,7 +142,7 @@ public final class EditorTelefoni extends VerticalLayout {
                 ? PREFISSO_PREDEFINITO
                 : valorePrefisso);
         campoPrefisso.addClassName("mplan-telefoni-prefisso");
-        campoPrefisso.addBlurListener(evento -> {
+        campoPrefisso.addBlurListener(_ -> {
             if (campoPrefisso.getValue().isBlank()) {
                 campoPrefisso.setValue(PREFISSO_PREDEFINITO);
             }
@@ -162,7 +162,7 @@ public final class EditorTelefoni extends VerticalLayout {
         riga.setSpacing(false);
         riga.setAlignItems(FlexComponent.Alignment.CENTER);
 
-        Button rimuovi = new Button(IconeMPlan.cestino(), evento -> rimuoviRiga(riga, rigaTelefono));
+        Button rimuovi = new Button(IconeMPlan.cestino(), _ -> rimuoviRiga(riga, rigaTelefono));
         rimuovi.addThemeVariants(ButtonVariant.TERTIARY);
         rimuovi.addClassName("mplan-btn-icona");
         rimuovi.setAriaLabel("Rimuovi il numero");
@@ -235,7 +235,7 @@ public final class EditorTelefoni extends VerticalLayout {
     }
 
     private Button creaPulsanteAggiungi() {
-        Button aggiungi = new Button("Aggiungi telefono", IconeMPlan.piu(), evento -> aggiungiRigaVuota());
+        Button aggiungi = new Button("Aggiungi telefono", IconeMPlan.piu(), _ -> aggiungiRigaVuota());
         aggiungi.addThemeVariants(ButtonVariant.TERTIARY);
         return aggiungi;
     }

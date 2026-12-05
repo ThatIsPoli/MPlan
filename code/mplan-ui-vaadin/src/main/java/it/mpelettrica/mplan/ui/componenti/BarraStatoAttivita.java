@@ -170,10 +170,10 @@ public final class BarraStatoAttivita extends HorizontalLayout {
     }
 
     private HorizontalLayout creaPulsanti() {
-        btnParziale.addClickListener(evento -> scegliStato(StatoAttivita.PARZIALE));
-        btnCompletata.addClickListener(evento -> scegliStato(StatoAttivita.COMPLETATA));
-        btnAnnulla.addClickListener(evento -> apriDialogoAnnullamento());
-        btnAnnullaScelta.addClickListener(evento -> annullaScelta());
+        btnParziale.addClickListener(_ -> scegliStato(StatoAttivita.PARZIALE));
+        btnCompletata.addClickListener(_ -> scegliStato(StatoAttivita.COMPLETATA));
+        btnAnnulla.addClickListener(_ -> apriDialogoAnnullamento());
+        btnAnnullaScelta.addClickListener(_ -> annullaScelta());
         HorizontalLayout riga = new HorizontalLayout(btnParziale, btnCompletata, btnAnnulla, btnAnnullaScelta);
         riga.addClassName("mplan-barra-stato-pulsanti");
         riga.setPadding(false);

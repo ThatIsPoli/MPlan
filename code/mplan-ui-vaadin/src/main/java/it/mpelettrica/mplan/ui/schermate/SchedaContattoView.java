@@ -159,9 +159,9 @@ public final class SchedaContattoView extends VerticalLayout implements BeforeEn
         pulsanteCopia.setAriaLabel("Copia indirizzo");
         pulsanteCopia.setTooltipText("Copia indirizzo");
         Clipboard.onClick(pulsanteCopia).writeText(indirizzo,
-                copiato -> Notification.show("Indirizzo copiato.", DURATA_NOTIFICA_MS,
+                _ -> Notification.show("Indirizzo copiato.", DURATA_NOTIFICA_MS,
                         Notification.Position.TOP_CENTER),
-                errore -> Notification.show("Impossibile copiare l'indirizzo.", DURATA_NOTIFICA_MS,
+                _ -> Notification.show("Impossibile copiare l'indirizzo.", DURATA_NOTIFICA_MS,
                         Notification.Position.TOP_CENTER).addThemeVariants(NotificationVariant.ERROR));
 
         Div rigaValore = new Div(testoValore, pulsanteCopia);
@@ -252,14 +252,14 @@ public final class SchedaContattoView extends VerticalLayout implements BeforeEn
     }
 
     private HorizontalLayout creaIntestazione() {
-        Button indietro = new Button("Indietro", IconeMPlan.frecciaIndietro(), evento -> navigatore.indietro());
+        Button indietro = new Button("Indietro", IconeMPlan.frecciaIndietro(), _ -> navigatore.indietro());
         indietro.addThemeVariants(ButtonVariant.TERTIARY);
 
         Button modifica = new Button("Modifica contatto", IconeMPlan.modifica(),
-                evento -> navigatore.vaiAModificaContatto(idContatto));
+                _ -> navigatore.vaiAModificaContatto(idContatto));
 
         Button nuovaAttivita = new Button("Nuova attività", IconeMPlan.piu(),
-                evento -> navigatore.vaiANuovaAttivita(idContatto));
+                _ -> navigatore.vaiANuovaAttivita(idContatto));
         nuovaAttivita.addThemeVariants(ButtonVariant.PRIMARY);
 
         HorizontalLayout azioni = new HorizontalLayout(modifica, nuovaAttivita);

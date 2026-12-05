@@ -101,9 +101,9 @@ public final class DialogoAnnullamento extends Dialog {
     }
 
     private void creaPulsanti() {
-        Button indietro = new Button("Indietro", evento -> close());
+        Button indietro = new Button("Indietro", _ -> close());
         indietro.addThemeVariants(ButtonVariant.TERTIARY);
-        Button conferma = new Button("Conferma annullamento", evento -> confermaAnnullamento());
+        Button conferma = new Button("Conferma annullamento", _ -> confermaAnnullamento());
         conferma.addThemeVariants(ButtonVariant.PRIMARY, ButtonVariant.ERROR);
         getFooter().add(indietro, conferma);
     }

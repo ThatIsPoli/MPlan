@@ -47,7 +47,7 @@ final class ElementoAttivabile extends Div
         if (ariaLabel != null) {
             elemento.setAriaLabel(ariaLabel);
         }
-        elemento.addClickListener(evento -> azione.run());
+        elemento.addClickListener(_ -> azione.run());
         Shortcuts.addShortcutListener(elemento, azione::run, Key.ENTER).listenOn(elemento);
         Shortcuts.addShortcutListener(elemento, azione::run, Key.SPACE).listenOn(elemento);
         return elemento;

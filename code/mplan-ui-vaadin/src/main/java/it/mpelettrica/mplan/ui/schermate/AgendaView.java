@@ -199,7 +199,7 @@ public final class AgendaView extends VerticalLayout implements BeforeEnterObser
     }
 
     private HorizontalLayout creaIntestazione() {
-        Button indietro = new Button("Indietro", IconeMPlan.frecciaIndietro(), evento -> navigatore.indietro());
+        Button indietro = new Button("Indietro", IconeMPlan.frecciaIndietro(), _ -> navigatore.indietro());
         indietro.addThemeVariants(ButtonVariant.TERTIARY);
 
         H1 titolo = new H1("Agenda");
@@ -213,7 +213,7 @@ public final class AgendaView extends VerticalLayout implements BeforeEnterObser
     }
 
     private Card creaBarraAgenda() {
-        Button oggi = new Button("Oggi", evento -> {
+        Button oggi = new Button("Oggi", _ -> {
             dataCorrente = agendaService.oggi();
             caricaAgenda();
         });
@@ -243,7 +243,7 @@ public final class AgendaView extends VerticalLayout implements BeforeEnterObser
     }
 
     private Button creaPulsanteFreccia(Span icona, int direzione) {
-        Button pulsante = new Button(icona, evento -> spostaPeriodo(direzione));
+        Button pulsante = new Button(icona, _ -> spostaPeriodo(direzione));
         pulsante.addClassName("mplan-btn-icona");
         return pulsante;
     }
@@ -259,7 +259,7 @@ public final class AgendaView extends VerticalLayout implements BeforeEnterObser
         select.addClassName("mplan-agenda-vista");
         select.setAriaLabel("Vista agenda");
         select.setItems(VistaAgenda.values());
-        select.setItemLabelGenerator(VistaAgenda::etichetta);
+        select.setItemLabelGenerator(vista -> vista.etichetta());
         select.addValueChangeListener(evento -> {
             if (evento.isFromClient() && evento.getValue() != null) {
                 cambiaVista(evento.getValue());

@@ -6,7 +6,6 @@
 package it.mpelettrica.mplan.core.servizi;
 
 import it.mpelettrica.mplan.api.AgendaService;
-import it.mpelettrica.mplan.api.Attivita;
 import it.mpelettrica.mplan.api.Contatto;
 import it.mpelettrica.mplan.api.VoceAgenda;
 import it.mpelettrica.mplan.core.dominio.OrdinamentoAttivita;

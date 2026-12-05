@@ -88,7 +88,7 @@ public final class VistaSettimanaAgenda extends Div {
 
         NativeButton intestazione = new NativeButton();
         intestazione.add(nomeGiorno, dataBreve);
-        intestazione.addClickListener(evento -> suApriGiorno.accept(giorno));
+        intestazione.addClickListener(_ -> suApriGiorno.accept(giorno));
         intestazione.addClassName("mplan-settimana-intestazione");
         intestazione.setAriaLabel("Apri " + LocalizzazioneDate.formattaDataEstesa(giorno));
         return intestazione;

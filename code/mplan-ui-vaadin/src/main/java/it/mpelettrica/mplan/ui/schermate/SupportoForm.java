@@ -55,20 +55,20 @@ final class SupportoForm {
         messaggio.addClassName("mplan-dialogo-testo");
         dialogo.add(messaggio);
 
-        Button esci = new Button("Esci senza salvare", e -> {
+        Button esci = new Button("Esci senza salvare", _ -> {
             dialogo.close();
             azione.proceed();
         });
         esci.addThemeVariants(ButtonVariant.ERROR);
 
-        Button resta = new Button("Resta nel form", e -> {
+        Button resta = new Button("Resta nel form", _ -> {
             dialogo.close();
             azione.cancel();
         });
         resta.addThemeVariants(ButtonVariant.PRIMARY);
         resta.setAutofocus(true);
 
-        dialogo.addDialogCloseActionListener(e -> {
+        dialogo.addDialogCloseActionListener(_ -> {
             dialogo.close();
             azione.cancel();
         });
@@ -137,7 +137,7 @@ final class SupportoForm {
      * @return il layout dell'intestazione
      */
     static HorizontalLayout creaIntestazioneForm(H1 titolo, Runnable suIndietro) {
-        Button indietro = new Button("Indietro", IconeMPlan.frecciaIndietro(), evento -> suIndietro.run());
+        Button indietro = new Button("Indietro", IconeMPlan.frecciaIndietro(), _ -> suIndietro.run());
         indietro.addThemeVariants(ButtonVariant.TERTIARY);
         titolo.addClassName("mplan-titolo-pagina");
         HorizontalLayout intestazione = new HorizontalLayout(indietro, titolo);
@@ -155,7 +155,7 @@ final class SupportoForm {
      * @return il layout dei pulsanti
      */
     static HorizontalLayout creaPulsantiForm(Button salva, Runnable suIndietro) {
-        Button indietro = new Button("Indietro", evento -> suIndietro.run());
+        Button indietro = new Button("Indietro", _ -> suIndietro.run());
         indietro.addThemeVariants(ButtonVariant.TERTIARY);
         salva.addThemeVariants(ButtonVariant.PRIMARY);
         HorizontalLayout pulsanti = new HorizontalLayout(indietro, salva);

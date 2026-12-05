@@ -79,7 +79,7 @@ html {
   --mplan-testo-titolo: 24px;
   --mplan-testo-sottotitolo: 18px;
   --mplan-testo-sezione: 16px;
-  --mplan-testo-sezione-form: 15px;
+  --mplan-testo-sezione-form: 17px;
   --mplan-testo-corpo: 14px;
   --mplan-testo-didascalia: 13px;
   --mplan-testo-piccolo: 12px;
@@ -158,11 +158,14 @@ html {
   --vaadin-input-field-border-radius: var(--mplan-raggio-controllo);
   --vaadin-input-field-height: var(--mplan-altezza-controllo);
   --vaadin-input-field-value-color: var(--mplan-colore-inchiostro);
-  --vaadin-input-field-label-color: var(--mplan-colore-carbone);
+  --vaadin-input-field-label-color: var(--mplan-colore-primario-chiaro);
   --vaadin-input-field-label-font-size: var(--mplan-testo-didascalia);
   --vaadin-input-field-label-font-weight: var(--mplan-peso-medio);
   --vaadin-input-field-placeholder-color: var(--mplan-colore-grafite);
-  --vaadin-input-field-helper-color: var(--mplan-colore-grafite);
+  --vaadin-input-field-helper-color: #8b8b94;
+  --vaadin-input-field-helper-font-size: var(--mplan-testo-piccolo);
+  --vaadin-input-field-helper-font-weight: var(--mplan-peso-normale);
+  --vaadin-input-field-helper-line-height: var(--mplan-interlinea-didascalia);
   --vaadin-input-field-error-color: var(--mplan-colore-errore);
   --vaadin-input-field-icon-color: var(--mplan-colore-grafite);
 
@@ -360,6 +363,10 @@ vaadin-button.mplan-btn-icona::part(suffix) {
 :is(vaadin-text-field, vaadin-text-area)[readonly] {
   --vaadin-input-field-background: var(--mplan-colore-nuvola);
   --vaadin-input-field-value-color: var(--mplan-colore-carbone);
+}
+
+:is(vaadin-text-field, vaadin-text-area, vaadin-select, vaadin-date-picker, vaadin-time-picker)::part(helper-text) {
+  padding-top: 4px;
 }
 
 /* Tabella (Grid): superficie nitida stile Vercel/Cal.com */
@@ -961,17 +968,17 @@ html body vaadin-button.mplan-btn-icona.mplan-btn-azione-dato:hover {
 }
 
 .mplan-sezione-titolo {
-  margin: 0 0 calc(var(--mplan-spazio-2) * -1);
+  margin: 0 0 var(--mplan-spazio-1);
   font-size: var(--mplan-testo-sezione-form);
   font-weight: var(--mplan-peso-semigrassetto);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   line-height: var(--mplan-interlinea-titolo);
   color: var(--mplan-colore-inchiostro);
 }
 
 .mplan-form + .mplan-sezione-titolo {
-  margin-top: var(--mplan-spazio-2);
-  padding-top: var(--mplan-spazio-5);
+  margin-top: var(--mplan-spazio-3);
+  padding-top: var(--mplan-spazio-6);
   border-top: 1px solid var(--mplan-colore-hairline);
 }
 
@@ -1003,16 +1010,20 @@ html body vaadin-button.mplan-btn-icona.mplan-btn-azione-dato:hover {
 }
 
 .mplan-telefoni-titolo {
-  font-size: var(--mplan-testo-didascalia);
-  font-weight: var(--mplan-peso-medio);
-  color: var(--mplan-colore-carbone);
+  margin: 0;
+  font-size: var(--mplan-testo-sezione-form);
+  font-weight: var(--mplan-peso-semigrassetto);
+  letter-spacing: -0.015em;
+  line-height: var(--mplan-interlinea-titolo);
+  color: var(--mplan-colore-inchiostro);
 }
 
 .mplan-telefoni-aiuto {
   margin-top: calc(var(--mplan-spazio-1) * -1);
-  font-size: var(--mplan-testo-piccolo);
-  line-height: var(--mplan-interlinea-didascalia);
-  color: var(--mplan-colore-grafite);
+  font-size: var(--vaadin-input-field-helper-font-size, var(--aura-font-size-s, var(--mplan-testo-didascalia)));
+  font-weight: var(--vaadin-input-field-helper-font-weight, var(--mplan-peso-normale));
+  line-height: var(--vaadin-input-field-helper-line-height, var(--aura-line-height-s, var(--mplan-interlinea-didascalia)));
+  color: var(--vaadin-input-field-helper-color, var(--mplan-colore-grafite));
 }
 
 .mplan-telefoni-riga {
@@ -1615,7 +1626,8 @@ vaadin-select.mplan-agenda-vista::part(input-field) {
   border: 1px solid var(--mplan-colore-hairline);
   background: var(--mplan-colore-tela);
   cursor: pointer;
-  transition: background-color var(--mplan-transizione), border-color var(--mplan-transizione);
+  transition: background-color var(--mplan-transizione), border-color var(--mplan-transizione),
+    box-shadow var(--mplan-transizione), transform var(--mplan-transizione);
 }
 
 .mplan-settimana-voce.mplan-stato-da-fare {
@@ -1641,11 +1653,29 @@ vaadin-select.mplan-agenda-vista::part(input-field) {
 }
 
 .mplan-settimana-voce:hover {
-  border-color: var(--mplan-colore-acciaio);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px -2px rgba(9, 9, 11, 0.08), 0 2px 4px -2px rgba(9, 9, 11, 0.04);
+  border-top-color: var(--mplan-colore-acciaio);
+  border-right-color: var(--mplan-colore-acciaio);
+  border-bottom-color: var(--mplan-colore-acciaio);
 }
 
-.mplan-settimana-voce.mplan-stato-da-fare:hover {
-  background: var(--mplan-colore-hover);
+.mplan-settimana-voce.mplan-stato-parziale:hover {
+  border-top-color: #f59e0b;
+  border-right-color: #f59e0b;
+  border-bottom-color: #f59e0b;
+}
+
+.mplan-settimana-voce.mplan-stato-completata:hover {
+  border-top-color: #34d399;
+  border-right-color: #34d399;
+  border-bottom-color: #34d399;
+}
+
+.mplan-settimana-voce.mplan-stato-annullata:hover {
+  border-top-color: #f87171;
+  border-right-color: #f87171;
+  border-bottom-color: #f87171;
 }
 
 .mplan-settimana-voce:focus-visible {
@@ -1901,7 +1931,8 @@ vaadin-select.mplan-agenda-vista::part(input-field) {
   border: 1px solid var(--mplan-colore-hairline);
   background: var(--mplan-colore-nuvola);
   cursor: pointer;
-  transition: background-color var(--mplan-transizione), border-color var(--mplan-transizione);
+  transition: background-color var(--mplan-transizione), border-color var(--mplan-transizione),
+    box-shadow var(--mplan-transizione);
 }
 
 .mplan-mese-voce.mplan-stato-da-fare {
@@ -1925,11 +1956,20 @@ vaadin-select.mplan-agenda-vista::part(input-field) {
 }
 
 .mplan-mese-voce:hover {
-  border-color: var(--mplan-colore-acciaio);
+  border-color: var(--mplan-colore-primario-chiaro);
+  box-shadow: 0 2px 6px rgba(9, 9, 11, 0.1);
 }
 
-.mplan-mese-voce.mplan-stato-da-fare:hover {
-  background: var(--mplan-colore-hover);
+.mplan-mese-voce.mplan-stato-parziale:hover {
+  border-color: var(--mplan-stato-parziale-testo);
+}
+
+.mplan-mese-voce.mplan-stato-completata:hover {
+  border-color: var(--mplan-stato-completata-testo);
+}
+
+.mplan-mese-voce.mplan-stato-annullata:hover {
+  border-color: var(--mplan-stato-annullata-testo);
 }
 
 .mplan-mese-voce:focus-visible {

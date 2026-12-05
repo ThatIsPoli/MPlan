@@ -122,7 +122,7 @@ final class SupportoAttivita {
     static Map<LocalDate, List<VoceAgenda>> raggruppaPerGiorno(List<VoceAgenda> voci) {
         Map<LocalDate, List<VoceAgenda>> mappa = new LinkedHashMap<>();
         for (VoceAgenda voce : voci) {
-            mappa.computeIfAbsent(voce.attivita().data(), ignored -> new ArrayList<>()).add(voce);
+            mappa.computeIfAbsent(voce.attivita().data(), _ -> new ArrayList<>()).add(voce);
         }
         return mappa;
     }
