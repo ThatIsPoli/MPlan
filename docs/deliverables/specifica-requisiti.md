@@ -164,22 +164,13 @@ I codici sono una convenzione di questo progetto. Nel documento compaiono anche 
 
 **Rimandi in avanti.** Le sezioni 1–4 citano requisiti, assunzioni e figure definiti più avanti. Questi identificatori sono solo rimandi: il testo che li cita usa i termini del glossario (1.3) e dice in parole ciò che serve, così che si possa leggere senza conoscere il requisito citato. Quando un rimando porta a un'altra sezione ne riporta il numero.
 
-### 1.7 Gestione dei requisiti
-
-Regole di modifica:
-
-1. una modifica a un requisito parte da una issue che ne cita l'ID;
-2. i commit si fanno sul branch di quella issue, così su GitHub restano collegati al suo ID;
-3. un requisito eliminato viene tolto dal documento e i requisiti successivi dello stesso livello vengono rinumerati; i nuovi ID sono riportati in tutti i documenti che li citano;
-4. ogni modifica del documento è annotata nella tabella delle versioni.
-
 ---
 
 ## 2. Elicitazione dei requisiti
 
 ### 2.1 Tecnica usata
 
-I requisiti sono stati raccolti con un'**intervista strutturata** al committente, condotta il 08/10/2026 da due membri del team, della durata di circa 45 minuti. Le informazioni emerse sono state riordinate, insieme alle domande poste, nei due documenti elencati in 2.2.
+I requisiti sono stati raccolti con un'**intervista strutturata** al committente, condotta il 08/10/2026 da due membri del team. Le informazioni emerse sono state riordinate, insieme alle domande poste, nei due documenti elencati in 2.2.
 
 ### 2.2 Documenti prodotti
 
@@ -202,10 +193,7 @@ Dopo l'intervista il team ha deciso che:
 - la **v1** è un'applicazione per PC **senza account distinti**, con **archivio dati locale** (assunzione A1, sezione 3.5);
 - l'**utente master** e la gestione dei ruoli sono **fuori scope**;
 - la **GUI** è responsive e visualizzabile anche da schermo di telefono (`GUI.1.3`), mentre l'accesso effettivo da cellulare e da più dispositivi in rete o su cloud resta un'evoluzione futura, con una possibile password unica generale non condivisa con estranei (`FUT.1`, `FUT.2`, `FUT.5`);
-- la **schermata iniziale** è la rubrica dei contatti (D5.3);
-- le **attività annullate** restano visibili e contrassegnate come annullate;
-- originariamente alla v0.4.0 era prevista la sola vista giornaliera del calendario generale; nella v0.5.0 sono state reintrodotte le viste **settimanale e mensile** nell'**agenda** (`FUN.10`), che si apre comunque sul **giorno corrente** in vista giornaliera (`FUN.10.4`), permette di spostarsi con le **frecce** sul periodo precedente o successivo (`FUN.10.1`) e di **andare direttamente a un giorno** indicando giorno, mese e anno mantenendo la vista attiva (`FUN.11`). Nella scheda contatto, invece, non si selezionano mese e anno: lo **storico** di un contatto resta un elenco cronologico in stile chat, che si scorre verso l'alto per vedere le attività precedenti (`FUN.9`). È una modifica rispetto a D5.1 e D5.2;
-- ogni attività ha **un solo orario indicativo**, senza orario di fine; non si usano mezza giornata e giornata intera (DAT.2.3). È una modifica rispetto a D3.2.
+- ogni attività ha **un solo orario indicativo**, senza orario di fine.
 
 ### 2.5 Obiettivi del committente
 
@@ -218,7 +206,6 @@ Nell'intervista (D1.2) il committente ha indicato quattro obiettivi di alto live
 | O3 | Preparare i materiali per il giorno dopo | FUN.8, FUN.8.1 |
 | O4 | Ritrovare a fine mese gli interventi, per la fatturazione | FUN.9, FUN.9.1 |
 
-La fattura mensile non è prodotta dal sistema: l'utente la compila a mano scorrendo lo storico del contatto fino al mese che interessa (sezione 7.2).
 
 ---
 
@@ -226,18 +213,7 @@ La fattura mensile non è prodotta dal sistema: l'utente la compila a mano scorr
 
 ### 3.1 Prospettiva del prodotto
 
-MPlan è un'applicazione autonoma per PC. Non dipende da servizi esterni e conserva i dati sul computer su cui è installata. È composta da un'interfaccia grafica, dalla logica dell'applicazione e da un archivio dati locale. L'interfaccia grafica si usa dal browser dello stesso PC: l'applicazione la rende disponibile solo a quel PC e non ad altri computer. L'architettura è descritta nel Documento 4 (Design), sezione 2; le evoluzioni verso altri dispositivi sono in 7.1.
-
-**Contesto attuale.** Il flusso di lavoro che MPlan sostituisce è stato ricostruito solo in parte:
-
-| Fase | Cosa risulta oggi | Fonte |
-|---|---|---|
-| Prima degli interventi | Il committente usa un calendario in cui segna gli appuntamenti già fissati con i clienti | D1.1 |
-| Durante l'intervento | Non emerso | – |
-| Fine giornata | Non emerso come oggi riassuma il lavoro e prepari i materiali; sono obiettivi (O2, O3) | D1.2 |
-| Fine mese | Non emerso come oggi ricavi l'elenco degli interventi; è un obiettivo (O4) | D1.2 |
-| Strumenti usati (carta, moduli, altri programmi) | Non emerso | – |
-
+MPlan è un'applicazione autonoma per PC. Non dipende da servizi esterni e conserva i dati in locale. È composta da un'interfaccia grafica, dalla logica dell'applicazione e da un archivio dati locale. L'interfaccia grafica si usa dal browser dello stesso PC. L'architettura è descritta nel Documento 4 (Design), sezione 2; le evoluzioni verso altri dispositivi sono in 7.1.
 
 ### 3.2 Funzioni del prodotto
 
@@ -262,7 +238,7 @@ Il progetto deve rispettare il regolamento del corso: Java, progetti Eclipse con
 | ID | Assunzione |
 |---|---|
 | A1 | L'applicazione è installata su un solo PC, che il team di lavoro del committente usa a turno per registrare il proprio lavoro; non ci sono account distinti né accessi contemporanei e i dati stanno solo su quel PC (D8.1, D8.2; assunzione del team) |
-| A2 | Il PC ha Windows 11, con il browser già incluso nel sistema (Microsoft Edge) o un altro browser aggiornato, e una versione di Java 27 |
+| A2 | Il PC ha Windows 11, con il browser già incluso nel sistema e una versione di Java 27 |
 | A3 | Il committente scrive i dati a mano: non esiste un archivio da importare (D2.2) |
 | A4 | Il lavoro su un cantiere lungo si registra con un'attività per ogni giorno lavorato (D3.6) |
 | A5 | Le note di ciò che serve per la visita successiva si scrivono nell'attività del giorno stesso (D4.2) |
@@ -296,8 +272,6 @@ I casi d'uso sono descritti con i soli termini del glossario (1.3). La colonna *
 | **UC8** | Modificare attività | L'utente apre un'attività esistente e ne aggiorna i dati, di solito la descrizione dell'intervento svolto e le note con i materiali necessari. | FUN.5, FUN.5.1, FUN.8, FUN.8.1, FUN.13, DAT.2, DAT.4, DAT.5, GUI.4.2, GUI.5, GUI.7.2 |
 | **UC9** | Aggiornare stato attività | *Estensione di UC8:* quando un'attività è in stato *da fare* o *parziale*, l'utente seleziona lo stato *parziale* o *completata* e conferma il salvataggio nel form. | FUN.6, FUN.6.1, FUN.6.3, DAT.3, GUI.5.2 |
 | **UC10** | Annullare attività | *Estensione di UC8:* quando un'attività è in stato *da fare* o *parziale*, l'utente sceglie l'annullamento inserendo obbligatoriamente il motivo e conferma il salvataggio nel form per marcarla in modo permanente come *annullata*. | FUN.6.2, FUN.6.3, FUN.12, FUN.12.1, FUN.12.2, FUN.13, DAT.3, DAT.3.1, DAT.4, GUI.6, GUI.8 |
-
-> **Nota:** `FUN.11` (andare direttamente a una data) fa parte di UC6 come flusso alternativo dello scenario. `FUN.14` (notifica serale di promemoria) ha priorità *Could* e non costituisce un caso d'uso a sé stante, perché è un servizio in background. I requisiti `FUN.15`, `NFR.*`, `VIN.*`, `GUI.1`, `GUI.1.1` e `GUI.1.2` sono requisiti architetturali e non funzionali trasversali a tutti i casi d'uso.
 
 ---
 
@@ -530,7 +504,7 @@ I diagrammi di stato (8.1 e 8.2) sono realizzati con StarUML, salvati in `docs/u
 
 ![Diagramma di stato dell'attività](../uml/export/mplan-fsm-attività.jpg)
 
-*Figura 8.1 – Stati di un'attività (illustra FUN.5, FUN.6, FUN.12, DAT.3, DAT.5 e FUN.13).* Le transizioni seguono la notazione del corso, `evento(parametri) [guardia] / effetto`: gli effetti sono sulle transizioni (macchina di Mealy). *Aperta* è uno stato composto, usato solo in questo diagramma per raggruppare *da fare* e *parziale*. Se la guardia è falsa l'evento è scartato (stato invariato). Per leggibilità la figura mostra solo le transizioni che cambiano stato e l'aggiornamento di un'attività *completata*; l'elenco completo è nella Tabella 8.1.
+*Figura 8.1 – Stati di un'attività (illustra FUN.5, FUN.6, FUN.12, DAT.3, DAT.5 e FUN.13).*
 
 *Tabella 8.1 – Transizioni dell'attività.*
 
@@ -544,15 +518,11 @@ I diagrammi di stato (8.1 e 8.2) sono realizzati con StarUML, salvati in `docs/u
 | *Completata* | modifica(dati) [dati validi] | salva; registra la modifica | *Completata* |
 | *Annullata* | qualunque evento | nessuno: il servizio lo rifiuta (FUN.6.2) | *Annullata* (finale) |
 
-> **Nota (v0.5.0):** nel *Form attività* le modifiche ai campi e la scelta di un nuovo stato (incluso l'annullamento dopo la conferma del motivo) vengono salvate insieme in un'unica operazione al clic su **Salva** (`modifica(dati, nuovoStato, motivo)`). Senza premere *Salva*, né i dati né il cambio di stato vengono salvati.
-
-Quando la guardia di un evento è falsa l'evento è scartato, lo stato non cambia e l'interfaccia mostra l'errore: dati non validi (DAT.5) oppure motivo vuoto o annullamento non confermato (DAT.3.1). Le parole "registra" valgono solo se si realizza il registro delle modifiche (FUN.13, Should). Gli eventi non elencati non fanno cambiare stato e il servizio li rifiuta: un annullamento su un'attività *completata* o `segnaParziale` su una *parziale* (FUN.6.3). Le transizioni ammesse sono scritte nel testo di FUN.6.3.
-
 ### 8.2 Navigazione tra le schermate
 
 ![Diagramma di navigazione tra le schermate della GUI](../uml/export/mplan-fsm-navigazione-gui.jpg)
 
-*Figura 8.2 – Schermate della GUI (illustra GUI.1, GUI.1.1, GUI.1.2, GUI.2.2 e DAT.5).* Ogni stato è una schermata e le transizioni usano la stessa notazione della Figura 8.1 (macchina di Mealy). *MPlanAperta* è uno stato composto: le transizioni che partono dal suo bordo (`apriRubrica`, `apriAgenda`, `chiudi`) sono i comandi della barra superiore e valgono da ogni schermata. I rombi sono nodi decisionali: dopo "salva" o "indietro" riportano alla schermata da cui il form è stato aperto, come indicato nella Tabella 8.2. Per leggibilità la figura non mostra i casi con guardia falsa.
+*Figura 8.2 – Schermate della GUI (illustra GUI.1, GUI.1.1, GUI.1.2, GUI.2.2 e DAT.5).*
 
 *Tabella 8.2 – Casi particolari della navigazione.*
 
@@ -564,18 +534,6 @@ Quando la guardia di un evento è falsa l'evento è scartato, lo stato non cambi
 | `apriRubrica`, `apriAgenda` | Aprono la Home e l'Agenda dalla barra superiore. Se la schermata è già aperta, non cambia nulla |
 | `indietro` | Torna alla schermata di provenienza; dal Form contatto e dal Form attività torna senza salvare. Dall'Agenda torna alla Home se è stata aperta da lì (`[aperta da Home]`), altrimenti alla schermata da cui è stata aperta. Se il Form attività è stato aperto direttamente dal suo indirizzo, si torna alla Scheda contatto |
 | `chiudi` | Chiude l'applicazione, da ogni schermata |
-
-### 8.3 Bozza della scheda contatto
-
-![Bozza della scheda contatto](../mockup/mplan-mockup-scheda-contatto.png)
-
-*Figura 8.3 – Bozza della scheda contatto (GUI.4, GUI.4.1, GUI.4.3, GUI.8, FUN.9, FUN.9.1, FUN.9.2).* In alto ci sono i dati compilati del contatto e, sotto, lo storico. Lo storico è un elenco in stile chat: le attività sono in ordine cronologico, dalla più vecchia (in alto) alla più recente (in basso); la scheda si apre in fondo all'elenco e scorrendo verso l'alto compaiono le attività precedenti. Le attività senza orario (`—`) precedono quelle con orario dello stesso giorno. Le attività annullate sono barrate e mostrano il motivo. Non è possibile selezionare mese e anno.
-
-### 8.4 Bozza della Home
-
-![Bozza della Home con la rubrica](../mockup/mplan-mockup-home.png)
-
-*Figura 8.4 – Bozza della Home (GUI.2, GUI.2.1, GUI.2.2, GUI.2.3, FUN.3, FUN.3.1).* Mostra la rubrica, la ricerca e il pulsante per creare un contatto. La barra superiore, uguale in tutte le schermate, apre la rubrica e l'agenda e, con l'icona a destra, chiude l'applicazione. Un clic su una riga apre la scheda del contatto.
 
 ---
 
@@ -624,11 +582,7 @@ Quando la guardia di un evento è falsa l'evento è scartato, lo stato non cambi
 | Decisione del team (`Team`) | FUN.10.4, FUN.11, GUI.1.3, GUI.4.4, GUI.7.3, NFR.2, NFR.3, NFR.8 |
 | Requisito implicito (`Impl.`) | DAT.1.1, DAT.5, FUN.2, FUN.3.1, FUN.6.2, FUN.6.3, FUN.9.2, FUN.10.3, GUI.1.1, GUI.1.2, GUI.4.2, GUI.4.3, GUI.7.1, GUI.7.2 |
 
-### 9.3 Casi d'uso → requisiti
-
-La corrispondenza è nella tabella della sezione 4. Il collegamento inverso, requisito → caso d'uso, si ricava da quella tabella e andrà completato con i diagrammi di sequenza del Documento 4.
-
-### 9.4 Tracciabilità in avanti: requisito → test
+### 9.3 Tracciabilità in avanti: requisito → test
 
 Ogni requisito ha un identificatore di test segnaposto `T-<ID requisito>` e un metodo di verifica proposto. I casi di test saranno descritti nel Documento 5 (Testing) mantenendo questi identificatori, così da poter rispondere alla domanda "quale requisito copre questo test?". I requisiti futuri (FUT) non sono verificati nella v1.
 
