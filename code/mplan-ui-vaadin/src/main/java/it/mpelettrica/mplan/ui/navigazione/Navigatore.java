@@ -21,8 +21,8 @@ import com.vaadin.flow.spring.annotation.UIScope;
  * <p>
  * Ogni scheda del browser ha il proprio navigatore ({@link UIScope}): prima di ogni
  * spostamento l'indirizzo corrente viene messo in una pila, e {@link #indietro()} lo
- * riprende. Conserva anche il giorno visualizzato nell'agenda, cosi' che tornando
- * all'agenda da un'attivita' si ritrovi lo stesso giorno.
+ * riprende. Conserva anche la data e la vista visualizzate nell'agenda, cosi' che tornando
+ * all'agenda da un'attivita' si ritrovino la stessa vista e lo stesso periodo.
  * <p>
  * Le schermate si raggiungono per indirizzo: i modelli delle rotte sono le costanti
  * {@code ROTTA_*}, usate anche nelle annotazioni {@code @Route} delle schermate, cosi' che
@@ -65,15 +65,17 @@ public class Navigatore {
     public static final String ROTTA_ATTIVITA =
             "attivita/:" + PARAMETRO_ATTIVITA + "(" + FORMATO_UUID + ")";
 
-    /** Modello della rotta dell'agenda giornaliera. */
+    /** Modello della rotta dell'agenda. */
     public static final String ROTTA_AGENDA = "agenda";
 
     private final Deque<String> pilaRotte;
 
     private LocalDate dataAgenda;
 
+    private VistaAgenda vistaAgenda;
+
     /**
-     * Crea un navigatore con la pila delle schermate vuota e nessun giorno di agenda memorizzato.
+     * Crea un navigatore con la pila delle schermate vuota e nessun periodo di agenda memorizzato.
      */
     public Navigatore() {
         this.pilaRotte = new ArrayDeque<>();
@@ -136,11 +138,12 @@ public class Navigatore {
     }
 
     /**
-     * Apre l'agenda giornaliera sul giorno corrente (FUN.10.4): il giorno memorizzato
-     * in precedenza viene dimenticato.
+     * Apre l'agenda sul giorno corrente e sulla vista predefinita (FUN.10.4): il giorno e la
+     * vista memorizzati in precedenza vengono dimenticati.
      */
     public void vaiAAgenda() {
         dataAgenda = null;
+        vistaAgenda = null;
         memorizzaPosizione();
         ui().navigate(ROTTA_AGENDA);
     }
@@ -161,6 +164,24 @@ public class Navigatore {
      */
     public LocalDate dataAgenda() {
         return dataAgenda;
+    }
+
+    /**
+     * Memorizza la vista attiva dell'agenda.
+     *
+     * @param vista la vista mostrata dall'agenda; {@code null} per dimenticarla
+     */
+    public void aggiornaVistaAgenda(VistaAgenda vista) {
+        this.vistaAgenda = vista;
+    }
+
+    /**
+     * Restituisce la vista attiva per ultima nell'agenda.
+     *
+     * @return la vista memorizzata, oppure {@code null} se l'agenda va aperta nella vista predefinita
+     */
+    public VistaAgenda vistaAgenda() {
+        return vistaAgenda;
     }
 
     /**

@@ -35,12 +35,14 @@ public interface AttivitaRepository {
     List<Attivita> perContatto(UUID idContatto);
 
     /**
-     * Restituisce le attività di tutti i contatti in un giorno.
+     * Restituisce le attività di tutti i contatti in un periodo, estremi compresi ({@code da} e
+     * {@code a}).
      *
-     * @param giorno giorno richiesto
-     * @return le attività del giorno; vuota se non ce ne sono
+     * @param da primo giorno del periodo, incluso
+     * @param a ultimo giorno del periodo, incluso
+     * @return le attività del periodo; vuota se non ce ne sono
      */
-    List<Attivita> perGiorno(LocalDate giorno);
+    List<Attivita> perPeriodo(LocalDate da, LocalDate a);
 
     /**
      * Salva un'attività nuova.

@@ -31,7 +31,7 @@ import it.mpelettrica.mplan.ui.navigazione.Navigatore;
  */
 @ParentLayout(LayoutPrincipale.class)
 @PageTitle("MPlan – Errore")
-public class VistaErrore extends VerticalLayout implements HasErrorParameter<Exception> {
+public final class VistaErrore extends VerticalLayout implements HasErrorParameter<Exception> {
 
     private static final long serialVersionUID = 1L;
 
@@ -109,7 +109,7 @@ public class VistaErrore extends VerticalLayout implements HasErrorParameter<Exc
     }
 
     private Button creaPulsanteHome() {
-        Button home = new Button("Torna alla Home", evento -> navigatore.vaiAHome());
+        Button home = new Button("Torna alla Home", _ -> navigatore.vaiAHome());
         home.addThemeVariants(ButtonVariant.PRIMARY);
         return home;
     }

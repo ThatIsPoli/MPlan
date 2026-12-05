@@ -9,6 +9,7 @@ import it.mpelettrica.mplan.api.Contatto;
 import it.mpelettrica.mplan.api.ContattoService;
 import it.mpelettrica.mplan.api.DatiContatto;
 import it.mpelettrica.mplan.api.ErroreValidazione;
+import it.mpelettrica.mplan.api.TipoContatto;
 import it.mpelettrica.mplan.api.ValidazioneException;
 import it.mpelettrica.mplan.core.dominio.Validatore;
 import it.mpelettrica.mplan.core.repository.ContattoRepository;
@@ -150,13 +151,22 @@ public class ContattoServiceImpl implements ContattoService {
     }
 
     private Contatto costruisci(UUID id, DatiContatto dati) {
+        String codiceFiscale = codiceFiscaleMaiuscolo(dati.getCodiceFiscale());
+        String partitaIva = Testi.nullSeVuoto(dati.getPartitaIva());
+        if (dati.getTipo() == TipoContatto.AZIENDA) {
+            if (codiceFiscale == null) {
+                codiceFiscale = partitaIva;
+            } else if (partitaIva == null) {
+                partitaIva = codiceFiscale;
+            }
+        }
         return new Contatto(id,
                 Testi.pulisci(dati.getNome()),
                 Testi.nullSeVuoto(dati.getCognome()),
                 Testi.nullSeVuoto(dati.getIndirizzo()),
                 telefoniPuliti(dati),
-                codiceFiscaleMaiuscolo(dati.getCodiceFiscale()),
-                Testi.nullSeVuoto(dati.getPartitaIva()),
+                codiceFiscale,
+                partitaIva,
                 dati.getTipo());
     }
 

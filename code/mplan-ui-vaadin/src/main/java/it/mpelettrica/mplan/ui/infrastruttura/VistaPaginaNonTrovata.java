@@ -30,7 +30,7 @@ import it.mpelettrica.mplan.ui.navigazione.Navigatore;
  */
 @ParentLayout(LayoutPrincipale.class)
 @PageTitle("MPlan – Pagina non trovata")
-public class VistaPaginaNonTrovata extends VerticalLayout implements HasErrorParameter<NotFoundException> {
+public final class VistaPaginaNonTrovata extends VerticalLayout implements HasErrorParameter<NotFoundException> {
 
     private static final long serialVersionUID = 1L;
 
@@ -92,7 +92,7 @@ public class VistaPaginaNonTrovata extends VerticalLayout implements HasErrorPar
     }
 
     private Button creaPulsanteHome() {
-        Button home = new Button("Torna alla Home", evento -> navigatore.vaiAHome());
+        Button home = new Button("Torna alla Home", _ -> navigatore.vaiAHome());
         home.addThemeVariants(ButtonVariant.PRIMARY);
         return home;
     }

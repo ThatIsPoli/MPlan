@@ -38,6 +38,8 @@ import com.vaadin.flow.theme.aura.Aura;
 @StyleSheet("styles.css")
 public class MPlanApplication implements AppShellConfigurator {
 
+    private static final long serialVersionUID = 1L;
+
     private static final Logger LOGGER = LogManager.getLogger(MPlanApplication.class);
 
     private static final String PROPRIETA_INDIRIZZO = "server.address";

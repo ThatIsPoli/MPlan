@@ -16,7 +16,7 @@ import java.util.UUID;
  * database. Le liste restituite sono immutabili. Le attività non si eliminano mai (FUN.12.2).
  *
  * <p>Un argomento {@code null} è un errore di programmazione e fa lanciare
- * {@link NullPointerException}.
+ * {@link NullPointerException}, salvo dove indicato diversamente.
  */
 public interface AttivitaService {
 
@@ -59,6 +59,30 @@ public interface AttivitaService {
      * @throws PersistenzaException in caso di errore del database
      */
     Attivita modifica(UUID id, DatiAttivita dati);
+
+    /**
+     * Aggiorna i dati dell'attività e, se richiesto, ne cambia lo stato nella stessa transazione.
+     * Se la data dei dati è {@code null} si usa la data di oggi. Si può modificare un'attività
+     * in qualunque stato tranne {@link StatoAttivita#ANNULLATA}. Se {@code nuovoStato} è diverso
+     * dallo stato attuale, verifica che la transizione sia ammessa (FUN.6.3); se {@code nuovoStato}
+     * è {@link StatoAttivita#ANNULLATA}, {@code motivoAnnullamento} è obbligatorio e al massimo di
+     * 1000 caratteri.
+     *
+     * @param id identificativo dell'attività
+     * @param dati i nuovi dati
+     * @param nuovoStato stato finale desiderato dell'attività
+     * @param motivoAnnullamento motivo dell'annullamento, richiesto solo quando lo stato passa ad
+     *     {@link StatoAttivita#ANNULLATA}; ignorato negli altri casi
+     * @return l'attività aggiornata
+     * @throws NullPointerException se {@code id}, {@code dati} o {@code nuovoStato} sono {@code null}
+     * @throws ValidazioneException se i dati non sono validi o se il motivo dell'annullamento
+     *     è vuoto o troppo lungo
+     * @throws IllegalArgumentException se l'attività non esiste
+     * @throws IllegalStateException se l'attività è già annullata o se la transizione di stato
+     *     non è ammessa
+     * @throws PersistenzaException in caso di errore del database
+     */
+    Attivita modifica(UUID id, DatiAttivita dati, StatoAttivita nuovoStato, String motivoAnnullamento);
 
     /**
      * Segna l'attività come parziale. Ammesso solo da {@link StatoAttivita#DA_FARE}.
