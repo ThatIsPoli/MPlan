@@ -109,103 +109,57 @@ Nel documento "committente" indica sempre l'azienda che commissiona il software,
 - ISO/IEC 9126-1:2001, *Software engineering – Product quality – Part 1: Quality model*, e ISO/IEC TR 9126-4:2004, *Part 4: Quality in use metrics*. Sono stati sostituiti da ISO/IEC 25010, ma sono il modello di qualità usato nel corso e nel Project Plan (9.1).
 - Intervista di elicitazione del 08/10/2026: `intervista-01-domande-risposte.md`, `intervista-01-riassunto-esigenze-cliente.md`.
 
-### 1.5 Struttura del documento
+### 1.5 Convenzioni
 
-- La **sezione 2** descrive come sono stati raccolti i requisiti e quali obiettivi ha il committente.
-- La **sezione 3** presenta il prodotto, il contesto attuale, gli utenti, i vincoli e le assunzioni.
-- La **sezione 4** elenca i casi d'uso con i relativi scenari.
-- La **sezione 5** contiene i requisiti specifici, divisi per tipo in tabelle.
-- Le sezioni **6 e 7** riportano le priorità e ciò che è rimandato o escluso.
-- La **sezione 8** presenta i modelli di comportamento, la **9** la tracciabilità, la **10** la qualità, la **11** i punti aperti (tutti risolti) e la **12** la validazione.
+**Numerazione dei requisiti.** L'ID ha la forma `XXX.n.y` (`XXX` = tipo, `n` = requisito, `y` = sotto-requisito da 1 a 9).
 
-Le sezioni 2 (elicitazione) e 4 (casi d'uso) sono aggiunte rispetto allo standard IEEE 830, di cui il documento mantiene i contenuti.
-
-Come richiesto dallo standard, i requisiti sono identificati in modo univoco, classificati per importanza (sezione 6), tracciabili (sezione 9) e, dove possibile, verificabili (sezioni 10 e 12).
-
-### 1.6 Convenzioni
-
-**Numerazione dei requisiti.** L'ID ha la forma `XXX.n.y`:
-
-- `XXX` è un codice di tre lettere che indica il tipo di requisito;
-- `n` è il numero del requisito;
-- `y` è il numero del sotto-requisito: 0 per un requisito padre (di solito omesso) e da 1 a 9 per un figlio (ad esempio `FUN.4` è il padre e `FUN.4.1` un suo figlio).
-
-| Codice | Tipo di requisito |
-|---|---|
-| FUN | Funzionali |
-| DAT | Dati: attributi, formati e valori ammessi |
-| GUI | Interfaccia grafica |
-| NFR | Non funzionali (usabilità, affidabilità, efficienza, manutenibilità, portabilità, sicurezza) |
-| VIN | Vincoli di progetto e di processo |
-| FUT | Requisiti futuri, non nella v1 |
-
-I codici sono una convenzione di questo progetto. Nel documento compaiono anche altri identificatori:
-
-| Identificatore | Indica | Dove è definito |
+| Codice | Tipo / Identificatore | Significato / Dove è definito |
 |---|---|---|
-| `On` | Obiettivo del committente | 2.5 |
-| `An` | Assunzione | 3.5 |
-| `UCn` | Caso d'uso | 4 |
-| `Dx.y` | Domanda `y` della sezione `x` dell'intervista | `intervista-01-domande-risposte.md` |
-| `T-<ID>` | Test previsto per il requisito `<ID>` | 9.4 |
+| `FUN` / `DAT` / `GUI` | Requisiti funzionali, sui dati, di interfaccia grafica | Sezioni 5.1, 5.2, 5.3 |
+| `NFR` / `VIN` / `FUT` | Requisiti non funzionali, vincoli, requisiti futuri (non in v1) | Sezioni 5.4, 5.5, 7.1 |
+| `On` / `An` / `UCn` | Obiettivo (2.4), Assunzione (3.5), Caso d'uso (4) | Sezioni indicate |
+| `Dx.y` / `T-<ID>` | Domanda intervista (`intervista-01-domande-risposte.md`), Test previsto | Intervista, Sezione 9.3 |
 
-**Colonne delle tabelle.** Ogni riga ha: ID, requisito con eventuale *rationale*, priorità MoSCoW (**M**ust, **S**hould, **C**ould, **W**on't) e fonte. La tabella dei dati (5.2) ha in più la colonna *Valori ammessi / predefinito*. Il rationale è indicato solo dove la motivazione non è ovvia.
+**Colonne delle tabelle.** Ogni riga ha: ID, requisito con eventuale *rationale* (indicato solo dove non ovvio), priorità MoSCoW (**M**ust, **S**hould, **C**ould, **W**on't) e fonte (`Dx.y`, `Ox`, `Reg.`, `Team`, `Impl.` oppure requisito realizzato nella tabella GUI). La tabella dei dati (5.2) aggiunge *Valori ammessi / predefinito*.
 
-**Fonte.**
+### 1.6 Gestione dei requisiti
 
-| Fonte | Significato |
-|---|---|
-| `Dx.y` | Domanda dell'intervista (`intervista-01-domande-risposte.md`) |
-| `Ox` | Obiettivo del committente (sezione 2.5) |
-| `Reg.` | Regolamento del progetto del docente |
-| `Team` | Decisione del team di sviluppo |
-| `Impl.` | Requisito implicito, necessario per rendere coerenti quelli emersi |
-| `FUN.x`, … | Requisito che la riga realizza (nelle tabelle GUI, dopo il punto e virgola) |
-
-**Rimandi in avanti.** Le sezioni 1–4 citano requisiti, assunzioni e figure definiti più avanti. Questi identificatori sono solo rimandi: il testo che li cita usa i termini del glossario (1.3) e dice in parole ciò che serve, così che si possa leggere senza conoscere il requisito citato. Quando un rimando porta a un'altra sezione ne riporta il numero.
+1. una modifica a un requisito parte da una issue che ne cita l'ID;
+2. i commit si fanno sul branch di quella issue, così su GitHub restano collegati al suo ID;
+3. un requisito eliminato viene tolto dal documento e i requisiti successivi dello stesso livello vengono rinumerati e aggiornati in tutti i documenti;
+4. ogni modifica del documento è annotata nella tabella delle versioni.
 
 ---
 
 ## 2. Elicitazione dei requisiti
 
-### 2.1 Tecnica usata
+### 2.1 Tecnica usata e documenti prodotti
 
-I requisiti sono stati raccolti con un'**intervista strutturata** al committente, condotta il 08/10/2026 da due membri del team. Le informazioni emerse sono state riordinate, insieme alle domande poste, nei due documenti elencati in 2.2.
+I requisiti sono stati raccolti con un'**intervista strutturata** al committente (08/10/2026) da due membri del team; domande, risposte e sintesi sono raccolte nei due file citati in 1.4 (`intervista-01-domande-risposte.md` e `intervista-01-riassunto-esigenze-cliente.md`).
 
-### 2.2 Documenti prodotti
+### 2.2 Limiti e come sono stati gestiti
 
-| File | Contenuto |
+- Le parti incomplete dell'intervista sono state integrate con gli appunti del team; le risposte inizialmente parziali o proposte sono state confermate dal committente (sezione 11).
+- Per le richieste mutate durante l'intervista (come il calendario) vale l'ultima versione, con le scelte descritte in 2.3.
+- I temi non emersi (costi, magazzino, giacenze, soglie) restano fuori dall'ambito (sezione 7).
+
+### 2.3 Scelte del team dopo l'intervista
+
+- La **v1** è un'applicazione per PC **senza account distinti**, con **archivio dati locale**; **utente master** e ruoli sono esclusi.
+- La **GUI** è responsive (visualizzabile anche da schermo di telefono), mentre l'accesso effettivo da cellulare e da più dispositivi in rete o su cloud resta un'evoluzione futura.
+- Origine e viste del calendario: alla v0.4.0 era prevista la sola vista giornaliera; nella v0.5.0 sono state reintrodotte le viste **settimanale e mensile** nell'**agenda** (apertura su oggi in vista giornaliera, frecce per periodo e scelta diretta della data mantenendo la vista attiva). Lo **storico** di un contatto resta un elenco cronologico in stile chat senza selezione di mese e anno.
+- Ogni attività ha **un solo orario indicativo**, senza orario di fine.
+
+### 2.4 Obiettivi del committente
+
+Nell'intervista il committente ha indicato quattro obiettivi di alto livello, tracciati nella colonna *Fonte* dei requisiti specifici (sezione 5).
+
+| ID | Obiettivo |
 |---|---|
-| `intervista-01-domande-risposte.md` | Domande e risposte, con stato di ogni risposta |
-| `intervista-01-riassunto-esigenze-cliente.md` | Riassunto di ciò che vuole il committente, decisioni del team e punti confermati o opzionali |
-
-### 2.3 Limiti e come sono stati gestiti
-
-- Per alcune parti dell'intervista le informazioni disponibili sono incomplete; sono state integrate con gli appunti del team.
-- Ogni risposta ha uno stato: **EMERSO**, **PARZIALE**, **PROPOSTA** o **NON EMERSO**. Le risposte inizialmente parziali o proposte dal team sono state poi confermate con il committente (sezione 11).
-- Durante l'intervista alcune richieste sono **cambiate**: il calendario è stato chiesto, poi giudicato non indispensabile, poi di nuovo richiesto. Nella specifica vale l'ultima versione, con le scelte del team descritte in 2.4.
-- Alcuni temi **non sono emersi** (costi, magazzino, giacenze, soglie): non diventano requisiti. Sono elencati nella sezione 7.
-
-### 2.4 Scelte del team dopo l'intervista
-
-Dopo l'intervista il team ha deciso che:
-
-- la **v1** è un'applicazione per PC **senza account distinti**, con **archivio dati locale** (assunzione A1, sezione 3.5);
-- l'**utente master** e la gestione dei ruoli sono **fuori scope**;
-- la **GUI** è responsive e visualizzabile anche da schermo di telefono (`GUI.1.3`), mentre l'accesso effettivo da cellulare e da più dispositivi in rete o su cloud resta un'evoluzione futura, con una possibile password unica generale non condivisa con estranei (`FUT.1`, `FUT.2`, `FUT.5`);
-- ogni attività ha **un solo orario indicativo**, senza orario di fine.
-
-### 2.5 Obiettivi del committente
-
-Nell'intervista (D1.2) il committente ha indicato quattro obiettivi di alto livello. Ognuno è raffinato in requisiti, e ogni requisito che lo realizza lo cita nella colonna *Fonte*.
-
-| ID | Obiettivo | Requisiti che lo realizzano |
-|---|---|---|
-| O1 | Sapere cosa è stato fatto e cosa resta da fare per ogni cliente | FUN.5.1, FUN.6, FUN.8, FUN.9 |
-| O2 | Riassumere il lavoro della giornata | FUN.5.1, FUN.10 |
-| O3 | Preparare i materiali per il giorno dopo | FUN.8, FUN.8.1 |
-| O4 | Ritrovare a fine mese gli interventi, per la fatturazione | FUN.9, FUN.9.1 |
-
+| O1 | Sapere cosa è stato fatto e cosa resta da fare per ogni cliente |
+| O2 | Riassumere il lavoro della giornata |
+| O3 | Preparare i materiali per il giorno dopo |
+| O4 | Ritrovare a fine mese gli interventi, per la fatturazione |
 
 ---
 
@@ -213,43 +167,41 @@ Nell'intervista (D1.2) il committente ha indicato quattro obiettivi di alto live
 
 ### 3.1 Prospettiva del prodotto
 
-MPlan è un'applicazione autonoma per PC. Non dipende da servizi esterni e conserva i dati in locale. È composta da un'interfaccia grafica, dalla logica dell'applicazione e da un archivio dati locale. L'interfaccia grafica si usa dal browser dello stesso PC. L'architettura è descritta nel Documento 4 (Design), sezione 2; le evoluzioni verso altri dispositivi sono in 7.1.
+MPlan è un'applicazione autonoma per PC che conserva i dati in locale e non dipende da servizi esterni. È composta da interfaccia grafica (usata dal browser dello stesso PC), logica applicativa e archivio dati locale (architettura nel Documento 4, sezione 2; evoluzioni nella sezione 7.1). Prima di MPlan il committente segna gli appuntamenti su un calendario; non sono emersi altri strumenti usati durante o a fine giornata.
 
 ### 3.2 Funzioni del prodotto
 
 1. Gestire la rubrica di clienti e cantieri.
-2. Registrare le attività svolte o da svolgere per ogni contatto, con titolo, data, orario indicativo, descrizione e note.
-3. Aggiornare lo stato di un'attività (da fare, parziale, completata) e annullarla indicando un motivo.
-4. Annotare i materiali usati, mancanti o necessari come testo libero.
-5. Consultare lo storico di un contatto.
-6. Consultare l'agenda (vista giornaliera, settimanale e mensile), con le attività di tutti i contatti.
-7. Conservare i dati in modo persistente per anni.
+2. Registrare le attività per ogni contatto (titolo, data, orario indicativo, descrizione, note su materiali).
+3. Aggiornare lo stato di un'attività (da fare, parziale, completata) e annullarla con motivo.
+4. Consultare lo storico di un contatto e l'agenda (viste giornaliera, settimanale e mensile).
+5. Conservare i dati in modo persistente per anni.
 
 ### 3.3 Utenti
 
-Gli utenti sono le persone del team di lavoro del committente. Nella v1 usano lo stesso PC a turno, senza account distinti (assunzione A1, sezione 3.5). Il committente privilegia la semplicità e il raggiungimento, tramite pochi passaggi, delle varie funzioni dell'applicazione(D9.4): per questo la semplicità d'uso è un requisito prioritario (NFR.1).
+Gli utenti sono le persone del team di lavoro del committente, che nella v1 usano lo stesso PC a turno senza account distinti. Il committente privilegia la semplicità e la rapidità d'uso con pochi passaggi.
 
 ### 3.4 Vincoli generali
 
-Il progetto deve rispettare il regolamento del corso: Java, progetti Eclipse con Maven, database embedded, nessun servizio esterno, test JUnit, UML con StarUML, repository GitHub. I vincoli sono in 5.5.
+Il progetto rispetta il regolamento del corso: Java, progetti Eclipse con Maven, database embedded, nessun servizio esterno, test JUnit, UML con StarUML, repository GitHub (dettaglio in 5.5).
 
 ### 3.5 Assunzioni e dipendenze
 
 | ID | Assunzione |
 |---|---|
-| A1 | L'applicazione è installata su un solo PC, che il team di lavoro del committente usa a turno per registrare il proprio lavoro; non ci sono account distinti né accessi contemporanei e i dati stanno solo su quel PC (D8.1, D8.2; assunzione del team) |
-| A2 | Il PC ha Windows 11, con il browser già incluso nel sistema e una versione di Java 27 |
-| A3 | Il committente scrive i dati a mano: non esiste un archivio da importare (D2.2) |
-| A4 | Il lavoro su un cantiere lungo si registra con un'attività per ogni giorno lavorato (D3.6) |
-| A5 | Le note di ciò che serve per la visita successiva si scrivono nell'attività del giorno stesso (D4.2) |
+| A1 | L'applicazione è installata su un solo PC, usato a turno dal team senza account distinti né accessi contemporanei; i dati risiedono solo su quel PC |
+| A2 | Il PC esegue Windows 11 con il browser di sistema e Java 27 |
+| A3 | I dati sono inseriti a mano: non esiste un archivio da importare |
+| A4 | Un lavoro su cantiere lungo si registra con un'attività per ogni giorno lavorato |
+| A5 | Le note su ciò che serve per la visita successiva si scrivono nell'attività del giorno stesso |
 
 ### 3.6 Ripartizione per versione
 
 | Versione | Contenuto |
 |---|---|
-| **v1** | Requisiti con priorità M e S di questa specifica realizzati nella prima release (e quelli C già integrati): per PC, layout responsive, senza account distinti, archivio dati locale |
-| **Evoluzioni** | Sezione 7: cellulare, più dispositivi, password unica, cloud, sincronizzazione calendari e rubrica telefono, Google Maps, backup/esportazione, notifiche push |
-| **Fuori scope** | Sezione 7: utente master, magazzino, giacenze, costi |
+| **v1** | Requisiti prioritari realizzati nella prima release: per PC, layout responsive, senza account distinti, archivio dati locale |
+| **Evoluzioni** | Sezione 7.1: cellulare, più dispositivi, password unica, cloud, sincronizzazione calendari e rubrica telefono, Google Maps, backup/esportazione, notifiche push |
+| **Fuori scope** | Sezione 7.2: utente master, magazzino, giacenze, costi, fatturazione |
 
 ---
 
@@ -544,7 +496,7 @@ I diagrammi di stato (8.1 e 8.2) sono realizzati con StarUML, salvati in `docs/u
 | Domanda | Requisiti |
 |---|---|
 | D1.1 | Sezione 3.1 (contesto attuale) |
-| D1.2 | Obiettivi O1–O4 (sezione 2.5) |
+| D1.2 | Obiettivi O1–O4 (sezione 2.4) |
 | D2.1 | DAT.1, DAT.1.2, DAT.1.3, DAT.1.4, DAT.1.5, DAT.1.6, FUN.1.1, FUN.1.2, GUI.3, GUI.3.1 |
 | D2.2 | FUN.1, GUI.2.1, GUI.3 |
 | D2.3 | DAT.1.7, FUN.1.4 |
@@ -566,7 +518,7 @@ I diagrammi di stato (8.1 e 8.2) sono realizzati con StarUML, salvati in `docs/u
 | D6.2 | FUN.10, GUI.1, GUI.2.2, GUI.7 |
 | D7.1 | DAT.3.1, FUN.12, FUN.12.1, FUN.12.2, GUI.6, GUI.8 |
 | D7.2 | DAT.4, FUN.13, FUT.4 |
-| D8.1 | Sezione 2.4, assunzione A1 e fuori scope (7.2) |
+| D8.1 | Sezione 2.3, assunzione A1 e fuori scope (7.2) |
 | D8.2 | NFR.7 |
 | D8.3 | FUT.3 |
 | D9.1 | FUT.1, FUT.2, NFR.4, NFR.5 |
