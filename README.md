@@ -11,7 +11,7 @@ Il progetto è sviluppato per il corso di Ingegneria del Software (Università d
 - gestisce la rubrica dei contatti (clienti e cantieri), che è la schermata iniziale
 - registra le attività di intervento di ogni contatto
 - permette di segnare un'attività come parziale, completata o annullata, senza mai cancellarla
-- mostra lo storico delle attività di un contatto e l'agenda di un giorno
+- mostra lo storico delle attività di un contatto e l'agenda (giornaliera, settimanale e mensile)
 
 L'elenco completo dei requisiti è nella specifica (Documento 3, cartella `docs/`).
 
@@ -72,7 +72,7 @@ java -jar code/mplan-app/target/mplan-app-0.0.1-SNAPSHOT.jar
 
 - L'applicazione si apre nel browser all'indirizzo `http://127.0.0.1:8642` ed è raggiungibile solo dallo stesso PC.
 - Se l'applicazione è già aperta, un secondo avvio apre solo il browser sulla finestra esistente.
-- Per chiuderla si usa il pulsante "Chiudi applicazione" nella schermata iniziale.
+- Per chiuderla si usa il pulsante "Chiudi applicazione" nella barra superiore.
 
 **Dove sono i dati**:
 
