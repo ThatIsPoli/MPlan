@@ -221,6 +221,7 @@ public final class HomeView extends VerticalLayout implements BeforeEnterObserve
                 .setComparator(Comparator.comparing(contatto -> contatto.nome(), ORDINE_TESTO));
         tabella.addColumn(contatto -> contatto.cognome()).setHeader("Cognome")
                 .setAutoWidth(true).setFlexGrow(1)
+                .setPartNameGenerator(_ -> "mplan-col-nome")
                 .setComparator(Comparator.comparing(contatto -> contatto.cognome(), ORDINE_TESTO));
         tabella.addComponentColumn(HomeView::creaTagTipo).setHeader("Tipo").setWidth("120px")
                 .setFlexGrow(0)
@@ -235,7 +236,14 @@ public final class HomeView extends VerticalLayout implements BeforeEnterObserve
         return tabella;
     }
 
-    private static Span creaTagTipo(Contatto contatto) {
+    /**
+     * Crea il tag colorato del tipo di contatto ("Privato" o "Azienda"); usato anche dalla scheda
+     * del contatto.
+     *
+     * @param contatto il contatto; non {@code null}
+     * @return il tag del tipo, oppure uno {@code Span} vuoto se il tipo non e' indicato
+     */
+    static Span creaTagTipo(Contatto contatto) {
         if (contatto.tipo() == null) {
             return new Span();
         }

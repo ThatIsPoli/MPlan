@@ -1,12 +1,12 @@
 /*
- * MPlan - tema grafico centralizzato (ispirazione Cal.com + Vercel, Light Mode).
+ * MPlan - tema grafico centralizzato (palette Vercel Light Mode).
  *
  * Unico foglio di stile dell'applicazione. Si carica DOPO il tema base Aura
  * (MPlanApplication: @StyleSheet(Aura.STYLESHEET) poi @StyleSheet("mplan-tema/tema.css")).
  *
  * Organizzazione:
  *   1. Font locale (nessuna richiesta a Internet: NFR.6).
- *   2. Token di progetto (--mplan-*): palette neutra nitida, primario nero antracite,
+ *   2. Token di progetto (--mplan-*): palette neutra Vercel Light Mode, primario nero puro,
  *      rosso MP riservato a marchio, stati critici ed errori.
  *   3. Mappatura dei token sulle proprieta' di Aura e sui componenti Vaadin.
  *   4. Regole sui componenti Vaadin.
@@ -32,47 +32,64 @@
 /* ------------------------------------------------------------------ */
 
 html {
-  /* Colori neutri (Cal.com / Vercel zinc scale) */
-  --mplan-colore-primario: #18181b;
-  --mplan-colore-primario-scuro: #09090b;
-  --mplan-colore-primario-chiaro: #27272a;
-  --mplan-colore-primario-tenue: #e4e4e7;
-  --mplan-colore-primario-velo: #f4f4f5;
+  /* Palette neutra Vercel Light Mode (vercel.json) */
+  --mplan-colore-primario: oklch(0 0 0);
+  --mplan-colore-primario-scuro: oklch(0 0 0);
+  --mplan-colore-primario-chiaro: oklch(0.2200 0 0);
+  --mplan-colore-primario-tenue: oklch(0.9200 0 0);
+  --mplan-colore-primario-velo: oklch(0.9400 0 0);
 
-  --mplan-colore-inchiostro: #111827;
-  --mplan-colore-inchiostro-tenue: #1f2937;
-  --mplan-colore-carbone: #3f3f46;
-  --mplan-colore-grafite: #71717a;
-  --mplan-colore-acciaio: #d4d4d8;
-  --mplan-colore-nebbia: #e4e4e7;
-  --mplan-colore-nuvola: #fafafa;
-  --mplan-colore-hover: #f1f1f4;
-  --mplan-colore-sfondo: #f4f4f5;
-  --mplan-colore-tela: #ffffff;
-  --mplan-colore-hairline: #e4e4e7;
+  --mplan-colore-inchiostro: oklch(0 0 0);
+  --mplan-colore-inchiostro-tenue: oklch(0.1800 0 0);
+  --mplan-colore-carbone: oklch(0.2800 0 0);
+  --mplan-colore-grafite: oklch(0.4400 0 0);
+  --mplan-colore-acciaio: oklch(0.8400 0 0);
+  --mplan-colore-nebbia: oklch(0.9200 0 0);
+  --mplan-colore-nuvola: oklch(0.9700 0 0);
+  --mplan-colore-hover: oklch(0.9400 0 0);
+  --mplan-colore-sfondo: oklch(0.9900 0 0);
+  --mplan-colore-tela: oklch(1 0 0);
+  --mplan-colore-hairline: oklch(0.9200 0 0);
 
-  /* Rosso MP elettrica (marchio, pericolo, errori, annullamenti) */
+  /* Rosso MP elettrica e distruttivo (hue Vercel 23.03) */
   --mplan-colore-brand-rosso: #dc0c15;
-  --mplan-colore-errore: #b91c1c;
+  --mplan-colore-errore: oklch(0.5500 0.1900 23.0300);
   --mplan-colore-errore-tenue: #fecaca;
   --mplan-colore-errore-velo: #fef2f2;
 
   /* Stati semantici (badge) */
-  --mplan-stato-todo-sfondo: #f4f4f5;
-  --mplan-stato-todo-bordo: #e4e4e7;
-  --mplan-stato-todo-testo: #3f3f46;
+  --mplan-stato-todo-sfondo: #f5f3ff;
+  --mplan-stato-todo-bordo: #ddd6fe;
+  --mplan-stato-todo-testo: #6d28d9;
 
   --mplan-stato-parziale-sfondo: #fffbeb;
+  --mplan-stato-parziale-sfondo-hover: #fef3c7;
   --mplan-stato-parziale-bordo: #fde68a;
+  --mplan-stato-parziale-accento: #d97706;
   --mplan-stato-parziale-testo: #92400e;
 
   --mplan-stato-completata-sfondo: #ecfdf5;
+  --mplan-stato-completata-sfondo-hover: #d1fae5;
   --mplan-stato-completata-bordo: #a7f3d0;
+  --mplan-stato-completata-accento: #059669;
   --mplan-stato-completata-testo: #065f46;
 
   --mplan-stato-annullata-sfondo: #fef2f2;
+  --mplan-stato-annullata-sfondo-hover: #fee2e2;
   --mplan-stato-annullata-bordo: #fecaca;
   --mplan-stato-annullata-testo: #991b1b;
+
+  /* Tag tipo contatto e azione Chiama */
+  --mplan-tipo-privato-sfondo: #fdf2f8;
+  --mplan-tipo-privato-bordo: #f5c2de;
+  --mplan-tipo-privato-testo: #ad1a72;
+
+  --mplan-tipo-azienda-sfondo: #fdf3ec;
+  --mplan-tipo-azienda-bordo: #edd1be;
+  --mplan-tipo-azienda-testo: #8c4a27;
+
+  --mplan-colore-chiama: #059669;
+  --mplan-colore-chiama-hover: #047857;
 
   /* Tipografia */
   --mplan-font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
@@ -114,10 +131,10 @@ html {
   --mplan-larghezza-contenuto: 1140px;
   --mplan-larghezza-badge: 118px;
 
-  /* Ombre minimali (bordi 1px prevalgono) */
-  --mplan-ombra-lift: 0 1px 2px rgba(9, 9, 11, 0.04);
-  --mplan-ombra-card: 0 1px 3px rgba(9, 9, 11, 0.05), 0 1px 2px -1px rgba(9, 9, 11, 0.03);
-  --mplan-ombra-modale: 0 16px 40px rgba(9, 9, 11, 0.14);
+  /* Ombre Vercel (vercel.json) */
+  --mplan-ombra-lift: 0px 1px 2px 0px hsl(0 0% 0% / 0.09);
+  --mplan-ombra-card: 0px 1px 2px 0px hsl(0 0% 0% / 0.18), 0px 1px 2px -1px hsl(0 0% 0% / 0.18);
+  --mplan-ombra-modale: 0px 1px 2px 0px hsl(0 0% 0% / 0.18), 0px 8px 10px -1px hsl(0 0% 0% / 0.18);
 
   /* Movimento */
   --mplan-transizione: 140ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -147,7 +164,7 @@ html {
   --vaadin-radius-m: var(--mplan-raggio-controllo);
   --vaadin-radius-l: var(--mplan-raggio-card);
 
-  /* Focus ring netto stile Vercel/Cal.com */
+  /* Focus ring netto Vercel */
   --vaadin-focus-ring-color: var(--mplan-colore-primario);
   --vaadin-focus-ring-width: 2px;
 
@@ -568,10 +585,18 @@ vaadin-notification-card[theme~="error"]::part(overlay) {
   --vaadin-button-background: var(--mplan-colore-primario-velo);
 }
 
-.mplan-nav-voce.mplan-nav-attivo {
+vaadin-button.mplan-nav-voce.mplan-nav-attivo {
   --vaadin-button-text-color: var(--mplan-colore-inchiostro);
-  --vaadin-button-background: var(--mplan-colore-primario-velo);
+  --vaadin-button-background: var(--mplan-colore-tela);
+  --vaadin-button-border-color: var(--mplan-colore-primario);
+  --vaadin-button-border-width: 1.5px;
   --vaadin-button-font-weight: var(--mplan-peso-semigrassetto);
+}
+
+vaadin-button.mplan-nav-voce.mplan-nav-attivo:hover {
+  --vaadin-button-text-color: var(--mplan-colore-inchiostro);
+  --vaadin-button-background: var(--mplan-colore-nuvola);
+  --vaadin-button-border-color: var(--mplan-colore-primario);
 }
 
 header vaadin-button.mplan-topbar-chiudi {
@@ -786,15 +811,15 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
 }
 
 .mplan-tipo-privato {
-  background: var(--mplan-colore-tela);
-  color: #52525b;
-  border: 1px solid var(--mplan-colore-hairline);
+  background: var(--mplan-tipo-privato-sfondo);
+  color: var(--mplan-tipo-privato-testo);
+  border: 1px solid var(--mplan-tipo-privato-bordo);
 }
 
 .mplan-tipo-azienda {
-  background: #eff6ff;
-  color: #1e40af;
-  border: 1px solid #dbeafe;
+  background: var(--mplan-tipo-azienda-sfondo);
+  color: var(--mplan-tipo-azienda-testo);
+  border: 1px solid var(--mplan-tipo-azienda-bordo);
 }
 
 /* Stato vuoto */
@@ -862,6 +887,10 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
   text-align: left;
 }
 
+.mplan-coppia > .mplan-tipo-tag {
+  margin-top: 2px;
+}
+
 .mplan-etichetta {
   font-size: var(--mplan-testo-piccolo);
   font-weight: var(--mplan-peso-medio);
@@ -927,7 +956,7 @@ html body vaadin-button.mplan-btn-icona.mplan-btn-azione-dato:hover {
   border-radius: 6px;
   border: 1px solid var(--mplan-colore-hairline);
   background: var(--mplan-colore-nuvola);
-  color: var(--mplan-colore-carbone);
+  color: var(--mplan-colore-chiama);
   font-size: var(--mplan-testo-piccolo);
   font-weight: var(--mplan-peso-medio);
   line-height: 1;
@@ -941,7 +970,7 @@ html body vaadin-button.mplan-btn-icona.mplan-btn-azione-dato:hover {
 .mplan-link-chiama:hover {
   background: var(--mplan-colore-primario-velo);
   border-color: var(--mplan-colore-acciaio);
-  color: var(--mplan-colore-inchiostro);
+  color: var(--mplan-colore-chiama-hover);
 }
 
 .mplan-link-chiama:focus-visible {
@@ -1108,17 +1137,68 @@ html body vaadin-button.mplan-btn-icona.mplan-btn-azione-dato:hover {
   margin-left: auto;
 }
 
-.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-scelto:not([theme~="error"]) {
-  --vaadin-button-background: var(--mplan-colore-primario-velo);
-  --vaadin-button-border-color: var(--mplan-colore-primario);
-  --vaadin-button-border-width: 1.5px;
-  --vaadin-button-text-color: var(--mplan-colore-inchiostro);
-  --vaadin-button-font-weight: var(--mplan-peso-semigrassetto);
-  box-shadow: 0 0 0 1px var(--mplan-colore-primario);
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-parziale {
+  --vaadin-button-background: var(--mplan-stato-parziale-sfondo);
+  --vaadin-button-border-color: var(--mplan-stato-parziale-bordo);
+  --vaadin-button-border-width: 1px;
+  --vaadin-button-text-color: var(--mplan-stato-parziale-testo);
 }
 
-.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-scelto[theme~="error"] {
-  --vaadin-button-background: var(--mplan-colore-errore-velo);
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-parziale:hover {
+  --vaadin-button-background: var(--mplan-stato-parziale-sfondo-hover);
+  --vaadin-button-border-color: var(--mplan-stato-parziale-accento);
+  --vaadin-button-text-color: var(--mplan-stato-parziale-testo);
+}
+
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-parziale.mplan-btn-stato-scelto,
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-parziale.mplan-btn-stato-scelto:hover {
+  --vaadin-button-background: var(--mplan-stato-parziale-sfondo-hover);
+  --vaadin-button-border-color: var(--mplan-stato-parziale-accento);
+  --vaadin-button-border-width: 1.5px;
+  --vaadin-button-text-color: var(--mplan-stato-parziale-testo);
+  --vaadin-button-font-weight: var(--mplan-peso-semigrassetto);
+  box-shadow: 0 0 0 1px var(--mplan-stato-parziale-accento);
+}
+
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-completata {
+  --vaadin-button-background: var(--mplan-stato-completata-sfondo);
+  --vaadin-button-border-color: var(--mplan-stato-completata-bordo);
+  --vaadin-button-border-width: 1px;
+  --vaadin-button-text-color: var(--mplan-stato-completata-testo);
+}
+
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-completata:hover {
+  --vaadin-button-background: var(--mplan-stato-completata-sfondo-hover);
+  --vaadin-button-border-color: var(--mplan-stato-completata-accento);
+  --vaadin-button-text-color: var(--mplan-stato-completata-testo);
+}
+
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-completata.mplan-btn-stato-scelto,
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-completata.mplan-btn-stato-scelto:hover {
+  --vaadin-button-background: var(--mplan-stato-completata-sfondo-hover);
+  --vaadin-button-border-color: var(--mplan-stato-completata-accento);
+  --vaadin-button-border-width: 1.5px;
+  --vaadin-button-text-color: var(--mplan-stato-completata-testo);
+  --vaadin-button-font-weight: var(--mplan-peso-semigrassetto);
+  box-shadow: 0 0 0 1px var(--mplan-stato-completata-accento);
+}
+
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-annullata {
+  --vaadin-button-background: var(--mplan-stato-annullata-sfondo);
+  --vaadin-button-border-color: var(--mplan-stato-annullata-bordo);
+  --vaadin-button-border-width: 1px;
+  --vaadin-button-text-color: var(--mplan-colore-errore);
+}
+
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-annullata:hover {
+  --vaadin-button-background: var(--mplan-stato-annullata-sfondo-hover);
+  --vaadin-button-border-color: var(--mplan-colore-errore);
+  --vaadin-button-text-color: var(--mplan-colore-errore);
+}
+
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-annullata.mplan-btn-stato-scelto,
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-annullata.mplan-btn-stato-scelto:hover {
+  --vaadin-button-background: var(--mplan-stato-annullata-sfondo-hover);
   --vaadin-button-border-color: var(--mplan-colore-errore);
   --vaadin-button-border-width: 1.5px;
   --vaadin-button-text-color: var(--mplan-colore-errore);
@@ -1503,8 +1583,8 @@ vaadin-select.mplan-agenda-vista::part(input-field) {
   position: absolute;
   inset: 3px;
   border-radius: 9px;
-  background: var(--mplan-colore-primario-velo);
-  border: 1px solid rgba(24, 24, 27, 0.22);
+  background: transparent;
+  border: 1.5px solid var(--mplan-colore-primario);
   pointer-events: none;
   z-index: 0;
 }
@@ -1567,15 +1647,15 @@ vaadin-select.mplan-agenda-vista::part(input-field) {
   margin: 3px 3px 0;
   width: calc(100% - 6px);
   border-radius: 7px 7px 0 0;
-  border-bottom: 1px solid rgba(24, 24, 27, 0.1);
+  border-bottom: 1px solid var(--mplan-colore-hairline);
 }
 
 .mplan-agenda-selezionato button.mplan-settimana-intestazione:hover {
-  background: rgba(24, 24, 27, 0.05);
+  background: var(--mplan-colore-hover);
 }
 
 .mplan-agenda-selezionato .mplan-settimana-giorno-nome {
-  color: var(--mplan-colore-carbone);
+  color: var(--mplan-colore-inchiostro);
   font-weight: var(--mplan-peso-semigrassetto);
 }
 
@@ -1631,6 +1711,8 @@ vaadin-select.mplan-agenda-vista::part(input-field) {
 }
 
 .mplan-settimana-voce.mplan-stato-da-fare {
+  background: var(--mplan-stato-todo-sfondo);
+  border-color: var(--mplan-stato-todo-bordo);
   border-left: 3px solid var(--mplan-stato-todo-testo);
 }
 
@@ -1658,6 +1740,12 @@ vaadin-select.mplan-agenda-vista::part(input-field) {
   border-top-color: var(--mplan-colore-acciaio);
   border-right-color: var(--mplan-colore-acciaio);
   border-bottom-color: var(--mplan-colore-acciaio);
+}
+
+.mplan-settimana-voce.mplan-stato-da-fare:hover {
+  border-top-color: #a78bfa;
+  border-right-color: #a78bfa;
+  border-bottom-color: #a78bfa;
 }
 
 .mplan-settimana-voce.mplan-stato-parziale:hover {
@@ -1824,8 +1912,8 @@ vaadin-select.mplan-agenda-vista::part(input-field) {
   position: absolute;
   inset: 3px;
   border-radius: var(--mplan-raggio-controllo);
-  background: var(--mplan-colore-primario-velo);
-  border: 1px solid rgba(24, 24, 27, 0.22);
+  background: transparent;
+  border: 1.5px solid var(--mplan-colore-primario);
   pointer-events: none;
   z-index: 0;
 }
@@ -1958,6 +2046,10 @@ vaadin-select.mplan-agenda-vista::part(input-field) {
 .mplan-mese-voce:hover {
   border-color: var(--mplan-colore-primario-chiaro);
   box-shadow: 0 2px 6px rgba(9, 9, 11, 0.1);
+}
+
+.mplan-mese-voce.mplan-stato-da-fare:hover {
+  border-color: var(--mplan-stato-todo-testo);
 }
 
 .mplan-mese-voce.mplan-stato-parziale:hover {
@@ -2597,10 +2689,10 @@ vaadin-button.mplan-cal-nav {
     height: 20px;
     padding: 0 6px;
     margin: auto 0 2px;
-    border: 1px solid #bfdbfe;
+    border: 1px solid var(--mplan-colore-acciaio);
     border-radius: 6px;
-    background: #eff6ff;
-    color: #1e40af;
+    background: var(--mplan-colore-nuvola);
+    color: var(--mplan-colore-inchiostro);
     font-family: inherit;
     font-size: 11px;
     font-weight: var(--mplan-peso-semigrassetto);
@@ -2614,9 +2706,9 @@ vaadin-button.mplan-cal-nav {
   }
 
   .mplan-mese-cella button.mplan-mese-conteggio-mobile:hover {
-    background: #dbeafe;
-    border-color: #93c5fd;
-    color: #1e3a8a;
+    background: var(--mplan-colore-hover);
+    border-color: var(--mplan-colore-primario);
+    color: var(--mplan-colore-inchiostro);
   }
 
   .mplan-mese-conteggio-punto {

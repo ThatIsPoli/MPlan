@@ -139,11 +139,20 @@ public final class SchedaContattoView extends VerticalLayout implements BeforeEn
     private void mostraDatiContatto(Contatto contatto) {
         titolo.setText(HomeView.nomeCompleto(contatto));
         grigliaDati.removeAll();
-        aggiungiSeCompilato("Tipo", HomeView.nomeTipo(contatto.tipo()));
+        aggiungiTipo(contatto);
         aggiungiIndirizzo(contatto.indirizzo());
         aggiungiTelefoni(contatto.telefoni());
         aggiungiDatiFiscali(contatto);
         riquadroDati.setVisible(grigliaDati.getComponentCount() > 0);
+    }
+
+    private void aggiungiTipo(Contatto contatto) {
+        if (contatto.tipo() == null) {
+            return;
+        }
+        Div coppia = new Div(creaEtichetta("Tipo"), HomeView.creaTagTipo(contatto));
+        coppia.addClassName("mplan-coppia");
+        grigliaDati.add(coppia);
     }
 
     private void aggiungiIndirizzo(String indirizzo) {
