@@ -139,11 +139,20 @@ public final class SchedaContattoView extends VerticalLayout implements BeforeEn
     private void mostraDatiContatto(Contatto contatto) {
         titolo.setText(HomeView.nomeCompleto(contatto));
         grigliaDati.removeAll();
-        aggiungiSeCompilato("Tipo", HomeView.nomeTipo(contatto.tipo()));
+        aggiungiTipo(contatto);
         aggiungiIndirizzo(contatto.indirizzo());
         aggiungiTelefoni(contatto.telefoni());
         aggiungiDatiFiscali(contatto);
         riquadroDati.setVisible(grigliaDati.getComponentCount() > 0);
+    }
+
+    private void aggiungiTipo(Contatto contatto) {
+        if (contatto.tipo() == null) {
+            return;
+        }
+        Div coppia = new Div(creaEtichetta("Tipo"), HomeView.creaTagTipo(contatto));
+        coppia.addClassName("mplan-coppia");
+        grigliaDati.add(coppia);
     }
 
     private void aggiungiIndirizzo(String indirizzo) {
@@ -213,18 +222,18 @@ public final class SchedaContattoView extends VerticalLayout implements BeforeEn
             boolean cfCompilato = nonVuoto(cf);
             boolean pivaCompilata = nonVuoto(piva);
             if (cfCompilato && pivaCompilata && !cf.strip().equalsIgnoreCase(piva.strip())) {
-                aggiungiSeCompilato("Codice fiscale", cf);
-                aggiungiSeCompilato("Partita IVA", piva);
+                aggiungiDatoFiscale("Codice fiscale", cf);
+                aggiungiDatoFiscale("Partita IVA", piva);
             } else {
-                aggiungiSeCompilato("P.IVA / C.F.", cfCompilato ? cf : piva);
+                aggiungiDatoFiscale("P.IVA / C.F.", cfCompilato ? cf : piva);
             }
             return;
         }
-        aggiungiSeCompilato("Codice fiscale", cf);
-        aggiungiSeCompilato("Partita IVA", piva);
+        aggiungiDatoFiscale("Codice fiscale", cf);
+        aggiungiDatoFiscale("Partita IVA", piva);
     }
 
-    private void aggiungiSeCompilato(String etichetta, String valore) {
+    private void aggiungiDatoFiscale(String etichetta, String valore) {
         if (!nonVuoto(valore)) {
             return;
         }

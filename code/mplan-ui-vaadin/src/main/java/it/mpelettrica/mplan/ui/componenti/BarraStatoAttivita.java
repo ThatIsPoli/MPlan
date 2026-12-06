@@ -60,8 +60,11 @@ public final class BarraStatoAttivita extends HorizontalLayout {
         this.contenitoreBadge = new Div();
         this.contenitoreBadge.addClassName("mplan-barra-stato-badge");
         this.btnParziale = creaPulsante("Segna parziale", null);
+        this.btnParziale.addClassName("mplan-btn-stato-parziale");
         this.btnCompletata = creaPulsante("Segna completata", null);
+        this.btnCompletata.addClassName("mplan-btn-stato-completata");
         this.btnAnnulla = creaPulsante("Annulla attività", ButtonVariant.ERROR);
+        this.btnAnnulla.addClassName("mplan-btn-stato-annullata");
         this.btnAnnullaScelta = creaPulsante("Annulla scelta", ButtonVariant.TERTIARY);
         this.btnAnnullaScelta.addClassName("mplan-btn-annulla-scelta");
         this.pulsanti = creaPulsanti();
