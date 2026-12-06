@@ -183,16 +183,6 @@ public final class LocalizzazioneDate {
     }
 
     /**
-     * Formatta una data in forma compatta per l'intestazione settimanale, ad esempio {@code Lun 03/12}.
-     *
-     * @param data la data da formattare; non {@code null}
-     * @return giorno abbreviato e {@code gg/mm}
-     */
-    public static String formattaGiornoBreve(LocalDate data) {
-        return formattaGiornoSettimanaBreve(data.getDayOfWeek()) + " " + formattaGiornoMese(data);
-    }
-
-    /**
      * Formatta l'intervallo di una settimana dal lunedi' alla domenica.
      *
      * @param lunedi primo giorno della settimana; non {@code null}

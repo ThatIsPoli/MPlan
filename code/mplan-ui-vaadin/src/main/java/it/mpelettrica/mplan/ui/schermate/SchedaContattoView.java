@@ -222,18 +222,18 @@ public final class SchedaContattoView extends VerticalLayout implements BeforeEn
             boolean cfCompilato = nonVuoto(cf);
             boolean pivaCompilata = nonVuoto(piva);
             if (cfCompilato && pivaCompilata && !cf.strip().equalsIgnoreCase(piva.strip())) {
-                aggiungiSeCompilato("Codice fiscale", cf);
-                aggiungiSeCompilato("Partita IVA", piva);
+                aggiungiDatoFiscale("Codice fiscale", cf);
+                aggiungiDatoFiscale("Partita IVA", piva);
             } else {
-                aggiungiSeCompilato("P.IVA / C.F.", cfCompilato ? cf : piva);
+                aggiungiDatoFiscale("P.IVA / C.F.", cfCompilato ? cf : piva);
             }
             return;
         }
-        aggiungiSeCompilato("Codice fiscale", cf);
-        aggiungiSeCompilato("Partita IVA", piva);
+        aggiungiDatoFiscale("Codice fiscale", cf);
+        aggiungiDatoFiscale("Partita IVA", piva);
     }
 
-    private void aggiungiSeCompilato(String etichetta, String valore) {
+    private void aggiungiDatoFiscale(String etichetta, String valore) {
         if (!nonVuoto(valore)) {
             return;
         }
