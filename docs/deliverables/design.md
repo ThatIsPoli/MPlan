@@ -23,7 +23,8 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.5.0 | 04/12/2026 | Sezione 1: elenco dei diagrammi con la loro posizione, cartella delle immagini, diagramma di sequenza corretto (ritorni delle chiamate sincrone con il loro nome, azioni dell'utente asincrone, barre di attivazione, invariante su `nuovo`), suoi elementi, requisiti di UC2 e richiamo (`ref`) della navigazione (1.1), diagrammi di comunicazione (1.2) e di attività (1.3) da disegnare. Sezione 3: diagrammi delle classi e generazione del codice (3.1), organizzazione delle classi (3.2), design pattern (3.3), design della GUI con la decisione D10 e `SezioneFiscaleContatto` (3.2, 3.4), uso di Java (3.5), complessità ciclomatica (3.6), metriche previste (3.7); D7 e D10 rimandano a 3.4 |
 | 0.5.1 | 04/12/2026 | Revisione e snellimento del documento: rimosse ridondanze, corretti scenari ADD (2.1), aggiunti principi di design (3.2) e Contesto/Forze nei pattern (3.3) |
 | 0.5.2 | 04/12/2026 | Correzioni dopo la revisione: ripristinati la cronologia delle versioni, le schede D3, D4 e D10, le decisioni D8 e D9, la generazione del codice (3.1), il secondo calcolo della complessità (3.6) e le parti tolte dai pattern (3.3) e dall'uso di Java (3.5); NFR.7 sotto la funzionalità (sicurezza) come in ISO/IEC 9126, con un suo scenario (Q8) e l'usabilità in Q9 (2.1); esempio dello stile a strati (2.5). Diagramma di sequenza: `break` estesi a tutte le linee di vita, guardia `else`, nomi dei messaggi `get` e `info` e log come messaggio perso asincrono (1.1) |
-| 0.6.0 | 05/12/2026 | Allineamento al codice (branch `85-modifica-contatti`) e alla specifica 0.5.0: agenda multi-vista (`AgendaView`, `VistaAgenda`, `VistaSettimanaAgenda`, `VistaMeseAgenda`, `AgendaService.attivitaDelPeriodo`), salvataggio congiunto di dati e stato (`AttivitaService.modifica` a 4 parametri, `BarraStatoAttivita`, `DialogoAnnullamento`), validazione telefoni `+39` / 6–15 cifre e C.F./P.IVA aziende, nuove classi di supporto in core e ui, layout responsive (`GUI.1.3`), azioni rapide scheda contatto (`GUI.4.4`), nota su `NFR.8` (REST API non realizzata in v1) e tracciabilità aggiornata |
+| 0.6.0 | 05/12/2026 | Allineamento al codice (branch `85-modifica-contatti`) e alla specifica 0.5.0: agenda multi-vista (`AgendaView`, `VistaAgenda`, `VistaSettimanaAgenda`, `VistaMeseAgenda`, `AgendaService.attivitaDelPeriodo`), salvataggio congiunto di dati e stato (`AttivitaService.modifica` a 4 parametri, `BarraStatoAttivita`, `DialogoAnnullamento`), validazione telefoni `+39` / 6–15 cifre e C.F./P.IVA aziende, nuove classi di supporto in core e ui, layout responsive (`GUI.1.3`), azioni rapide scheda contatto (`GUI.4.4`) e tracciabilità aggiornata |
+| 0.6.1 | 08/12/2026 | Snellimento e revisione PR #90: aggiornati i rimandi al Documento 3 (`sezione 4` e `9.3`), chiarita l'alternativa in D4, rimossi `NFR.8` (spostato in `FUT.11`) e i riferimenti scolastici in D7 e 3.3, completata la descrizione del pattern Observer (3.3) |
 
 > **Stato:** bozza. Le sezioni 1, 2 e 3 sono compilate. Mancano le immagini dei diagrammi di comunicazione, di attività, dei package, dei componenti, di deployment e delle classi, il grafo del flusso di controllo (3.6) e i valori delle metriche (3.7): si aggiungono quando il codice è definitivo.
 
@@ -63,7 +64,7 @@ I diagrammi di comunicazione, di attività, dei package, dei componenti e di dep
 
 *Figura 1.1 – Creare un contatto azienda (UC2, diagramma di sequenza).* L'utente sceglie il tipo *azienda* (FUN.1.4): se codice fiscale e partita IVA sono già scritti e diversi restano separati, altrimenti usa un campo unico (primo `alt`). Al salvataggio il form chiama prima `valida()`, che verifica telefoni (`loop`) e codici fiscali (secondo `alt`); in caso di errore mostra i messaggi e si ferma (primo `break`, DAT.5). Altrimenti chiama `crea()`, che rivalida (lanciando `ValidazioneException` nel secondo `break`, D4) e salva contatto e telefoni in transazione (`critical`, D5), copiando l'unico codice compilato nell'altro campo (`opt`, invariante `{codiceFiscale = partitaIva}`). La scrittura nel log è un messaggio perso asincrono; il ritorno finale richiama `indietro()` del `Navigatore` (`ref`, 3.4).
 
-Le linee di vita di servizio, transazioni e repository usano le interfacce (`ContattoService`, `GestoreTransazioni`, `ContattoRepository`), implementate da `ContattoServiceImpl`, `GestoreTransazioniJooq` e `JooqContattoRepository`. Il diagramma impiega attore, barre di attivazione, messaggi sincroni con ritorni (valore o effetto), asincroni (azioni utente e avviso), di creazione (`nuovo`) e persi (log), frammenti `alt`, `loop`, `break`, `opt`, `critical`, invariante di stato e `ref`, coprendo i requisiti di UC2 (FUN.1.2, FUN.1.4, FUN.15, DAT.1.4–1.7, DAT.5; collegamento requisito → caso d'uso, Documento 3, 9.3).
+Le linee di vita di servizio, transazioni e repository usano le interfacce (`ContattoService`, `GestoreTransazioni`, `ContattoRepository`), implementate da `ContattoServiceImpl`, `GestoreTransazioniJooq` e `JooqContattoRepository`. Il diagramma impiega attore, barre di attivazione, messaggi sincroni con ritorni (valore o effetto), asincroni (azioni utente e avviso), di creazione (`nuovo`) e persi (log), frammenti `alt`, `loop`, `break`, `opt`, `critical`, invariante di stato e `ref`, coprendo i requisiti di UC2 (FUN.1.2, FUN.1.4, FUN.15, DAT.1.4–1.7, DAT.5; collegamento requisito → caso d'uso, Documento 3, sezione 4).
 
 ### 1.2 Annullare un'attività
 
@@ -145,7 +146,7 @@ Le qualità seguono ISO/IEC 9126 e sono elencate in ordine di priorità. Secondo
 | Decisione | La validazione vive nel core tramite `Validatore<T>` (con `valida()` esposto in `mplan-api` per restituire `ErroreValidazione` per campo): `ValidatoreContatto` verifica lunghezze, telefoni (`+` iniziale e 6–15 cifre, spazi ignorati nei duplicati) e coerenza C.F./P.IVA per aziende. Dati o motivi di annullamento non validi in `crea`, `modifica` o `annulla` lanciano `ValidazioneException` (DAT.3.1, DAT.5); il core verifica anche l'esistenza del contatto (DAT.2.6, testabile in memoria senza DB). Nella GUI restano solo il parsing sintattico `String → LocalDate/LocalTime` (`SelettoreData`, `LocalizzazioneDate`, necessario perché `DatiAttivita` è tipizzato) e un controllo anticipato del motivo in `DialogoAnnullamento`, fermo restando che il core è l'unico garante al salvataggio. Operazioni non ammesse (id inesistente, transizioni vietate, FUN.6.2–6.3) lanciano `IllegalArgumentException` o `IllegalStateException`; i guasti DB sono incapsulati in `PersistenzaException` (tutti definiti in `mplan-api`) |
 | Stato | Approvato |
 | Presupposti | I dati sono piccoli e la validazione è veloce |
-| Alternative | Validazione anche nella GUI; eccezioni controllate; codici di errore |
+| Alternative | Validazione completa anche nella GUI; eccezioni controllate; codici di errore |
 | Motivazione | Un errore di validazione è un evento normale che la GUI sa mostrare, quindi è un risultato. Un guasto del database non è gestibile dal chiamante: serve solo annullare, avvisare e registrare, in un unico punto. Le eccezioni controllate legherebbero il JDBC al core |
 | Implicazioni | Il compilatore non segnala gli errori non gestiti: si compensa con un solo gestore degli errori nella GUI (il gestore degli errori di Vaadin, D7), con i test dei guasti e con la transazione che in caso di errore esegue sempre il rollback. La GUI può mostrare gli errori durante la digitazione chiamando `valida()` |
 
@@ -156,7 +157,7 @@ Le qualità seguono ISO/IEC 9126 e sono elencate in ordine di priorità. Secondo
 | D5 | Transazioni come astrazione nel core, con implementazione nella persistenza (jOOQ e JDBC) | Atomicità senza che il core conosca `Connection` (Q4) |
 | D6 | Accesso ai dati con jOOQ sopra il driver JDBC di SQLite, dietro l'interfaccia repository. Lo schema è descritto in un unico file `schema.sql` in `mplan-persistence`: Maven lo usa per generare le classi jOOQ (senza database acceso) e l'applicazione lo esegue al primo avvio per creare le tabelle | La logica non scrive SQL: le query sono codice Java con controllo dei tipi e le classi generate restano solo in `mplan-persistence`; una sola descrizione dello schema evita disallineamenti (Q6); JPA richiederebbe più studio e annotazioni |
 | D7 | GUI web con Vaadin, usata dal browser dello stesso PC (scheda sotto la tabella) | Tutta la GUI in Java, nessun servizio da installare e la stessa interfaccia per cellulare e più dispositivi (FUT.1, FUT.2) |
-| D8 | Test di unità sul core (repository in memoria) e test di integrazione su persistence (SQLite in memoria); collaudo manuale per la GUI | Verifica di logica e query SQL (Q1, Q3). La GUI contiene solo presentazione e si collauda con le prove d'uso della specifica (9.4); se resta tempo si aggiungono test JUnit delle schermate con i test di Vaadin senza browser |
+| D8 | Test di unità sul core (repository in memoria) e test di integrazione su persistence (SQLite in memoria); collaudo manuale per la GUI | Verifica di logica e query SQL (Q1, Q3). La GUI contiene solo presentazione e si collauda con le prove d'uso della specifica (9.3); se resta tempo si aggiungono test JUnit delle schermate con i test di Vaadin senza browser |
 | D9 | Orologio iniettabile (`Clock`) nei costruttori delle classi del core che usano la data (servizi delle attività e dell'agenda, registro delle modifiche) | Rende i test su date e agenda deterministici e indipendenti dall'ora del PC (Q1) |
 | D10 | Pattern interno alla GUI: una classe per schermata, che fa da vista e da controllore; descritto nel Software Design (3.4) | Non è una decisione architetturale |
 
@@ -164,12 +165,12 @@ Le qualità seguono ISO/IEC 9126 e sono elencate in ordine di priorità. Secondo
 
 | Elemento | Descrizione |
 |---|---|
-| Problema | Scegliere la tecnologia della GUI rispettando i vincoli del corso (VIN.1, VIN.3, NFR.6) senza precludere l'uso futuro da cellulare e più dispositivi (FUT.1, FUT.2) |
+| Problema | Scegliere la tecnologia della GUI rispettando i vincoli tecnici di progetto (VIN.1, VIN.3, NFR.6) senza precludere l'uso futuro da cellulare e più dispositivi (FUT.1, FUT.2) |
 | Decisione | La GUI è un'applicazione web scritta in Java con Vaadin (Flow) in `mplan-ui-vaadin`. `mplan-app` avvia con Spring Boot un server web interno, in ascolto solo su `127.0.0.1`, utilizzato dal browser dello stesso PC |
 | Stato | Approvato; sostituisce la scelta iniziale di Swing |
 | Presupposti | Sul PC c'è un browser aggiornato (A2); un solo utente alla volta (A1) |
 | Alternative | Swing (GUI desktop da riscrivere per FUT.1 e FUT.2); JSP o servlet Jakarta EE (richiedono HTML e JavaScript per le parti dinamiche) |
-| Motivazione | Schermate e presentazione restano interamente in Java (VIN.1), Vaadin è tra le tecnologie web indicate dal corso e il server interno evita servizi esterni da installare (NFR.6, VIN.3). Il tema Aura integrato con `tema.css` (palette neutra chiara, font `Geist` e `Geist Mono` locali e logo `icona.png`) realizza il layout responsive (`GUI.1.3`). Per FUT.1 e FUT.2 basterà esporre il server in rete e aggiungere l'accesso (FUT.3) senza riscrivere la GUI; analogamente, la separazione dietro `mplan-api` (D2) consente di affiancare in futuro un controller REST (`NFR.8`, non esposto nella v1) senza modificare il core |
+| Motivazione | Schermate e presentazione restano interamente in Java (VIN.1) e il server interno evita servizi esterni da installare (NFR.6, VIN.3). Il tema Aura integrato con `tema.css` (palette neutra chiara, font `Geist` e `Geist Mono` locali e logo `icona.png`) realizza il layout responsive (`GUI.1.3`). Per FUT.1 e FUT.2 basterà esporre il server in rete e aggiungere l'accesso (FUT.3) senza riscrivere la GUI |
 | Implicazioni | Il server accetta connessioni solo dallo stesso PC (NFR.7, Q8). `MPlanApplication` avvia il server e `ConfigurazioneMPlan` collega gli oggetti (D2) leggendo `application.properties`; il frontend Vaadin è compilato nella build Maven (basta la JVM, Q6). `AperturaBrowser` apre il browser all'avvio; `ChiusuraApplicazione` / `ChiusuraApplicazioneImpl` gestiscono la chiusura dal pulsante della barra superiore (D10, 3.4) |
 
 ### 2.3 Librerie esterne (VIN.4)
@@ -249,8 +250,7 @@ Punto di vista: **distribuzione** (Tabella 11.5). Interessa a sviluppatori e com
 | FUN.6.2, FUN.6.3, FUN.12.2, GUI.7.1 | D3; Q7 |
 | VIN.1, VIN.2 | D2, D7; vista a moduli (2.4) |
 | GUI.1.3, GUI.4.4 | D7, D10; Design della GUI (3.4) |
-| NFR.8 | D1, D2 (predisposizione architetturale, non esposto in v1) |
-| FUT.1, FUT.2, FUT.5–FUT.10 | D1, D2, D7 |
+| FUT.1, FUT.2, FUT.5–FUT.11 | D1, D2, D7 |
 | VIN.4 | Librerie esterne (2.3) |
 
 ---
@@ -293,7 +293,7 @@ Le dipendenze tra le classi seguono le regole della sezione 2.4. Ogni classe ric
 
 ### 3.3 Design pattern
 
-I pattern sono quelli del catalogo visto a lezione (Lethbridge e Laganière, *Object-Oriented Software Engineering*, capitolo 6). Ognuno è descritto con lo schema del libro (contesto, problema, forze e soluzione), a cui si aggiungono le differenze dal modello del corso e le conseguenze della scelta.
+I pattern sono quelli del catalogo di Lethbridge e Laganière (*Object-Oriented Software Engineering*, capitolo 6). Ognuno è descritto con lo schema del libro (contesto, problema, forze e soluzione), a cui si aggiungono le differenze dal modello del libro e le conseguenze della scelta.
 
 **P1 – Observer**
 
@@ -302,9 +302,9 @@ I pattern sono quelli del catalogo visto a lezione (Lethbridge e Laganière, *Ob
 | Contesto | Un servizio di dominio esegue operazioni che devono attivare azioni secondarie in altri componenti (come il registro delle modifiche, FUN.13) |
 | Problema | Notificare modifiche, cambi di stato e annullamenti di un'attività senza accoppiare `AttivitaServiceImpl` alle classi che reagiscono |
 | Forze | Occorre estendere facilmente le reazioni agli eventi mantenendo basso l'accoppiamento e garantendo l'atomicità nella stessa transazione (Q4) |
-| Soluzione (ruoli e funzionamento) | `«Observable»`: `OsservabileAttivita` (`aggiungiOsservatore`, `notificaModifica`, `notificaCambioStato`, `notificaAnnullamento`), estesa da `AttivitaServiceImpl`. `«Observer»`: interfaccia `OsservatoreAttivita`, implementata da `RegistroModifiche` (collegato in `ConfigurazioneMPlan`). Dopo ogni salvataggio di modifica, cambio stato o annullamento (non alla creazione) il servizio notifica gli osservatori |
-| Differenze dal modello del corso | Al posto di un solo `update`, l'osservatore ha un metodo tipizzato per evento (`attivitaModificata`, `statoCambiato`, `attivitaAnnullata`) |
-| Conseguenze | Basso accoppiamento e atomicità nella stessa transazione (Q4); lista osservatori `CopyOnWriteArrayList` perché il servizio è condiviso tra sessioni |
+| Soluzione (ruoli e funzionamento) | `«Observable»`: classe astratta `OsservabileAttivita` (lista osservatori, `aggiungiOsservatore`, `notificaModifica`, `notificaCambioStato`, `notificaAnnullamento`), estesa da `AttivitaServiceImpl`. `«Observer»`: interfaccia `OsservatoreAttivita`, implementata da `RegistroModifiche`; `ConfigurazioneMPlan` aggiunge il registro al servizio con `aggiungiOsservatore`. Dopo ogni salvataggio di modifica, cambio stato o annullamento (non alla creazione) il servizio notifica gli osservatori |
+| Differenze dal modello del libro | Al posto di un solo `update`, l'osservatore ha un metodo tipizzato per evento (`attivitaModificata`, `statoCambiato`, `attivitaAnnullata`) |
+| Conseguenze | Il servizio conosce solo l'interfaccia `OsservatoreAttivita`, quindi un altro osservatore si aggiunge in `ConfigurazioneMPlan` senza toccare il servizio. La notifica avviene nella stessa transazione del salvataggio, quindi attività e voce del registro si salvano insieme o non si salvano (Q4). La lista osservatori è una `CopyOnWriteArrayList` perché il servizio è condiviso tra sessioni |
 
 **P2 – Facade**
 
@@ -334,7 +334,7 @@ I pattern sono quelli del catalogo visto a lezione (Lethbridge e Laganière, *Ob
 | Problema | Permettere a `ConfigurazioneMPlan` di creare gli oggetti di persistenza senza conoscere jOOQ, il driver SQLite e le relative classi concrete (D2) |
 | Forze | Occorre centralizzare la configurazione della persistenza limitando i punti da modificare in caso di cambio database (Q3) |
 | Soluzione (ruoli e funzionamento) | `PersistenzaFactory` configura SQLite e jOOQ dall'URL del database, inizializza lo schema e crea `JooqContattoRepository`, `JooqAttivitaRepository`, `JooqRegistroRepository` e `GestoreTransazioniJooq`, restituendoli come interfacce di `mplan-core` |
-| Differenze dal modello del corso | Nel modello del corso la factory realizza un'interfaccia `«Factory»` definita dal chiamante; avendo una sola persistenza, qui è una classe concreta senza interfaccia (con un secondo DB il nuovo modulo offrirà la propria factory, limitando le modifiche alla sola `ConfigurazioneMPlan`) |
+| Differenze dal modello del libro | Nel modello del libro la factory realizza un'interfaccia `«Factory»` definita dal chiamante; avendo una sola persistenza, qui è una classe concreta senza interfaccia (con un secondo DB il nuovo modulo offrirà la propria factory, limitando le modifiche alla sola `ConfigurazioneMPlan`) |
 | Conseguenze | jOOQ e JDBC restano confinati in `mplan-persistence`; `mplan-app` lavora solo con tipi del core e di `mplan-api` |
 
 **Altri pattern**

@@ -23,7 +23,8 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.4.7 | 30/11/2026 | Tolta la Figura 3.1 (l'architettura è nel Documento 4); scenari allineati all'applicazione: tolto quello di UC1, caso d'uso astratto, e aggiornati UC3, UC4, UC6, UC7, UC8, UC9 e UC10 (4, 4.1) |
 | 0.4.8 | 30/11/2026 | Requisiti allineati all'applicazione: barra superiore e chiusura (GUI.1.1, GUI.1.2, GUI.2.2, glossario), attività negli elenchi e nel form (GUI.4.3, GUI.5, GUI.7.1), agenda (FUN.10.4, GUI.7.3), ricerca (FUN.3.1), formati e valori ammessi (DAT.1.4, DAT.2.2, DAT.2.3, DAT.5); FUN.14 non realizzato nella v1; riferimenti alle bozze nel piano di validazione (12.1) |
 | 0.4.9 | 04/12/2026 | Riservatezza dei dati (NFR.7) spostata dalla qualità in uso alla funzionalità, come sicurezza (*security*), secondo ISO/IEC 9126; nella qualità in uso la sicurezza (*safety*) è il rischio di danni al lavoro della ditta (10.1, 10.2) |
-| 0.5.0 | 05/12/2026 | Allineamento al codice (branch `85-modifica-contatti`): agenda multi-vista Giorno/Settimana/Mese (FUN.10, FUN.11, GUI.7, UC6), regole dati su telefoni con prefisso `+` e coincidenza C.F./P.IVA per aziende (DAT.1.4–1.6, DAT.5), salvataggio congiunto di dati e stato al clic su Salva (UC9, UC10, GUI.5, GUI.6, Tabella 8.1), layout responsive per smartphone (GUI.1.3, Should), azioni rapide Chiama e Copia (GUI.4.4, Could), protocollo REST API (NFR.8, Should, non realizzato in v1), nuovi requisiti futuri FUT.5–FUT.10 (cloud, calendari esterni, Google Maps, backup/esportazione, notifiche push, rubrica telefono) |
+| 0.5.0 | 05/12/2026 | Allineamento al codice (branch `85-modifica-contatti`): agenda multi-vista Giorno/Settimana/Mese (FUN.10, FUN.11, GUI.7, UC6), regole dati su telefoni con prefisso `+` e coincidenza C.F./P.IVA per aziende (DAT.1.4–1.6, DAT.5), salvataggio congiunto di dati e stato al clic su Salva (UC9, UC10, GUI.5, GUI.6, Tabella 8.1), layout responsive per smartphone (GUI.1.3, Should), azioni rapide Chiama e Copia (GUI.4.4, Could), nuovi requisiti futuri FUT.5–FUT.11 (cloud, calendari esterni, Google Maps, backup/esportazione, notifiche push, rubrica telefono, REST API) |
+| 0.5.1 | 08/12/2026 | Snellimento e revisione PR #90: rimossi rumore, rimandi in avanti nelle sezioni 1–3, `Reg.` e riferimenti al regolamento del corso; ripristinate le frasi su IEEE 830 (1.1), le fonti delle assunzioni (3.5) e la definizione di v1 (3.6); spostato REST API in `FUT.11` (W); aggiornati Tabella 8.1, didascalie delle Figure 8.1 e 8.2 e rimandi a `9.3` |
 
 ---
 
@@ -53,7 +54,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 
 ### 1.1 Scopo del documento
 
-Questo documento specifica i requisiti del software **MPlan**, in forma ispirata allo standard IEEE 830 (distinzione tra requisiti funzionali, di interfaccia, non funzionali e vincoli di progetto). Si rivolge al team di sviluppo, al docente e al committente.
+Questo documento specifica i requisiti del software **MPlan**, in forma ispirata allo standard IEEE 830 (distinzione tra requisiti funzionali, di interfaccia, non funzionali e vincoli di progetto). Si rivolge al team di sviluppo, al docente e al committente. Le sezioni 2 (elicitazione) e 4 (casi d'uso) sono aggiunte rispetto allo standard IEEE 830, di cui il documento mantiene i contenuti: i requisiti sono identificati in modo univoco, classificati per importanza (sezione 6), tracciabili (sezione 9) e, dove possibile, verificabili (sezioni 10 e 12).
 
 ### 1.2 Ambito del prodotto
 
@@ -86,11 +87,11 @@ MPlan è un'applicazione per tenere traccia dei **clienti e dei cantieri** di un
 | Orario | Ora indicativa di inizio di un'attività, usata per ordinare le attività nella giornata. Non c'è un orario di fine |
 | Stato | Condizione di un'attività: da fare, parziale, completata, annullata |
 | Annullamento | Marcatura di un'attività come annullata, con un motivo, senza eliminarla dallo storico |
-| Storico | Elenco di tutte le attività di un contatto, in ordine cronologico come i messaggi di una chat: la più vecchia in alto, la più recente in basso (FUN.9). È il "registro delle attività" del contatto; non va confuso con il registro delle modifiche |
+| Storico | Elenco di tutte le attività di un contatto, in ordine cronologico come i messaggi di una chat: la più vecchia in alto, la più recente in basso. È il "registro delle attività" del contatto; non va confuso con il registro delle modifiche |
 | Scheda contatto | Schermata con i dati principali di un contatto e, sotto, il suo storico |
 | Form contatto | Modulo per inserire un nuovo contatto o modificarne uno esistente |
 | Form attività | Modulo per inserire una nuova attività o modificarne una esistente, compreso il cambio di stato |
-| Agenda | Schermata che mostra le attività di tutti i contatti nelle viste giornaliera, settimanale e mensile; si apre sul giorno corrente in vista giornaliera; con frecce si passa al periodo precedente o successivo e, indicando giorno, mese e anno, si va direttamente a una data mantenendo la vista attiva. Realizza il "calendario generale" chiesto dal committente (D6.2) |
+| Agenda | Schermata che mostra le attività di tutti i contatti nelle viste giornaliera, settimanale e mensile; si apre sul giorno corrente in vista giornaliera; con frecce si passa al periodo precedente o successivo e, indicando giorno, mese e anno, si va direttamente a una data mantenendo la vista attiva. Realizza il "calendario generale" chiesto dal committente |
 | Home | Schermata iniziale: contiene la rubrica |
 | Barra superiore | Barra presente in ogni schermata, con i comandi per aprire la rubrica e l'agenda e per chiudere l'applicazione |
 | Registro delle modifiche | Elenco delle modifiche e degli annullamenti delle attività, con data, tipo e motivo |
@@ -104,7 +105,7 @@ Nel documento "committente" indica sempre l'azienda che commissiona il software,
 ### 1.4 Riferimenti
 
 - *Requisiti per il progetto di ingegneria del software, A.A. 2026/27*, v1.0.0 (A. Gargantini, S. Bonfanti).
-- H. van Vliet, *Software Engineering: Principles and Practice*, 3ª ed., Wiley, 2008 (libro di testo del corso).
+- H. van Vliet, *Software Engineering: Principles and Practice*, 3ª ed., Wiley, 2008.
 - IEEE Std 830-1998, *Recommended Practice for Software Requirements Specifications*, IEEE, 1998: <https://ieeexplore.ieee.org/document/720574>. Il testo completo è a pagamento; lo standard è stato sostituito da ISO/IEC/IEEE 29148:2011.
 - ISO/IEC 9126-1:2001, *Software engineering – Product quality – Part 1: Quality model*, e ISO/IEC TR 9126-4:2004, *Part 4: Quality in use metrics*. Sono stati sostituiti da ISO/IEC 25010, ma sono il modello di qualità usato nel corso e nel Project Plan (9.1).
 - Intervista di elicitazione del 08/10/2026: `intervista-01-domande-risposte.md`, `intervista-01-riassunto-esigenze-cliente.md`.
@@ -120,7 +121,7 @@ Nel documento "committente" indica sempre l'azienda che commissiona il software,
 | `On` / `An` / `UCn` | Obiettivo (2.4), Assunzione (3.5), Caso d'uso (4) | Sezioni indicate |
 | `Dx.y` / `T-<ID>` | Domanda intervista (`intervista-01-domande-risposte.md`), Test previsto | Intervista, Sezione 9.3 |
 
-**Colonne delle tabelle.** Ogni riga ha: ID, requisito con eventuale *rationale* (indicato solo dove non ovvio), priorità MoSCoW (**M**ust, **S**hould, **C**ould, **W**on't) e fonte (`Dx.y`, `Ox`, `Reg.`, `Team`, `Impl.` oppure requisito realizzato nella tabella GUI). La tabella dei dati (5.2) aggiunge *Valori ammessi / predefinito*.
+**Colonne delle tabelle.** Ogni riga ha: ID, requisito con eventuale *rationale* (indicato solo dove non ovvio), priorità MoSCoW (**M**ust, **S**hould, **C**ould, **W**on't) e fonte (`Dx.y`, `Ox`, `Team`, `Impl.` = requisito implicito, necessario per rendere coerenti quelli emersi, oppure requisito realizzato nella tabella GUI). La tabella dei dati (5.2) aggiunge *Valori ammessi / predefinito*.
 
 ### 1.6 Gestione dei requisiti
 
@@ -183,24 +184,24 @@ Gli utenti sono le persone del team di lavoro del committente, che nella v1 usan
 
 ### 3.4 Vincoli generali
 
-Il progetto rispetta il regolamento del corso: Java, progetti Eclipse con Maven, database embedded, nessun servizio esterno, test JUnit, UML con StarUML, repository GitHub (dettaglio in 5.5).
+Il progetto adotta questi vincoli tecnici: Java, progetti Eclipse con Maven, database embedded, nessun servizio esterno, test JUnit, UML con StarUML, repository GitHub (dettaglio in 5.5).
 
 ### 3.5 Assunzioni e dipendenze
 
 | ID | Assunzione |
 |---|---|
-| A1 | L'applicazione è installata su un solo PC, usato a turno dal team senza account distinti né accessi contemporanei; i dati risiedono solo su quel PC |
+| A1 | L'applicazione è installata su un solo PC, usato a turno dal team senza account distinti né accessi contemporanei; i dati risiedono solo su quel PC (D8.1, D8.2; assunzione del team) |
 | A2 | Il PC esegue Windows 11 con il browser di sistema e Java 27 |
-| A3 | I dati sono inseriti a mano: non esiste un archivio da importare |
-| A4 | Un lavoro su cantiere lungo si registra con un'attività per ogni giorno lavorato |
-| A5 | Le note su ciò che serve per la visita successiva si scrivono nell'attività del giorno stesso |
+| A3 | I dati sono inseriti a mano: non esiste un archivio da importare (D2.2) |
+| A4 | Un lavoro su cantiere lungo si registra con un'attività per ogni giorno lavorato (D3.6) |
+| A5 | Le note su ciò che serve per la visita successiva si scrivono nell'attività del giorno stesso (D4.2) |
 
 ### 3.6 Ripartizione per versione
 
 | Versione | Contenuto |
 |---|---|
-| **v1** | Requisiti prioritari realizzati nella prima release: per PC, layout responsive, senza account distinti, archivio dati locale |
-| **Evoluzioni** | Sezione 7.1: cellulare, più dispositivi, password unica, cloud, sincronizzazione calendari e rubrica telefono, Google Maps, backup/esportazione, notifiche push |
+| **v1** | Requisiti con priorità M e S di questa specifica (quelli C solo se resta tempo): per PC, layout responsive, senza account distinti, archivio dati locale |
+| **Evoluzioni** | Sezione 7.1: cellulare, più dispositivi, password unica, cloud, sincronizzazione calendari e rubrica telefono, Google Maps, backup/esportazione, notifiche push, REST API |
 | **Fuori scope** | Sezione 7.2: utente master, magazzino, giacenze, costi, fatturazione |
 
 ---
@@ -361,24 +362,23 @@ Le schermate e le transizioni sono illustrate nelle Figure 8.2, 8.3 e 8.4. La co
 | **NFR.3** | **Efficienza.** L'apertura di una scheda contatto deve richiedere meno di 2 secondi con almeno 5000 attività salvate.<br>*Rationale:* il committente vuole consultare la storia per anni (D9.2). | M | Team |
 | **NFR.4** | **Portabilità.** L'applicazione deve funzionare su Windows 11. | M | D9.1 |
 | **NFR.5** | **Manutenibilità.** Le funzioni su contatti, attività e agenda devono essere eseguibili senza la GUI, così che il sistema possa evolvere verso l'uso da cellulare e da più dispositivi (FUT.1, FUT.2) sostituendo o aggiungendo solo l'interfaccia. Il criterio di verifica è in 10.1. | M | D9.1, Team |
-| **NFR.6** | **Funzionamento offline.** L'applicazione deve funzionare senza connessione a Internet e senza servizi da installare. | M | Reg., D9.2 |
+| **NFR.6** | **Funzionamento offline.** L'applicazione deve funzionare senza connessione a Internet e senza servizi da installare. | M | D9.2 |
 | **NFR.7** | **Sicurezza.** I dati devono essere salvati solo in locale e non devono essere inviati ad altri computer; l'applicazione deve accettare connessioni solo dallo stesso PC (A1).<br>*Rationale:* il committente ha detto che solo il suo team di lavoro deve accedere tramite pc. | M | D8.2 |
-| **NFR.8** | **Interoperabilità (REST API).** Il sistema dovrebbe esporre un'interfaccia conforme al protocollo REST API su HTTP/JSON per consentire l'integrazione con futuri client esterni o servizi terzi (FUT.1, FUT.5, FUT.6). *Non è realizzato nella v1.* | S | Team |
 
 ### 5.5 Vincoli (VIN)
 
-Non descrivono il comportamento del software ma sono imposti dal regolamento del corso o dal team (vincoli di progetto, secondo IEEE 830).
+Non descrivono il comportamento del software ma sono vincoli di progetto decisi dal team (secondo IEEE 830).
 
 | ID | Requisito / Rationale | Pri. | Fonte |
 |---|---|---|---|
-| **VIN.1** | Il sistema deve essere scritto in Java, usando le caratteristiche del linguaggio: package, interfacce, classi astratte, collection, costrutti moderni. | M | Reg. |
-| **VIN.2** | Il codice deve essere organizzato in progetti Eclipse con Maven, test in una cartella separata e nessun riferimento a percorsi assoluti. | M | Reg. |
-| **VIN.3** | Il database deve essere embedded; non devono essere necessari servizi esterni da installare, salvo accordo con il docente. | M | Reg., Team |
-| **VIN.4** | Il progetto deve usare almeno una dipendenza esterna gestita con Maven (ad esempio log4j). | M | Reg. |
-| **VIN.5** | Il sistema deve avere casi di test JUnit di unità, con descrizione nella documentazione. | M | Reg. |
-| **VIN.6** | Lo sviluppo deve usare GitHub con commit di tutti i membri, branch, issue, pull request e code review; il `.gitignore` deve escludere i file generati ma non il `.project`. | M | Reg. |
-| **VIN.7** | La modellazione deve usare StarUML e il progetto StarUML deve essere caricato nel repository. | M | Reg. |
-| **VIN.8** | Nel repository il codice deve essere separato dai documenti (`code/` e `docs/`). | M | Reg., Team |
+| **VIN.1** | Il sistema deve essere scritto in Java, usando le caratteristiche del linguaggio: package, interfacce, classi astratte, collection, costrutti moderni. | M | Team |
+| **VIN.2** | Il codice deve essere organizzato in progetti Eclipse con Maven, test in una cartella separata e nessun riferimento a percorsi assoluti. | M | Team |
+| **VIN.3** | Il database deve essere embedded; non devono essere necessari servizi esterni da installare. | M | Team |
+| **VIN.4** | Le dipendenze esterne devono essere gestite con Maven (ad esempio log4j). | M | Team |
+| **VIN.5** | Il sistema deve avere casi di test JUnit di unità, con descrizione nella documentazione. | M | Team |
+| **VIN.6** | Lo sviluppo deve usare GitHub con commit di tutti i membri, branch, issue, pull request e code review; il `.gitignore` deve escludere i file generati ma non il `.project`. | M | Team |
+| **VIN.7** | La modellazione deve usare StarUML e il progetto StarUML deve essere caricato nel repository. | M | Team |
+| **VIN.8** | Nel repository il codice deve essere separato dai documenti (`code/` e `docs/`). | M | Team |
 
 ---
 
@@ -392,7 +392,7 @@ Per classificare i requisiti si usa **MoSCoW** (Must, Should, Could, Won't). Il 
 
 | Priorità | Criterio |
 |---|---|
-| **M** – Must | Indispensabile per la v1: emerso dal committente, richiesto dal regolamento, deciso dal team o necessario per rendere coerenti gli altri requisiti |
+| **M** – Must | Indispensabile per la v1: emerso dal committente, deciso dal team o necessario per rendere coerenti gli altri requisiti |
 | **S** – Should | Importante ma non indispensabile: miglioramento implicito oppure proposta del team da confermare |
 | **C** – Could | Utile ma non fondamentale, oppure idea la cui utilità per il committente è ancora incerta |
 | **W** – Won't | Non nella v1: rimandato (sezione 7.1) o escluso (sezione 7.2) |
@@ -406,10 +406,10 @@ Nel testo dei requisiti il verbo segue la priorità: *deve* per i Must, *dovrebb
 | FUN – Funzionali | 33 | 1 | 3 | – | 37 |
 | DAT – Dati | 17 | 1 | 1 | – | 19 |
 | GUI – Interfaccia | 20 | 3 | 1 | – | 24 |
-| NFR – Non funzionali | 8 | 2 | – | – | 10 |
+| NFR – Non funzionali | 8 | 1 | – | – | 9 |
 | VIN – Vincoli | 8 | – | – | – | 8 |
-| FUT – Futuri | – | – | – | 10 | 10 |
-| **Totale** | **86** | **7** | **5** | **10** | **108** |
+| FUT – Futuri | – | – | – | 11 | 11 |
+| **Totale** | **86** | **6** | **5** | **11** | **108** |
 
 ---
 
@@ -424,11 +424,12 @@ Nel testo dei requisiti il verbo segue la priorità: *deve* per i Must, *dovrebb
 | FUT.3 | L'accesso da più dispositivi potrà essere protetto da una password unica generale, da non condividere con estranei al sistema. | W | D8.3 |
 | FUT.4 | Quando le persone del team avranno account distinti, il registro delle modifiche indicherà anche chi ha effettuato ciascuna modifica. | W | D7.2 |
 | FUT.5 | L'applicazione web e il database potranno essere ospitati su cloud anziché sul solo PC locale. | W | Team |
-| FUT.6 | Le attività dell'agenda potranno essere sincronizzate con il calendario esterno del committente o del cliente (Google Calendar o Calendario Apple/iPhone). | W | Team |
+| FUT.6 | Le attività dell'agenda potranno essere sincronizzate con il calendario esterno del committente o del cliente (Google Calendar o Calendario Apple/iPhone); non incluso nella v1 perché richiede servizi esterni e l'invio dei dati fuori dal PC (NFR.6, NFR.7). | W | Team |
 | FUT.7 | Il sistema potrà verificare e visualizzare la posizione di contatti e cantieri tramite Google Maps (non incluso nella v1 per rispettare NFR.6 offline e NFR.7). | W | Team |
 | FUT.8 | Il sistema potrà eseguire backup automatici ed esportare i dati (ad esempio un riepilogo mensile degli interventi a supporto della fatturazione). | W | Team |
-| FUT.9 | Il sistema potrà inviare notifiche push e promemoria automatici su smartphone. | W | Team |
+| FUT.9 | Il sistema potrà inviare notifiche push e promemoria automatici su smartphone (evoluzione di FUN.14, D9.3). | W | Team |
 | FUT.10 | I contatti della rubrica potranno essere sincronizzati con la rubrica del telefono. | W | Team |
+| FUT.11 | Il sistema potrà esporre un'interfaccia conforme al protocollo REST API su HTTP/JSON per l'integrazione con futuri client esterni o servizi terzi (FUT.1, FUT.5, FUT.6). | W | Team |
 
 Le evoluzioni saranno specificate in dettaglio quando verranno pianificate.
 
@@ -456,7 +457,7 @@ I diagrammi di stato (8.1 e 8.2) sono realizzati con StarUML, salvati in `docs/u
 
 ![Diagramma di stato dell'attività](../uml/export/mplan-fsm-attività.jpg)
 
-*Figura 8.1 – Stati di un'attività (illustra FUN.5, FUN.6, FUN.12, DAT.3, DAT.5 e FUN.13).*
+*Figura 8.1 – Stati di un'attività (illustra FUN.5, FUN.6, FUN.12, DAT.3, DAT.5 e FUN.13; transizioni nella forma `evento(parametri) [guardia] / effetto`, macchina di Mealy; Aperta è uno stato composto che raggruppa da fare e parziale).*
 
 *Tabella 8.1 – Transizioni dell'attività.*
 
@@ -464,6 +465,7 @@ I diagrammi di stato (8.1 e 8.2) sono realizzati con StarUML, salvati in `docs/u
 |---|---|---|---|
 | (iniziale) | crea(dati) [dati validi] | salva l'attività con stato *da fare* | Aperta (*da fare*) |
 | Aperta (*da fare*, *parziale*) | modifica(dati) [dati validi] | salva; registra la modifica | stato invariato |
+| Aperta (*da fare*, *parziale*) | modifica(dati, nuovoStato, motivo) [dati validi, transizione ammessa, motivo non vuoto se annullata] | salva dati e stato insieme; registra la modifica se cambiano i dati e il cambio di stato o l'annullamento | stato scelto |
 | *Da fare* | segnaParziale | salva lo stato *parziale*; registra il cambio di stato | *Parziale* |
 | Aperta (*da fare*, *parziale*) | segnaCompletata | salva lo stato *completata*; registra il cambio di stato | *Completata* |
 | Aperta (*da fare*, *parziale*) | annulla(motivo) [motivo non vuoto e conferma] | salva lo stato *annullata* e il motivo; registra l'annullamento | *Annullata* |
@@ -474,7 +476,7 @@ I diagrammi di stato (8.1 e 8.2) sono realizzati con StarUML, salvati in `docs/u
 
 ![Diagramma di navigazione tra le schermate della GUI](../uml/export/mplan-fsm-navigazione-gui.jpg)
 
-*Figura 8.2 – Schermate della GUI (illustra GUI.1, GUI.1.1, GUI.1.2, GUI.2.2 e DAT.5).*
+*Figura 8.2 – Schermate della GUI (illustra GUI.1, GUI.1.1, GUI.1.2, GUI.2.2 e DAT.5).* *MPlanAperta* è uno stato composto e le transizioni che partono dal suo bordo (`apriRubrica`, `apriAgenda`, `chiudi`) sono i comandi della barra superiore.
 
 *Tabella 8.2 – Casi particolari della navigazione.*
 
@@ -530,8 +532,7 @@ I diagrammi di stato (8.1 e 8.2) sono realizzati con StarUML, salvati in `docs/u
 
 | Fonte | Requisiti |
 |---|---|
-| Regolamento del progetto (`Reg.`) | VIN.1, VIN.2, VIN.3, VIN.4, VIN.5, VIN.6, VIN.7, VIN.8 |
-| Decisione del team (`Team`) | FUN.10.4, FUN.11, GUI.1.3, GUI.4.4, GUI.7.3, NFR.2, NFR.3, NFR.8 |
+| Decisione del team (`Team`) | FUN.10.4, FUN.11, GUI.1.3, GUI.4.4, GUI.7.3, NFR.2, NFR.3, VIN.1, VIN.2, VIN.3, VIN.4, VIN.5, VIN.6, VIN.7, VIN.8 |
 | Requisito implicito (`Impl.`) | DAT.1.1, DAT.5, FUN.2, FUN.3.1, FUN.6.2, FUN.6.3, FUN.9.2, FUN.10.3, GUI.1.1, GUI.1.2, GUI.4.2, GUI.4.3, GUI.7.1, GUI.7.2 |
 
 ### 9.3 Tracciabilità in avanti: requisito → test
@@ -629,7 +630,6 @@ Ogni requisito ha un identificatore di test segnaposto `T-<ID requisito>` e un m
 | NFR.5 | T-NFR.5 | Ispezione |
 | NFR.6 | T-NFR.6 | Prova su PC Windows |
 | NFR.7 | T-NFR.7 | Ispezione e prova su PC Windows |
-| NFR.8 | T-NFR.8 | Nessuno: non realizzato nella v1 |
 | VIN.1 | T-VIN.1 | Ispezione |
 | VIN.2 | T-VIN.2 | Ispezione |
 | VIN.3 | T-VIN.3 | Ispezione |
@@ -649,11 +649,11 @@ Le qualità seguono lo standard ISO/IEC 9126, come il Project Plan (9.1): le sei
 
 | Qualità | Perché conta per MPlan | Requisiti | Criterio di verifica |
 |---|---|---|---|
-| **Funzionalità** | Il software deve fare ciò che serve (adeguatezza), memorizzare correttamente i dati (accuratezza) e tenere lo storico completo, perché serve per ritrovare gli interventi da fatturare (integrità dei dati): per questo non si eliminano le attività. Solo il team di lavoro del committente deve accedere ai dati (D8.2): i dati restano sul PC (sicurezza, *security*). L'interoperabilità via REST API (`NFR.8`, Should) è predisposta a livello architetturale ma non esposta nella v1 | Requisiti funzionali Must; DAT.5; FUN.12.2, FUN.15.1, DAT.3.1; NFR.7, NFR.8 | Test: ogni requisito funzionale Must ha un test superato (9.4) e gli scenari UC2–UC10 danno il risultato atteso (4.1). Dopo l'annullamento l'attività è ancora nello storico con stato *annullata* e motivo, e nessuna funzione dell'applicazione elimina un'attività. Ispezione: nella v1 i dati risiedono solo sul PC, l'applicazione accetta connessioni solo dallo stesso PC (indirizzo locale) e non invia dati ad altri computer. Prova: da un altro computer della stessa rete l'interfaccia non si apre |
+| **Funzionalità** | Il software deve fare ciò che serve (adeguatezza), memorizzare correttamente i dati (accuratezza) e tenere lo storico completo, perché serve per ritrovare gli interventi da fatturare (integrità dei dati): per questo non si eliminano le attività. Solo il team di lavoro del committente deve accedere ai dati (D8.2): i dati restano sul PC (sicurezza, *security*). Nella v1 l'interoperabilità non è necessaria perché MPlan non scambia dati con altri sistemi (vedi FUT.11) | Requisiti funzionali Must; DAT.5; FUN.12.2, FUN.15.1, DAT.3.1; NFR.7 | Test: ogni requisito funzionale Must ha un test superato (9.3) e gli scenari UC2–UC10 danno il risultato atteso (4.1). Dopo l'annullamento l'attività è ancora nello storico con stato *annullata* e motivo, e nessuna funzione dell'applicazione elimina un'attività. Ispezione: nella v1 i dati risiedono solo sul PC, l'applicazione accetta connessioni solo dallo stesso PC (indirizzo locale) e non invia dati ad altri computer. Prova: da un altro computer della stessa rete l'interfaccia non si apre |
 | **Affidabilità** | Il lavoro di una giornata non deve andare perso (recuperabilità) e un dato non valido non deve far chiudere il programma (tolleranza ai guasti) | NFR.2, FUN.15, DAT.5 | Test: dopo una chiusura forzata successiva a un salvataggio, tutte le attività salvate sono presenti alla riapertura (0 attività perse). Un dato non valido produce un messaggio di errore senza chiusura anomala |
 | **Usabilità** | Il committente vuole poche informazioni da compilare e nessuna complicazione (D9.4): il software deve essere facile da capire e da usare, anche su schermi stretti (`GUI.1.3`) | NFR.1, FUN.4.2, GUI.1.3, GUI.5.1 | Prova d'uso: una persona del team crea un'attività (UC7), la aggiorna (UC8) e consulta l'agenda (UC6) senza assistenza; verifica del layout responsive senza scorrimento orizzontale su schermo mobile |
 | **Efficienza** | Lo storico cresce per anni (comportamento nel tempo) | NFR.3 | Test: l'apertura di una scheda contatto richiede meno di 2 secondi con almeno 5000 attività salvate |
-| **Manutenibilità** | È prevista l'evoluzione a cellulare e più dispositivi (modificabilità) e il regolamento richiede test JUnit (testabilità) | NFR.5, VIN.5 | Ispezione: le funzioni su contatti, attività e agenda si eseguono da test automatici senza avviare la GUI; per ogni requisito Must funzionale esiste almeno un test JUnit e la copertura è riportata nel Documento 5 |
+| **Manutenibilità** | È prevista l'evoluzione a cellulare e più dispositivi (modificabilità) e le funzioni si verificano con test JUnit (testabilità, VIN.5) | NFR.5, VIN.5 | Ispezione: le funzioni su contatti, attività e agenda si eseguono da test automatici senza avviare la GUI; per ogni requisito Must funzionale esiste almeno un test JUnit e la copertura è riportata nel Documento 5 |
 | **Portabilità** | Funzionamento su Windows senza installare servizi esterni (installabilità) e possibilità di sostituire un componente, ad esempio il database, senza modificare il resto (sostituibilità) | NFR.4, NFR.5, NFR.6, VIN.3 | Prova: su un PC Windows 11 con la sola Java installata l'applicazione si avvia, l'interfaccia si apre nel browser già incluso nel sistema e si eseguono UC2–UC10 senza connessione a Internet. Ispezione: la logica usa l'archivio dei dati solo tramite interfacce, quindi un'altra implementazione si collega senza cambiare la logica né la GUI |
 
 ### 10.2 Qualità in uso (ISO/IEC 9126-4)
@@ -675,7 +675,7 @@ Tutti i punti aperti sono stati risolti.
 
 ## 12. Validazione e accettazione
 
-Per validare si controlla con il committente che i requisiti siano quelli giusti; per verificare si controlla che siano scritti bene e realizzati correttamente (sezioni 9.4 e 10).
+Per validare si controlla con il committente che i requisiti siano quelli giusti; per verificare si controlla che siano scritti bene e realizzati correttamente (sezioni 9.3 e 10).
 
 ### 12.1 Piano di validazione
 
