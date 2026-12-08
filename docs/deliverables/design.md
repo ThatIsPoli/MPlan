@@ -40,7 +40,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 
 ## 1. Modelling
 
-I diagrammi UML sono disegnati con StarUML v5 in un solo progetto, `docs/uml/mplan.mdj`, che contiene un modello per ogni tipo di diagramma (`Mplan-use-case-diagram`, `Mplan-fsm`, `Mplan-sequence`, `Mplan-class-diagram`). Le immagini sono esportate da StarUML nella cartella **`docs/uml/export/`**, con lo stesso nome del diagramma nel progetto. Come permette il regolamento del corso, i diagrammi sono distribuiti nei documenti in cui servono; la tabella indica dove si trova ciascuno.
+I diagrammi UML sono disegnati con StarUML v5 in un solo progetto, `docs/uml/mplan.mdj`, che contiene un modello per ogni tipo di diagramma (`Mplan-use-case-diagram`, `Mplan-fsm`, `Mplan-sequence`, `Mplan-class-diagram`). Le immagini sono esportate da StarUML nella cartella **`docs/uml/export/`**, con lo stesso nome del diagramma nel progetto. I diagrammi sono distribuiti nei documenti in cui servono; la tabella indica dove si trova ciascuno.
 
 | Diagramma | Cosa mostra | Dove si trova |
 |---|---|---|
@@ -344,7 +344,7 @@ I pattern sono quelli del catalogo di Lethbridge e Laganière (*Object-Oriented 
 | Delegation | `ContattoServiceImpl.valida` delega a `Validatore<T>.valida`; i metodi `trova` dei servizi delegano al repository | Riusa il comportamento tramite associazione anziché ereditarietà, rispettando la Legge di Demetra e consentendo la sostituzione nei test |
 | Adapter | I repository `Jooq…Repository` adattano l'API di jOOQ alle interfacce `*Repository` del core (con i mapper per convertire righe e record); `TraduttoreEccezioni` trasforma gli errori di jOOQ in `PersistenzaException` | Permette al core di lavorare con i propri metodi e tipi (`aggiungi`, `trova`, `aggiorna`) senza dipendere da jOOQ (D6) |
 
-*Nota su Singleton:* servizi, repository e factory esistono in una sola istanza perché Spring chiama una sola volta ogni metodo `@Bean` di `ConfigurazioneMPlan`; il `Navigatore` esiste una volta per ogni scheda del browser (`@UIScope`). Le classi hanno un costruttore pubblico e nessun `getInstance()` statico: così i test creano istanze proprie con repository in memoria e un `Clock` fisso (Q1, D8, D9). Il corso stesso avverte che un singleton è in pratica una variabile globale.
+*Nota su Singleton:* servizi, repository e factory esistono in una sola istanza perché Spring chiama una sola volta ogni metodo `@Bean` di `ConfigurazioneMPlan`; il `Navigatore` esiste una volta per ogni scheda del browser (`@UIScope`). Le classi hanno un costruttore pubblico e nessun `getInstance()` statico: così i test creano istanze proprie con repository in memoria e un `Clock` fisso (Q1, D8, D9). Così si evita anche il difetto del singleton classico, che in pratica è una variabile globale.
 
 ### 3.4 Design della GUI
 
@@ -365,7 +365,7 @@ La sezione 2 ha rimandato a questa sezione il pattern interno alla GUI (D10).
 
 ### 3.5 Uso di Java
 
-Le prime cinque righe seguono i criteri con cui il corso valuta l'uso di Java; le ultime due riguardano eccezioni e concorrenza.
+Le prime cinque righe riguardano l'organizzazione del codice (package, visibilità, astrazione, riuso, costrutti del linguaggio); le ultime due riguardano eccezioni e concorrenza.
 
 | Aspetto | Uso in MPlan |
 |---|---|

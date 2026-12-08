@@ -6308,9 +6308,9 @@
 												"$ref": "AAAAAAGmPlanFsmModTr1="
 											},
 											"font": "Arial;13;0",
-											"left": 344,
+											"left": 272,
 											"top": 27,
-											"width": 679.9609375,
+											"width": 175,
 											"height": 13,
 											"alpha": 0.06374330982754742,
 											"distance": 235.47823678633233,
@@ -6318,7 +6318,7 @@
 												"$ref": "AAAAAAGmPlanFsmModVw1="
 											},
 											"edgePosition": 1,
-											"text": "modifica(dati, nuovoStato, motivo) [dati validi, transizione ammessa, motivo non vuoto se annullata] / salva dati e stato"
+											"text": "modifica(dati) [validi] / salva"
 										},
 										{
 											"_type": "EdgeLabelView",
@@ -6681,7 +6681,7 @@
 									"target": {
 										"$ref": "AAAAAAGh099Ltd4rp9o="
 									},
-									"guard": "dati validi, transizione ammessa, motivo non vuoto se annullata",
+									"guard": "validi",
 									"triggers": [
 										{
 											"_type": "UMLEvent",
@@ -6689,7 +6689,7 @@
 											"_parent": {
 												"$ref": "AAAAAAGmPlanFsmModTr1="
 											},
-											"name": "modifica(dati, nuovoStato, motivo)",
+											"name": "modifica(dati)",
 											"kind": "signal"
 										}
 									],
@@ -6700,7 +6700,7 @@
 											"_parent": {
 												"$ref": "AAAAAAGmPlanFsmModTr1="
 											},
-											"name": "salva dati e stato"
+											"name": "salva"
 										}
 									]
 								}
