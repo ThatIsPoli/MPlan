@@ -113,12 +113,14 @@ public final class HomeView extends VerticalLayout implements BeforeEnterObserve
     }
 
     private void aggiornaElenco() {
+        contattoConFocus = null;
         tuttiContatti = contattoService.elenca();
         tabellaContatti.setItems(tuttiContatti);
         filtraContatti(campoRicerca.getValue());
     }
 
     private void filtraContatti(String testo) {
+        contattoConFocus = null;
         String cercato = testo == null ? "" : testo.strip().toLowerCase(LocalizzazioneDate.ITALIANO);
         if (cercato.isEmpty()) {
             tabellaContatti.getListDataView().removeFilters();
@@ -233,6 +235,7 @@ public final class HomeView extends VerticalLayout implements BeforeEnterObserve
         tabella.addItemClickListener(evento -> navigatore.vaiASchedaContatto(evento.getItem().id()));
         tabella.addCellFocusListener(evento -> contattoConFocus = evento.getItem().orElse(null));
         Shortcuts.addShortcutListener(tabella, this::apriContattoConFocus, Key.ENTER).listenOn(tabella);
+        Shortcuts.addShortcutListener(tabella, this::apriContattoConFocus, Key.SPACE).listenOn(tabella);
         return tabella;
     }
 

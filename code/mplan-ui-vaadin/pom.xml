@@ -44,16 +44,26 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- Log4j API -->
+        <!-- Log4j API e backend per i test -->
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-api</artifactId>
         </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <scope>test</scope>
+        </dependency>
 
-        <!-- JUnit 5 -->
+        <!-- JUnit 5 e Vaadin Browserless Test (senza browser) -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.vaadin</groupId>
+            <artifactId>browserless-test-junit6</artifactId>
             <scope>test</scope>
         </dependency>
     </dependencies>

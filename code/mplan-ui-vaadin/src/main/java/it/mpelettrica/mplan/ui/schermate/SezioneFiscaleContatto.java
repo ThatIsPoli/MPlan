@@ -173,7 +173,9 @@ final class SezioneFiscaleContatto {
         }
         String valore = normalizza(campoFiscaleAzienda.getValue());
         campoCodiceFiscale.setValue(valore);
-        campoPartitaIva.setValue(valore.strip().matches("[0-9]{11}") ? valore : pivaPrimaDiAzienda);
+        campoPartitaIva.setValue(valore.isBlank() || valore.strip().matches("[0-9]{11}")
+                ? valore
+                : pivaPrimaDiAzienda);
     }
 
     private void impostaModalitaUnificata(boolean unificata) {
