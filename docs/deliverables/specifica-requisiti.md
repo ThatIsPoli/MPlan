@@ -25,6 +25,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.4.9 | 04/12/2026 | Riservatezza dei dati (NFR.7) spostata dalla qualità in uso alla funzionalità, come sicurezza (*security*), secondo ISO/IEC 9126; nella qualità in uso la sicurezza (*safety*) è il rischio di danni al lavoro della ditta (10.1, 10.2) |
 | 0.5.0 | 05/12/2026 | Allineamento al codice (branch `85-modifica-contatti`): agenda multi-vista Giorno/Settimana/Mese (FUN.10, FUN.11, GUI.7, UC6), regole dati su telefoni con prefisso `+` e coincidenza C.F./P.IVA per aziende (DAT.1.4–1.6, DAT.5), salvataggio congiunto di dati e stato al clic su Salva (UC9, UC10, GUI.5, GUI.6, Tabella 8.1), layout responsive per smartphone (GUI.1.3, Should), azioni rapide Chiama e Copia (GUI.4.4, Could), nuovi requisiti futuri FUT.5–FUT.11 (cloud, calendari esterni, Google Maps, backup/esportazione, notifiche push, rubrica telefono, REST API) |
 | 0.5.1 | 08/12/2026 | Snellimento e revisione PR #90: rimossi rumore, rimandi in avanti nelle sezioni 1–3, `Reg.` e riferimenti al regolamento del corso; ripristinate le frasi su IEEE 830 (1.1), le fonti delle assunzioni (3.5) e la definizione di v1 (3.6); spostato REST API in `FUT.11` (W); aggiornati Tabella 8.1, didascalie delle Figure 8.1 e 8.2 e rimandi a `9.3` |
+| 0.5.2 | 10/12/2026 | Tolte le bozze della scheda contatto e della Home (Figure 8.3 e 8.4) e il relativo PDF; aggiornati i rimandi in 5.3 e 8; nella prova su carta (12.1) le bozze sono disegnate a mano e non pubblicate |
 
 ---
 
@@ -322,7 +323,7 @@ Definiscono attributi, formati e valori ammessi. Dove un campo è indicato come 
 
 ### 5.3 Requisiti della GUI (GUI)
 
-Le schermate e le transizioni sono illustrate nelle Figure 8.2, 8.3 e 8.4. La colonna *Fonte* indica anche i requisiti funzionali che la GUI realizza.
+Le schermate e le transizioni sono illustrate nella Figura 8.2. La colonna *Fonte* indica anche i requisiti funzionali che la GUI realizza.
 
 | ID | Requisito / Rationale | Pri. | Fonte |
 |---|---|---|---|
@@ -451,7 +452,7 @@ Le evoluzioni saranno specificate in dettaglio quando verranno pianificate.
 
 ## 8. Modelli di comportamento
 
-I diagrammi di stato (8.1 e 8.2) sono realizzati con StarUML, salvati in `docs/uml/` ed esportati in `docs/uml/export/`. Le Figure 8.3 e 8.4 sono bozze di due schermate con dati di esempio, disponibili anche in [PDF](../mockup/mplan-mockup-schermate.pdf): il prodotto finale potrebbe discostarsene leggermente, ad esempio nei colori e nella posizione dei pulsanti. Gli altri diagrammi (classi, sequenza, comunicazione o timing, attività, componenti, package) fanno parte del Documento 4 (Design).
+I diagrammi di stato (8.1 e 8.2) sono realizzati con StarUML, salvati in `docs/uml/` ed esportati in `docs/uml/export/`. Gli altri diagrammi (classi, sequenza, comunicazione o timing, attività, componenti, package) fanno parte del Documento 4 (Design).
 
 ### 8.1 Stati di un'attività
 
@@ -682,7 +683,7 @@ Per validare si controlla con il committente che i requisiti siano quelli giusti
 | Attività | Come | Con chi | Quando |
 |---|---|---|---|
 | Revisione dei requisiti | Si presentano al committente il riassunto delle esigenze e le priorità (sezione 6) | Committente e due membri del team | Prima di iniziare il Design |
-| Prova su carta | Si mostrano le bozze delle schermate e il modulo cartaceo di esempio, e si percorrono gli scenari di UC2–UC10 | Committente e due membri del team | Dopo la revisione dei requisiti |
+| Prova su carta | Si mostrano le bozze delle schermate, disegnate a mano su carta e non pubblicate nel repository, e il modulo cartaceo di esempio, e si percorrono gli scenari di UC2–UC10 | Committente e due membri del team | Dopo la revisione dei requisiti |
 | Accettazione finale | Si eseguono sul software gli scenari della sezione 4.1 e si confermano le modifiche alle schermate successive alla revisione (GUI.1.1, GUI.2.2) | Committente e team | Alla consegna |
 
 ### 12.2 Criteri di accettazione
