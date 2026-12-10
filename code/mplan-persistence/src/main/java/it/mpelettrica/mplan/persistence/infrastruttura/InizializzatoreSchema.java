@@ -12,7 +12,10 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.jooq.DSLContext;
+import org.jooq.exception.DataAccessException;
 import org.jooq.impl.DSL;
 
 import it.mpelettrica.mplan.api.PersistenzaException;
@@ -22,6 +25,8 @@ import it.mpelettrica.mplan.api.PersistenzaException;
  * Lo script usa {@code IF NOT EXISTS}, quindi non tocca i dati esistenti.
  */
 public class InizializzatoreSchema {
+
+    private static final Logger LOG = LogManager.getLogger(InizializzatoreSchema.class);
 
     private static final String RISORSA_SCHEMA = "/schema.sql";
 
@@ -43,10 +48,15 @@ public class InizializzatoreSchema {
      */
     public void inizializza() {
         List<String> statement = dividiInStatement(leggiSchema());
-        dsl.transaction(cfg -> {
-            DSLContext transazionale = DSL.using(cfg);
-            statement.forEach(transazionale::execute);
-        });
+        try {
+            dsl.transaction(cfg -> {
+                DSLContext transazionale = DSL.using(cfg);
+                statement.forEach(transazionale::execute);
+            });
+        } catch (DataAccessException e) {
+            LOG.error("Impossibile inizializzare lo schema del database", e);
+            throw new PersistenzaException("Impossibile inizializzare lo schema del database", e);
+        }
     }
 
     private String leggiSchema() {

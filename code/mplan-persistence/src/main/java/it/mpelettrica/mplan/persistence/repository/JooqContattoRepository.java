@@ -15,9 +15,11 @@ import java.util.UUID;
 
 import org.jooq.DSLContext;
 import org.jooq.Field;
+import org.jooq.exception.DataAccessException;
 import org.jooq.impl.DSL;
 
 import it.mpelettrica.mplan.api.Contatto;
+import it.mpelettrica.mplan.api.PersistenzaException;
 import it.mpelettrica.mplan.core.repository.ContattoRepository;
 import it.mpelettrica.mplan.persistence.infrastruttura.ContestoTransazione;
 import it.mpelettrica.mplan.persistence.jooq.tables.records.ContattoRecord;
@@ -65,11 +67,15 @@ public class JooqContattoRepository implements ContattoRepository {
      */
     @Override
     public List<Contatto> tutti() {
-        return contesto.dslCorrente().transactionResult(cfg -> {
-            DSLContext dsl = DSL.using(cfg);
-            Map<String, List<String>> telefoni = telefoniPerContatto(dsl);
-            return leggiContatti(dsl, telefoni);
-        });
+        try {
+            return contesto.dslCorrente().transactionResult(cfg -> {
+                DSLContext dsl = DSL.using(cfg);
+                Map<String, List<String>> telefoni = telefoniPerContatto(dsl);
+                return leggiContatti(dsl, telefoni);
+            });
+        } catch (DataAccessException e) {
+            throw new PersistenzaException("Errore di accesso ai dati durante la lettura dei contatti", e);
+        }
     }
 
     /**
@@ -79,11 +85,15 @@ public class JooqContattoRepository implements ContattoRepository {
      */
     @Override
     public void aggiungi(Contatto contatto) {
-        contesto.dslCorrente().transaction(cfg -> {
-            DSLContext dsl = DSL.using(cfg);
-            dsl.executeInsert(ContattoMapper.aRecord(contatto));
-            inserisciTelefoni(dsl, contatto);
-        });
+        try {
+            contesto.dslCorrente().transaction(cfg -> {
+                DSLContext dsl = DSL.using(cfg);
+                dsl.executeInsert(ContattoMapper.aRecord(contatto));
+                inserisciTelefoni(dsl, contatto);
+            });
+        } catch (DataAccessException e) {
+            throw new PersistenzaException("Errore di accesso ai dati durante l'inserimento del contatto", e);
+        }
     }
 
     /**
@@ -94,17 +104,21 @@ public class JooqContattoRepository implements ContattoRepository {
      */
     @Override
     public void aggiorna(Contatto contatto) {
-        contesto.dslCorrente().transaction(cfg -> {
-            DSLContext dsl = DSL.using(cfg);
-            ContattoRecord riga = ContattoMapper.aRecord(contatto);
-            if (dsl.executeUpdate(riga) == 0) {
-                throw new IllegalArgumentException("Contatto inesistente: " + contatto.id());
-            }
-            dsl.deleteFrom(TELEFONO_CONTATTO)
-                    .where(TELEFONO_CONTATTO.ID_CONTATTO.eq(contatto.id().toString()))
-                    .execute();
-            inserisciTelefoni(dsl, contatto);
-        });
+        try {
+            contesto.dslCorrente().transaction(cfg -> {
+                DSLContext dsl = DSL.using(cfg);
+                ContattoRecord riga = ContattoMapper.aRecord(contatto);
+                if (dsl.executeUpdate(riga) == 0) {
+                    throw new IllegalArgumentException("Contatto inesistente: " + contatto.id());
+                }
+                dsl.deleteFrom(TELEFONO_CONTATTO)
+                        .where(TELEFONO_CONTATTO.ID_CONTATTO.eq(contatto.id().toString()))
+                        .execute();
+                inserisciTelefoni(dsl, contatto);
+            });
+        } catch (DataAccessException e) {
+            throw new PersistenzaException("Errore di accesso ai dati durante l'aggiornamento del contatto", e);
+        }
     }
 
     private Map<String, List<String>> telefoniPerContatto(DSLContext dsl) {
