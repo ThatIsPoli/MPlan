@@ -24,7 +24,7 @@ import it.mpelettrica.mplan.api.ValidazioneException;
 public final class AttivitaServiceStub implements AttivitaService {
 
     static final Comparator<Attivita> ORDINE_CRONOLOGICO = Comparator
-            .comparing(Attivita::data)
+            .comparing((Attivita a) -> a.data())
             .thenComparing(a -> a.ora() == null ? 0 : 1)
             .thenComparing(a -> a.ora(), Comparator.nullsFirst(Comparator.naturalOrder()));
 

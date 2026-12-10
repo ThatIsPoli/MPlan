@@ -31,6 +31,7 @@ import it.mpelettrica.mplan.persistence.mapping.ContattoMapper;
  */
 public class JooqContattoRepository implements ContattoRepository {
 
+	// In SQLite ogni tabella ha una colonna nascosta chiamata rowid, che indica il numero della riga
     private static final Field<Object> ORDINE_INSERIMENTO = DSL.field(DSL.name("rowid"));
 
     private final ContestoTransazione contesto;

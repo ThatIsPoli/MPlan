@@ -45,8 +45,8 @@ public class JooqAttivitaRepository implements AttivitaRepository {
     public Optional<Attivita> trova(UUID id) {
         return contesto.dslCorrente().selectFrom(ATTIVITA)
                 .where(ATTIVITA.ID.eq(id.toString()))
-                .fetchOptional()
-                .map(AttivitaMapper::daRecord);
+                .fetchOptional() // esegue la query
+                .map(AttivitaMapper::daRecord); // 
     }
 
     /**
