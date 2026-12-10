@@ -49,9 +49,9 @@ public class InizializzatoreSchema {
     public void inizializza() {
         List<String> statement = dividiInStatement(leggiSchema());
         try {
-            dsl.transaction(cfg -> {
+            dsl.transaction(cfg -> { // quello che succede qui dentro avviene in modo atomico
                 DSLContext transazionale = DSL.using(cfg);
-                statement.forEach(transazionale::execute);
+                statement.forEach(transazionale::execute); // esegue ogni singola istruzione SQL una dopo l'altra
             });
         } catch (DataAccessException e) {
             LOG.error("Impossibile inizializzare lo schema del database", e);

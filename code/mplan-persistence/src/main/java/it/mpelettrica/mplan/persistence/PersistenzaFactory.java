@@ -105,18 +105,18 @@ public class PersistenzaFactory {
 
     private static DSLContext creaDsl(String urlJdbc) {
         DefaultConfiguration configurazione = new DefaultConfiguration();
-        configurazione.set(SQLDialect.SQLITE);
-        configurazione.set(creaConnectionProvider(urlJdbc));
-        configurazione.set(new DefaultExecuteListenerProvider(new TraduttoreEccezioni()));
-        configurazione.set(new Settings().withRenderSchema(false));
-        return DSL.using(configurazione);
+        configurazione.set(SQLDialect.SQLITE); // genera SQL compatibile con SQLite
+        configurazione.set(creaConnectionProvider(urlJdbc)); // fornisce le connessioni al DB
+        configurazione.set(new DefaultExecuteListenerProvider(new TraduttoreEccezioni())); // traduce errori SQL in PersistenzaException
+        configurazione.set(new Settings().withRenderSchema(false)); // omette il nome schema nelle query
+        return DSL.using(configurazione); // crea il DSLContext pronto all'uso
     }
 
     private static ConnectionProvider creaConnectionProvider(String urlJdbc) {
         SQLiteDataSource sorgente = new SQLiteDataSource(creaConfigurazioneSqlite());
         sorgente.setUrl(urlJdbc);
         if (!inMemoria(urlJdbc)) {
-            return new DataSourceConnectionProvider(sorgente);
+            return new DataSourceConnectionProvider(sorgente); // apre/chiude connessioni dal file quando serve
         }
         try {
             return new DefaultConnectionProvider(sorgente.getConnection());
@@ -131,11 +131,11 @@ public class PersistenzaFactory {
         configurazione.setBusyTimeout(ATTESA_BLOCCO_MS);
         // BEGIN IMMEDIATE: il blocco di scrittura si prende subito, così l'attesa vale anche
         // per le transazioni che prima leggono e poi scrivono (altrimenti SQLITE_BUSY immediato).
-        configurazione.setTransactionMode(SQLiteConfig.TransactionMode.IMMEDIATE);
+        configurazione.setTransactionMode(SQLiteConfig.TransactionMode.IMMEDIATE); // lock in scrittura subito, evita conflitti lettura->scrittura
         return configurazione;
     }
 
-    private static boolean inMemoria(String urlJdbc) {
+    private static boolean inMemoria(String urlJdbc) { // true se il DB è in RAM invece che su disco
         return urlJdbc.contains(":memory:") || urlJdbc.contains("mode=memory");
     }
 }
