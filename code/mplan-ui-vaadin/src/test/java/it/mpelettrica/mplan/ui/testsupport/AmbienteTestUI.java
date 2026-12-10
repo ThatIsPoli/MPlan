@@ -137,7 +137,7 @@ public final class AmbienteTestUI implements AutoCloseable {
             }
         };
         eventData.put("event.key", tasto.getKeys().getFirst());
-        new ComponentTester<Component>(target) {
+        new ComponentTester<>(target) {
             private void invia() {
                 fireDomEvent("keydown", eventData);
             }

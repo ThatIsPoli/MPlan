@@ -113,8 +113,7 @@ class HomeViewTest {
         env.contatti().aggiungiDiretto(c2);
 
         env.window().navigate(HomeView.class);
-        @SuppressWarnings("unchecked")
-        Grid<Contatto> griglia = (Grid<Contatto>) env.window().findGrid(Contatto.class).component();
+        Grid<Contatto> griglia = env.window().findGrid(Contatto.class).component();
 
         // Focus su c1 e pressione di Invio -> apre scheda di c1.
         simulaFocusCella(griglia, c1);
@@ -125,8 +124,7 @@ class HomeViewTest {
         // Torna indietro, focus su c2 e pressione di Spazio -> apre scheda di c2 (GUI.2.3).
         env.window().findButton().withText("Indietro").click();
         assertInstanceOf(HomeView.class, env.window().getCurrentView());
-        @SuppressWarnings("unchecked")
-        Grid<Contatto> grigliaRitorno = (Grid<Contatto>) env.window().findGrid(Contatto.class).component();
+        Grid<Contatto> grigliaRitorno = env.window().findGrid(Contatto.class).component();
         simulaFocusCella(grigliaRitorno, c2);
         AmbienteTestUI.simulaTastoSu(env.window(), grigliaRitorno, Key.SPACE);
         assertInstanceOf(SchedaContattoView.class, env.window().getCurrentView());
@@ -134,8 +132,7 @@ class HomeViewTest {
 
         // Torna indietro, mette focus su c1 poi filtra escludendo c1: Invio non deve aprire c1 fantasma.
         env.window().findButton().withText("Indietro").click();
-        @SuppressWarnings("unchecked")
-        Grid<Contatto> grigliaFiltro = (Grid<Contatto>) env.window().findGrid(Contatto.class).component();
+        Grid<Contatto> grigliaFiltro = env.window().findGrid(Contatto.class).component();
         simulaFocusCella(grigliaFiltro, c1);
         env.window().findTextField().withAriaLabel("Cerca contatti").setValue("Zeno");
         AmbienteTestUI.simulaTastoSu(env.window(), grigliaFiltro, Key.ENTER);
