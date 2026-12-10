@@ -10,11 +10,6 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 import com.vaadin.flow.component.Component;
-import com.vaadin.flow.component.Focusable;
-import com.vaadin.flow.component.HasAriaRole;
-import com.vaadin.flow.component.Key;
-import com.vaadin.flow.component.Shortcuts;
-import com.vaadin.flow.component.badge.Badge;
 import com.vaadin.flow.component.card.Card;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Span;
@@ -35,13 +30,11 @@ import it.mpelettrica.mplan.api.VoceAgenda;
  * il focus, apre l'attivita'. Le colonne hanno larghezze fisse, cosi' le righe restano
  * allineate anche con titoli molto lunghi.
  */
-public class ElencoAttivita extends VerticalLayout {
+public final class ElencoAttivita extends VerticalLayout {
 
     private static final long serialVersionUID = 1L;
 
     private static final String SENZA_ORA_STORICO = "—";
-
-    private static final String SENZA_ORA_AGENDA = "In giornata";
 
     private static final int SOGLIA_LISTA_LUNGA = 12;
 
@@ -81,7 +74,7 @@ public class ElencoAttivita extends VerticalLayout {
     public void mostraStorico(List<Attivita> attivita) {
         List<VoceElenco> voci = attivita.stream()
                 .map(a -> new VoceElenco(a.id(), a.stato(), LocalizzazioneDate.formattaData(a.data()),
-                        formattaOra(a, SENZA_ORA_STORICO), a.ora() == null, null, a.titolo(),
+                        SupportoAttivita.formattaOra(a, SENZA_ORA_STORICO), a.ora() == null, null, a.titolo(),
                         motivoSeAnnullata(a)))
                 .toList();
         impostaTipo("mplan-elenco-storico");
@@ -100,23 +93,11 @@ public class ElencoAttivita extends VerticalLayout {
     public void mostraAgenda(List<VoceAgenda> voci) {
         List<VoceElenco> righe = voci.stream()
                 .map(v -> new VoceElenco(v.attivita().id(), v.attivita().stato(), null,
-                        formattaOra(v.attivita(), SENZA_ORA_AGENDA), v.attivita().ora() == null,
+                        SupportoAttivita.formattaOraAgenda(v.attivita()), v.attivita().ora() == null,
                         v.nomeContatto(), v.attivita().titolo(), motivoSeAnnullata(v.attivita())))
                 .toList();
         impostaTipo("mplan-elenco-agenda");
         mostra(righe, "Nessuna attività in questo giorno.");
-    }
-
-    /**
-     * Crea il badge che mostra lo stato di un'attivita', colorato solo tramite le classi del tema.
-     *
-     * @param stato lo stato da mostrare; non {@code null}
-     * @return il badge con il nome dello stato in italiano
-     */
-    static Badge creaBadgeStato(StatoAttivita stato) {
-        Badge badge = new Badge(nomeStato(stato));
-        badge.addClassNames("mplan-stato-badge", classeStato(stato));
-        return badge;
     }
 
     private void impostaTipo(String classe) {
@@ -133,8 +114,8 @@ public class ElencoAttivita extends VerticalLayout {
     }
 
     private Component creaRiga(VoceElenco voce) {
-        Riga riga = new Riga();
-        riga.addClassNames("mplan-riga", classeStato(voce.stato()));
+        ElementoAttivabile riga = ElementoAttivabile.crea(() -> alClick.accept(voce.idAttivita()));
+        riga.addClassNames("mplan-riga", SupportoAttivita.classeStato(voce.stato()));
         if (voce.stato() == StatoAttivita.ANNULLATA) {
             riga.addClassName("mplan-attivita-annullata");
         }
@@ -142,8 +123,7 @@ public class ElencoAttivita extends VerticalLayout {
         aggiungiOra(riga, voce);
         aggiungiParte(riga, voce.contatto(), "mplan-riga-contatto");
         aggiungiTitolo(riga, voce);
-        riga.add(creaBadgeStato(voce.stato()));
-        rendiAttivabile(riga, voce.idAttivita());
+        riga.add(SupportoAttivita.creaBadgeStato(voce.stato()));
         return riga;
     }
 
@@ -165,17 +145,10 @@ public class ElencoAttivita extends VerticalLayout {
         if (voce.motivoAnnullamento() != null && !voce.motivoAnnullamento().isBlank()) {
             Span motivo = new Span(troncaMotivo(voce.motivoAnnullamento()));
             motivo.addClassName("mplan-riga-motivo");
-            motivo.getElement().setAttribute("title", voce.motivoAnnullamento());
+            motivo.setTitle(voce.motivoAnnullamento());
             gruppo.add(motivo);
         }
         riga.add(gruppo);
-    }
-
-    private void rendiAttivabile(Riga riga, UUID idAttivita) {
-        riga.setTabIndex(0);
-        riga.setAriaRole("button");
-        riga.addClickListener(evento -> alClick.accept(idAttivita));
-        Shortcuts.addShortcutListener(riga, () -> alClick.accept(idAttivita), Key.ENTER).listenOn(riga);
     }
 
     private static void aggiungiParte(Div riga, String testo, String classe) {
@@ -215,7 +188,7 @@ public class ElencoAttivita extends VerticalLayout {
         if (voce.contatto() != null) {
             testo.append(voce.contatto()).append(", ");
         }
-        testo.append(voce.titolo()).append(", ").append(nomeStato(voce.stato()));
+        testo.append(voce.titolo()).append(", ").append(SupportoAttivita.nomeStato(voce.stato()));
         if (voce.motivoAnnullamento() != null && !voce.motivoAnnullamento().isBlank()) {
             testo.append(", motivo: ").append(voce.motivoAnnullamento());
         }
@@ -237,41 +210,10 @@ public class ElencoAttivita extends VerticalLayout {
         return unaRiga.substring(0, LUNGHEZZA_SNIPPET_MOTIVO).stripTrailing() + "…";
     }
 
-    private static String formattaOra(Attivita attivita, String seAssente) {
-        return attivita.ora() == null ? seAssente : LocalizzazioneDate.formattaOra(attivita.ora());
-    }
-
-    private static String nomeStato(StatoAttivita stato) {
-        return switch (stato) {
-            case DA_FARE -> "Da fare";
-            case PARZIALE -> "Parziale";
-            case COMPLETATA -> "Completata";
-            case ANNULLATA -> "Annullata";
-        };
-    }
-
-    private static String classeStato(StatoAttivita stato) {
-        return switch (stato) {
-            case DA_FARE -> "mplan-stato-da-fare";
-            case PARZIALE -> "mplan-stato-parziale";
-            case COMPLETATA -> "mplan-stato-completata";
-            case ANNULLATA -> "mplan-stato-annullata";
-        };
-    }
-
     /**
      * Dati gia' formattati di una riga dell'elenco; i campi {@code null} non vengono mostrati.
      */
     private record VoceElenco(UUID idAttivita, StatoAttivita stato, String data, String ora,
             boolean senzaOra, String contatto, String titolo, String motivoAnnullamento) {
-    }
-
-    /**
-     * Riga dell'elenco: un contenitore che puo' ricevere il focus da tastiera e si presenta
-     * alle tecnologie assistive come un pulsante.
-     */
-    private static final class Riga extends Div implements Focusable<Riga>, HasAriaRole {
-
-        private static final long serialVersionUID = 1L;
     }
 }

@@ -10,26 +10,27 @@ import java.time.LocalTime;
 import java.util.Comparator;
 
 /**
- * I due modi di ordinare le attività. I repository restituiscono i dati senza ordinarli,
+ * L'ordinamento cronologico delle attività. I repository restituiscono i dati senza ordinarli,
  * così la regola sta in un posto solo.
  */
 public final class OrdinamentoAttivita {
 
     /**
-     * Ordine dell'agenda: prima le attività senza orario, poi per orario crescente
-     * (FUN.10.2, FUN.10.3). Tra attività senza orario o con lo stesso orario l'ordine non è vincolato
+     * Ordine dell'agenda: per data crescente, dalla più vecchia alla più recente; nello stesso
+     * giorno prima le attività senza orario, poi per orario crescente (FUN.10.2, FUN.10.3).
+     * Tra attività senza orario o con lo stesso orario dello stesso giorno l'ordine non è vincolato
      * dalla specifica; per renderlo stabile tra due letture si spareggia per identificativo.
      */
     public static final Comparator<Attivita> PER_AGENDA =
-            Comparator.comparing(Attivita::ora, Comparator.nullsFirst(Comparator.<LocalTime>naturalOrder()))
+            Comparator.comparing(Attivita::data)
+                    .thenComparing(Attivita::ora, Comparator.nullsFirst(Comparator.<LocalTime>naturalOrder()))
                     .thenComparing(Attivita::id);
 
     /**
-     * Ordine dello storico: per data crescente, dalla più vecchia alla più recente; nello stesso
-     * giorno prima le attività senza orario, poi per orario (FUN.9, FUN.9.2).
+     * Ordine dello storico: identico a {@link #PER_AGENDA}, per data crescente e, nello stesso
+     * giorno, prima le attività senza orario e poi per orario (FUN.9, FUN.9.2).
      */
-    public static final Comparator<Attivita> PER_STORICO =
-            Comparator.comparing(Attivita::data).thenComparing(PER_AGENDA);
+    public static final Comparator<Attivita> PER_STORICO = PER_AGENDA;
 
     private OrdinamentoAttivita() {
     }

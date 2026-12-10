@@ -18,6 +18,8 @@ import it.mpelettrica.mplan.api.PersistenzaException;
  */
 public class TraduttoreEccezioni implements ExecuteListener {
 
+    private static final long serialVersionUID = 1L;
+
     private static final Logger LOG = LogManager.getLogger(TraduttoreEccezioni.class);
 
     /**

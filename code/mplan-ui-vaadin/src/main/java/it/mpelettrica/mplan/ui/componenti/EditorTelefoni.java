@@ -7,6 +7,8 @@ package it.mpelettrica.mplan.ui.componenti;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.regex.Pattern;
 
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
@@ -20,15 +22,20 @@ import com.vaadin.flow.component.textfield.TextField;
 /**
  * Editor dell'elenco dei numeri di telefono di un contatto.
  * <p>
- * Mostra un campo per ogni numero, con un pulsante per toglierlo, e un pulsante per
- * aggiungerne un altro. Sotto i campi elenca gli errori di validazione sui telefoni:
- * possono essere piu' di uno, uno per ogni numero non valido o ripetuto.
+ * Mostra un riquadro per il prefisso (obbligatorio, predefinito {@code +39} e ripristinato
+ * automaticamente se svuotato) e uno per il numero per ciascuna riga, con un pulsante per toglierla
+ * e un pulsante per aggiungerne un'altra. Sotto i campi elenca gli errori di validazione sui
+ * telefoni: possono essere piu' di uno, uno per ogni numero non valido o ripetuto.
  */
-public class EditorTelefoni extends VerticalLayout {
+public final class EditorTelefoni extends VerticalLayout {
 
     private static final long serialVersionUID = 1L;
 
-    private final List<TextField> campiNumero;
+    private static final String PREFISSO_PREDEFINITO = "+39";
+
+    private static final Pattern FORMATO_PREFISSO = Pattern.compile("\\+[0-9]+");
+
+    private final List<RigaTelefono> righeTelefono;
 
     private final VerticalLayout righe;
 
@@ -38,14 +45,14 @@ public class EditorTelefoni extends VerticalLayout {
      * Crea l'editor con una sola riga vuota.
      */
     public EditorTelefoni() {
-        this.campiNumero = new ArrayList<>();
+        this.righeTelefono = new ArrayList<>();
         this.righe = creaContenitoreRighe();
         this.areaErrori = creaAreaErrori();
         addClassName("mplan-editor-telefoni");
         setPadding(false);
         setSpacing(false);
-        add(creaTitolo(), righe, areaErrori, creaPulsanteAggiungi());
-        aggiungiRiga("");
+        add(creaTitolo(), creaAiuto(), righe, areaErrori, creaPulsanteAggiungi());
+        aggiungiRigaVuota();
     }
 
     /**
@@ -55,26 +62,25 @@ public class EditorTelefoni extends VerticalLayout {
      */
     public void impostaNumeri(List<String> numeri) {
         righe.removeAll();
-        campiNumero.clear();
+        righeTelefono.clear();
         pulisciErrore();
         if (numeri == null || numeri.isEmpty()) {
-            aggiungiRiga("");
+            aggiungiRigaVuota();
             return;
         }
-        numeri.forEach(this::aggiungiRiga);
+        numeri.forEach(this::aggiungiRigaDaSalvato);
     }
 
     /**
-     * Restituisce i numeri inseriti, senza spazi all'inizio e alla fine; le righe vuote
-     * vengono ignorate.
+     * Restituisce i numeri inseriti combinando prefisso e numero, senza spazi all'inizio e alla
+     * fine; le righe con numero vuoto vengono ignorate.
      *
      * @return una nuova lista non modificabile con i numeri, nell'ordine dei campi
      */
     public List<String> getNumeri() {
-        return campiNumero.stream()
-                .map(TextField::getValue)
-                .map(String::strip)
-                .filter(numero -> !numero.isEmpty())
+        return righeTelefono.stream()
+                .map(EditorTelefoni::combinaRiga)
+                .filter(Objects::nonNull)
                 .toList();
     }
 
@@ -98,15 +104,57 @@ public class EditorTelefoni extends VerticalLayout {
     public void pulisciErrore() {
         areaErrori.removeAll();
         areaErrori.setVisible(false);
-        campiNumero.forEach(campo -> campo.setInvalid(false));
+        righeTelefono.forEach(riga -> {
+            riga.prefisso().setInvalid(false);
+            riga.numero().setInvalid(false);
+        });
     }
 
-    private void aggiungiRiga(String numero) {
-        TextField campo = new TextField();
-        campo.setAriaLabel("Numero di telefono");
-        campo.setPlaceholder("Numero di telefono");
-        campo.setValue(numero == null ? "" : numero);
-        campo.addClassName("mplan-telefoni-campo");
+    private void aggiungiRigaVuota() {
+        aggiungiRiga(PREFISSO_PREDEFINITO, "");
+    }
+
+    private void aggiungiRigaDaSalvato(String valore) {
+        String testo = valore == null ? "" : valore.strip();
+        if (testo.isEmpty()) {
+            aggiungiRigaVuota();
+            return;
+        }
+        if (testo.startsWith("+")) {
+            int indiceSpazio = testo.indexOf(' ');
+            if (indiceSpazio > 0) {
+                aggiungiRiga(testo.substring(0, indiceSpazio), testo.substring(indiceSpazio + 1).strip());
+                return;
+            }
+            if (testo.startsWith(PREFISSO_PREDEFINITO) && testo.length() > PREFISSO_PREDEFINITO.length()) {
+                aggiungiRiga(PREFISSO_PREDEFINITO, testo.substring(PREFISSO_PREDEFINITO.length()));
+                return;
+            }
+        }
+        aggiungiRiga(PREFISSO_PREDEFINITO, testo);
+    }
+
+    private void aggiungiRiga(String valorePrefisso, String valoreNumero) {
+        TextField campoPrefisso = new TextField();
+        campoPrefisso.setAriaLabel("Prefisso telefonico");
+        campoPrefisso.setPlaceholder(PREFISSO_PREDEFINITO);
+        campoPrefisso.setValue(valorePrefisso == null || valorePrefisso.isBlank()
+                ? PREFISSO_PREDEFINITO
+                : valorePrefisso);
+        campoPrefisso.addClassName("mplan-telefoni-prefisso");
+        campoPrefisso.addBlurListener(_ -> {
+            if (campoPrefisso.getValue().isBlank()) {
+                campoPrefisso.setValue(PREFISSO_PREDEFINITO);
+            }
+        });
+
+        TextField campoNumero = new TextField();
+        campoNumero.setAriaLabel("Numero di telefono");
+        campoNumero.setPlaceholder("Numero di telefono");
+        campoNumero.setValue(valoreNumero == null ? "" : valoreNumero);
+        campoNumero.addClassName("mplan-telefoni-campo");
+
+        RigaTelefono rigaTelefono = new RigaTelefono(campoPrefisso, campoNumero);
 
         HorizontalLayout riga = new HorizontalLayout();
         riga.addClassName("mplan-telefoni-riga");
@@ -114,32 +162,49 @@ public class EditorTelefoni extends VerticalLayout {
         riga.setSpacing(false);
         riga.setAlignItems(FlexComponent.Alignment.CENTER);
 
-        Button rimuovi = new Button(IconeMPlan.cestino(), evento -> rimuoviRiga(riga, campo));
+        Button rimuovi = new Button(IconeMPlan.cestino(), _ -> rimuoviRiga(riga, rigaTelefono));
         rimuovi.addThemeVariants(ButtonVariant.TERTIARY);
         rimuovi.addClassName("mplan-btn-icona");
         rimuovi.setAriaLabel("Rimuovi il numero");
         rimuovi.setTooltipText("Rimuovi il numero");
 
-        riga.add(campo, rimuovi);
-        campiNumero.add(campo);
+        riga.add(campoPrefisso, campoNumero, rimuovi);
+        righeTelefono.add(rigaTelefono);
         righe.add(riga);
     }
 
-    private void rimuoviRiga(HorizontalLayout riga, TextField campo) {
+    private void rimuoviRiga(HorizontalLayout riga, RigaTelefono rigaTelefono) {
         righe.remove(riga);
-        campiNumero.remove(campo);
-        if (campiNumero.isEmpty()) {
-            aggiungiRiga("");
+        righeTelefono.remove(rigaTelefono);
+        if (righeTelefono.isEmpty()) {
+            aggiungiRigaVuota();
         }
     }
 
     private void evidenziaCampiCitati(String messaggio) {
-        for (TextField campo : campiNumero) {
-            String numero = campo.getValue().strip();
-            if (!numero.isEmpty() && messaggio.contains(numero)) {
-                campo.setInvalid(true);
+        for (RigaTelefono riga : righeTelefono) {
+            String combinato = combinaRiga(riga);
+            if (combinato != null && messaggio.contains("\"" + combinato + "\"")) {
+                riga.numero().setInvalid(true);
+                String prefisso = riga.prefisso().getValue().strip();
+                if (!prefisso.isEmpty() && !FORMATO_PREFISSO.matcher(prefisso).matches()) {
+                    riga.prefisso().setInvalid(true);
+                }
             }
         }
+    }
+
+    private static String combinaRiga(RigaTelefono riga) {
+        String numero = riga.numero().getValue().strip();
+        if (numero.isEmpty()) {
+            return null;
+        }
+        if (numero.startsWith("+")) {
+            return numero;
+        }
+        String prefisso = riga.prefisso().getValue().strip();
+        String prefissoEffettivo = prefisso.isEmpty() ? PREFISSO_PREDEFINITO : prefisso;
+        return prefissoEffettivo + " " + numero;
     }
 
     private static Span creaTitolo() {
@@ -148,11 +213,17 @@ public class EditorTelefoni extends VerticalLayout {
         return titolo;
     }
 
+    private static Span creaAiuto() {
+        Span aiuto = new Span("Prefisso con + (predefinito +39) e da 6 a 15 cifre; puoi usare spazi.");
+        aiuto.addClassName("mplan-telefoni-aiuto");
+        return aiuto;
+    }
+
     private static VerticalLayout creaContenitoreRighe() {
         VerticalLayout contenitore = new VerticalLayout();
         contenitore.setPadding(false);
         contenitore.setSpacing(false);
-        contenitore.addClassName("mplan-editor-telefoni");
+        contenitore.addClassName("mplan-telefoni-righe");
         return contenitore;
     }
 
@@ -164,8 +235,11 @@ public class EditorTelefoni extends VerticalLayout {
     }
 
     private Button creaPulsanteAggiungi() {
-        Button aggiungi = new Button("Aggiungi telefono", IconeMPlan.piu(), evento -> aggiungiRiga(""));
+        Button aggiungi = new Button("Aggiungi telefono", IconeMPlan.piu(), _ -> aggiungiRigaVuota());
         aggiungi.addThemeVariants(ButtonVariant.TERTIARY);
         return aggiungi;
+    }
+
+    private record RigaTelefono(TextField prefisso, TextField numero) {
     }
 }

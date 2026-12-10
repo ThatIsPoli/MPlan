@@ -1,12 +1,12 @@
 /*
- * MPlan - tema grafico centralizzato (ispirazione Cal.com + Vercel, Light Mode).
+ * MPlan - tema grafico centralizzato (palette Vercel Light Mode).
  *
  * Unico foglio di stile dell'applicazione. Si carica DOPO il tema base Aura
  * (MPlanApplication: @StyleSheet(Aura.STYLESHEET) poi @StyleSheet("mplan-tema/tema.css")).
  *
  * Organizzazione:
  *   1. Font locale (nessuna richiesta a Internet: NFR.6).
- *   2. Token di progetto (--mplan-*): palette neutra nitida, primario nero antracite,
+ *   2. Token di progetto (--mplan-*): palette neutra Vercel Light Mode, primario nero puro,
  *      rosso MP riservato a marchio, stati critici ed errori.
  *   3. Mappatura dei token sulle proprieta' di Aura e sui componenti Vaadin.
  *   4. Regole sui componenti Vaadin.
@@ -20,8 +20,16 @@
 /* ------------------------------------------------------------------ */
 
 @font-face {
-  font-family: "Inter";
-  src: url("fonts/inter/InterVariable.woff2") format("woff2");
+  font-family: "Geist";
+  src: url("fonts/geist/GeistVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fonts/geist/GeistMonoVariable.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -32,54 +40,70 @@
 /* ------------------------------------------------------------------ */
 
 html {
-  /* Colori neutri (Cal.com / Vercel zinc scale) */
-  --mplan-colore-primario: #18181b;
-  --mplan-colore-primario-scuro: #09090b;
-  --mplan-colore-primario-chiaro: #27272a;
-  --mplan-colore-primario-tenue: #e4e4e7;
-  --mplan-colore-primario-velo: #f4f4f5;
+  /* Palette neutra Vercel Light Mode (vercel.json) */
+  --mplan-colore-primario: oklch(0 0 0);
+  --mplan-colore-primario-chiaro: oklch(0.2200 0 0);
+  --mplan-colore-primario-tenue: oklch(0.9200 0 0);
+  --mplan-colore-primario-velo: oklch(0.9400 0 0);
 
-  --mplan-colore-inchiostro: #111827;
-  --mplan-colore-inchiostro-tenue: #1f2937;
-  --mplan-colore-carbone: #3f3f46;
-  --mplan-colore-grafite: #71717a;
-  --mplan-colore-acciaio: #d4d4d8;
-  --mplan-colore-nebbia: #e4e4e7;
-  --mplan-colore-nuvola: #fafafa;
-  --mplan-colore-hover: #f1f1f4;
-  --mplan-colore-sfondo: #f4f4f5;
-  --mplan-colore-tela: #ffffff;
-  --mplan-colore-hairline: #e4e4e7;
+  --mplan-colore-inchiostro: oklch(0 0 0);
+  --mplan-colore-carbone: oklch(0.2800 0 0);
+  --mplan-colore-grafite: oklch(0.4400 0 0);
+  --mplan-colore-acciaio: oklch(0.8400 0 0);
+  --mplan-colore-nebbia: oklch(0.9200 0 0);
+  --mplan-colore-nuvola: oklch(0.9700 0 0);
+  --mplan-colore-hover: oklch(0.9400 0 0);
+  --mplan-colore-sfondo: oklch(0.9900 0 0);
+  --mplan-colore-tela: oklch(1 0 0);
+  --mplan-colore-hairline: oklch(0.9200 0 0);
 
-  /* Rosso MP elettrica (marchio, pericolo, errori, annullamenti) */
+  /* Rosso MP elettrica e distruttivo (hue Vercel 23.03) */
   --mplan-colore-brand-rosso: #dc0c15;
-  --mplan-colore-errore: #b91c1c;
+  --mplan-colore-errore: oklch(0.5500 0.1900 23.0300);
   --mplan-colore-errore-tenue: #fecaca;
   --mplan-colore-errore-velo: #fef2f2;
 
   /* Stati semantici (badge) */
-  --mplan-stato-todo-sfondo: #f4f4f5;
-  --mplan-stato-todo-bordo: #e4e4e7;
-  --mplan-stato-todo-testo: #3f3f46;
+  --mplan-stato-todo-sfondo: #f5f3ff;
+  --mplan-stato-todo-bordo: #ddd6fe;
+  --mplan-stato-todo-testo: #6d28d9;
 
   --mplan-stato-parziale-sfondo: #fffbeb;
+  --mplan-stato-parziale-sfondo-hover: #fef3c7;
   --mplan-stato-parziale-bordo: #fde68a;
+  --mplan-stato-parziale-accento: #d97706;
   --mplan-stato-parziale-testo: #92400e;
 
   --mplan-stato-completata-sfondo: #ecfdf5;
+  --mplan-stato-completata-sfondo-hover: #d1fae5;
   --mplan-stato-completata-bordo: #a7f3d0;
+  --mplan-stato-completata-accento: #059669;
   --mplan-stato-completata-testo: #065f46;
 
   --mplan-stato-annullata-sfondo: #fef2f2;
+  --mplan-stato-annullata-sfondo-hover: #fee2e2;
   --mplan-stato-annullata-bordo: #fecaca;
   --mplan-stato-annullata-testo: #991b1b;
 
+  /* Tag tipo contatto e azione Chiama */
+  --mplan-tipo-privato-sfondo: #fdf2f8;
+  --mplan-tipo-privato-bordo: #f5c2de;
+  --mplan-tipo-privato-testo: #ad1a72;
+
+  --mplan-tipo-azienda-sfondo: #fdf3ec;
+  --mplan-tipo-azienda-bordo: #edd1be;
+  --mplan-tipo-azienda-testo: #8c4a27;
+
+  --mplan-colore-chiama: #059669;
+  --mplan-colore-chiama-hover: #047857;
+
   /* Tipografia */
-  --mplan-font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --mplan-font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --mplan-font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --mplan-testo-titolo: 24px;
   --mplan-testo-sottotitolo: 18px;
   --mplan-testo-sezione: 16px;
-  --mplan-testo-sezione-form: 15px;
+  --mplan-testo-sezione-form: 17px;
   --mplan-testo-corpo: 14px;
   --mplan-testo-didascalia: 13px;
   --mplan-testo-piccolo: 12px;
@@ -114,10 +138,10 @@ html {
   --mplan-larghezza-contenuto: 1140px;
   --mplan-larghezza-badge: 118px;
 
-  /* Ombre minimali (bordi 1px prevalgono) */
-  --mplan-ombra-lift: 0 1px 2px rgba(9, 9, 11, 0.04);
-  --mplan-ombra-card: 0 1px 3px rgba(9, 9, 11, 0.05), 0 1px 2px -1px rgba(9, 9, 11, 0.03);
-  --mplan-ombra-modale: 0 16px 40px rgba(9, 9, 11, 0.14);
+  /* Ombre Vercel (vercel.json) */
+  --mplan-ombra-lift: 0px 1px 2px 0px hsl(0 0% 0% / 0.09);
+  --mplan-ombra-card: 0px 1px 2px 0px hsl(0 0% 0% / 0.18), 0px 1px 2px -1px hsl(0 0% 0% / 0.18);
+  --mplan-ombra-modale: 0px 1px 2px 0px hsl(0 0% 0% / 0.18), 0px 8px 10px -1px hsl(0 0% 0% / 0.18);
 
   /* Movimento */
   --mplan-transizione: 140ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -147,7 +171,7 @@ html {
   --vaadin-radius-m: var(--mplan-raggio-controllo);
   --vaadin-radius-l: var(--mplan-raggio-card);
 
-  /* Focus ring netto stile Vercel/Cal.com */
+  /* Focus ring netto Vercel */
   --vaadin-focus-ring-color: var(--mplan-colore-primario);
   --vaadin-focus-ring-width: 2px;
 
@@ -158,11 +182,14 @@ html {
   --vaadin-input-field-border-radius: var(--mplan-raggio-controllo);
   --vaadin-input-field-height: var(--mplan-altezza-controllo);
   --vaadin-input-field-value-color: var(--mplan-colore-inchiostro);
-  --vaadin-input-field-label-color: var(--mplan-colore-carbone);
+  --vaadin-input-field-label-color: var(--mplan-colore-primario-chiaro);
   --vaadin-input-field-label-font-size: var(--mplan-testo-didascalia);
   --vaadin-input-field-label-font-weight: var(--mplan-peso-medio);
   --vaadin-input-field-placeholder-color: var(--mplan-colore-grafite);
-  --vaadin-input-field-helper-color: var(--mplan-colore-grafite);
+  --vaadin-input-field-helper-color: oklch(0.5200 0 0);
+  --vaadin-input-field-helper-font-size: var(--mplan-testo-piccolo);
+  --vaadin-input-field-helper-font-weight: var(--mplan-peso-normale);
+  --vaadin-input-field-helper-line-height: var(--mplan-interlinea-didascalia);
   --vaadin-input-field-error-color: var(--mplan-colore-errore);
   --vaadin-input-field-icon-color: var(--mplan-colore-grafite);
 
@@ -228,9 +255,10 @@ textarea {
 
 vaadin-text-field > input,
 vaadin-text-area > textarea {
-  font-family: var(--mplan-font);
-  font-size: var(--mplan-testo-corpo);
+  font-family: var(--mplan-font-mono);
+  font-size: var(--mplan-testo-didascalia);
   color: var(--mplan-colore-inchiostro);
+  font-variant-numeric: tabular-nums;
   min-width: 0;
 }
 
@@ -253,7 +281,7 @@ vaadin-button:not([theme~="primary"], [theme~="tertiary"], [theme~="error"]) {
 
 vaadin-button:not([theme~="primary"], [theme~="tertiary"], [theme~="error"]):hover {
   --vaadin-button-background: var(--mplan-colore-nuvola);
-  --vaadin-button-border-color: #a1a1aa;
+  --vaadin-button-border-color: oklch(0.6800 0 0);
 }
 
 /* Pulsante primario: nero antracite pieno */
@@ -290,8 +318,8 @@ vaadin-button[theme~="error"][theme~="primary"] {
 }
 
 vaadin-button[theme~="error"][theme~="primary"]:hover {
-  --vaadin-button-background: #991b1b;
-  --vaadin-button-border-color: #991b1b;
+  --vaadin-button-background: oklch(0.4700 0.1900 23.0300);
+  --vaadin-button-border-color: oklch(0.4700 0.1900 23.0300);
 }
 
 /* Pulsante terziario: testo antracite/grafite su sfondo trasparente */
@@ -345,21 +373,25 @@ vaadin-button.mplan-btn-icona::part(suffix) {
 }
 
 /* Campi input */
-:is(vaadin-text-field, vaadin-text-area, vaadin-select, vaadin-date-picker):hover {
-  --vaadin-input-field-border-color: #a1a1aa;
+:is(vaadin-text-field, vaadin-text-area, vaadin-select):hover {
+  --vaadin-input-field-border-color: oklch(0.6800 0 0);
 }
 
-:is(vaadin-text-field, vaadin-text-area, vaadin-select, vaadin-date-picker)[focused] {
+:is(vaadin-text-field, vaadin-text-area, vaadin-select)[focused] {
   --vaadin-input-field-border-color: var(--mplan-colore-primario);
 }
 
-:is(vaadin-text-field, vaadin-text-area, vaadin-select, vaadin-date-picker)[invalid] {
+:is(vaadin-text-field, vaadin-text-area, vaadin-select)[invalid] {
   --vaadin-input-field-border-color: var(--mplan-colore-errore);
 }
 
 :is(vaadin-text-field, vaadin-text-area)[readonly] {
   --vaadin-input-field-background: var(--mplan-colore-nuvola);
   --vaadin-input-field-value-color: var(--mplan-colore-carbone);
+}
+
+:is(vaadin-text-field, vaadin-text-area, vaadin-select)::part(helper-text) {
+  padding-top: 4px;
 }
 
 /* Tabella (Grid): superficie nitida stile Vercel/Cal.com */
@@ -385,7 +417,10 @@ vaadin-grid::part(header-cell) {
 
 vaadin-grid::part(body-cell) {
   cursor: pointer;
+  font-family: var(--mplan-font-mono);
+  font-size: var(--mplan-testo-didascalia);
   color: var(--mplan-colore-carbone);
+  font-variant-numeric: tabular-nums;
 }
 
 vaadin-grid::part(mplan-col-nome) {
@@ -561,10 +596,18 @@ vaadin-notification-card[theme~="error"]::part(overlay) {
   --vaadin-button-background: var(--mplan-colore-primario-velo);
 }
 
-.mplan-nav-voce.mplan-nav-attivo {
+vaadin-button.mplan-nav-voce.mplan-nav-attivo {
   --vaadin-button-text-color: var(--mplan-colore-inchiostro);
-  --vaadin-button-background: var(--mplan-colore-primario-velo);
+  --vaadin-button-background: var(--mplan-colore-tela);
+  --vaadin-button-border-color: var(--mplan-colore-primario);
+  --vaadin-button-border-width: 1.5px;
   --vaadin-button-font-weight: var(--mplan-peso-semigrassetto);
+}
+
+vaadin-button.mplan-nav-voce.mplan-nav-attivo:hover {
+  --vaadin-button-text-color: var(--mplan-colore-inchiostro);
+  --vaadin-button-background: var(--mplan-colore-nuvola);
+  --vaadin-button-border-color: var(--mplan-colore-primario);
 }
 
 header vaadin-button.mplan-topbar-chiudi {
@@ -631,6 +674,10 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
   overflow-y: auto;
 }
 
+.mplan-contenuto:has(.mplan-pagina-agenda-mese) {
+  overflow-y: hidden;
+}
+
 /* ------------------------------------------------------------------ */
 /* 6. Classi semantiche                                                */
 /* ------------------------------------------------------------------ */
@@ -647,6 +694,23 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
   margin: 0 auto;
   padding: var(--mplan-spazio-6) var(--mplan-spazio-6) var(--mplan-spazio-7);
   gap: var(--mplan-spazio-5);
+}
+
+.mplan-pagina.mplan-pagina-agenda-mese {
+  flex: 1 1 0%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: var(--mplan-spazio-4) var(--mplan-spazio-6);
+  gap: var(--mplan-spazio-3);
+}
+
+.mplan-pagina.mplan-pagina-agenda-mese .mplan-toolbar {
+  min-height: 36px;
+}
+
+.mplan-pagina.mplan-pagina-agenda-mese .mplan-card-giorno {
+  --vaadin-card-padding: 10px var(--mplan-spazio-5);
 }
 
 .mplan-toolbar,
@@ -751,6 +815,7 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
   align-items: center;
   padding: 2px 9px;
   border-radius: var(--mplan-raggio-badge);
+  font-family: var(--mplan-font);
   font-size: var(--mplan-testo-piccolo);
   font-weight: var(--mplan-peso-medio);
   line-height: 1.4;
@@ -758,15 +823,15 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
 }
 
 .mplan-tipo-privato {
-  background: var(--mplan-colore-tela);
-  color: #52525b;
-  border: 1px solid var(--mplan-colore-hairline);
+  background: var(--mplan-tipo-privato-sfondo);
+  color: var(--mplan-tipo-privato-testo);
+  border: 1px solid var(--mplan-tipo-privato-bordo);
 }
 
 .mplan-tipo-azienda {
-  background: #eff6ff;
-  color: #1e40af;
-  border: 1px solid #dbeafe;
+  background: var(--mplan-tipo-azienda-sfondo);
+  color: var(--mplan-tipo-azienda-testo);
+  border: 1px solid var(--mplan-tipo-azienda-bordo);
 }
 
 /* Stato vuoto */
@@ -808,9 +873,19 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
   box-sizing: border-box;
 }
 
+.mplan-card-dati::part(content) {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  justify-self: stretch;
+  text-align: left;
+}
+
 .mplan-dati-contatto {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  justify-content: start;
+  align-items: start;
   gap: var(--mplan-spazio-4) var(--mplan-spazio-6);
   width: 100%;
 }
@@ -818,8 +893,14 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
 .mplan-coppia {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 2px;
   min-width: 0;
+  text-align: left;
+}
+
+.mplan-coppia > .mplan-tipo-tag {
+  margin-top: 2px;
 }
 
 .mplan-etichetta {
@@ -831,11 +912,81 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
 }
 
 .mplan-valore {
-  font-size: var(--mplan-testo-corpo);
+  font-family: var(--mplan-font-mono);
+  font-size: var(--mplan-testo-didascalia);
   font-weight: var(--mplan-peso-medio);
   line-height: var(--mplan-interlinea-corpo);
   color: var(--mplan-colore-inchiostro);
+  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
+}
+
+.mplan-valore-con-azione {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--mplan-spazio-1) var(--mplan-spazio-2);
+  min-width: 0;
+}
+
+.mplan-valore-con-azione > .mplan-valore {
+  min-width: 0;
+}
+
+.mplan-elenco-telefoni-scheda {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+vaadin-button.mplan-btn-icona.mplan-btn-azione-dato,
+html body vaadin-button.mplan-btn-icona.mplan-btn-azione-dato {
+  --vaadin-button-height: 28px;
+  --vaadin-button-text-color: var(--mplan-colore-grafite);
+  --vaadin-button-border-radius: 6px;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+vaadin-button.mplan-btn-icona.mplan-btn-azione-dato:hover,
+html body vaadin-button.mplan-btn-icona.mplan-btn-azione-dato:hover {
+  --vaadin-button-text-color: var(--mplan-colore-inchiostro);
+}
+
+.mplan-link-chiama {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid var(--mplan-colore-hairline);
+  background: var(--mplan-colore-nuvola);
+  color: var(--mplan-colore-chiama);
+  font-family: var(--mplan-font);
+  font-size: var(--mplan-testo-piccolo);
+  font-weight: var(--mplan-peso-medio);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--mplan-transizione), border-color var(--mplan-transizione),
+    color var(--mplan-transizione);
+}
+
+.mplan-link-chiama:hover {
+  background: var(--mplan-colore-primario-velo);
+  border-color: var(--mplan-colore-acciaio);
+  color: var(--mplan-colore-chiama-hover);
+}
+
+.mplan-link-chiama:focus-visible {
+  outline: 2px solid var(--mplan-colore-primario);
+  outline-offset: 2px;
 }
 
 /* Form: stessa larghezza del contenitore di pagina (1140px) */
@@ -857,17 +1008,17 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
 }
 
 .mplan-sezione-titolo {
-  margin: 0 0 calc(var(--mplan-spazio-2) * -1);
+  margin: 0 0 var(--mplan-spazio-1);
   font-size: var(--mplan-testo-sezione-form);
   font-weight: var(--mplan-peso-semigrassetto);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   line-height: var(--mplan-interlinea-titolo);
   color: var(--mplan-colore-inchiostro);
 }
 
 .mplan-form + .mplan-sezione-titolo {
-  margin-top: var(--mplan-spazio-2);
-  padding-top: var(--mplan-spazio-5);
+  margin-top: var(--mplan-spazio-3);
+  padding-top: var(--mplan-spazio-6);
   border-top: 1px solid var(--mplan-colore-hairline);
 }
 
@@ -893,10 +1044,26 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
   gap: var(--mplan-spazio-2);
 }
 
+.mplan-telefoni-righe {
+  padding: 0;
+  gap: var(--mplan-spazio-2);
+}
+
 .mplan-telefoni-titolo {
-  font-size: var(--mplan-testo-didascalia);
-  font-weight: var(--mplan-peso-medio);
-  color: var(--mplan-colore-carbone);
+  margin: 0;
+  font-size: var(--mplan-testo-sezione-form);
+  font-weight: var(--mplan-peso-semigrassetto);
+  letter-spacing: -0.015em;
+  line-height: var(--mplan-interlinea-titolo);
+  color: var(--mplan-colore-inchiostro);
+}
+
+.mplan-telefoni-aiuto {
+  margin-top: calc(var(--mplan-spazio-1) * -1);
+  font-size: var(--vaadin-input-field-helper-font-size, var(--aura-font-size-s, var(--mplan-testo-didascalia)));
+  font-weight: var(--vaadin-input-field-helper-font-weight, var(--mplan-peso-normale));
+  line-height: var(--vaadin-input-field-helper-line-height, var(--aura-line-height-s, var(--mplan-interlinea-didascalia)));
+  color: var(--vaadin-input-field-helper-color, var(--mplan-colore-grafite));
 }
 
 .mplan-telefoni-riga {
@@ -909,10 +1076,21 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
   --vaadin-button-padding: 0;
   width: var(--mplan-altezza-controllo);
   min-width: var(--mplan-altezza-controllo);
+  flex-shrink: 0;
+}
+
+.mplan-telefoni-prefisso {
+  width: 78px;
+  min-width: 72px;
+  flex: 0 0 78px;
+  font-variant-numeric: tabular-nums;
+  --vaadin-field-default-width: 78px;
 }
 
 .mplan-telefoni-campo {
-  flex-grow: 1;
+  flex: 1 1 0%;
+  min-width: 0;
+  --vaadin-field-default-width: 100%;
 }
 
 .mplan-errori-telefoni {
@@ -943,6 +1121,13 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
   white-space: pre-line;
 }
 
+.mplan-motivo-annullamento.mplan-motivo-bozza {
+  border-style: dashed;
+  border-left-style: solid;
+  background: var(--mplan-colore-nuvola);
+  color: var(--mplan-colore-carbone);
+}
+
 /* Barra dello stato dell'attivita' (badge a sinistra, transizioni a destra) */
 .mplan-barra-stato {
   padding: 0 0 var(--mplan-spazio-4);
@@ -961,6 +1146,85 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
   gap: var(--mplan-spazio-2);
   flex-wrap: wrap;
   margin-left: auto;
+}
+
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-parziale {
+  --vaadin-button-background: var(--mplan-stato-parziale-sfondo);
+  --vaadin-button-border-color: var(--mplan-stato-parziale-bordo);
+  --vaadin-button-border-width: 1px;
+  --vaadin-button-text-color: var(--mplan-stato-parziale-testo);
+}
+
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-parziale:hover {
+  --vaadin-button-background: var(--mplan-stato-parziale-sfondo-hover);
+  --vaadin-button-border-color: var(--mplan-stato-parziale-accento);
+  --vaadin-button-text-color: var(--mplan-stato-parziale-testo);
+}
+
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-parziale.mplan-btn-stato-scelto,
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-parziale.mplan-btn-stato-scelto:hover {
+  --vaadin-button-background: var(--mplan-stato-parziale-sfondo-hover);
+  --vaadin-button-border-color: var(--mplan-stato-parziale-accento);
+  --vaadin-button-border-width: 1.5px;
+  --vaadin-button-text-color: var(--mplan-stato-parziale-testo);
+  --vaadin-button-font-weight: var(--mplan-peso-semigrassetto);
+  box-shadow: 0 0 0 1px var(--mplan-stato-parziale-accento);
+}
+
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-completata {
+  --vaadin-button-background: var(--mplan-stato-completata-sfondo);
+  --vaadin-button-border-color: var(--mplan-stato-completata-bordo);
+  --vaadin-button-border-width: 1px;
+  --vaadin-button-text-color: var(--mplan-stato-completata-testo);
+}
+
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-completata:hover {
+  --vaadin-button-background: var(--mplan-stato-completata-sfondo-hover);
+  --vaadin-button-border-color: var(--mplan-stato-completata-accento);
+  --vaadin-button-text-color: var(--mplan-stato-completata-testo);
+}
+
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-completata.mplan-btn-stato-scelto,
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-completata.mplan-btn-stato-scelto:hover {
+  --vaadin-button-background: var(--mplan-stato-completata-sfondo-hover);
+  --vaadin-button-border-color: var(--mplan-stato-completata-accento);
+  --vaadin-button-border-width: 1.5px;
+  --vaadin-button-text-color: var(--mplan-stato-completata-testo);
+  --vaadin-button-font-weight: var(--mplan-peso-semigrassetto);
+  box-shadow: 0 0 0 1px var(--mplan-stato-completata-accento);
+}
+
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-annullata {
+  --vaadin-button-background: var(--mplan-stato-annullata-sfondo);
+  --vaadin-button-border-color: var(--mplan-stato-annullata-bordo);
+  --vaadin-button-border-width: 1px;
+  --vaadin-button-text-color: var(--mplan-colore-errore);
+}
+
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-annullata:hover {
+  --vaadin-button-background: var(--mplan-stato-annullata-sfondo-hover);
+  --vaadin-button-border-color: var(--mplan-colore-errore);
+  --vaadin-button-text-color: var(--mplan-colore-errore);
+}
+
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-annullata.mplan-btn-stato-scelto,
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-stato-annullata.mplan-btn-stato-scelto:hover {
+  --vaadin-button-background: var(--mplan-stato-annullata-sfondo-hover);
+  --vaadin-button-border-color: var(--mplan-colore-errore);
+  --vaadin-button-border-width: 1.5px;
+  --vaadin-button-text-color: var(--mplan-colore-errore);
+  --vaadin-button-font-weight: var(--mplan-peso-semigrassetto);
+  box-shadow: 0 0 0 1px var(--mplan-colore-errore);
+}
+
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-annulla-scelta {
+  --vaadin-button-text-color: var(--mplan-colore-grafite);
+  --vaadin-button-font-size: var(--mplan-testo-didascalia);
+  --vaadin-button-padding: 0 var(--mplan-spazio-2);
+}
+
+.mplan-barra-stato-pulsanti vaadin-button.mplan-btn-annulla-scelta:hover {
+  --vaadin-button-text-color: var(--mplan-colore-inchiostro);
 }
 
 /* Elenchi di attivita' (storico e agenda) */
@@ -1042,7 +1306,8 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
 
 .mplan-riga-data {
   grid-area: data;
-  font-size: var(--mplan-testo-corpo);
+  font-family: var(--mplan-font-mono);
+  font-size: var(--mplan-testo-didascalia);
   font-weight: var(--mplan-peso-semigrassetto);
   color: var(--mplan-colore-inchiostro);
   font-variant-numeric: tabular-nums;
@@ -1050,6 +1315,7 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
 
 .mplan-riga-ora {
   grid-area: ora;
+  font-family: var(--mplan-font-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1059,12 +1325,13 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
 }
 
 .mplan-elenco-agenda .mplan-riga-ora {
-  font-size: var(--mplan-testo-corpo);
+  font-size: var(--mplan-testo-didascalia);
   font-weight: var(--mplan-peso-semigrassetto);
   color: var(--mplan-colore-inchiostro);
 }
 
 .mplan-elenco-agenda .mplan-riga-ora-flessibile {
+  font-family: var(--mplan-font);
   font-size: var(--mplan-testo-didascalia);
   font-weight: var(--mplan-peso-medio);
   color: var(--mplan-colore-grafite);
@@ -1073,7 +1340,8 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
 .mplan-riga-contatto {
   grid-area: contatto;
   min-width: 0;
-  font-size: var(--mplan-testo-corpo);
+  font-family: var(--mplan-font-mono);
+  font-size: var(--mplan-testo-didascalia);
   color: var(--mplan-colore-carbone);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1090,6 +1358,8 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
 
 .mplan-riga-titolo {
   min-width: 0;
+  font-family: var(--mplan-font-mono);
+  font-size: var(--mplan-testo-didascalia);
   font-weight: var(--mplan-peso-medio);
   color: var(--mplan-colore-inchiostro);
   overflow: hidden;
@@ -1099,6 +1369,7 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
 
 .mplan-riga-motivo {
   min-width: 0;
+  font-family: var(--mplan-font-mono);
   font-size: var(--mplan-testo-piccolo);
   line-height: 1.35;
   color: var(--mplan-colore-grafite);
@@ -1124,6 +1395,7 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  font-family: var(--mplan-font);
   text-transform: none;
   letter-spacing: normal;
   white-space: nowrap;
@@ -1163,6 +1435,11 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
   border-color: var(--mplan-stato-annullata-bordo);
 }
 
+.mplan-stato-badge.mplan-stato-da-salvare {
+  border-style: dashed;
+  font-weight: var(--mplan-peso-semigrassetto);
+}
+
 /* Agenda giornaliera: barra giorno stile Cal.com */
 .mplan-card-giorno {
   box-sizing: border-box;
@@ -1192,6 +1469,12 @@ header vaadin-button.mplan-topbar-chiudi vaadin-tooltip::part(content) {
   flex: 0 0 auto;
 }
 
+.mplan-giorno-controlli > vaadin-button {
+  box-sizing: border-box;
+  height: var(--mplan-altezza-controllo);
+  min-height: var(--mplan-altezza-controllo);
+}
+
 .mplan-giorno-controlli > vaadin-button.mplan-btn-icona,
 html body .mplan-giorno-controlli > vaadin-button.mplan-btn-icona {
   --vaadin-button-padding: 0;
@@ -1206,6 +1489,7 @@ html body .mplan-giorno-controlli > vaadin-button.mplan-btn-icona {
 .mplan-etichetta-giorno {
   flex: 1 1 0%;
   min-width: 0;
+  font-family: var(--mplan-font-mono);
   font-size: var(--mplan-testo-sottotitolo);
   font-weight: var(--mplan-peso-semigrassetto);
   letter-spacing: -0.015em;
@@ -1219,6 +1503,673 @@ html body .mplan-giorno-controlli > vaadin-button.mplan-btn-icona {
 
 .mplan-etichetta-giorno::first-letter {
   text-transform: uppercase;
+}
+
+/* Agenda: selettore vista, vista settimana e vista mese */
+.mplan-agenda-strumenti {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mplan-spazio-2);
+  flex: 0 0 auto;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.mplan-agenda-strumenti .mplan-vai-a,
+.mplan-agenda-strumenti .mplan-vai-a.mplan-selettore-data {
+  margin-left: 0;
+}
+
+vaadin-select.mplan-agenda-vista {
+  width: 132px;
+  min-width: 112px;
+  flex: 0 0 auto;
+  padding-top: 0;
+  padding-bottom: 0;
+  align-self: center;
+  --vaadin-field-default-width: 100%;
+}
+
+vaadin-select.mplan-agenda-vista::part(input-field) {
+  box-sizing: border-box;
+  height: var(--mplan-altezza-controllo);
+  min-height: var(--mplan-altezza-controllo);
+  padding-top: 0;
+  padding-bottom: 0;
+  align-items: center;
+}
+
+.mplan-stato-punto {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.mplan-stato-punto.mplan-stato-da-fare {
+  background: var(--mplan-stato-todo-testo);
+}
+
+.mplan-stato-punto.mplan-stato-parziale {
+  background: var(--mplan-stato-parziale-testo);
+}
+
+.mplan-stato-punto.mplan-stato-completata {
+  background: var(--mplan-stato-completata-testo);
+}
+
+.mplan-stato-punto.mplan-stato-annullata {
+  background: var(--mplan-stato-annullata-testo);
+}
+
+.mplan-agenda-settimana {
+  box-sizing: border-box;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border: 1px solid var(--mplan-colore-hairline);
+  border-radius: var(--mplan-raggio-card);
+  background: var(--mplan-colore-tela);
+  box-shadow: var(--mplan-ombra-card);
+  overflow: hidden;
+}
+
+.mplan-settimana-giorno {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 220px;
+  border-right: 1px solid var(--mplan-colore-hairline);
+  background: var(--mplan-colore-tela);
+}
+
+.mplan-settimana-giorno > * {
+  position: relative;
+  z-index: 1;
+}
+
+.mplan-settimana-giorno:last-child {
+  border-right: none;
+}
+
+.mplan-settimana-giorno.mplan-agenda-oggi {
+  background: var(--mplan-colore-nuvola);
+}
+
+.mplan-settimana-giorno.mplan-agenda-selezionato::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 9px;
+  background: transparent;
+  border: 1.5px solid var(--mplan-colore-primario);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mplan-settimana-giorno button.mplan-settimana-intestazione {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  height: 42px;
+  padding: 0 var(--mplan-spazio-2);
+  margin: 0;
+  border: none;
+  border-bottom: 1px solid var(--mplan-colore-hairline);
+  border-radius: 0;
+  background: var(--mplan-colore-nuvola);
+  color: var(--mplan-colore-carbone);
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+  box-sizing: border-box;
+  appearance: none;
+  transition: background-color var(--mplan-transizione), color var(--mplan-transizione);
+}
+
+.mplan-settimana-giorno button.mplan-settimana-intestazione:hover {
+  background: var(--mplan-colore-hover);
+}
+
+.mplan-settimana-giorno button.mplan-settimana-intestazione:focus-visible {
+  outline: 2px solid var(--mplan-colore-primario);
+  outline-offset: -2px;
+}
+
+.mplan-settimana-giorno-nome {
+  font-size: var(--mplan-testo-piccolo);
+  font-weight: var(--mplan-peso-medio);
+  color: var(--mplan-colore-grafite);
+}
+
+.mplan-settimana-giorno-data {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 7px;
+  border-radius: var(--mplan-raggio-badge);
+  font-family: var(--mplan-font-mono);
+  font-size: var(--mplan-testo-didascalia);
+  font-weight: var(--mplan-peso-semigrassetto);
+  color: var(--mplan-colore-inchiostro);
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--mplan-transizione), color var(--mplan-transizione);
+}
+
+.mplan-agenda-selezionato button.mplan-settimana-intestazione {
+  background: transparent;
+  margin: 3px 3px 0;
+  width: calc(100% - 6px);
+  border-radius: 7px 7px 0 0;
+  border-bottom: 1px solid var(--mplan-colore-hairline);
+}
+
+.mplan-agenda-selezionato button.mplan-settimana-intestazione:hover {
+  background: var(--mplan-colore-hover);
+}
+
+.mplan-agenda-selezionato .mplan-settimana-giorno-nome {
+  color: var(--mplan-colore-inchiostro);
+  font-weight: var(--mplan-peso-semigrassetto);
+}
+
+.mplan-agenda-selezionato .mplan-settimana-giorno-data {
+  color: var(--mplan-colore-inchiostro);
+  font-weight: var(--mplan-peso-grassetto);
+}
+
+.mplan-agenda-oggi .mplan-settimana-giorno-nome {
+  color: var(--mplan-colore-inchiostro);
+  font-weight: var(--mplan-peso-semigrassetto);
+}
+
+.mplan-agenda-oggi .mplan-settimana-giorno-data {
+  background: var(--mplan-colore-primario);
+  color: var(--mplan-colore-tela);
+  font-weight: var(--mplan-peso-grassetto);
+}
+
+.mplan-agenda-oggi button.mplan-settimana-intestazione:hover .mplan-settimana-giorno-data {
+  background: var(--mplan-colore-primario-chiaro);
+  color: var(--mplan-colore-tela);
+}
+
+.mplan-settimana-attivita {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mplan-spazio-2);
+  padding: var(--mplan-spazio-2);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mplan-settimana-vuoto {
+  font-size: var(--mplan-testo-piccolo);
+  color: var(--mplan-colore-grafite);
+  text-align: center;
+  padding: var(--mplan-spazio-4) var(--mplan-spazio-1);
+}
+
+.mplan-settimana-voce {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: var(--mplan-spazio-2);
+  border-radius: var(--mplan-raggio-controllo);
+  border: 1px solid var(--mplan-colore-hairline);
+  background: var(--mplan-colore-tela);
+  cursor: pointer;
+  transition: background-color var(--mplan-transizione), border-color var(--mplan-transizione),
+    box-shadow var(--mplan-transizione), transform var(--mplan-transizione);
+}
+
+.mplan-settimana-voce.mplan-stato-da-fare {
+  background: var(--mplan-stato-todo-sfondo);
+  border-color: var(--mplan-stato-todo-bordo);
+  border-left: 3px solid var(--mplan-stato-todo-testo);
+}
+
+.mplan-settimana-voce.mplan-stato-parziale {
+  background: var(--mplan-stato-parziale-sfondo);
+  border-color: var(--mplan-stato-parziale-bordo);
+  border-left: 3px solid var(--mplan-stato-parziale-testo);
+}
+
+.mplan-settimana-voce.mplan-stato-completata {
+  background: var(--mplan-stato-completata-sfondo);
+  border-color: var(--mplan-stato-completata-bordo);
+  border-left: 3px solid var(--mplan-stato-completata-testo);
+}
+
+.mplan-settimana-voce.mplan-stato-annullata {
+  background: var(--mplan-stato-annullata-sfondo);
+  border-color: var(--mplan-stato-annullata-bordo);
+  border-left: 3px solid var(--mplan-stato-annullata-testo);
+}
+
+.mplan-settimana-voce:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px -2px rgba(9, 9, 11, 0.08), 0 2px 4px -2px rgba(9, 9, 11, 0.04);
+  border-top-color: var(--mplan-colore-acciaio);
+  border-right-color: var(--mplan-colore-acciaio);
+  border-bottom-color: var(--mplan-colore-acciaio);
+}
+
+.mplan-settimana-voce.mplan-stato-da-fare:hover {
+  border-top-color: #a78bfa;
+  border-right-color: #a78bfa;
+  border-bottom-color: #a78bfa;
+}
+
+.mplan-settimana-voce.mplan-stato-parziale:hover {
+  border-top-color: #f59e0b;
+  border-right-color: #f59e0b;
+  border-bottom-color: #f59e0b;
+}
+
+.mplan-settimana-voce.mplan-stato-completata:hover {
+  border-top-color: #34d399;
+  border-right-color: #34d399;
+  border-bottom-color: #34d399;
+}
+
+.mplan-settimana-voce.mplan-stato-annullata:hover {
+  border-top-color: #f87171;
+  border-right-color: #f87171;
+  border-bottom-color: #f87171;
+}
+
+.mplan-settimana-voce:focus-visible {
+  outline: 2px solid var(--mplan-colore-primario);
+  outline-offset: -1px;
+}
+
+.mplan-settimana-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mplan-spazio-1);
+  min-width: 0;
+}
+
+.mplan-settimana-ora {
+  font-family: var(--mplan-font-mono);
+  font-size: var(--mplan-testo-piccolo);
+  font-weight: var(--mplan-peso-semigrassetto);
+  color: var(--mplan-colore-inchiostro);
+  font-variant-numeric: tabular-nums;
+}
+
+.mplan-settimana-ora.mplan-riga-ora-flessibile {
+  font-family: var(--mplan-font);
+  font-weight: var(--mplan-peso-medio);
+  color: var(--mplan-colore-grafite);
+}
+
+.mplan-settimana-titolo {
+  font-family: var(--mplan-font-mono);
+  font-size: var(--mplan-testo-didascalia);
+  font-weight: var(--mplan-peso-medio);
+  line-height: 1.3;
+  color: var(--mplan-colore-inchiostro);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mplan-settimana-contatto {
+  font-family: var(--mplan-font-mono);
+  font-size: var(--mplan-testo-piccolo);
+  color: var(--mplan-colore-grafite);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mplan-attivita-annullata .mplan-settimana-titolo,
+.mplan-attivita-annullata .mplan-mese-voce-titolo {
+  color: var(--mplan-colore-grafite);
+  text-decoration: line-through;
+}
+
+.mplan-attivita-annullata :is(.mplan-settimana-ora, .mplan-settimana-contatto) {
+  color: var(--mplan-colore-grafite);
+}
+
+/* Vista mese: griglia 7 colonne a partire dal lunedi', adattata al 100% allo schermo */
+.mplan-agenda-mese {
+  box-sizing: border-box;
+  width: 100%;
+  flex: 1 1 0%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--mplan-colore-hairline);
+  border-radius: var(--mplan-raggio-card);
+  background: var(--mplan-colore-tela);
+  box-shadow: var(--mplan-ombra-card);
+  overflow: hidden;
+}
+
+.mplan-mese-intestazione {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  background: var(--mplan-colore-nuvola);
+  border-bottom: 1px solid var(--mplan-colore-hairline);
+}
+
+.mplan-mese-intestazione-giorno {
+  padding: 7px var(--mplan-spazio-2);
+  text-align: center;
+  font-size: var(--mplan-testo-piccolo);
+  font-weight: var(--mplan-peso-semigrassetto);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mplan-colore-grafite);
+}
+
+.mplan-mese-griglia {
+  flex: 1 1 0%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+}
+
+.mplan-mese-griglia.mplan-mese-righe-4 {
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+}
+
+.mplan-mese-griglia.mplan-mese-righe-5 {
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+}
+
+.mplan-mese-griglia.mplan-mese-righe-6 {
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+}
+
+.mplan-mese-cella {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  padding: 5px 6px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-right: 1px solid var(--mplan-colore-hairline);
+  border-bottom: 1px solid var(--mplan-colore-hairline);
+  background: var(--mplan-colore-tela);
+}
+
+.mplan-mese-cella > * {
+  position: relative;
+  z-index: 1;
+}
+
+.mplan-mese-cella:nth-child(7n) {
+  border-right: none;
+}
+
+.mplan-mese-cella:nth-last-child(-n + 7) {
+  border-bottom: none;
+}
+
+.mplan-mese-cella.mplan-mese-fuori {
+  background: var(--mplan-colore-nuvola);
+}
+
+.mplan-mese-cella.mplan-agenda-selezionato::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: var(--mplan-raggio-controllo);
+  background: transparent;
+  border: 1.5px solid var(--mplan-colore-primario);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mplan-mese-cella button.mplan-mese-giorno-btn {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  height: 22px;
+  min-height: 22px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  appearance: none;
+}
+
+.mplan-mese-cella button.mplan-mese-giorno-btn:hover {
+  background: transparent;
+}
+
+.mplan-mese-cella button.mplan-mese-giorno-btn:focus-visible {
+  outline: 2px solid var(--mplan-colore-primario);
+  outline-offset: -1px;
+}
+
+.mplan-mese-giorno-numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  border-radius: var(--mplan-raggio-badge);
+  font-family: var(--mplan-font-mono);
+  font-size: var(--mplan-testo-piccolo);
+  font-weight: var(--mplan-peso-semigrassetto);
+  line-height: 1;
+  color: var(--mplan-colore-inchiostro);
+  transition: background-color var(--mplan-transizione), color var(--mplan-transizione);
+}
+
+.mplan-mese-cella button.mplan-mese-giorno-btn:hover .mplan-mese-giorno-numero {
+  background: var(--mplan-colore-hover);
+  color: var(--mplan-colore-inchiostro);
+}
+
+.mplan-mese-cella.mplan-mese-cella-vuota button.mplan-mese-giorno-btn {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  align-items: flex-start;
+}
+
+.mplan-mese-fuori .mplan-mese-giorno-numero {
+  color: var(--mplan-colore-grafite);
+  font-weight: var(--mplan-peso-normale);
+}
+
+.mplan-agenda-selezionato .mplan-mese-giorno-numero {
+  color: var(--mplan-colore-inchiostro);
+  font-weight: var(--mplan-peso-grassetto);
+}
+
+.mplan-agenda-oggi .mplan-mese-giorno-numero {
+  background: var(--mplan-colore-primario);
+  color: var(--mplan-colore-tela);
+  font-weight: var(--mplan-peso-grassetto);
+}
+
+.mplan-mese-cella.mplan-agenda-oggi button.mplan-mese-giorno-btn:hover .mplan-mese-giorno-numero {
+  background: var(--mplan-colore-primario-chiaro);
+  color: var(--mplan-colore-tela);
+}
+
+.mplan-mese-voci {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.mplan-mese-voce {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 2px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--mplan-colore-hairline);
+  background: var(--mplan-colore-nuvola);
+  cursor: pointer;
+  transition: background-color var(--mplan-transizione), border-color var(--mplan-transizione),
+    box-shadow var(--mplan-transizione);
+}
+
+.mplan-mese-voce.mplan-stato-da-fare {
+  background: var(--mplan-stato-todo-sfondo);
+  border-color: var(--mplan-stato-todo-bordo);
+}
+
+.mplan-mese-voce.mplan-stato-parziale {
+  background: var(--mplan-stato-parziale-sfondo);
+  border-color: var(--mplan-stato-parziale-bordo);
+}
+
+.mplan-mese-voce.mplan-stato-completata {
+  background: var(--mplan-stato-completata-sfondo);
+  border-color: var(--mplan-stato-completata-bordo);
+}
+
+.mplan-mese-voce.mplan-stato-annullata {
+  background: var(--mplan-stato-annullata-sfondo);
+  border-color: var(--mplan-stato-annullata-bordo);
+}
+
+.mplan-mese-voce:hover {
+  border-color: var(--mplan-colore-primario-chiaro);
+  box-shadow: 0 2px 6px rgba(9, 9, 11, 0.1);
+}
+
+.mplan-mese-voce.mplan-stato-da-fare:hover {
+  border-color: var(--mplan-stato-todo-testo);
+}
+
+.mplan-mese-voce.mplan-stato-parziale:hover {
+  border-color: var(--mplan-stato-parziale-testo);
+}
+
+.mplan-mese-voce.mplan-stato-completata:hover {
+  border-color: var(--mplan-stato-completata-testo);
+}
+
+.mplan-mese-voce.mplan-stato-annullata:hover {
+  border-color: var(--mplan-stato-annullata-testo);
+}
+
+.mplan-mese-voce:focus-visible {
+  outline: 2px solid var(--mplan-colore-primario);
+  outline-offset: -1px;
+}
+
+.mplan-mese-voce-titolo {
+  min-width: 0;
+  font-family: var(--mplan-font-mono);
+  font-size: 11.5px;
+  font-weight: var(--mplan-peso-medio);
+  line-height: 1.25;
+  color: var(--mplan-colore-inchiostro);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+vaadin-button.mplan-mese-altre {
+  --vaadin-button-height: 18px;
+  --vaadin-button-padding: 0 5px;
+  --vaadin-button-gap: 0;
+  --vaadin-button-font-size: 11px;
+  --vaadin-button-font-weight: var(--mplan-peso-semigrassetto);
+  --vaadin-button-text-color: var(--mplan-colore-grafite);
+  --vaadin-button-border-radius: 5px;
+  width: 100%;
+  min-width: 0;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+vaadin-button.mplan-mese-altre:hover {
+  --vaadin-button-text-color: var(--mplan-colore-inchiostro);
+}
+
+vaadin-button.mplan-mese-altre::part(label) {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+@media (min-width: 641px) {
+  .mplan-mese-righe-6 .mplan-mese-cella {
+    padding: 4px 5px 3px;
+  }
+
+  .mplan-mese-righe-6 .mplan-mese-cella button.mplan-mese-giorno-btn {
+    height: 20px;
+    min-height: 20px;
+  }
+
+  .mplan-mese-righe-6 .mplan-mese-cella.mplan-mese-cella-vuota button.mplan-mese-giorno-btn {
+    height: auto;
+    min-height: 0;
+  }
+
+  .mplan-mese-righe-6 .mplan-mese-giorno-numero {
+    min-width: 20px;
+    height: 20px;
+    font-size: 11.5px;
+  }
+
+  .mplan-mese-righe-6 .mplan-mese-voce {
+    padding: 1px 5px;
+  }
+
+  .mplan-mese-righe-6 .mplan-mese-voce-titolo {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+
+  .mplan-mese-righe-6 vaadin-button.mplan-mese-altre {
+    --vaadin-button-height: 15px;
+    height: 15px;
+    --vaadin-button-font-size: 10.5px;
+  }
+}
+
+button.mplan-mese-conteggio-mobile {
+  display: none;
 }
 
 /* Selettore data personalizzato e calendario a comparsa con angoli 12px */
@@ -1247,8 +2198,8 @@ vaadin-text-field.mplan-selettore-data-input {
 }
 
 vaadin-text-field.mplan-selettore-data-input > input {
-  font-family: var(--mplan-font);
-  font-size: var(--mplan-testo-corpo);
+  font-family: var(--mplan-font-mono);
+  font-size: var(--mplan-testo-didascalia);
   font-variant-numeric: tabular-nums;
   min-width: 0;
   width: 100%;
@@ -1256,7 +2207,13 @@ vaadin-text-field.mplan-selettore-data-input > input {
 }
 
 vaadin-text-field.mplan-selettore-data-input::part(input-field) {
+  box-sizing: border-box;
+  height: var(--mplan-altezza-controllo);
+  min-height: var(--mplan-altezza-controllo);
+  padding-top: 0;
+  padding-bottom: 0;
   padding-inline: 11px 4px;
+  align-items: center;
   gap: 4px;
 }
 
@@ -1306,6 +2263,7 @@ vaadin-popover.mplan-calendario-popover::part(overlay) {
 }
 
 .mplan-cal-mese {
+  font-family: var(--mplan-font-mono);
   font-size: var(--mplan-testo-corpo);
   font-weight: var(--mplan-peso-semigrassetto);
   color: var(--mplan-colore-inchiostro);
@@ -1348,6 +2306,7 @@ vaadin-button.mplan-cal-nav {
   --vaadin-button-font-weight: var(--mplan-peso-normale);
   --vaadin-button-text-color: var(--mplan-colore-inchiostro);
   --vaadin-button-border-radius: var(--mplan-raggio-controllo);
+  font-family: var(--mplan-font-mono);
   height: 34px;
   min-height: 34px;
   min-width: 0;
@@ -1378,7 +2337,7 @@ vaadin-button.mplan-cal-nav {
 }
 
 .mplan-cal-grid vaadin-button.mplan-cal-day.mplan-cal-day-outside {
-  --vaadin-button-text-color: #a1a1aa;
+  --vaadin-button-text-color: oklch(0.6800 0 0);
 }
 
 .mplan-cal-grid vaadin-button.mplan-cal-day.mplan-cal-day-today {
@@ -1443,20 +2402,6 @@ vaadin-button.mplan-cal-nav {
   line-height: var(--mplan-interlinea-corpo);
 }
 
-.mplan-avviso-non-salvato {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: min(520px, 75vw);
-  margin: 0 0 var(--mplan-spazio-3);
-  padding: var(--mplan-spazio-3) var(--mplan-spazio-4);
-  border: 1px solid var(--mplan-stato-parziale-bordo);
-  border-radius: var(--mplan-raggio-controllo);
-  background: var(--mplan-stato-parziale-sfondo);
-  color: var(--mplan-stato-parziale-testo);
-  font-size: var(--mplan-testo-didascalia);
-  line-height: var(--mplan-interlinea-didascalia);
-}
-
 .mplan-dialogo-campo {
   width: 100%;
   min-width: min(460px, 75vw);
@@ -1505,6 +2450,56 @@ vaadin-button.mplan-cal-nav {
 /* ------------------------------------------------------------------ */
 /* 7. Finestre strette                                                 */
 /* ------------------------------------------------------------------ */
+
+@media (max-height: 760px) {
+  .mplan-pagina.mplan-pagina-agenda-mese {
+    padding: 10px var(--mplan-spazio-6);
+    gap: var(--mplan-spazio-2);
+  }
+
+  .mplan-pagina.mplan-pagina-agenda-mese .mplan-card-giorno {
+    --vaadin-card-padding: 8px var(--mplan-spazio-5);
+  }
+
+  .mplan-mese-intestazione-giorno {
+    padding: 5px var(--mplan-spazio-2);
+  }
+}
+
+@media (max-width: 768px) {
+  .mplan-etichetta-giorno {
+    order: -1;
+    flex: 1 1 100%;
+    min-width: 0;
+    font-size: var(--mplan-testo-sezione);
+    text-align: left;
+    white-space: normal;
+  }
+
+  .mplan-agenda-settimana {
+    grid-template-columns: 1fr;
+  }
+
+  .mplan-settimana-giorno {
+    min-height: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--mplan-colore-hairline);
+  }
+
+  .mplan-settimana-giorno:last-child {
+    border-bottom: none;
+  }
+
+  .mplan-settimana-giorno button.mplan-settimana-intestazione {
+    justify-content: flex-start;
+    padding-inline: var(--mplan-spazio-3);
+  }
+
+  .mplan-settimana-vuoto {
+    text-align: left;
+    padding: var(--mplan-spazio-1) var(--mplan-spazio-2);
+  }
+}
 
 @media (max-width: 640px) {
   html {
@@ -1644,24 +2639,129 @@ vaadin-button.mplan-cal-nav {
     margin-top: var(--mplan-spazio-4);
     --vaadin-card-padding: var(--mplan-spazio-6) var(--mplan-spazio-4);
   }
-}
 
-@media (max-width: 580px) {
-  .mplan-etichetta-giorno {
-    order: -1;
-    flex: 1 1 100%;
-    min-width: 0;
-    font-size: var(--mplan-testo-sezione);
-    text-align: left;
-    white-space: normal;
+  vaadin-button.mplan-btn-icona.mplan-btn-azione-dato,
+  html body vaadin-button.mplan-btn-icona.mplan-btn-azione-dato {
+    --vaadin-button-height: 34px;
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
   }
 
-  .mplan-vai-a,
-  .mplan-vai-a.mplan-selettore-data {
-    width: 154px;
-    min-width: 154px;
-    max-width: 154px;
-    margin-left: auto;
+  .mplan-link-chiama {
+    height: 32px;
+    padding: 0 10px;
+    font-size: var(--mplan-testo-didascalia);
+  }
+
+  .mplan-pagina.mplan-pagina-agenda-mese {
+    padding: 10px var(--mplan-spazio-3);
+    gap: var(--mplan-spazio-2);
+  }
+
+  .mplan-pagina.mplan-pagina-agenda-mese .mplan-card-giorno {
+    --vaadin-card-padding: 8px 10px;
+  }
+
+  .mplan-pagina.mplan-pagina-agenda-mese .mplan-giorno {
+    gap: 6px;
+  }
+
+  .mplan-mese-intestazione-giorno {
+    padding: 6px 2px;
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+  }
+
+  .mplan-mese-cella {
+    min-height: 0;
+    padding: 3px 2px;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .mplan-mese-cella.mplan-agenda-selezionato::before {
+    inset: 2px;
+    border-radius: 7px;
+  }
+
+  .mplan-mese-cella button.mplan-mese-giorno-btn {
+    height: 22px;
+    min-height: 22px;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .mplan-mese-cella.mplan-mese-cella-vuota button.mplan-mese-giorno-btn {
+    height: auto;
+    min-height: 0;
+  }
+
+  .mplan-mese-giorno-numero {
+    min-width: 22px;
+    height: 22px;
+    font-size: 12px;
+  }
+
+  .mplan-mese-voci {
+    display: none;
+  }
+
+  .mplan-mese-cella button.mplan-mese-conteggio-mobile {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 28px;
+    max-width: calc(100% - 4px);
+    height: 20px;
+    padding: 0 6px;
+    margin: auto 0 2px;
+    border: 1px solid var(--mplan-colore-acciaio);
+    border-radius: 6px;
+    background: var(--mplan-colore-nuvola);
+    color: var(--mplan-colore-inchiostro);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: var(--mplan-peso-semigrassetto);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    flex-shrink: 0;
+    appearance: none;
+    transition: background-color var(--mplan-transizione), border-color var(--mplan-transizione),
+      color var(--mplan-transizione);
+  }
+
+  .mplan-mese-cella button.mplan-mese-conteggio-mobile:hover {
+    background: var(--mplan-colore-hover);
+    border-color: var(--mplan-colore-primario);
+    color: var(--mplan-colore-inchiostro);
+  }
+
+  .mplan-mese-conteggio-punto {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  .mplan-mese-conteggio-valore {
+    line-height: 1;
+  }
+
+  .mplan-mese-cella.mplan-mese-fuori button.mplan-mese-conteggio-mobile {
+    background: var(--mplan-colore-primario-velo);
+    border-color: var(--mplan-colore-hairline);
+    color: var(--mplan-colore-grafite);
+  }
+
+  .mplan-mese-cella.mplan-mese-fuori button.mplan-mese-conteggio-mobile:hover {
+    background: var(--mplan-colore-primario-tenue);
+    border-color: var(--mplan-colore-acciaio);
+    color: var(--mplan-colore-carbone);
   }
 }
 
@@ -1706,25 +2806,28 @@ vaadin-button.mplan-cal-nav {
   }
 
   .mplan-giorno {
+    --mplan-altezza-controllo: 38px;
+    --vaadin-button-height: 38px;
+    --vaadin-input-field-height: 38px;
     gap: var(--mplan-spazio-2);
   }
 
   .mplan-giorno-controlli > vaadin-button.mplan-btn-icona,
   html body .mplan-giorno-controlli > vaadin-button.mplan-btn-icona {
-    --vaadin-button-height: 38px;
-    width: 38px;
-    min-width: 38px;
-    height: 38px;
+    --vaadin-button-height: var(--mplan-altezza-controllo);
+    width: var(--mplan-altezza-controllo);
+    min-width: var(--mplan-altezza-controllo);
+    height: var(--mplan-altezza-controllo);
   }
 
   .mplan-giorno-controlli > vaadin-button:not(.mplan-btn-icona) {
-    --vaadin-button-height: 38px;
+    --vaadin-button-height: var(--mplan-altezza-controllo);
     --vaadin-button-padding: 0 10px;
   }
 
   .mplan-vai-a,
   .mplan-vai-a.mplan-selettore-data {
-    --vaadin-input-field-height: 38px;
+    --vaadin-input-field-height: var(--mplan-altezza-controllo);
     width: 138px;
     min-width: 138px;
     max-width: 138px;
@@ -1734,5 +2837,84 @@ vaadin-button.mplan-cal-nav {
   vaadin-text-field.mplan-selettore-data-input::part(input-field) {
     padding-inline: 8px 3px;
     gap: 2px;
+  }
+
+  .mplan-agenda-strumenti {
+    flex: 1 1 100%;
+    width: 100%;
+    margin-left: 0;
+    gap: var(--mplan-spazio-2);
+  }
+
+  vaadin-select.mplan-agenda-vista {
+    flex: 1 1 0%;
+    width: auto;
+    min-width: 0;
+  }
+
+  .mplan-agenda-strumenti .mplan-vai-a,
+  .mplan-agenda-strumenti .mplan-vai-a.mplan-selettore-data {
+    width: 138px;
+    min-width: 138px;
+    max-width: 138px;
+    flex: 0 0 138px;
+    margin-left: 0;
+  }
+
+  .mplan-pagina.mplan-pagina-agenda-mese {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .mplan-pagina.mplan-pagina-agenda-mese .mplan-card-giorno {
+    --vaadin-card-padding: 8px 10px;
+  }
+
+  .mplan-pagina.mplan-pagina-agenda-mese .mplan-giorno {
+    --mplan-altezza-controllo: 34px;
+    --vaadin-button-height: 34px;
+    --vaadin-input-field-height: 34px;
+  }
+
+  .mplan-mese-cella {
+    min-height: 0;
+    padding: 2px 1px;
+  }
+
+  .mplan-mese-cella button.mplan-mese-giorno-btn {
+    height: 20px;
+    min-height: 20px;
+  }
+
+  .mplan-mese-cella.mplan-mese-cella-vuota button.mplan-mese-giorno-btn {
+    height: auto;
+    min-height: 0;
+  }
+
+  .mplan-telefoni-prefisso {
+    width: 68px;
+    min-width: 68px;
+    flex: 0 0 68px;
+    --vaadin-field-default-width: 68px;
+  }
+
+  .mplan-mese-giorno-numero {
+    min-width: 20px;
+    height: 20px;
+    font-size: 11.5px;
+  }
+
+  .mplan-mese-cella button.mplan-mese-conteggio-mobile {
+    height: 18px;
+    min-width: 24px;
+    padding: 0 5px;
+    gap: 3px;
+    margin: auto 0 1px;
+    font-size: 10.5px;
+  }
+
+  .mplan-mese-conteggio-punto {
+    width: 4px;
+    height: 4px;
   }
 }

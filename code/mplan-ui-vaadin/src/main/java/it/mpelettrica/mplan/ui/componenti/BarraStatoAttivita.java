@@ -5,39 +5,36 @@
 */
 package it.mpelettrica.mplan.ui.componenti;
 
-import java.util.UUID;
-import java.util.function.BooleanSupplier;
+import java.util.Objects;
 
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 
-import it.mpelettrica.mplan.api.AttivitaService;
 import it.mpelettrica.mplan.api.StatoAttivita;
 
 /**
- * Barra che mostra lo stato di un'attivita' e i pulsanti per cambiarlo.
+ * Barra che mostra lo stato di un'attivita' e i pulsanti per sceglierne un nuovo stato in bozza.
  * <p>
- * Sono visibili solo i pulsanti dei cambi di stato ammessi (Tabella 8.1, FUN.6.3):
- * da "da fare" si passa a parziale, completata o annullata; da "parziale" a completata
- * o annullata; da completata o annullata non si cambia piu' stato.
+ * Sono visibili i pulsanti dei cambi di stato ammessi a partire dallo stato salvato (Tabella 8.1,
+ * FUN.6.3): da "da fare" si puo' scegliere parziale, completata o annullata; da "parziale"
+ * completata o annullata; da completata o annullata non si cambia piu' stato. Finche' l'utente
+ * non salva nel form, la scelta resta in bozza, viene segnalata sul badge come "da salvare" e puo'
+ * essere cambiata o annullata.
  */
-public class BarraStatoAttivita extends HorizontalLayout {
+public final class BarraStatoAttivita extends HorizontalLayout {
 
     private static final long serialVersionUID = 1L;
 
-    private static final int DURATA_NOTIFICA_MS = 3000;
+    private StatoAttivita statoSalvato;
 
-    private UUID idAttivita;
+    private StatoAttivita statoScelto;
 
-    private StatoAttivita statoCorrente;
+    private String motivoAnnullamentoScelto;
 
-    private final Runnable alCambioStato;
-
-    private BooleanSupplier controlloModifiche = () -> false;
+    private final Runnable alCambioScelta;
 
     private final Button btnParziale;
 
@@ -45,7 +42,7 @@ public class BarraStatoAttivita extends HorizontalLayout {
 
     private final Button btnAnnulla;
 
-    private final AttivitaService attivitaService;
+    private final Button btnAnnullaScelta;
 
     private final Div contenitoreBadge;
 
@@ -53,19 +50,23 @@ public class BarraStatoAttivita extends HorizontalLayout {
 
     /**
      * Crea la barra senza alcuna attivita'; i pulsanti compaiono dopo
-     * {@link #impostaAttivita(UUID, StatoAttivita)}.
+     * {@link #impostaStatoSalvato(StatoAttivita)}.
      *
-     * @param attivitaService servizio che esegue i cambi di stato; non {@code null}
-     * @param alCambioStato   azione eseguita dopo ogni cambio di stato riuscito; non {@code null}
+     * @param alCambioScelta azione eseguita ogni volta che cambia la scelta di stato; non
+     *                       {@code null}
      */
-    public BarraStatoAttivita(AttivitaService attivitaService, Runnable alCambioStato) {
-        this.attivitaService = attivitaService;
-        this.alCambioStato = alCambioStato;
+    public BarraStatoAttivita(Runnable alCambioScelta) {
+        this.alCambioScelta = Objects.requireNonNull(alCambioScelta, "alCambioScelta");
         this.contenitoreBadge = new Div();
         this.contenitoreBadge.addClassName("mplan-barra-stato-badge");
         this.btnParziale = creaPulsante("Segna parziale", null);
+        this.btnParziale.addClassName("mplan-btn-stato-parziale");
         this.btnCompletata = creaPulsante("Segna completata", null);
+        this.btnCompletata.addClassName("mplan-btn-stato-completata");
         this.btnAnnulla = creaPulsante("Annulla attività", ButtonVariant.ERROR);
+        this.btnAnnulla.addClassName("mplan-btn-stato-annullata");
+        this.btnAnnullaScelta = creaPulsante("Annulla scelta", ButtonVariant.TERTIARY);
+        this.btnAnnullaScelta.addClassName("mplan-btn-annulla-scelta");
         this.pulsanti = creaPulsanti();
         addClassName("mplan-barra-stato");
         setWidthFull();
@@ -73,72 +74,119 @@ public class BarraStatoAttivita extends HorizontalLayout {
         setSpacing(false);
         setAlignItems(FlexComponent.Alignment.CENTER);
         add(contenitoreBadge, pulsanti);
-        aggiornaPulsanti();
+        aggiornaVista();
     }
 
     /**
-     * Indica l'attivita' gestita dalla barra e il suo stato attuale, aggiornando badge e pulsanti.
+     * Imposta lo stato salvato dell'attivita', azzerando eventuali scelte pendenti e aggiornando
+     * badge e pulsanti.
      *
-     * @param idAttivita identificativo dell'attivita'; non {@code null}
-     * @param stato      stato attuale dell'attivita'; non {@code null}
+     * @param stato stato attuale salvato dell'attivita'; non {@code null}
      */
-    public void impostaAttivita(UUID idAttivita, StatoAttivita stato) {
-        this.idAttivita = idAttivita;
-        this.statoCorrente = stato;
-        aggiornaPulsanti();
+    public void impostaStatoSalvato(StatoAttivita stato) {
+        this.statoSalvato = Objects.requireNonNull(stato, "stato");
+        this.statoScelto = stato;
+        this.motivoAnnullamentoScelto = null;
+        aggiornaVista();
     }
 
     /**
-     * Imposta la funzione che verifica se il form sottostante ha modifiche non ancora salvate,
-     * cosi' da avvisare l'utente prima di confermare l'annullamento.
+     * Restituisce lo stato attualmente scelto nella barra (coincide con lo stato salvato se non
+     * ci sono cambi in bozza).
      *
-     * @param controlloModifiche funzione che restituisce {@code true} se ci sono modifiche non
-     *                           salvate; se {@code null} si considera nessuna modifica
+     * @return lo stato scelto, oppure {@code null} se la barra non e' stata ancora inizializzata
      */
-    public void impostaControlloModifiche(BooleanSupplier controlloModifiche) {
-        this.controlloModifiche = controlloModifiche != null ? controlloModifiche : () -> false;
+    public StatoAttivita getStatoScelto() {
+        return statoScelto;
     }
 
-    private void aggiornaPulsanti() {
+    /**
+     * Restituisce l'eventuale motivo di annullamento inserito in bozza.
+     *
+     * @return il motivo scelto, oppure {@code null} se lo stato scelto non e' {@code ANNULLATA}
+     */
+    public String getMotivoAnnullamentoScelto() {
+        return motivoAnnullamentoScelto;
+    }
+
+    /**
+     * Indica se l'utente ha scelto uno stato diverso da quello salvato sul database.
+     *
+     * @return {@code true} se c'e' un cambio di stato da salvare
+     */
+    public boolean haCambioStatoPendente() {
+        return statoSalvato != null && statoScelto != statoSalvato;
+    }
+
+    private void aggiornaVista() {
+        boolean pendente = haCambioStatoPendente();
+        aggiornaBadge(pendente);
+        aggiornaPulsanti(pendente);
+    }
+
+    private void aggiornaBadge(boolean pendente) {
         contenitoreBadge.removeAll();
-        if (statoCorrente != null) {
-            contenitoreBadge.add(ElencoAttivita.creaBadgeStato(statoCorrente));
+        if (pendente) {
+            contenitoreBadge.add(SupportoAttivita.creaBadgeStatoDaSalvare(statoScelto));
+        } else if (statoSalvato != null) {
+            contenitoreBadge.add(SupportoAttivita.creaBadgeStato(statoSalvato));
         }
+    }
+
+    private void aggiornaPulsanti(boolean pendente) {
         // Stesse transizioni di RegoleStatoAttivita nel core, che la UI non puo' importare.
-        boolean daFare = statoCorrente == StatoAttivita.DA_FARE;
-        boolean parziale = statoCorrente == StatoAttivita.PARZIALE;
+        boolean daFare = statoSalvato == StatoAttivita.DA_FARE;
+        boolean parziale = statoSalvato == StatoAttivita.PARZIALE;
+        boolean modificabileStato = daFare || parziale;
         btnParziale.setVisible(daFare);
-        btnCompletata.setVisible(daFare || parziale);
-        btnAnnulla.setVisible(daFare || parziale);
-        pulsanti.setVisible(daFare || parziale);
+        btnCompletata.setVisible(modificabileStato);
+        btnAnnulla.setVisible(modificabileStato);
+        btnAnnullaScelta.setVisible(modificabileStato && pendente);
+        pulsanti.setVisible(modificabileStato);
+        StatoAttivita sceltoInBozza = pendente ? statoScelto : null;
+        aggiornaStatoPulsante(btnParziale, sceltoInBozza == StatoAttivita.PARZIALE);
+        aggiornaStatoPulsante(btnCompletata, sceltoInBozza == StatoAttivita.COMPLETATA);
+        aggiornaStatoPulsante(btnAnnulla, sceltoInBozza == StatoAttivita.ANNULLATA);
     }
 
-    private void segnaParziale() {
-        attivitaService.segnaParziale(idAttivita);
-        Notification.show("Attività segnata come parziale.", DURATA_NOTIFICA_MS, Notification.Position.TOP_CENTER);
-        alCambioStato.run();
+    private void scegliStato(StatoAttivita nuovoStato) {
+        this.statoScelto = nuovoStato;
+        this.motivoAnnullamentoScelto = null;
+        aggiornaVista();
+        alCambioScelta.run();
     }
 
-    private void segnaCompletata() {
-        attivitaService.segnaCompletata(idAttivita);
-        Notification.show("Attività segnata come completata.", DURATA_NOTIFICA_MS, Notification.Position.TOP_CENTER);
-        alCambioStato.run();
+    private void annullaScelta() {
+        this.statoScelto = statoSalvato;
+        this.motivoAnnullamentoScelto = null;
+        aggiornaVista();
+        alCambioScelta.run();
     }
 
     private void apriDialogoAnnullamento() {
-        new DialogoAnnullamento(idAttivita, attivitaService, alCambioStato,
-                controlloModifiche.getAsBoolean()).open();
+        new DialogoAnnullamento(motivoAnnullamentoScelto, motivo -> {
+            this.statoScelto = StatoAttivita.ANNULLATA;
+            this.motivoAnnullamentoScelto = motivo;
+            aggiornaVista();
+            alCambioScelta.run();
+        }).open();
     }
 
     private HorizontalLayout creaPulsanti() {
-        btnParziale.addClickListener(evento -> segnaParziale());
-        btnCompletata.addClickListener(evento -> segnaCompletata());
-        btnAnnulla.addClickListener(evento -> apriDialogoAnnullamento());
-        HorizontalLayout riga = new HorizontalLayout(btnParziale, btnCompletata, btnAnnulla);
+        btnParziale.addClickListener(_ -> scegliStato(StatoAttivita.PARZIALE));
+        btnCompletata.addClickListener(_ -> scegliStato(StatoAttivita.COMPLETATA));
+        btnAnnulla.addClickListener(_ -> apriDialogoAnnullamento());
+        btnAnnullaScelta.addClickListener(_ -> annullaScelta());
+        HorizontalLayout riga = new HorizontalLayout(btnParziale, btnCompletata, btnAnnulla, btnAnnullaScelta);
         riga.addClassName("mplan-barra-stato-pulsanti");
         riga.setPadding(false);
         riga.setSpacing(false);
         return riga;
+    }
+
+    private static void aggiornaStatoPulsante(Button pulsante, boolean scelto) {
+        pulsante.setClassName("mplan-btn-stato-scelto", scelto);
+        pulsante.getElement().setAttribute("aria-pressed", Boolean.toString(scelto));
     }
 
     private static Button creaPulsante(String testo, ButtonVariant variante) {

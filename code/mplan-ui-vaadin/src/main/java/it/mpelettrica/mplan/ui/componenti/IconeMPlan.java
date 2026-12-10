@@ -178,6 +178,31 @@ public final class IconeMPlan {
     }
 
     /**
+     * Icona copia per copiare un testo negli appunti ({@value #DIMENSIONE_STANDARD} px).
+     *
+     * @return il componente icona
+     */
+    public static Span copia() {
+        return crea(DIMENSIONE_STANDARD, """
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>\
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>""");
+    }
+
+    /**
+     * Icona cornetta telefonica per i collegamenti di chiamata ({@value #DIMENSIONE_STANDARD} px).
+     *
+     * @return il componente icona
+     */
+    public static Span telefono() {
+        return crea(DIMENSIONE_STANDARD,
+                "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 "
+                        + "19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3"
+                        + "a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"
+                        + "a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7"
+                        + "A2 2 0 0 1 22 16.92z\"/>");
+    }
+
+    /**
      * Icona triangolo di avviso per le schermate di errore ({@value #DIMENSIONE_STATO} px).
      *
      * @return il componente icona

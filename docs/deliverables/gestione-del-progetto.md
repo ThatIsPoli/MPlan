@@ -71,7 +71,7 @@ Le milestone sono su GitHub con le loro scadenze (Project Plan, 2.3):
 - **M1 – Ingegneria dei requisiti** (08/10/2026 – 22/10/2026): intervista al committente e documenti che la raccolgono; specifica dei requisiti (Documento 3), con casi d'uso e diagramma UML in StarUML, pubblicata nel repository. Nello stesso periodo si produce anche il Project Plan.
 - **M2 – Design** (22/10/2026 – 26/11/2026): tutti i diagrammi UML richiesti (casi d'uso, classi, stati, sequenza, comunicazione o timing, attività, componenti, package) e il Documento di Design, con architettura (almeno due viste) e design pattern, nel repository e approvati dall'altro membro. Alla scadenza mancano alcuni diagrammi (2.6).
 - **M3 – Sviluppo del codice** (19/11/2026 – 09/12/2026): i casi d'uso UC2–UC10 funzionano dall'interfaccia grafica; il codice, con una prima versione generata dal diagramma delle classi con StarUML e completata a mano, è unito in `main` e compila con Maven.
-- **M4 – Sviluppo dei test** (19/11/2026 – 16/12/2026): test JUnit di unità superati e Documento di Testing con la descrizione dei test, la misura di copertura (se generata) e la tracciabilità requisito → test (specifica, 9.4).
+- **M4 – Sviluppo dei test** (19/11/2026 – 16/12/2026): test JUnit di unità superati e Documento di Testing con la descrizione dei test, la misura di copertura (se generata) e la tracciabilità requisito → test (specifica, 9.3).
 - **M5 – Manutenzione** (16/12/2026 – 23/12/2026): una modifica applicata al software con la procedura di 3.2, test ancora superati e Documento di Maintenance, con le attività di refactoring svolte.
 - **M6 – Revisione dei documenti e consegna** (23/12/2026 – 01/01/2027): revisione incrociata di tutti i documenti, tracciabilità controllata, release finale con tag `v1.0.0` e consegna. La release deve essere pronta almeno cinque giorni prima dell'appello (Project Plan, 13.1).
 
@@ -177,7 +177,7 @@ In alternativa si può utilizzare l'applicativo GitHub Desktop con le sue azioni
 
 - Codice e documenti sono in cartelle separate (`code/` e `docs/`).
 - Il `.gitignore` esclude i file generati ma non il file `.project`.
-- Il messaggio di commit ha la forma `tipo: testo` (ad esempio `docs: …` per i documenti). L'ID del requisito o del documento non si ripete nel titolo né nella descrizione del commit: lo riporta la issue, e ogni commit sta sul branch che porta il numero della issue (3.2), quindi su GitHub il commit resta collegato alla issue e al suo ID (specifica dei requisiti, sezione 1.7).
+- Il messaggio di commit ha la forma `tipo: testo` (ad esempio `docs: …` per i documenti). L'ID del requisito o del documento non si ripete nel titolo né nella descrizione del commit: lo riporta la issue, e ogni commit sta sul branch che porta il numero della issue (3.2), quindi su GitHub il commit resta collegato alla issue e al suo ID (specifica dei requisiti, sezione 1.6).
 - Le versioni significative sono identificate con tag Git; la release finale avrà il tag `v1.0.0` (Project Plan, 13.1).
 
 ### 3.5 Statistiche

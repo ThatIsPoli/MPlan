@@ -46,7 +46,7 @@ import it.mpelettrica.mplan.ui.navigazione.Navigatore;
  */
 @Route(value = Navigatore.ROTTA_HOME, layout = LayoutPrincipale.class)
 @PageTitle("MPlan – Rubrica")
-public class HomeView extends VerticalLayout implements BeforeEnterObserver {
+public final class HomeView extends VerticalLayout implements BeforeEnterObserver {
 
     private static final long serialVersionUID = 1L;
 
@@ -177,7 +177,7 @@ public class HomeView extends VerticalLayout implements BeforeEnterObserver {
         gruppoTitolo.addClassName("mplan-titolo-gruppo");
 
         Button nuovoContatto = new Button("Nuovo contatto", IconeMPlan.piu(),
-                evento -> navigatore.vaiANuovoContatto());
+                _ -> navigatore.vaiANuovoContatto());
         nuovoContatto.addThemeVariants(ButtonVariant.PRIMARY);
 
         HorizontalLayout azioni = new HorizontalLayout(nuovoContatto);
@@ -215,19 +215,20 @@ public class HomeView extends VerticalLayout implements BeforeEnterObserver {
         tabella.addClassName("mplan-tabella-contatti");
         tabella.setSelectionMode(Grid.SelectionMode.NONE);
         tabella.setEmptyStateComponent(creaStatoVuoto());
-        tabella.addColumn(Contatto::nome).setHeader("Nome")
+        tabella.addColumn(contatto -> contatto.nome()).setHeader("Nome")
                 .setAutoWidth(true).setFlexGrow(1)
-                .setPartNameGenerator(contatto -> "mplan-col-nome")
-                .setComparator(Comparator.comparing(Contatto::nome, ORDINE_TESTO));
-        tabella.addColumn(Contatto::cognome).setHeader("Cognome")
+                .setPartNameGenerator(_ -> "mplan-col-nome")
+                .setComparator(Comparator.comparing(contatto -> contatto.nome(), ORDINE_TESTO));
+        tabella.addColumn(contatto -> contatto.cognome()).setHeader("Cognome")
                 .setAutoWidth(true).setFlexGrow(1)
-                .setComparator(Comparator.comparing(Contatto::cognome, ORDINE_TESTO));
+                .setPartNameGenerator(_ -> "mplan-col-nome")
+                .setComparator(Comparator.comparing(contatto -> contatto.cognome(), ORDINE_TESTO));
         tabella.addComponentColumn(HomeView::creaTagTipo).setHeader("Tipo").setWidth("120px")
                 .setFlexGrow(0)
                 .setComparator(Comparator.comparing(contatto -> nomeTipo(contatto.tipo()), ORDINE_TESTO));
         tabella.addColumn(HomeView::telefonoPrincipale).setHeader("Telefono")
                 .setAutoWidth(true).setFlexGrow(1);
-        tabella.addColumn(Contatto::indirizzo).setHeader("Indirizzo")
+        tabella.addColumn(contatto -> contatto.indirizzo()).setHeader("Indirizzo")
                 .setAutoWidth(true).setFlexGrow(2);
         tabella.addItemClickListener(evento -> navigatore.vaiASchedaContatto(evento.getItem().id()));
         tabella.addCellFocusListener(evento -> contattoConFocus = evento.getItem().orElse(null));
@@ -235,7 +236,14 @@ public class HomeView extends VerticalLayout implements BeforeEnterObserver {
         return tabella;
     }
 
-    private static Span creaTagTipo(Contatto contatto) {
+    /**
+     * Crea il tag colorato del tipo di contatto ("Privato" o "Azienda"); usato anche dalla scheda
+     * del contatto.
+     *
+     * @param contatto il contatto; non {@code null}
+     * @return il tag del tipo, oppure uno {@code Span} vuoto se il tipo non e' indicato
+     */
+    static Span creaTagTipo(Contatto contatto) {
         if (contatto.tipo() == null) {
             return new Span();
         }

@@ -12,11 +12,14 @@ import java.util.UUID;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.card.Card;
+import com.vaadin.flow.component.clipboard.Clipboard;
+import com.vaadin.flow.component.html.Anchor;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -29,6 +32,7 @@ import it.mpelettrica.mplan.api.Attivita;
 import it.mpelettrica.mplan.api.AttivitaService;
 import it.mpelettrica.mplan.api.Contatto;
 import it.mpelettrica.mplan.api.ContattoService;
+import it.mpelettrica.mplan.api.TipoContatto;
 import it.mpelettrica.mplan.ui.componenti.ElencoAttivita;
 import it.mpelettrica.mplan.ui.componenti.IconeMPlan;
 import it.mpelettrica.mplan.ui.infrastruttura.LayoutPrincipale;
@@ -40,7 +44,7 @@ import it.mpelettrica.mplan.ui.navigazione.Navigatore;
  */
 @Route(value = Navigatore.ROTTA_SCHEDA_CONTATTO, layout = LayoutPrincipale.class)
 @PageTitle("MPlan – Scheda contatto")
-public class SchedaContattoView extends VerticalLayout implements BeforeEnterObserver {
+public final class SchedaContattoView extends VerticalLayout implements BeforeEnterObserver {
 
     private static final long serialVersionUID = 1L;
 
@@ -135,26 +139,119 @@ public class SchedaContattoView extends VerticalLayout implements BeforeEnterObs
     private void mostraDatiContatto(Contatto contatto) {
         titolo.setText(HomeView.nomeCompleto(contatto));
         grigliaDati.removeAll();
-        aggiungiSeCompilato("Tipo", HomeView.nomeTipo(contatto.tipo()));
-        aggiungiSeCompilato("Indirizzo", contatto.indirizzo());
-        aggiungiSeCompilato(contatto.telefoni().size() > 1 ? "Telefoni" : "Telefono",
-                String.join(", ", contatto.telefoni()));
-        aggiungiSeCompilato("Codice fiscale", contatto.codiceFiscale());
-        aggiungiSeCompilato("Partita IVA", contatto.partitaIva());
+        aggiungiTipo(contatto);
+        aggiungiIndirizzo(contatto.indirizzo());
+        aggiungiTelefoni(contatto.telefoni());
+        aggiungiDatiFiscali(contatto);
         riquadroDati.setVisible(grigliaDati.getComponentCount() > 0);
     }
 
-    private void aggiungiSeCompilato(String etichetta, String valore) {
-        if (valore == null || valore.isBlank()) {
+    private void aggiungiTipo(Contatto contatto) {
+        if (contatto.tipo() == null) {
             return;
         }
-        Span testoEtichetta = new Span(etichetta);
-        testoEtichetta.addClassName("mplan-etichetta");
-        Span testoValore = new Span(valore);
-        testoValore.addClassName("mplan-valore");
-        Div coppia = new Div(testoEtichetta, testoValore);
+        Div coppia = new Div(creaEtichetta("Tipo"), HomeView.creaTagTipo(contatto));
         coppia.addClassName("mplan-coppia");
         grigliaDati.add(coppia);
+    }
+
+    private void aggiungiIndirizzo(String indirizzo) {
+        if (!nonVuoto(indirizzo)) {
+            return;
+        }
+        Span testoValore = new Span(indirizzo);
+        testoValore.addClassName("mplan-valore");
+
+        Button pulsanteCopia = new Button(IconeMPlan.copia());
+        pulsanteCopia.addThemeVariants(ButtonVariant.TERTIARY);
+        pulsanteCopia.addClassNames("mplan-btn-icona", "mplan-btn-azione-dato");
+        pulsanteCopia.setAriaLabel("Copia indirizzo");
+        pulsanteCopia.setTooltipText("Copia indirizzo");
+        Clipboard.onClick(pulsanteCopia).writeText(indirizzo,
+                _ -> Notification.show("Indirizzo copiato.", DURATA_NOTIFICA_MS,
+                        Notification.Position.TOP_CENTER),
+                _ -> Notification.show("Impossibile copiare l'indirizzo.", DURATA_NOTIFICA_MS,
+                        Notification.Position.TOP_CENTER).addThemeVariants(NotificationVariant.ERROR));
+
+        Div rigaValore = new Div(testoValore, pulsanteCopia);
+        rigaValore.addClassName("mplan-valore-con-azione");
+        Div coppia = new Div(creaEtichetta("Indirizzo"), rigaValore);
+        coppia.addClassName("mplan-coppia");
+        grigliaDati.add(coppia);
+    }
+
+    private void aggiungiTelefoni(List<String> telefoni) {
+        if (telefoni == null || telefoni.isEmpty()) {
+            return;
+        }
+        Div elenco = new Div();
+        elenco.addClassName("mplan-elenco-telefoni-scheda");
+        telefoni.stream()
+                .filter(SchedaContattoView::nonVuoto)
+                .map(SchedaContattoView::creaRigaTelefono)
+                .forEach(elenco::add);
+        if (elenco.getComponentCount() == 0) {
+            return;
+        }
+        String etichetta = elenco.getComponentCount() > 1 ? "Telefoni" : "Telefono";
+        Div coppia = new Div(creaEtichetta(etichetta), elenco);
+        coppia.addClassName("mplan-coppia");
+        grigliaDati.add(coppia);
+    }
+
+    private static Div creaRigaTelefono(String numero) {
+        Span testoNumero = new Span(numero);
+        testoNumero.addClassName("mplan-valore");
+
+        Anchor chiama = new Anchor("tel:" + numero.replace(" ", ""),
+                IconeMPlan.telefono(), new Span("Chiama"));
+        chiama.addClassName("mplan-link-chiama");
+        chiama.setRouterIgnore(true);
+        chiama.setAriaLabel("Chiama " + numero);
+        chiama.setTitle("Chiama " + numero);
+
+        Div riga = new Div(testoNumero, chiama);
+        riga.addClassName("mplan-valore-con-azione");
+        return riga;
+    }
+
+    private void aggiungiDatiFiscali(Contatto contatto) {
+        String cf = contatto.codiceFiscale();
+        String piva = contatto.partitaIva();
+        if (contatto.tipo() == TipoContatto.AZIENDA) {
+            boolean cfCompilato = nonVuoto(cf);
+            boolean pivaCompilata = nonVuoto(piva);
+            if (cfCompilato && pivaCompilata && !cf.strip().equalsIgnoreCase(piva.strip())) {
+                aggiungiDatoFiscale("Codice fiscale", cf);
+                aggiungiDatoFiscale("Partita IVA", piva);
+            } else {
+                aggiungiDatoFiscale("P.IVA / C.F.", cfCompilato ? cf : piva);
+            }
+            return;
+        }
+        aggiungiDatoFiscale("Codice fiscale", cf);
+        aggiungiDatoFiscale("Partita IVA", piva);
+    }
+
+    private void aggiungiDatoFiscale(String etichetta, String valore) {
+        if (!nonVuoto(valore)) {
+            return;
+        }
+        Span testoValore = new Span(valore);
+        testoValore.addClassName("mplan-valore");
+        Div coppia = new Div(creaEtichetta(etichetta), testoValore);
+        coppia.addClassName("mplan-coppia");
+        grigliaDati.add(coppia);
+    }
+
+    private static Span creaEtichetta(String etichetta) {
+        Span testoEtichetta = new Span(etichetta);
+        testoEtichetta.addClassName("mplan-etichetta");
+        return testoEtichetta;
+    }
+
+    private static boolean nonVuoto(String valore) {
+        return valore != null && !valore.isBlank();
     }
 
     private void configuraPagina() {
@@ -164,14 +261,14 @@ public class SchedaContattoView extends VerticalLayout implements BeforeEnterObs
     }
 
     private HorizontalLayout creaIntestazione() {
-        Button indietro = new Button("Indietro", IconeMPlan.frecciaIndietro(), evento -> navigatore.indietro());
+        Button indietro = new Button("Indietro", IconeMPlan.frecciaIndietro(), _ -> navigatore.indietro());
         indietro.addThemeVariants(ButtonVariant.TERTIARY);
 
         Button modifica = new Button("Modifica contatto", IconeMPlan.modifica(),
-                evento -> navigatore.vaiAModificaContatto(idContatto));
+                _ -> navigatore.vaiAModificaContatto(idContatto));
 
         Button nuovaAttivita = new Button("Nuova attività", IconeMPlan.piu(),
-                evento -> navigatore.vaiANuovaAttivita(idContatto));
+                _ -> navigatore.vaiANuovaAttivita(idContatto));
         nuovaAttivita.addThemeVariants(ButtonVariant.PRIMARY);
 
         HorizontalLayout azioni = new HorizontalLayout(modifica, nuovaAttivita);

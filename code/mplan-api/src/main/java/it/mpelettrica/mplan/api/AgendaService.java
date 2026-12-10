@@ -9,7 +9,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 /**
- * Servizio dell'agenda giornaliera (FUN.10, FUN.11).
+ * Servizio dell'agenda (FUN.10, FUN.11).
  *
  * <p>Un argomento {@code null} è un errore di programmazione e fa lanciare
  * {@link NullPointerException}.
@@ -17,17 +17,21 @@ import java.util.List;
 public interface AgendaService {
 
     /**
-     * Restituisce le attività di tutti i contatti pianificate in un giorno, senza ora prima e
-     * poi per ora (FUN.10.3).
+     * Restituisce le attività di tutti i contatti pianificate nel periodo indicato, estremi
+     * compresi ({@code da} e {@code a}), ordinate per data crescente e, nello stesso giorno,
+     * senza ora prima e poi per ora crescente (FUN.10.3). Il caso del giorno singolo corrisponde
+     * a {@code da.equals(a)}.
      *
-     * @param giorno il giorno da mostrare
+     * @param da primo giorno del periodo, incluso
+     * @param a ultimo giorno del periodo, incluso
      * @return lista immutabile, mai {@code null}, vuota se non ci sono attività
-     * @throws NullPointerException se un argomento è {@code null}
-     * @throws IllegalStateException se un'attività del giorno appartiene a un contatto
+     * @throws NullPointerException se {@code da} o {@code a} è {@code null}
+     * @throws IllegalArgumentException se {@code a} precede {@code da} ({@code a.isBefore(da)})
+     * @throws IllegalStateException se un'attività del periodo appartiene a un contatto
      *     inesistente (dati incoerenti)
      * @throws PersistenzaException in caso di errore del database
      */
-    List<VoceAgenda> attivitaDelGiorno(LocalDate giorno);
+    List<VoceAgenda> attivitaDelPeriodo(LocalDate da, LocalDate a);
 
     /**
      * Restituisce il giorno corrente, su cui si apre l'agenda (FUN.10.4). La GUI non legge

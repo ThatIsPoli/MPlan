@@ -25,7 +25,7 @@ import it.mpelettrica.mplan.ui.navigazione.Navigatore;
  * Cornice comune a tutte le schermate di MPlan: barra superiore persistente con logo MP elettrica,
  * navigazione rapida (Rubrica e Agenda) e pulsante discreto di chiusura dell'applicazione.
  */
-public class LayoutPrincipale extends VerticalLayout implements RouterLayout, AfterNavigationObserver {
+public final class LayoutPrincipale extends VerticalLayout implements RouterLayout, AfterNavigationObserver {
 
     private static final long serialVersionUID = 1L;
 
@@ -121,7 +121,7 @@ public class LayoutPrincipale extends VerticalLayout implements RouterLayout, Af
         contenutoBrand.setSpacing(false);
         contenutoBrand.setAlignItems(FlexComponent.Alignment.CENTER);
 
-        Button brand = new Button(contenutoBrand, evento -> navigatore.vaiAHome());
+        Button brand = new Button(contenutoBrand, _ -> navigatore.vaiAHome());
         brand.addThemeVariants(ButtonVariant.TERTIARY);
         brand.addClassName("mplan-brand");
         brand.setAriaLabel("MPlan – Torna alla Rubrica");
@@ -145,7 +145,7 @@ public class LayoutPrincipale extends VerticalLayout implements RouterLayout, Af
     }
 
     private Button creaPulsanteChiudi() {
-        Button chiudi = new Button(IconeMPlan.spegni(), evento -> chiudiApplicazione());
+        Button chiudi = new Button(IconeMPlan.spegni(), _ -> chiudiApplicazione());
         chiudi.addClassNames("mplan-btn-icona", "mplan-topbar-chiudi");
         chiudi.setAriaLabel("Chiudi applicazione");
         chiudi.setTooltipText("Chiudi applicazione");
@@ -153,7 +153,7 @@ public class LayoutPrincipale extends VerticalLayout implements RouterLayout, Af
     }
 
     private static Button creaVoceNav(String testo, Component icona, Runnable azione) {
-        Button voce = new Button(testo, icona, evento -> azione.run());
+        Button voce = new Button(testo, icona, _ -> azione.run());
         voce.addThemeVariants(ButtonVariant.TERTIARY);
         voce.addClassName("mplan-nav-voce");
         return voce;

@@ -35,7 +35,7 @@ it.mpelettrica.mplan.ui/
 
 ## 3. Schermate dell'Applicazione (`ui.schermate`)
 
-In accordo con la **FSM di Navigazione GUI (Sezione 8.2 dei requisiti)** e gli schemi a blocchi GUI (Sezioni 8.3 e 8.4 della Specifica Requisiti), la UI è articolata in **5 schermate separate**, ciascuna implementata come classe che estende `VerticalLayout` e realizza l'interfaccia `BeforeEnterObserver` di Vaadin Flow.
+In accordo con la **FSM di Navigazione GUI (Sezione 8.2 dei requisiti)**, la UI è articolata in **5 schermate separate**, ciascuna implementata come classe che estende `VerticalLayout` e realizza l'interfaccia `BeforeEnterObserver` di Vaadin Flow.
 
 ### 3.1. `HomeView`
 - **Responsabilità:** Schermata di ingresso dell'applicazione (`Route("")`). Mostra l'elenco riassuntivo dei contatti in una tabella (`Grid<Contatto>`), la barra di ricerca filtrante per nome/cognome (`FUN.3.1`) e i pulsanti dei comandi principali, sempre visibili: `+ Nuovo contatto` (`GUI.2.1`), `Agenda giornaliera` (`GUI.2.2`) e `Chiudi applicazione` (evento `chiudi` dalla Home, Tabella 8.2).
