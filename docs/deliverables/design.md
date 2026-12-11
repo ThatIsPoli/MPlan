@@ -72,11 +72,13 @@ Le linee di vita di servizio, transazioni e repository usano le interfacce (`Con
 
 Si usa il diagramma di comunicazione (non quello di temporizzazione, mancando vincoli in tempo reale, D1). Mostrerà il salvataggio di un'attività annullata (UC10, FUN.12): dal form il salvataggio congiunto usa `AttivitaService.modifica(id, dati, ANNULLATA, motivo)` (mentre `annulla(id, motivo)` resta nel contratto del servizio); in transazione il servizio carica l'attività, verifica la transizione (`RegoleStatoAttivita`), valida il motivo, salva e notifica `RegistroModifiche` (pattern Observer, 3.3, FUN.13).
 
-### 1.3 Percorso di un'attività
+### 1.3 Gestione operativa della giornata
 
-*[Spazio riservato: diagramma di attività, StarUML]*
+![Diagramma di attività della gestione operativa della giornata](../uml/export/mplan-activity-giornata.jpg)
 
-Descriverà il ciclo di vita di un'attività (UC7–UC10): creazione, svolgimento nel giorno previsto, aggiornamento di descrizione/note e cambio stato fino a *completata* o *annullata* con motivo. Le partizioni separano utente e MPlan, usando nodi iniziale/finali, decisioni/fusioni, biforcazione/riunione per le azioni eseguite insieme al salvataggio, nodo oggetto per l'attività e un evento temporale per la data.
+*Figura 1.3 – Gestione operativa della giornata (UC6, UC8, UC9 e UC10, diagramma di attività).* A inizio giornata l'utente apre l'agenda, che mostra le attività del periodo nella vista scelta. Da qui può cambiare vista o data, chiudere la giornata oppure aprire un'attività: se è annullata la vede solo in lettura, altrimenti si apre il form. Nel form scrive la descrizione, le note o cambia lo stato, in qualsiasi ordine e quante volte vuole; se sceglie *annullata* deve scrivere un motivo valido. Al salvataggio i dati vengono validati: con errori si torna al form, altrimenti il core salva l'attività, registra la modifica nello storico (`RegistroModifiche`, pattern Observer, 3.3) e l'interfaccia mostra la notifica e torna all'agenda. Se l'utente esce dal form a metà, le modifiche vengono scartate.
+
+Le partizioni separano utente, interfaccia e core con la persistenza. Il diagramma usa nodo iniziale e finale, un evento temporale, decisioni e fusioni (anche per i cicli), nodi oggetto, una regione interrompibile con l'evento di uscita e i connettori A, L e C al posto delle frecce più lunghe.
 
 ---
 
