@@ -72,11 +72,13 @@ Le linee di vita di servizio, transazioni e repository usano le interfacce (`Con
 
 Si usa il diagramma di comunicazione (non quello di temporizzazione, mancando vincoli in tempo reale, D1). Mostrerà il salvataggio di un'attività annullata (UC10, FUN.12): dal form il salvataggio congiunto usa `AttivitaService.modifica(id, dati, ANNULLATA, motivo)` (mentre `annulla(id, motivo)` resta nel contratto del servizio); in transazione il servizio carica l'attività, verifica la transizione (`RegoleStatoAttivita`), valida il motivo, salva e notifica `RegistroModifiche` (pattern Observer, 3.3, FUN.13).
 
-### 1.3 Percorso di un'attività
+### 1.3 Gestione operativa della giornata
 
-*[Spazio riservato: diagramma di attività, StarUML]*
+![Diagramma di attività della gestione operativa della giornata](../uml/export/mplan-activity-giornata.jpg)
 
-Descriverà il ciclo di vita di un'attività (UC7–UC10): creazione, svolgimento nel giorno previsto, aggiornamento di descrizione/note e cambio stato fino a *completata* o *annullata* con motivo. Le partizioni separano utente e MPlan, usando nodi iniziale/finali, decisioni/fusioni, biforcazione/riunione per le azioni eseguite insieme al salvataggio, nodo oggetto per l'attività e un evento temporale per la data.
+*Figura 1.3 – Gestione operativa della giornata (UC6, UC8, UC9 e UC10, diagramma di attività).* A inizio giornata l'utente apre l'agenda, che legge e mostra le attività del periodo nella vista scelta. Da qui può cambiare vista o data, chiudere la giornata oppure aprire un'attività; con una data non valida resta sulla vista che stava guardando. Quando apre un'attività l'interfaccia ne controlla lo stato: se è annullata la mostra solo in lettura, altrimenti apre il form. Nel form l'utente modifica i dati e, se l'attività è *da fare* o *parziale*, può scegliere un nuovo stato, in qualsiasi ordine e quante volte vuole; se sceglie *annullata* deve scrivere un motivo valido oppure tornare indietro. Dopo Salva il core valida i dati: con errori si torna al form, altrimenti salva l'attività e, nella stessa transazione, registra la modifica nel registro delle modifiche se dati o stato sono cambiati (`RegistroModifiche`, pattern Observer, 3.3); poi l'interfaccia mostra la notifica. Se l'utente esce dal form a metà, le modifiche vengono scartate. Tornando all'agenda, dopo il salvataggio, l'uscita o la sola lettura, le attività vengono rilette.
+
+Le partizioni separano utente, interfaccia e core con la persistenza. Il diagramma usa nodo iniziale e finale, un evento temporale, decisioni e fusioni (anche per i cicli), nodi oggetto, una regione interrompibile con l'evento di uscita e il connettore C per tornare al form dopo un errore.
 
 ---
 
@@ -334,17 +336,20 @@ I pattern sono quelli del catalogo di Lethbridge e Laganière (*Object-Oriented 
 | Problema | Permettere a `ConfigurazioneMPlan` di creare gli oggetti di persistenza senza conoscere jOOQ, il driver SQLite e le relative classi concrete (D2) |
 | Forze | Occorre centralizzare la configurazione della persistenza limitando i punti da modificare in caso di cambio database (Q3) |
 | Soluzione (ruoli e funzionamento) | `PersistenzaFactory` configura SQLite e jOOQ dall'URL del database, inizializza lo schema e crea `JooqContattoRepository`, `JooqAttivitaRepository`, `JooqRegistroRepository` e `GestoreTransazioniJooq`, restituendoli come interfacce di `mplan-core` |
-| Differenze dal modello del libro | Nel modello del libro la factory realizza un'interfaccia `«Factory»` definita dal chiamante; avendo una sola persistenza, qui è una classe concreta senza interfaccia (con un secondo DB il nuovo modulo offrirà la propria factory, limitando le modifiche alla sola `ConfigurazioneMPlan`) |
+| Differenze dal modello del libro | Nel modello del libro la factory realizza un'interfaccia `«Factory»` definita dal chiamante e ha un solo metodo, che crea sottoclassi di una stessa `«GenericClass»`. Qui le differenze sono tre: avendo una sola persistenza, `PersistenzaFactory` è una classe concreta senza interfaccia (con un secondo DB il nuovo modulo offrirà la propria factory, limitando le modifiche alla sola `ConfigurazioneMPlan`); i prodotti sono quattro (tre repository e il gestore delle transazioni), ognuno con un proprio metodo `crea…` e una propria interfaccia del core, senza una superclasse comune, perché sono oggetti diversi per natura e un padre comune sarebbe artificiale (per questo la soluzione è più vicina all'Abstract Factory, che crea una famiglia di oggetti collegati); la factory si occupa anche di configurare SQLite e jOOQ e di creare lo schema, per tenere in un solo punto tutto ciò che dipende dal database (Q3) |
 | Conseguenze | jOOQ e JDBC restano confinati in `mplan-persistence`; `mplan-app` lavora solo con tipi del core e di `mplan-api` |
 
 **Altri pattern**
 
 | Pattern | Dove | Motivazione breve |
 |---|---|---|
-| Delegation | `ContattoServiceImpl.valida` delega a `Validatore<T>.valida`; i metodi `trova` dei servizi delegano al repository | Riusa il comportamento tramite associazione anziché ereditarietà, rispettando la Legge di Demetra e consentendo la sostituzione nei test |
+| Delegation | `ContattoServiceImpl.valida` delega a `Validatore<T>.valida`; i metodi `trova` dei servizi delegano al repository; `FormContattoView` delega i campi fiscali a `SezioneFiscaleContatto` (`inizializza`, `applicaADati`, `filtraEAdattaErrori`) e i numeri di telefono a `EditorTelefoni` (`impostaNumeri`, `getNumeri`), che tiene come attributi | Riusa il comportamento tramite associazione anziché ereditarietà, rispettando la Legge di Demetra e consentendo la sostituzione nei test. Nel form, la logica dei campi fiscali e dei telefoni resta in classi proprie e la schermata non cresce |
+| Façade | `Navigatore` offre alle schermate metodi semplici (`vaiAHome`, `vaiASchedaContatto`, `vaiAAgenda`, `indietro`…) e nasconde le rotte di Vaadin, la costruzione degli indirizzi con i parametri e la pila delle pagine visitate | Le schermate non conoscono le rotte né il meccanismo di navigazione di Vaadin: se cambia un indirizzo o il modo di tornare indietro si modifica solo `Navigatore` |
 | Adapter | I repository `Jooq…Repository` adattano l'API di jOOQ alle interfacce `*Repository` del core (con i mapper per convertire righe e record); `TraduttoreEccezioni` trasforma gli errori di jOOQ in `PersistenzaException` | Permette al core di lavorare con i propri metodi e tipi (`aggiungi`, `trova`, `aggiorna`) senza dipendere da jOOQ (D6) |
 
 *Nota su Singleton:* servizi, repository e factory esistono in una sola istanza perché Spring chiama una sola volta ogni metodo `@Bean` di `ConfigurazioneMPlan`; il `Navigatore` esiste una volta per ogni scheda del browser (`@UIScope`). Le classi hanno un costruttore pubblico e nessun `getInstance()` statico: così i test creano istanze proprie con repository in memoria e un `Clock` fisso (Q1, D8, D9). Così si evita anche il difetto del singleton classico, che in pratica è una variabile globale.
+
+*Nota su Player-Role:* un contatto può essere un privato o un'azienda (`TipoContatto`) e il tipo si può cambiare dal form, quindi il caso ricorda il Player-Role. Non lo applichiamo perché la differenza tra i due tipi è piccola: cambiano solo i dati fiscali (codice fiscale e partita IVA) e alcune regole di validazione in `ValidatoreContatto`, mentre un contatto non ha mai due ruoli insieme. Classi ruolo separate aggiungerebbero complessità al record, al mapper e allo schema senza un vantaggio concreto; se in futuro i due tipi avranno dati e comportamenti propri, il pattern si potrà introdurre.
 
 ### 3.4 Design della GUI
 
