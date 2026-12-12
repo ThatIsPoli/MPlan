@@ -58,8 +58,8 @@ public final class LayoutPrincipale extends VerticalLayout implements RouterLayo
         this.navAgenda = creaVoceNav("Agenda", IconeMPlan.calendario(), this::apriAgenda);
         this.areaContenuto = creaAreaContenuto();
 
-        addClassName("mplan-shell");
-        setSizeFull();
+        addClassName("mplan-shell"); // applica la classe CSS "mplan-shell" al contenitore
+        setSizeFull(); // adatta a schermo
         setPadding(false);
         setSpacing(false);
         add(creaBarraSuperiore(), areaContenuto);
