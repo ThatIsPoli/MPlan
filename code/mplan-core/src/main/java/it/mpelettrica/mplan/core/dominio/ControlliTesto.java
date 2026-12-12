@@ -10,6 +10,7 @@ import java.util.regex.Pattern;
  */
 final class ControlliTesto {
 
+    /** Classe di soli metodi statici: non si crea. */
     private ControlliTesto() {
     }
 
@@ -76,6 +77,16 @@ final class ControlliTesto {
         }
     }
 
+    /**
+     * Aggiunge un errore se il testo supera la lunghezza massima.
+     *
+     * @param errori lista a cui aggiungere l'errore
+     * @param campo nome tecnico del campo, che la GUI usa per mostrare l'errore accanto al campo
+     *     giusto
+     * @param etichetta nome del campo da mostrare all'utente nel messaggio
+     * @param pulito testo già pulito dagli spazi esterni
+     * @param massimo numero massimo di caratteri
+     */
     private static void controllaLunghezza(List<ErroreValidazione> errori, String campo,
             String etichetta, String pulito, int massimo) {
         if (pulito.length() > massimo) {

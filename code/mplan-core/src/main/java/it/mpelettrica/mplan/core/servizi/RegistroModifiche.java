@@ -68,14 +68,36 @@ public class RegistroModifiche implements OsservatoreAttivita {
         registra(TipoModifica.ANNULLAMENTO, attivita.id(), motivo);
     }
 
+    /**
+     * Scrive una voce nel registro con data e ora prese dall'orologio.
+     *
+     * @param tipo tipo di modifica
+     * @param idAttivita attività modificata
+     * @param motivo dettaglio della voce, anche {@code null}
+     */
     private void registra(TipoModifica tipo, UUID idAttivita, String motivo) {
         registro.aggiungi(new VoceRegistro(LocalDateTime.now(clock), idAttivita, tipo, motivo));
     }
 
+    /**
+     * Compone il testo della voce per un cambio di stato.
+     *
+     * @param precedente stato di partenza
+     * @param attuale stato di arrivo
+     * @return il testo, per esempio {@code Stato cambiato da da fare a parziale}
+     */
     private String descriviCambioStato(StatoAttivita precedente, StatoAttivita attuale) {
         return "Stato cambiato da " + nomeStato(precedente) + " a " + nomeStato(attuale);
     }
 
+    /**
+     * Nome dello stato da scrivere nel registro. È uno switch con la freccia, non una lambda:
+     * restituisce il testo del caso giusto e non serve {@code default}, perché ci sono tutti i
+     * valori dell'enum.
+     *
+     * @param stato stato da descrivere
+     * @return il nome in minuscolo
+     */
     private String nomeStato(StatoAttivita stato) {
         return switch (stato) {
             case DA_FARE -> "da fare";

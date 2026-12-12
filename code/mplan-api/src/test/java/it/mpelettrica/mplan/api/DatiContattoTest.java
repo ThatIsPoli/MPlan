@@ -13,12 +13,14 @@ import org.junit.jupiter.api.Test;
 /** Test della gestione dei telefoni in {@link DatiContatto}. */
 class DatiContattoTest {
 
+    /** Controlla che appena creato abbia la lista dei telefoni vuota, non {@code null}. */
     @Test
     @DisplayName("Telefoni vuoti alla creazione")
     void telefoniVuotiAllaCreazione() {
         assertEquals(List.of(), new DatiContatto().getTelefoni());
     }
 
+    /** Controlla che {@code setTelefoni(null)} lasci una lista vuota. */
     @Test
     @DisplayName("Telefoni null equivalgono a lista vuota")
     void telefoniNullDiventanoVuoti() {
@@ -28,6 +30,7 @@ class DatiContattoTest {
         assertEquals(List.of(), dati.getTelefoni());
     }
 
+    /** Controlla che {@code setTelefoni} salvi una copia della lista ricevuta. */
     @Test
     @DisplayName("Copia difensiva dei telefoni")
     void copiaDifensivaTelefoni() {
@@ -38,6 +41,10 @@ class DatiContattoTest {
         assertEquals(List.of("0123456789"), dati.getTelefoni());
     }
 
+    /**
+     * Controlla che la lista restituita non si possa modificare. Lambda: le aggiunte che devono
+     * fallire.
+     */
     @Test
     @DisplayName("Telefoni immutabili")
     void telefoniImmutabili() {
@@ -49,6 +56,10 @@ class DatiContattoTest {
                 () -> new DatiContatto().getTelefoni().add("3331234567"));
     }
 
+    /**
+     * Controlla che un numero {@code null} nella lista venga rifiutato. Lambda: la chiamata che
+     * deve fallire.
+     */
     @Test
     @DisplayName("Numero di telefono null rifiutato")
     void telefonoNullRifiutato() {

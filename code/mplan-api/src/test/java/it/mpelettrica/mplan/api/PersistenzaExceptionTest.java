@@ -13,12 +13,14 @@ import org.junit.jupiter.api.Test;
 /** Test di {@link PersistenzaException} (D4). */
 class PersistenzaExceptionTest {
 
+    /** Controlla che sia un'eccezione non controllata, cioè una {@link RuntimeException}. */
     @Test
     @DisplayName("Eccezione non controllata")
     void eccezioneNonControllata() {
         assertInstanceOf(RuntimeException.class, new PersistenzaException("guasto"));
     }
 
+    /** Controlla il costruttore con il solo messaggio: la causa resta {@code null}. */
     @Test
     @DisplayName("Solo messaggio, senza causa")
     void soloMessaggio() {
@@ -27,6 +29,7 @@ class PersistenzaExceptionTest {
         assertNull(e.getCause());
     }
 
+    /** Controlla che il costruttore con la causa conservi messaggio e causa. */
     @Test
     @DisplayName("Messaggio e causa conservati")
     void messaggioECausa() {

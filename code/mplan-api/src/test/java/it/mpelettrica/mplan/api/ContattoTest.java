@@ -15,10 +15,19 @@ import org.junit.jupiter.api.Test;
 /** Test del record {@link Contatto} (DAT.1). */
 class ContattoTest {
 
+    /**
+     * Crea un contatto con i soli campi che interessano ai test.
+     *
+     * @param id identificativo
+     * @param nome nome
+     * @param telefoni numeri di telefono
+     * @return il contatto
+     */
     private static Contatto contatto(UUID id, String nome, List<String> telefoni) {
         return new Contatto(id, nome, null, null, telefoni, null, null, null);
     }
 
+    /** Controlla che i campi facoltativi possano restare {@code null}. */
     @Test
     @DisplayName("Campi facoltativi null ammessi")
     void campiFacoltativiNullAmmessi() {
@@ -28,6 +37,7 @@ class ContattoTest {
         assertEquals(List.of(), c.telefoni());
     }
 
+    /** Controlla che l'id sia obbligatorio. Lambda: la creazione che deve fallire. */
     @Test
     @DisplayName("Id null rifiutato")
     void idNullRifiutato() {
@@ -36,6 +46,7 @@ class ContattoTest {
         assertEquals("id obbligatorio", e.getMessage());
     }
 
+    /** Controlla che il nome sia obbligatorio. Lambda: la creazione che deve fallire. */
     @Test
     @DisplayName("Nome null rifiutato")
     void nomeNullRifiutato() {
@@ -44,6 +55,9 @@ class ContattoTest {
         assertEquals("nome obbligatorio", e.getMessage());
     }
 
+    /**
+     * Controlla che la lista dei telefoni sia obbligatoria. Lambda: la creazione che deve fallire.
+     */
     @Test
     @DisplayName("Lista telefoni null rifiutata")
     void telefoniNullRifiutati() {
@@ -52,6 +66,10 @@ class ContattoTest {
         assertEquals("telefoni obbligatorio", e.getMessage());
     }
 
+    /**
+     * Controlla che un numero {@code null} nella lista venga rifiutato. Lambda: la creazione che
+     * deve fallire.
+     */
     @Test
     @DisplayName("Numero di telefono null rifiutato")
     void telefonoNullRifiutato() {
@@ -60,6 +78,9 @@ class ContattoTest {
                 () -> contatto(UUID.randomUUID(), "Rossi", telefoni));
     }
 
+    /**
+     * Controlla che il contatto tenga una copia della lista: se l'originale cambia, il contatto no.
+     */
     @Test
     @DisplayName("Copia difensiva dei telefoni")
     void copiaDifensivaTelefoni() {
@@ -69,6 +90,10 @@ class ContattoTest {
         assertEquals(List.of("0123456789"), c.telefoni());
     }
 
+    /**
+     * Controlla che la lista dei telefoni non si possa modificare. Lambda: l'aggiunta che deve
+     * fallire.
+     */
     @Test
     @DisplayName("Telefoni immutabili")
     void telefoniImmutabili() {

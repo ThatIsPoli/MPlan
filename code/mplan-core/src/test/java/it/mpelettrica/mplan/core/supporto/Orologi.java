@@ -14,6 +14,7 @@ public final class Orologi {
     public static final LocalDate OGGI = ADESSO.toLocalDate();
     public static final Clock FISSO = Clock.fixed(ADESSO.toInstant(ZoneOffset.UTC), ZoneOffset.UTC);
 
+    /** Classe di sole costanti: non si crea. */
     private Orologi() {
     }
 }

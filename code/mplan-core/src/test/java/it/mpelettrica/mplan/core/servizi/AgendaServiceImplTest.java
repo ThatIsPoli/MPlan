@@ -33,6 +33,7 @@ class AgendaServiceImplTest {
     private Contatto rossi;
     private Contatto cantiere;
 
+    /** Prima di ogni test salva due contatti: uno con il cognome e uno senza. */
     @BeforeEach
     void preparaContatti() {
         rossi = new Contatto(UUID.randomUUID(), "Mario", "Rossi", null, List.of(), null, null, null);
@@ -41,6 +42,14 @@ class AgendaServiceImplTest {
         contatti.metti(cantiere);
     }
 
+    /**
+     * Salva un'attività da fare del contatto, nel giorno e all'ora indicati.
+     *
+     * @param contatto contatto dell'attività
+     * @param data giorno dell'attività
+     * @param ora ora dell'attività, anche {@code null}
+     * @return l'attività salvata
+     */
     private Attivita metti(Contatto contatto, LocalDate data, LocalTime ora) {
         Attivita a = new Attivita(UUID.randomUUID(), contatto.id(), "Lavoro", data, ora, null, null,
                 StatoAttivita.DA_FARE, null);
@@ -48,6 +57,10 @@ class AgendaServiceImplTest {
         return a;
     }
 
+    /**
+     * Controlla che vengano restituite le attività di tutti i contatti in ordine di data e orario.
+     * Stream: {@code VoceAgenda::attivita} prende l'attività da ogni voce.
+     */
     @Test
     @DisplayName("restituisce le attività di tutti i contatti in ordine di data e orario")
     void ordineDelPeriodo() {
@@ -62,6 +75,10 @@ class AgendaServiceImplTest {
         assertEquals(List.of(lunediAlle8, lunediAlle15, martediSenzaOra, martediAlle10), ordinate);
     }
 
+    /**
+     * Controlla che gli estremi del periodo siano compresi e i giorni fuori esclusi. Stream: prende
+     * l'attività da ogni voce.
+     */
     @Test
     @DisplayName("comprende gli estremi del periodo ed esclude i giorni fuori")
     void estremiCompresi() {
@@ -74,6 +91,7 @@ class AgendaServiceImplTest {
                 agenda.attivitaDelPeriodo(LUNEDI, DOMENICA).stream().map(VoceAgenda::attivita).toList());
     }
 
+    /** Controlla che nell'agenda compaiano anche le attività annullate. */
     @Test
     @DisplayName("mostra anche le attività annullate (FUN.12.1)")
     void comprendeAnnullate() {
@@ -83,6 +101,10 @@ class AgendaServiceImplTest {
         assertEquals(List.of(new VoceAgenda("Mario Rossi", annullata)), agenda.attivitaDelPeriodo(LUNEDI, LUNEDI));
     }
 
+    /**
+     * Controlla il nome associato a ogni attività: nome e cognome, o solo il nome se manca il
+     * cognome. Stream: {@code VoceAgenda::nomeContatto} prende il nome da ogni voce.
+     */
     @Test
     @DisplayName("associa a ogni attività nome e cognome del contatto, o solo il nome se manca il cognome")
     void nomeDelContatto() {
@@ -97,6 +119,10 @@ class AgendaServiceImplTest {
                 agenda.attivitaDelPeriodo(LUNEDI, LUNEDI).stream().map(VoceAgenda::nomeContatto).toList());
     }
 
+    /**
+     * Controlla che un periodo senza attività dia una lista vuota e non modificabile. Lambda:
+     * l'aggiunta che deve fallire.
+     */
     @Test
     @DisplayName("un periodo senza attività dà una lista vuota e non modificabile")
     void periodoVuoto() {
@@ -105,12 +131,20 @@ class AgendaServiceImplTest {
         assertThrows(UnsupportedOperationException.class, () -> voci.add(null));
     }
 
+    /**
+     * Controlla che un periodo con la data finale prima di quella iniziale venga rifiutato. Lambda:
+     * la chiamata che deve fallire.
+     */
     @Test
     @DisplayName("rifiuta un periodo con la data finale prima di quella iniziale")
     void rifiutaPeriodoRovesciato() {
         assertThrows(IllegalArgumentException.class, () -> agenda.attivitaDelPeriodo(MARTEDI, LUNEDI));
     }
 
+    /**
+     * Controlla che venga segnalata un'attività di un contatto che non esiste. Lambda: la chiamata
+     * che deve fallire.
+     */
     @Test
     @DisplayName("segnala un'attività il cui contatto non esiste")
     void contattoInesistente() {
@@ -119,12 +153,17 @@ class AgendaServiceImplTest {
         assertThrows(IllegalStateException.class, () -> agenda.attivitaDelPeriodo(LUNEDI, LUNEDI));
     }
 
+    /** Controlla che oggi sia la data dell'orologio. */
     @Test
     @DisplayName("oggi è la data dell'orologio (FUN.10.4)")
     void oggiDallOrologio() {
         assertEquals(Orologi.OGGI, agenda.oggi());
     }
 
+    /**
+     * Controlla che i parametri {@code null} vengano rifiutati. Lambda: le chiamate che devono
+     * fallire.
+     */
     @Test
     @DisplayName("rifiuta i parametri null")
     void rifiutaNull() {

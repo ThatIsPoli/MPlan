@@ -47,16 +47,26 @@ public class ChiusuraApplicazioneImpl implements ChiusuraApplicazione {
     @Override
     public void chiudi() {
         if (chiusuraAvviata.compareAndSet(false, true)) {
+            // this::spegni è una lambda corta, () -> spegni(): il lavoro del nuovo thread.
             new Thread(this::spegni, "chiusura-mplan").start();
         }
     }
 
+    /**
+     * Lavoro del thread di chiusura: aspetta un attimo, così la risposta arriva al browser, poi
+     * spegne Spring e termina il programma con il codice di uscita.
+     */
     private void spegni() {
         attendi();
         LOGGER.info("Chiusura di MPlan");
         System.exit(chiudiContesto());
     }
 
+    /**
+     * Spegne il contesto di Spring e quindi il server web.
+     *
+     * @return il codice di uscita di Spring, oppure 1 se lo spegnimento non riesce
+     */
     private int chiudiContesto() {
         try {
             return SpringApplication.exit(contesto);
@@ -66,6 +76,10 @@ public class ChiusuraApplicazioneImpl implements ChiusuraApplicazione {
         }
     }
 
+    /**
+     * Aspetta {@code RITARDO_CHIUSURA_MS} millisecondi. Se l'attesa viene interrotta rimette il
+     * segnale di interruzione sul thread, come si fa di solito in Java.
+     */
     private void attendi() {
         try {
             Thread.sleep(RITARDO_CHIUSURA_MS);

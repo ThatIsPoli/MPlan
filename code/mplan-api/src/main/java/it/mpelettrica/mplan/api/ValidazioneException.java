@@ -41,6 +41,15 @@ public class ValidazioneException extends RuntimeException {
         return errori;
     }
 
+    /**
+     * Compone il messaggio dell'eccezione con l'elenco degli errori. È statico perché viene
+     * chiamato dentro {@code super(...)}, quando l'oggetto non esiste ancora. Stream: prende gli
+     * errori uno alla volta, la lambda {@code e -> e.campo() + ": " + e.motivo()} trasforma ognuno
+     * in testo e {@code Collectors.joining} li unisce separati da {@code "; "}.
+     *
+     * @param errori errori da descrivere, anche nessuno
+     * @return il messaggio, per esempio {@code Dati non validi - titolo: campo obbligatorio}
+     */
     private static String creaMessaggio(List<ErroreValidazione> errori) {
         if (errori.isEmpty()) {
             return "Dati non validi";

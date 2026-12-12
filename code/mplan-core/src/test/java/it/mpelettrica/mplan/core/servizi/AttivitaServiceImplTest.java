@@ -48,6 +48,7 @@ class AttivitaServiceImplTest {
 
     private Contatto contatto;
 
+    /** Prima di ogni test salva un contatto e iscrive l'osservatore che annota gli avvisi. */
     @BeforeEach
     void prepara() {
         contatto = new Contatto(UUID.randomUUID(), "Mario", "Rossi", null, List.of(), null, null, null);
@@ -55,6 +56,13 @@ class AttivitaServiceImplTest {
         servizio.aggiungiOsservatore(osservatore);
     }
 
+    /**
+     * Prepara i dati di un'attività.
+     *
+     * @param titolo titolo
+     * @param data data, anche {@code null}
+     * @return i dati
+     */
     private static DatiAttivita dati(String titolo, LocalDate data) {
         DatiAttivita dati = new DatiAttivita();
         dati.setTitolo(titolo);
@@ -62,6 +70,12 @@ class AttivitaServiceImplTest {
         return dati;
     }
 
+    /**
+     * Salva un'attività già esistente nello stato indicato; se è annullata le dà anche un motivo.
+     *
+     * @param stato stato dell'attività
+     * @return l'attività salvata
+     */
     private Attivita esistente(StatoAttivita stato) {
         String motivo = stato == StatoAttivita.ANNULLATA ? "Pioggia" : null;
         Attivita a = new Attivita(UUID.randomUUID(), contatto.id(), "Sopralluogo", GIORNO, LocalTime.of(9, 0),
@@ -70,10 +84,23 @@ class AttivitaServiceImplTest {
         return a;
     }
 
+    /**
+     * Rilegge dal repository l'attività salvata.
+     *
+     * @param id identificativo dell'attività
+     * @return l'attività com'è nel repository
+     */
     private Attivita salvata(UUID id) {
         return attivita.trova(id).orElseThrow();
     }
 
+    /**
+     * Restituisce i campi con errore di un'eccezione. Stream: {@code ErroreValidazione::campo}
+     * prende il campo di ogni errore.
+     *
+     * @param e eccezione da leggere
+     * @return i nomi dei campi con errore
+     */
     private static List<String> campi(ValidazioneException e) {
         return e.getErrori().stream().map(ErroreValidazione::campo).toList();
     }
@@ -82,6 +109,7 @@ class AttivitaServiceImplTest {
     @DisplayName("creazione (FUN.4)")
     class Creazione {
 
+        /** Controlla che basti il titolo: data di oggi, nessun orario, stato da fare. */
         @Test
         @DisplayName("basta il titolo: data di oggi, nessun orario, stato da fare (FUN.4.2, DAT.3)")
         void bastaIlTitolo() {
@@ -96,6 +124,7 @@ class AttivitaServiceImplTest {
             assertEquals(Optional.of(creata), attivita.trova(creata.id()));
         }
 
+        /** Controlla che i testi vengano salvati puliti e quelli vuoti come {@code null}. */
         @Test
         @DisplayName("salva i testi puliti e quelli vuoti come assenti")
         void pulisceITesti() {
@@ -113,6 +142,7 @@ class AttivitaServiceImplTest {
             assertEquals("3 prese", creata.note());
         }
 
+        /** Controlla che la creazione non avvisi gli osservatori. */
         @Test
         @DisplayName("la creazione non viene notificata agli osservatori")
         void nessunaNotifica() {
@@ -120,6 +150,10 @@ class AttivitaServiceImplTest {
             assertTrue(osservatore.avvisi().isEmpty());
         }
 
+        /**
+         * Controlla che un titolo vuoto venga rifiutato senza aprire transazioni. Lambda: la
+         * creazione che deve fallire.
+         */
         @Test
         @DisplayName("rifiuta il titolo vuoto senza aprire transazioni (DAT.5)")
         void rifiutaTitoloVuoto() {
@@ -130,6 +164,10 @@ class AttivitaServiceImplTest {
             assertEquals(0, transazioni.aperte());
         }
 
+        /**
+         * Controlla che un contatto inesistente venga rifiutato. Lambda: la creazione che deve
+         * fallire.
+         */
         @Test
         @DisplayName("rifiuta un contatto inesistente (DAT.2.6)")
         void rifiutaContattoInesistente() {
@@ -139,6 +177,10 @@ class AttivitaServiceImplTest {
             assertEquals(1, transazioni.annullate());
         }
 
+        /**
+         * Controlla che un guasto del database arrivi al chiamante così com'è. Lambda: la creazione
+         * che deve fallire.
+         */
         @Test
         @DisplayName("un guasto del database arriva al chiamante invariato")
         void guastoDatabase() {
@@ -154,6 +196,7 @@ class AttivitaServiceImplTest {
     @DisplayName("modifica dei dati (FUN.5)")
     class Modifica {
 
+        /** Controlla che la modifica aggiorni i dati, lasci lo stato e avvisi gli osservatori. */
         @Test
         @DisplayName("aggiorna i dati, lascia lo stato e avvisa gli osservatori")
         void aggiornaDati() {
@@ -172,6 +215,7 @@ class AttivitaServiceImplTest {
             assertEquals(List.of(new Avviso("modifica", modificata, null)), osservatore.avvisi());
         }
 
+        /** Controlla che un'attività completata resti modificabile. */
         @Test
         @DisplayName("un'attività completata resta modificabile (Tabella 8.1)")
         void completataModificabile() {
@@ -181,6 +225,7 @@ class AttivitaServiceImplTest {
             assertEquals(StatoAttivita.COMPLETATA, modificata.stato());
         }
 
+        /** Controlla che, se i dati non cambiano, gli osservatori non vengano avvisati. */
         @Test
         @DisplayName("se i dati non cambiano nulla non avvisa gli osservatori (FUN.13)")
         void nessunCambiamento() {
@@ -193,6 +238,7 @@ class AttivitaServiceImplTest {
             assertTrue(osservatore.avvisi().isEmpty());
         }
 
+        /** Controlla che senza data venga usata quella di oggi. */
         @Test
         @DisplayName("senza data usa la data di oggi (DAT.2.2)")
         void senzaDataUsaOggi() {
@@ -200,6 +246,10 @@ class AttivitaServiceImplTest {
             assertEquals(Orologi.OGGI, servizio.modifica(a.id(), dati("Sopralluogo", null)).data());
         }
 
+        /**
+         * Controlla che un'attività annullata non si possa modificare. Lambda: la modifica che deve
+         * fallire.
+         */
         @Test
         @DisplayName("un'attività annullata non si può modificare (FUN.6.2)")
         void annullataNonModificabile() {
@@ -209,6 +259,10 @@ class AttivitaServiceImplTest {
             assertTrue(osservatore.avvisi().isEmpty());
         }
 
+        /**
+         * Controlla che un'attività inesistente venga rifiutata. Lambda: la modifica che deve
+         * fallire.
+         */
         @Test
         @DisplayName("rifiuta un'attività inesistente")
         void attivitaInesistente() {
@@ -216,6 +270,10 @@ class AttivitaServiceImplTest {
                     () -> servizio.modifica(UUID.randomUUID(), dati("Sopralluogo", GIORNO)));
         }
 
+        /**
+         * Controlla che dati non validi vengano rifiutati e l'attività resti com'era. Lambda: la
+         * modifica che deve fallire.
+         */
         @Test
         @DisplayName("rifiuta dati non validi e lascia l'attività com'era")
         void datiNonValidi() {
@@ -227,6 +285,10 @@ class AttivitaServiceImplTest {
             assertEquals(a, salvata(a.id()));
         }
 
+        /**
+         * Controlla che, se un osservatore fallisce, la modifica venga annullata. Lambda: la
+         * modifica che deve fallire.
+         */
         @Test
         @DisplayName("se un osservatore fallisce la modifica viene annullata")
         void osservatoreGuastoAnnullaLaModifica() {
@@ -244,6 +306,7 @@ class AttivitaServiceImplTest {
     @DisplayName("cambi di stato (FUN.6.1, FUN.6.3)")
     class CambiDiStato {
 
+        /** Controlla il passaggio da da fare a parziale e l'avviso con lo stato precedente. */
         @Test
         @DisplayName("da fare passa a parziale e avvisa con lo stato precedente")
         void daFareAParziale() {
@@ -254,6 +317,11 @@ class AttivitaServiceImplTest {
             assertEquals(List.of(new Avviso("cambioStato", parziale, StatoAttivita.DA_FARE)), osservatore.avvisi());
         }
 
+        /**
+         * Controlla che da fare e parziale possano passare a completata.
+         *
+         * @param partenza stato di partenza
+         */
         @ParameterizedTest
         @EnumSource(value = StatoAttivita.class, names = {"DA_FARE", "PARZIALE"})
         @DisplayName("da fare e parziale passano a completata")
@@ -265,6 +333,12 @@ class AttivitaServiceImplTest {
             assertEquals(List.of(new Avviso("cambioStato", completata, partenza)), osservatore.avvisi());
         }
 
+        /**
+         * Controlla che parziale non sia ammesso da parziale, completata o annullata. Lambda: il
+         * cambio di stato che deve fallire.
+         *
+         * @param partenza stato di partenza
+         */
         @ParameterizedTest
         @EnumSource(value = StatoAttivita.class, names = {"PARZIALE", "COMPLETATA", "ANNULLATA"})
         @DisplayName("parziale non è ammesso da parziale, completata o annullata")
@@ -275,6 +349,12 @@ class AttivitaServiceImplTest {
             assertTrue(osservatore.avvisi().isEmpty());
         }
 
+        /**
+         * Controlla che completata non sia ammesso da completata o annullata. Lambda: il cambio di
+         * stato che deve fallire.
+         *
+         * @param partenza stato di partenza
+         */
         @ParameterizedTest
         @EnumSource(value = StatoAttivita.class, names = {"COMPLETATA", "ANNULLATA"})
         @DisplayName("completata non è ammesso da completata o annullata")
@@ -284,12 +364,20 @@ class AttivitaServiceImplTest {
             assertEquals(a, salvata(a.id()));
         }
 
+        /**
+         * Controlla che un'attività inesistente venga rifiutata. Lambda: il cambio di stato che
+         * deve fallire.
+         */
         @Test
         @DisplayName("rifiuta un'attività inesistente")
         void attivitaInesistente() {
             assertThrows(IllegalArgumentException.class, () -> servizio.segnaCompletata(UUID.randomUUID()));
         }
 
+        /**
+         * Controlla che un guasto del database non produca avvisi. Lambda: il cambio di stato che
+         * deve fallire.
+         */
         @Test
         @DisplayName("un guasto del database non produce avvisi")
         void guastoDatabase() {
@@ -305,6 +393,11 @@ class AttivitaServiceImplTest {
     @DisplayName("annullamento (FUN.12, DAT.3.1)")
     class Annullamento {
 
+        /**
+         * Controlla l'annullamento da da fare e da parziale, con il motivo salvato pulito.
+         *
+         * @param partenza stato di partenza
+         */
         @ParameterizedTest
         @EnumSource(value = StatoAttivita.class, names = {"DA_FARE", "PARZIALE"})
         @DisplayName("annulla da fare e parziale salvando il motivo pulito")
@@ -317,6 +410,7 @@ class AttivitaServiceImplTest {
             assertEquals(List.of(new Avviso("annullamento", annullata, "Cliente assente")), osservatore.avvisi());
         }
 
+        /** Controlla che l'attività annullata resti nello storico. */
         @Test
         @DisplayName("l'attività annullata resta nello storico (FUN.12.1)")
         void restaNelloStorico() {
@@ -325,6 +419,12 @@ class AttivitaServiceImplTest {
             assertEquals(List.of(annullata), servizio.storico(contatto.id()));
         }
 
+        /**
+         * Controlla che un motivo assente o vuoto venga rifiutato. Lambda: l'annullamento che deve
+         * fallire.
+         *
+         * @param motivo motivo da provare
+         */
         @ParameterizedTest
         @NullSource
         @ValueSource(strings = {"", "   "})
@@ -337,6 +437,10 @@ class AttivitaServiceImplTest {
             assertTrue(osservatore.avvisi().isEmpty());
         }
 
+        /**
+         * Controlla il limite del motivo: 1000 caratteri sì, 1001 no. Lambda: l'annullamento che
+         * deve fallire.
+         */
         @Test
         @DisplayName("accetta un motivo di 1000 caratteri e rifiuta quello di 1001")
         void limiteMotivo() {
@@ -348,6 +452,12 @@ class AttivitaServiceImplTest {
             assertEquals(1000, servizio.annulla(a.id(), "m".repeat(1000)).motivoAnnullamento().length());
         }
 
+        /**
+         * Controlla che un'attività completata o già annullata non si possa annullare. Lambda:
+         * l'annullamento che deve fallire.
+         *
+         * @param partenza stato di partenza
+         */
         @ParameterizedTest
         @EnumSource(value = StatoAttivita.class, names = {"COMPLETATA", "ANNULLATA"})
         @DisplayName("un'attività completata o già annullata non si annulla")
@@ -357,6 +467,10 @@ class AttivitaServiceImplTest {
             assertEquals(a, salvata(a.id()));
         }
 
+        /**
+         * Controlla che un'attività inesistente venga rifiutata. Lambda: l'annullamento che deve
+         * fallire.
+         */
         @Test
         @DisplayName("rifiuta un'attività inesistente")
         void attivitaInesistente() {
@@ -368,6 +482,10 @@ class AttivitaServiceImplTest {
     @DisplayName("modifica con cambio di stato in una sola operazione")
     class ModificaConStato {
 
+        /**
+         * Controlla che nuovi dati e nuovo stato producano un avviso di modifica e uno di cambio
+         * stato.
+         */
         @Test
         @DisplayName("nuovi dati e nuovo stato producono un avviso di modifica e uno di cambio stato")
         void datiEStato() {
@@ -380,6 +498,10 @@ class AttivitaServiceImplTest {
             assertEquals(StatoAttivita.DA_FARE, osservatore.avvisi().get(1).dettaglio());
         }
 
+        /**
+         * Controlla che stessi dati e passaggio ad annullata producano solo l'avviso di
+         * annullamento.
+         */
         @Test
         @DisplayName("stessi dati e passaggio ad annullata producono solo l'avviso di annullamento")
         void soloAnnullamento() {
@@ -393,6 +515,10 @@ class AttivitaServiceImplTest {
             assertEquals(List.of(new Avviso("annullamento", nuova, "Pioggia")), osservatore.avvisi());
         }
 
+        /**
+         * Controlla che con lo stato invariato il motivo venga ignorato e parta solo l'avviso di
+         * modifica.
+         */
         @Test
         @DisplayName("lo stato invariato ignora il motivo e produce solo l'avviso di modifica")
         void statoInvariato() {
@@ -403,6 +529,7 @@ class AttivitaServiceImplTest {
             assertEquals(List.of("modifica"), osservatore.tipi());
         }
 
+        /** Controlla che senza cambiamenti non parta nessun avviso. */
         @Test
         @DisplayName("senza cambiamenti non avvisa nessuno")
         void nessunCambiamento() {
@@ -414,6 +541,10 @@ class AttivitaServiceImplTest {
             assertTrue(osservatore.avvisi().isEmpty());
         }
 
+        /**
+         * Controlla che il passaggio ad annullata senza motivo venga rifiutato e non salvi i nuovi
+         * dati. Lambda: la modifica che deve fallire.
+         */
         @Test
         @DisplayName("il passaggio ad annullata senza motivo è rifiutato e non salva i nuovi dati")
         void annullataSenzaMotivo() {
@@ -424,6 +555,10 @@ class AttivitaServiceImplTest {
             assertEquals(a, salvata(a.id()));
         }
 
+        /**
+         * Controlla che una transizione non ammessa venga rifiutata. Lambda: la modifica che deve
+         * fallire.
+         */
         @Test
         @DisplayName("una transizione non ammessa è rifiutata")
         void transizioneNonAmmessa() {
@@ -434,6 +569,10 @@ class AttivitaServiceImplTest {
             assertTrue(osservatore.avvisi().isEmpty());
         }
 
+        /**
+         * Controlla che un'attività annullata venga rifiutata anche se lo stato resta annullata.
+         * Lambda: la modifica che deve fallire.
+         */
         @Test
         @DisplayName("un'attività annullata è rifiutata anche se lo stato resta annullata")
         void annullataBloccata() {
@@ -443,6 +582,10 @@ class AttivitaServiceImplTest {
             assertEquals(a, salvata(a.id()));
         }
 
+        /**
+         * Controlla che dati non validi vengano rifiutati prima di aprire la transazione. Lambda:
+         * la modifica che deve fallire.
+         */
         @Test
         @DisplayName("dati non validi sono rifiutati prima di aprire la transazione")
         void datiNonValidi() {
@@ -452,6 +595,10 @@ class AttivitaServiceImplTest {
             assertEquals(0, transazioni.aperte());
         }
 
+        /**
+         * Controlla che, se un osservatore fallisce, non vengano salvati né i dati né lo stato.
+         * Lambda: la modifica che deve fallire.
+         */
         @Test
         @DisplayName("se un osservatore fallisce né i dati né lo stato vengono salvati")
         void osservatoreGuasto() {
@@ -463,6 +610,10 @@ class AttivitaServiceImplTest {
             assertEquals(1, transazioni.annullate());
         }
 
+        /**
+         * Controlla che i parametri {@code null} vengano rifiutati. Lambda: le chiamate che devono
+         * fallire.
+         */
         @Test
         @DisplayName("rifiuta i parametri null")
         void rifiutaNull() {
@@ -480,6 +631,10 @@ class AttivitaServiceImplTest {
     @DisplayName("storico e validazione (FUN.9)")
     class StoricoEValidazione {
 
+        /**
+         * Controlla che lo storico contenga solo le attività del contatto, dalla più vecchia alla
+         * più recente. Lambda: l'aggiunta che deve fallire, perché la lista non si modifica.
+         */
         @Test
         @DisplayName("lo storico contiene solo le attività del contatto, dalla più vecchia alla più recente")
         void storicoOrdinato() {
@@ -505,6 +660,10 @@ class AttivitaServiceImplTest {
             assertThrows(UnsupportedOperationException.class, () -> storico.add(futura));
         }
 
+        /**
+         * Controlla che {@code valida} usi la data di oggi se manca e non salvi niente. Stream:
+         * {@code ErroreValidazione::campo} prende il campo di ogni errore.
+         */
         @Test
         @DisplayName("valida considera la data di oggi se manca e non salva nulla")
         void validaConDataPredefinita() {
@@ -514,6 +673,7 @@ class AttivitaServiceImplTest {
             assertEquals(0, transazioni.aperte());
         }
 
+        /** Controlla che {@code valida} non modifichi i dati ricevuti. */
         @Test
         @DisplayName("valida non modifica i dati ricevuti")
         void validaNonModificaIDati() {
@@ -522,6 +682,7 @@ class AttivitaServiceImplTest {
             assertNull(dati.getData());
         }
 
+        /** Controlla che {@code trova} restituisca l'attività, oppure un Optional vuoto. */
         @Test
         @DisplayName("trova restituisce l'attività o un Optional vuoto")
         void trova() {
@@ -530,6 +691,10 @@ class AttivitaServiceImplTest {
             assertEquals(Optional.empty(), servizio.trova(UUID.randomUUID()));
         }
 
+        /**
+         * Controlla che i parametri {@code null} vengano rifiutati. Lambda: le chiamate che devono
+         * fallire.
+         */
         @Test
         @DisplayName("rifiuta i parametri null")
         void rifiutaNull() {
@@ -544,6 +709,10 @@ class AttivitaServiceImplTest {
             assertThrows(NullPointerException.class, () -> servizio.annulla(null, "Motivo"));
         }
 
+        /**
+         * Controlla che il costruttore rifiuti i parametri {@code null}. Lambda: le creazioni che
+         * devono fallire.
+         */
         @Test
         @DisplayName("il costruttore rifiuta i parametri null")
         void costruttoreRifiutaNull() {

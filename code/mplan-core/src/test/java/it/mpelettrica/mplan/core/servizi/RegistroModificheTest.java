@@ -29,11 +29,19 @@ class RegistroModificheTest {
     private final RegistroRepositoryInMemoria registro = new RegistroRepositoryInMemoria();
     private final RegistroModifiche osservatore = new RegistroModifiche(registro, Orologi.FISSO);
 
+    /**
+     * Crea un'attività con lo stato e il motivo indicati.
+     *
+     * @param stato stato dell'attività
+     * @param motivo motivo dell'annullamento, anche {@code null}
+     * @return l'attività
+     */
     private static Attivita attivita(StatoAttivita stato, String motivo) {
         return new Attivita(UUID.randomUUID(), UUID.randomUUID(), "Titolo", LocalDate.of(2026, 12, 10),
                 null, null, null, stato, motivo);
     }
 
+    /** Controlla che una modifica venga registrata senza motivo e con data e ora dell'orologio. */
     @Test
     @DisplayName("registra una modifica senza motivo, con data e ora dell'orologio")
     void registraModifica() {
@@ -43,6 +51,14 @@ class RegistroModificheTest {
                 registro.voci());
     }
 
+    /**
+     * Controlla che un cambio di stato venga registrato con lo stato di partenza e quello di
+     * arrivo.
+     *
+     * @param precedente stato di partenza
+     * @param attuale stato di arrivo
+     * @param descrizione testo atteso nella voce
+     */
     @ParameterizedTest(name = "{0} -> {1}")
     @CsvSource({
         "DA_FARE, PARZIALE, Stato cambiato da da fare a parziale",
@@ -58,6 +74,7 @@ class RegistroModificheTest {
                 registro.voci());
     }
 
+    /** Controlla che un annullamento venga registrato con il suo motivo. */
     @Test
     @DisplayName("registra un annullamento con il suo motivo")
     void registraAnnullamento() {
@@ -67,6 +84,10 @@ class RegistroModificheTest {
                 "Cliente assente")), registro.voci());
     }
 
+    /**
+     * Controlla che il costruttore rifiuti i parametri {@code null}. Lambda: le creazioni che
+     * devono fallire.
+     */
     @Test
     @DisplayName("rifiuta parametri null nel costruttore")
     void costruttoreRifiutaNull() {
@@ -74,6 +95,10 @@ class RegistroModificheTest {
         assertThrows(NullPointerException.class, () -> new RegistroModifiche(registro, null));
     }
 
+    /**
+     * Controlla, con il servizio vero, che modifiche e annullamenti finiscano nel registro e la
+     * creazione no. Stream: {@code VoceRegistro::tipo} prende il tipo di ogni voce.
+     */
     @Test
     @DisplayName("collegato al servizio registra modifiche e annullamenti ma non la creazione")
     void integrazioneConServizio() {

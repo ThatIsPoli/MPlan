@@ -59,6 +59,7 @@ public class ContattoServiceImpl implements ContattoService {
      */
     @Override
     public List<Contatto> elenca() {
+        // Stream: prende tutti i contatti e li ordina per nome e cognome.
         return contatti.tutti().stream().sorted(perNomeECognome()).toList();
     }
 
@@ -66,10 +67,13 @@ public class ContattoServiceImpl implements ContattoService {
      * Crea un comparatore di testi per l'italiano, senza distinzione di maiuscole e con le
      * lettere accentate vicine a quelle senza accento. Il {@code Collator} non è sicuro tra
      * thread, quindi se ne crea uno nuovo a ogni uso.
+     *
+     * @return il comparatore per nome e poi per cognome
      */
     private Comparator<Contatto> perNomeECognome() {
         Collator collator = Collator.getInstance(Locale.ITALIAN);
         collator.setStrength(Collator.SECONDARY);
+        // Contatto::nome è una lambda corta: c -> c.nome().
         return Comparator.comparing(Contatto::nome, collator)
                 .thenComparing(Contatto::cognome, Comparator.nullsLast(collator));
     }
@@ -97,6 +101,8 @@ public class ContattoServiceImpl implements ContattoService {
     @Override
     public Contatto crea(DatiContatto dati) {
         esigiValidi(dati);
+        // Lambda: crea e salva il contatto tutto o niente; il return passa il contatto a
+        // inTransazione.
         Contatto creato = transazioni.inTransazione(() -> {
             Contatto nuovo = costruisci(UUID.randomUUID(), dati);
             contatti.aggiungi(nuovo);
@@ -120,7 +126,9 @@ public class ContattoServiceImpl implements ContattoService {
     public Contatto modifica(UUID id, DatiContatto dati) {
         Objects.requireNonNull(id, "id");
         esigiValidi(dati);
+        // Lambda: controllo e salvataggio nella stessa transazione.
         Contatto aggiornato = transazioni.inTransazione(() -> {
+            // La lambda di orElseThrow crea l'errore solo se il contatto manca.
             contatti.trova(id).orElseThrow(
                     () -> new IllegalArgumentException("Contatto inesistente: " + id));
             Contatto nuovo = costruisci(id, dati);
@@ -143,6 +151,12 @@ public class ContattoServiceImpl implements ContattoService {
         return validatore.valida(Objects.requireNonNull(dati, "dati"));
     }
 
+    /**
+     * Blocca il salvataggio se i dati hanno almeno un errore.
+     *
+     * @param dati dati scritti nel form
+     * @throws ValidazioneException se i dati non sono validi
+     */
     private void esigiValidi(DatiContatto dati) {
         List<ErroreValidazione> errori = valida(dati);
         if (!errori.isEmpty()) {
@@ -150,6 +164,15 @@ public class ContattoServiceImpl implements ContattoService {
         }
     }
 
+    /**
+     * Crea il record {@link Contatto} dai dati del form: testi puliti, campi vuoti a {@code null},
+     * codice fiscale in maiuscolo. Per un'azienda, se c'è solo uno tra codice fiscale e partita
+     * IVA, lo copia anche nell'altro.
+     *
+     * @param id identificativo del contatto
+     * @param dati dati già validati
+     * @return il nuovo contatto
+     */
     private Contatto costruisci(UUID id, DatiContatto dati) {
         String codiceFiscale = codiceFiscaleMaiuscolo(dati.getCodiceFiscale());
         String partitaIva = Testi.nullSeVuoto(dati.getPartitaIva());
@@ -170,6 +193,13 @@ public class ContattoServiceImpl implements ContattoService {
                 dati.getTipo());
     }
 
+    /**
+     * Toglie gli spazi esterni da ogni numero. Stream: {@code Testi::pulisci}, cioè
+     * {@code t -> Testi.pulisci(t)}, pulisce i numeri uno alla volta.
+     *
+     * @param dati dati scritti nel form
+     * @return i numeri puliti, lista vuota se mancano
+     */
     private List<String> telefoniPuliti(DatiContatto dati) {
         List<String> telefoni = dati.getTelefoni();
         if (telefoni == null) {
@@ -178,6 +208,13 @@ public class ContattoServiceImpl implements ContattoService {
         return telefoni.stream().map(Testi::pulisci).toList();
     }
 
+    /**
+     * Pulisce il codice fiscale e lo mette in maiuscolo. {@code Locale.ROOT} evita le regole di una
+     * lingua particolare.
+     *
+     * @param codiceFiscale codice fiscale scritto nel form
+     * @return il codice in maiuscolo, oppure {@code null} se vuoto
+     */
     private String codiceFiscaleMaiuscolo(String codiceFiscale) {
         String pulito = Testi.nullSeVuoto(codiceFiscale);
         return pulito == null ? null : pulito.toUpperCase(Locale.ROOT);

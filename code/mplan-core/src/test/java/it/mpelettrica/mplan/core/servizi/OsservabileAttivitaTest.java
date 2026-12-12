@@ -27,6 +27,7 @@ class OsservabileAttivitaTest {
 
     private final Soggetto soggetto = new Soggetto();
 
+    /** Controlla che senza osservatori le notifiche non facciano niente. */
     @Test
     @DisplayName("senza osservatori le notifiche non fanno nulla")
     void senzaOsservatori() {
@@ -35,6 +36,7 @@ class OsservabileAttivitaTest {
         soggetto.notificaAnnullamento(ATTIVITA, "motivo");
     }
 
+    /** Controlla che ogni notifica arrivi a tutti gli osservatori con i suoi dati. */
     @Test
     @DisplayName("ogni notifica arriva a tutti gli osservatori con i suoi dati")
     void notificaTuttiGliOsservatori() {
@@ -55,6 +57,10 @@ class OsservabileAttivitaTest {
         assertEquals(attesi, secondo.avvisi());
     }
 
+    /**
+     * Controlla che l'eccezione di un osservatore non venga catturata e fermi quelli dopo. Lambda:
+     * la notifica che deve fallire.
+     */
     @Test
     @DisplayName("l'eccezione di un osservatore non viene catturata e ferma i successivi")
     void eccezioneOsservatorePropagata() {
@@ -71,6 +77,10 @@ class OsservabileAttivitaTest {
         assertTrue(successivo.avvisi().isEmpty());
     }
 
+    /**
+     * Controlla che un osservatore {@code null} venga rifiutato. Lambda: l'iscrizione che deve
+     * fallire.
+     */
     @Test
     @DisplayName("rifiuta un osservatore null")
     void rifiutaOsservatoreNull() {

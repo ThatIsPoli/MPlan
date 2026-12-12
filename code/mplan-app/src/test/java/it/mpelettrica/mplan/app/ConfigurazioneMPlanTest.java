@@ -50,6 +50,7 @@ class ConfigurazioneMPlanTest {
 
     private Clock clock;
 
+    /** Prima di ogni test crea una configurazione nuova e un orologio fermo al 10 dicembre 2026. */
     @BeforeEach
     void preparaConfigurazione() {
         configurazione = new ConfigurazioneMPlan();
@@ -57,6 +58,7 @@ class ConfigurazioneMPlanTest {
         clock = Clock.fixed(OGGI.atStartOfDay(zona).toInstant(), zona);
     }
 
+    /** Controlla che l'orologio del programma usi il fuso orario del sistema. */
     @Test
     @DisplayName("L'orologio usa il fuso orario del sistema")
     void clockConFusoDelSistema() {
@@ -66,6 +68,7 @@ class ConfigurazioneMPlanTest {
         assertTrue(Math.abs(sistema.millis() - Instant.now().toEpochMilli()) < 60_000);
     }
 
+    /** Controlla che {@code persistenzaFactory} crei la cartella e il file del database. */
     @Test
     @DisplayName("Crea la cartella e il file del database")
     void persistenzaCreaCartellaEDatabase() {
@@ -78,6 +81,7 @@ class ConfigurazioneMPlanTest {
         assertTrue(Files.exists(file));
     }
 
+    /** Controlla che un secondo avvio sullo stesso database trovi i dati salvati prima. */
     @Test
     @DisplayName("Il secondo avvio conserva i dati esistenti")
     void secondoAvvioConservaDati() {
@@ -90,6 +94,10 @@ class ConfigurazioneMPlanTest {
         assertEquals(List.of(creato), secondo.elenca());
     }
 
+    /**
+     * Controlla che {@code RegistroModifiche} sia collegato al servizio delle attività, quindi che
+     * le modifiche finiscano nel registro.
+     */
     @Test
     @DisplayName("Il registro osserva il servizio delle attività")
     void registroCollegatoAlServizioAttivita() {
@@ -112,6 +120,7 @@ class ConfigurazioneMPlanTest {
         assertEquals(OGGI, voci.get(0).quando().toLocalDate());
     }
 
+    /** Controlla che l'agenda usi l'orologio ricevuto per sapere che giorno è oggi. */
     @Test
     @DisplayName("L'agenda usa l'orologio ricevuto")
     void agendaUsaOrologio() {
@@ -123,17 +132,31 @@ class ConfigurazioneMPlanTest {
         assertEquals(OGGI, agenda.oggi());
     }
 
+    /** Controlla che venga creato l'oggetto che apre il browser. */
     @Test
     @DisplayName("Crea l'apertura del browser")
     void aperturaBrowserCreata() {
         assertInstanceOf(AperturaBrowser.class, configurazione.aperturaBrowser(8642));
     }
 
+    /**
+     * Crea il servizio dei contatti come lo crea Spring, con repository e transazioni della
+     * factory.
+     *
+     * @param factory factory del database di prova
+     * @return il servizio dei contatti
+     */
     private ContattoService creaContattoService(PersistenzaFactory factory) {
         return configurazione.contattoService(configurazione.contattoRepository(factory),
                 configurazione.gestoreTransazioni(factory));
     }
 
+    /**
+     * Prepara i dati di un contatto privato.
+     *
+     * @param nome nome del contatto
+     * @return i dati del contatto
+     */
     private static DatiContatto datiContatto(String nome) {
         DatiContatto dati = new DatiContatto();
         dati.setNome(nome);
@@ -141,6 +164,12 @@ class ConfigurazioneMPlanTest {
         return dati;
     }
 
+    /**
+     * Prepara i dati di un'attività di oggi.
+     *
+     * @param titolo titolo dell'attività
+     * @return i dati dell'attività
+     */
     private static DatiAttivita datiAttivita(String titolo) {
         DatiAttivita dati = new DatiAttivita();
         dati.setTitolo(titolo);

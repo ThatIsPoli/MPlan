@@ -14,12 +14,17 @@ class VoceRegistroTest {
     private static final LocalDateTime QUANDO = LocalDateTime.of(2026, 12, 10, 8, 30);
     private static final UUID ATTIVITA = UUID.randomUUID();
 
+    /** Controlla che il motivo possa mancare. Lambda: la creazione che non deve dare errori. */
     @Test
     @DisplayName("il motivo è facoltativo")
     void motivoFacoltativo() {
         assertDoesNotThrow(() -> new VoceRegistro(QUANDO, ATTIVITA, TipoModifica.MODIFICA, null));
     }
 
+    /**
+     * Controlla che data e ora, attività e tipo siano obbligatori. Lambda: le creazioni che devono
+     * fallire.
+     */
     @Test
     @DisplayName("data e ora, attività e tipo sono obbligatori")
     void campiObbligatori() {

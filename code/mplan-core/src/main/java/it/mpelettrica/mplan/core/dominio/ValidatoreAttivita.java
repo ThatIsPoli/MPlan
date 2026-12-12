@@ -44,6 +44,12 @@ public class ValidatoreAttivita implements Validatore<DatiAttivita> {
         return errori;
     }
 
+    /**
+     * Aggiunge un errore se la data manca.
+     *
+     * @param errori lista a cui aggiungere l'errore
+     * @param dati dati da controllare
+     */
     private void controllaData(List<ErroreValidazione> errori, DatiAttivita dati) {
         if (dati.getData() == null) {
             errori.add(new ErroreValidazione(CAMPO_DATA, "Data: campo obbligatorio"));

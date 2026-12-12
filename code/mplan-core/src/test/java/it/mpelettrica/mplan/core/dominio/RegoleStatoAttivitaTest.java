@@ -23,6 +23,7 @@ class RegoleStatoAttivitaTest {
             "DA_FARE>ANNULLATA",
             "PARZIALE>ANNULLATA");
 
+    /** Prova tutte le coppie di stati: sono ammesse solo le cinque transizioni della specifica. */
     @Test
     @DisplayName("ammette solo le cinque transizioni della specifica")
     void soloTransizioniAmmesse() {
@@ -39,6 +40,11 @@ class RegoleStatoAttivitaTest {
         assertEquals(5, ammesse);
     }
 
+    /**
+     * Controlla che nessuno stato possa passare a se stesso.
+     *
+     * @param stato stato di partenza e di arrivo
+     */
     @ParameterizedTest
     @EnumSource(StatoAttivita.class)
     @DisplayName("non ammette il passaggio allo stesso stato")
@@ -46,12 +52,18 @@ class RegoleStatoAttivitaTest {
         assertFalse(RegoleStatoAttivita.puoPassareA(stato, stato));
     }
 
+    /** Controlla che un'attività completata non si possa annullare. */
     @Test
     @DisplayName("un'attività completata non può essere annullata")
     void completataNonAnnullabile() {
         assertFalse(RegoleStatoAttivita.puoPassareA(StatoAttivita.COMPLETATA, StatoAttivita.ANNULLATA));
     }
 
+    /**
+     * Controlla che da annullata non si possa andare in nessun altro stato.
+     *
+     * @param verso stato di arrivo
+     */
     @ParameterizedTest
     @EnumSource(StatoAttivita.class)
     @DisplayName("un'attività annullata non torna ad altri stati")
@@ -59,6 +71,7 @@ class RegoleStatoAttivitaTest {
         assertFalse(RegoleStatoAttivita.puoPassareA(StatoAttivita.ANNULLATA, verso));
     }
 
+    /** Controlla che solo un'attività annullata non sia modificabile. */
     @Test
     @DisplayName("solo l'attività annullata non è modificabile")
     void modificabile() {
@@ -68,6 +81,10 @@ class RegoleStatoAttivitaTest {
         assertFalse(RegoleStatoAttivita.modificabile(StatoAttivita.ANNULLATA));
     }
 
+    /**
+     * Controlla che gli stati {@code null} vengano rifiutati. Lambda: le chiamate che devono
+     * fallire.
+     */
     @Test
     @DisplayName("rifiuta gli stati null")
     void rifiutaNull() {

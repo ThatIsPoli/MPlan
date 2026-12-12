@@ -188,6 +188,12 @@ public class ConfigurazioneMPlan {
         return new AperturaBrowser(MPlanApplication.costruisciUri(INDIRIZZO_LOCALE, porta));
     }
 
+    /**
+     * Crea la cartella che conterrà il database, se non esiste già.
+     *
+     * @param file percorso completo del file del database
+     * @throws PersistenzaException se la cartella non si può creare
+     */
     private void creaCartella(Path file) {
         try {
             Files.createDirectories(file.getParent());

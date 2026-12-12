@@ -16,33 +16,64 @@ import java.util.UUID;
  */
 public class AttivitaRepositoryInMemoria implements AttivitaRepository, Ripristinabile {
 
+    // Map: id -> attività. LinkedHashMap tiene l'ordine di inserimento.
     private final Map<UUID, Attivita> archivio = new LinkedHashMap<>();
     private RuntimeException guasto;
     private int scritture;
 
-    /** Inserisce un'attività direttamente, per preparare i test. */
+    /**
+     * Inserisce un'attività direttamente, per preparare i test.
+     *
+     * @param attivita attività da inserire
+     */
     public void metti(Attivita attivita) {
         archivio.put(attivita.id(), attivita);
     }
 
-    /** Fa lanciare l'eccezione indicata a ogni scrittura successiva. */
+    /**
+     * Fa lanciare l'eccezione indicata a ogni scrittura successiva.
+     *
+     * @param eccezione eccezione da lanciare
+     */
     public void guastaScritture(RuntimeException eccezione) {
         this.guasto = eccezione;
     }
 
+    /**
+     * Restituisce tutte le attività salvate, per i controlli dei test.
+     *
+     * @return copia non modificabile delle attività
+     */
     public List<Attivita> tutte() {
         return List.copyOf(archivio.values());
     }
 
+    /**
+     * Conta le scritture riuscite, per controllare che un'operazione rifiutata non scriva niente.
+     *
+     * @return quante scritture sono riuscite
+     */
     public int scritture() {
         return scritture;
     }
 
+    /**
+     * Cerca l'attività nella mappa.
+     *
+     * @param id identificativo
+     * @return l'attività, oppure un Optional vuoto
+     */
     @Override
     public Optional<Attivita> trova(UUID id) {
         return Optional.ofNullable(archivio.get(id));
     }
 
+    /**
+     * Restituisce le attività del contatto nell'ordine di inserimento, senza ordinarle.
+     *
+     * @param idContatto contatto
+     * @return le attività trovate
+     */
     @Override
     public List<Attivita> perContatto(UUID idContatto) {
         List<Attivita> trovate = new ArrayList<>();
@@ -54,6 +85,13 @@ public class AttivitaRepositoryInMemoria implements AttivitaRepository, Ripristi
         return trovate;
     }
 
+    /**
+     * Restituisce le attività tra le due date, estremi compresi, senza ordinarle.
+     *
+     * @param da primo giorno
+     * @param a ultimo giorno
+     * @return le attività trovate
+     */
     @Override
     public List<Attivita> perPeriodo(LocalDate da, LocalDate a) {
         List<Attivita> trovate = new ArrayList<>();
@@ -65,6 +103,12 @@ public class AttivitaRepositoryInMemoria implements AttivitaRepository, Ripristi
         return trovate;
     }
 
+    /**
+     * Aggiunge un'attività nuova, oppure lancia il guasto se è stato impostato.
+     *
+     * @param attivita attività da aggiungere
+     * @throws IllegalStateException se l'attività c'è già
+     */
     @Override
     public void aggiungi(Attivita attivita) {
         controllaGuasto();
@@ -75,6 +119,12 @@ public class AttivitaRepositoryInMemoria implements AttivitaRepository, Ripristi
         archivio.put(attivita.id(), attivita);
     }
 
+    /**
+     * Sostituisce un'attività esistente, oppure lancia il guasto se è stato impostato.
+     *
+     * @param attivita attività aggiornata
+     * @throws IllegalStateException se l'attività non c'è
+     */
     @Override
     public void aggiorna(Attivita attivita) {
         controllaGuasto();
@@ -85,6 +135,12 @@ public class AttivitaRepositoryInMemoria implements AttivitaRepository, Ripristi
         archivio.put(attivita.id(), attivita);
     }
 
+    /**
+     * Fotografa l'archivio copiando la mappa. La lambda restituita, quando viene eseguita, rimette
+     * la copia al posto del contenuto attuale.
+     *
+     * @return l'operazione che riporta l'archivio allo stato fotografato
+     */
     @Override
     public Runnable istantanea() {
         Map<UUID, Attivita> copia = new LinkedHashMap<>(archivio);
@@ -94,6 +150,7 @@ public class AttivitaRepositoryInMemoria implements AttivitaRepository, Ripristi
         };
     }
 
+    /** Lancia il guasto impostato con {@code guastaScritture}, se c'è. */
     private void controllaGuasto() {
         if (guasto != null) {
             throw guasto;

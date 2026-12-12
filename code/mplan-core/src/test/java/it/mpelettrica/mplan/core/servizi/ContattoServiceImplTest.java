@@ -29,16 +29,30 @@ class ContattoServiceImplTest {
     private final ContattoServiceImpl servizio =
             new ContattoServiceImpl(contatti, transazioni, new ValidatoreContatto());
 
+    /**
+     * Prepara i dati di un contatto con il solo nome.
+     *
+     * @param nome nome del contatto
+     * @return i dati
+     */
     private static DatiContatto dati(String nome) {
         DatiContatto dati = new DatiContatto();
         dati.setNome(nome);
         return dati;
     }
 
+    /**
+     * Crea un contatto con nome e cognome, senza altri dati.
+     *
+     * @param nome nome
+     * @param cognome cognome, anche {@code null}
+     * @return il contatto
+     */
     private static Contatto contatto(String nome, String cognome) {
         return new Contatto(UUID.randomUUID(), nome, cognome, null, List.of(), null, null, null);
     }
 
+    /** Controlla che il contatto venga creato con i testi puliti e i campi vuoti a {@code null}. */
     @Test
     @DisplayName("crea un contatto con i testi puliti e i campi vuoti a null")
     void creaContattoPulito() {
@@ -63,6 +77,7 @@ class ContattoServiceImplTest {
         assertEquals(1, transazioni.confermate());
     }
 
+    /** Controlla che per un'azienda il codice fiscale venga copiato nella partita IVA. */
     @Test
     @DisplayName("per un'azienda copia il codice fiscale nella partita IVA (DAT.1.6)")
     void aziendaCopiaCodiceFiscale() {
@@ -74,6 +89,7 @@ class ContattoServiceImplTest {
         assertEquals("01234567890", creato.partitaIva());
     }
 
+    /** Controlla che per un'azienda la partita IVA venga copiata nel codice fiscale. */
     @Test
     @DisplayName("per un'azienda copia la partita IVA nel codice fiscale (DAT.1.6)")
     void aziendaCopiaPartitaIva() {
@@ -85,6 +101,7 @@ class ContattoServiceImplTest {
         assertEquals("01234567890", creato.partitaIva());
     }
 
+    /** Controlla che per un privato i dati fiscali non vengano copiati. */
     @Test
     @DisplayName("per un privato non copia i dati fiscali")
     void privatoNonCopia() {
@@ -95,6 +112,11 @@ class ContattoServiceImplTest {
         assertEquals("01234567890", creato.partitaIva());
     }
 
+    /**
+     * Controlla che un contatto con dati non validi non venga salvato e che l'errore indichi il
+     * campo. Lambda: la creazione che deve fallire. Stream: {@code ErroreValidazione::campo} prende
+     * il campo di ogni errore.
+     */
     @Test
     @DisplayName("non salva un contatto con dati non validi e indica il campo (DAT.5)")
     void creaRifiutaDatiNonValidi() {
@@ -106,6 +128,10 @@ class ContattoServiceImplTest {
         assertEquals(0, transazioni.aperte());
     }
 
+    /**
+     * Controlla che un guasto del database arrivi al chiamante e non lasci dati. Lambda: la
+     * creazione che deve fallire.
+     */
     @Test
     @DisplayName("un guasto del database arriva al chiamante e non lascia dati")
     void creaPropagaPersistenzaException() {
@@ -117,6 +143,7 @@ class ContattoServiceImplTest {
         assertEquals(1, transazioni.annullate());
     }
 
+    /** Controlla la modifica di un contatto esistente, con i telefoni sostituiti. */
     @Test
     @DisplayName("modifica un contatto esistente sostituendo i telefoni")
     void modificaContattoEsistente() {
@@ -135,6 +162,10 @@ class ContattoServiceImplTest {
         assertEquals(Optional.of(modificato), contatti.trova(esistente.id()));
     }
 
+    /**
+     * Controlla che la modifica di un contatto inesistente venga rifiutata. Lambda: la modifica che
+     * deve fallire.
+     */
     @Test
     @DisplayName("la modifica di un contatto inesistente è rifiutata")
     void modificaContattoInesistente() {
@@ -142,6 +173,10 @@ class ContattoServiceImplTest {
         assertTrue(contatti.tutti().isEmpty());
     }
 
+    /**
+     * Controlla che una modifica con dati non validi lasci il contatto com'era. Lambda: la modifica
+     * che deve fallire.
+     */
     @Test
     @DisplayName("la modifica con dati non validi lascia il contatto com'era")
     void modificaRifiutaDatiNonValidi() {
@@ -152,6 +187,10 @@ class ContattoServiceImplTest {
         assertEquals(Optional.of(esistente), contatti.trova(esistente.id()));
     }
 
+    /**
+     * Controlla l'ordine dell'elenco: nome e cognome senza badare a maiuscole e accenti, chi non ha
+     * cognome per ultimo.
+     */
     @Test
     @DisplayName("elenca per nome e cognome senza distinguere maiuscole e accenti, senza cognome per ultimi")
     void elencaOrdinato() {
@@ -167,6 +206,10 @@ class ContattoServiceImplTest {
         assertEquals(List.of(annaBianchi, annaRossi, annaSenzaCognome, bruno, elia, franco), servizio.elenca());
     }
 
+    /**
+     * Controlla che {@code valida} restituisca gli errori senza salvare. Stream:
+     * {@code ErroreValidazione::campo} prende il campo di ogni errore.
+     */
     @Test
     @DisplayName("valida restituisce gli errori senza salvare")
     void validaNonSalva() {
@@ -176,6 +219,7 @@ class ContattoServiceImplTest {
         assertEquals(0, transazioni.aperte());
     }
 
+    /** Controlla che {@code trova} restituisca il contatto, oppure un Optional vuoto. */
     @Test
     @DisplayName("trova restituisce il contatto o un Optional vuoto")
     void trova() {
@@ -185,6 +229,10 @@ class ContattoServiceImplTest {
         assertEquals(Optional.empty(), servizio.trova(UUID.randomUUID()));
     }
 
+    /**
+     * Controlla che i parametri {@code null} vengano rifiutati. Lambda: le chiamate che devono
+     * fallire.
+     */
     @Test
     @DisplayName("rifiuta i parametri null")
     void rifiutaNull() {

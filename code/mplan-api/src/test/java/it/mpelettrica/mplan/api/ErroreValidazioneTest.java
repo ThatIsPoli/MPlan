@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 /** Test del record {@link ErroreValidazione} (DAT.5). */
 class ErroreValidazioneTest {
 
+    /** Controlla che il campo sia obbligatorio. Lambda: la creazione che deve fallire. */
     @Test
     @DisplayName("Campo null rifiutato")
     void campoNullRifiutato() {
@@ -17,6 +18,7 @@ class ErroreValidazioneTest {
         assertEquals("campo obbligatorio", e.getMessage());
     }
 
+    /** Controlla che il motivo sia obbligatorio. Lambda: la creazione che deve fallire. */
     @Test
     @DisplayName("Motivo null rifiutato")
     void motivoNullRifiutato() {

@@ -16,6 +16,9 @@ class VoceAgendaTest {
             "Sopralluogo", LocalDate.of(2026, 12, 10), null, null, null, StatoAttivita.DA_FARE,
             null);
 
+    /**
+     * Controlla che il nome del contatto sia obbligatorio. Lambda: la creazione che deve fallire.
+     */
     @Test
     @DisplayName("Nome del contatto null rifiutato")
     void nomeContattoNullRifiutato() {
@@ -24,6 +27,7 @@ class VoceAgendaTest {
         assertEquals("nomeContatto obbligatorio", e.getMessage());
     }
 
+    /** Controlla che l'attività sia obbligatoria. Lambda: la creazione che deve fallire. */
     @Test
     @DisplayName("Attivita null rifiutata")
     void attivitaNullRifiutata() {

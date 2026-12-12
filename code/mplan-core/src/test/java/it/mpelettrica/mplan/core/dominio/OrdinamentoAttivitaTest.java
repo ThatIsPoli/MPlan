@@ -18,11 +18,20 @@ class OrdinamentoAttivitaTest {
 
     private static final UUID CONTATTO = UUID.randomUUID();
 
+    /**
+     * Crea un'attività da fare con id, data e ora indicati.
+     *
+     * @param id identificativo scritto come testo, per decidere l'ordine tra attività pari
+     * @param data data dell'attività
+     * @param ora ora dell'attività, anche {@code null}
+     * @return l'attività
+     */
     private static Attivita attivita(String id, LocalDate data, LocalTime ora) {
         return new Attivita(UUID.fromString(id), CONTATTO, "titolo " + id, data, ora, null, null,
                 StatoAttivita.DA_FARE, null);
     }
 
+    /** Controlla l'ordine dell'agenda: data, poi senza orario prima, poi orario, poi id. */
     @Test
     @DisplayName("ordina per data, poi senza orario prima, poi per orario, poi per id")
     void ordinePerAgenda() {
@@ -43,6 +52,7 @@ class OrdinamentoAttivitaTest {
                 lista);
     }
 
+    /** Controlla che lo storico usi lo stesso ordine dell'agenda. */
     @Test
     @DisplayName("lo storico usa lo stesso ordine dell'agenda")
     void storicoComeAgenda() {
