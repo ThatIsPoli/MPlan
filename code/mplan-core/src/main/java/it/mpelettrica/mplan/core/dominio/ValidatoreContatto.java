@@ -59,16 +59,34 @@ public class ValidatoreContatto implements Validatore<DatiContatto> {
         return List.copyOf(errori);
     }
 
+    /**
+     * Controlla uno per uno i numeri della lista. Il Set {@code visti} ricorda i numeri già
+     * controllati: un Set non tiene doppioni, quindi serve a trovare i numeri ripetuti.
+     *
+     * @param errori lista a cui aggiungere gli errori
+     * @param telefoni numeri scritti nel form, anche {@code null}
+     */
     private void controllaTelefoni(List<ErroreValidazione> errori, List<String> telefoni) {
         if (telefoni == null) {
             return;
         }
+        // Set: insieme senza doppioni, qui i numeri già controllati.
         Set<String> visti = new HashSet<>();
         for (String telefono : telefoni) {
             controllaNumero(errori, ControlliTesto.pulisci(telefono), visti);
         }
     }
 
+    /**
+     * Controlla un numero: non vuoto, con il prefisso {@code +} e da 6 a 15 cifre, non già
+     * presente. Il confronto si fa senza spazi, così {@code +39 333 1234567} e
+     * {@code +393331234567} sono lo stesso numero. {@code visti.add} restituisce {@code false} se
+     * il numero c'era già.
+     *
+     * @param errori lista a cui aggiungere l'errore
+     * @param numero numero già pulito dagli spazi esterni
+     * @param visti numeri validi già trovati nella lista
+     */
     private void controllaNumero(List<ErroreValidazione> errori, String numero, Set<String> visti) {
         if (numero == null || numero.isEmpty()) {
             errori.add(new ErroreValidazione(CAMPO_TELEFONI, "Telefono: il numero non può essere vuoto"));
@@ -84,6 +102,16 @@ public class ValidatoreContatto implements Validatore<DatiContatto> {
         }
     }
 
+    /**
+     * Controlla codice fiscale e partita IVA, tutti e due facoltativi. Per un'azienda devono essere
+     * di 11 cifre e, se ci sono entrambi, uguali; per un privato, o senza tipo, il codice fiscale
+     * può avere anche 16 caratteri.
+     *
+     * @param errori lista a cui aggiungere gli errori
+     * @param tipo tipo del contatto, anche {@code null}
+     * @param codiceFiscale codice fiscale scritto nel form
+     * @param partitaIva partita IVA scritta nel form
+     */
     private void controllaDatiFiscali(List<ErroreValidazione> errori, TipoContatto tipo,
             String codiceFiscale, String partitaIva) {
         if (tipo == TipoContatto.AZIENDA) {
@@ -104,15 +132,33 @@ public class ValidatoreContatto implements Validatore<DatiContatto> {
         controllaPartitaIva(errori, partitaIva);
     }
 
+    /**
+     * Dice se un testo è stato compilato.
+     *
+     * @param valore testo da controllare
+     * @return {@code true} se il testo non è {@code null} e non è vuoto
+     */
     private static boolean nonVuoto(String valore) {
         return valore != null && !valore.isEmpty();
     }
 
+    /**
+     * Controlla il codice fiscale di un privato: 16 caratteri alfanumerici oppure 11 cifre.
+     *
+     * @param errori lista a cui aggiungere l'errore
+     * @param codiceFiscale codice fiscale scritto nel form
+     */
     private void controllaCodiceFiscale(List<ErroreValidazione> errori, String codiceFiscale) {
         ControlliTesto.formato(errori, CAMPO_CODICE_FISCALE, codiceFiscale, FORMATO_CODICE_FISCALE,
                 "Codice fiscale: 16 caratteri alfanumerici oppure 11 cifre");
     }
 
+    /**
+     * Controlla che la partita IVA, se c'è, sia di 11 cifre.
+     *
+     * @param errori lista a cui aggiungere l'errore
+     * @param partitaIva partita IVA scritta nel form
+     */
     private void controllaPartitaIva(List<ErroreValidazione> errori, String partitaIva) {
         ControlliTesto.formato(errori, CAMPO_PARTITA_IVA, partitaIva, FORMATO_PARTITA_IVA,
                 "Partita IVA: 11 cifre");

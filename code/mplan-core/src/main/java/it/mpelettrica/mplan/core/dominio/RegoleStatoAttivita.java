@@ -19,11 +19,20 @@ import java.util.Set;
  */
 public final class RegoleStatoAttivita {
 
+    // Map: a ogni stato (chiave) associa il Set degli stati in cui può passare (valore).
     private static final Map<StatoAttivita, Set<StatoAttivita>> TRANSIZIONI = creaTransizioni();
 
+    /** Classe di sole regole statiche: non si crea. */
     private RegoleStatoAttivita() {
     }
 
+    /**
+     * Riempie la tabella delle transizioni ammesse, la stessa della macchina a stati.
+     * {@code EnumMap} ed {@code EnumSet} sono una Map e un Set fatti apposta per gli enum;
+     * {@code EnumSet.noneOf} è l'insieme vuoto, usato per gli stati finali.
+     *
+     * @return la tabella: per ogni stato, gli stati in cui può passare
+     */
     private static Map<StatoAttivita, Set<StatoAttivita>> creaTransizioni() {
         Map<StatoAttivita, Set<StatoAttivita>> transizioni = new EnumMap<>(StatoAttivita.class);
         transizioni.put(StatoAttivita.DA_FARE,
