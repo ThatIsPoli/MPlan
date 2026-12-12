@@ -25,8 +25,9 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.5.2 | 04/12/2026 | Correzioni dopo la revisione: ripristinati la cronologia delle versioni, le schede D3, D4 e D10, le decisioni D8 e D9, la generazione del codice (3.1), il secondo calcolo della complessità (3.6) e le parti tolte dai pattern (3.3) e dall'uso di Java (3.5); NFR.7 sotto la funzionalità (sicurezza) come in ISO/IEC 9126, con un suo scenario (Q8) e l'usabilità in Q9 (2.1); esempio dello stile a strati (2.5). Diagramma di sequenza: `break` estesi a tutte le linee di vita, guardia `else`, nomi dei messaggi `get` e `info` e log come messaggio perso asincrono (1.1) |
 | 0.6.0 | 05/12/2026 | Allineamento al codice (branch `85-modifica-contatti`) e alla specifica 0.5.0: agenda multi-vista (`AgendaView`, `VistaAgenda`, `VistaSettimanaAgenda`, `VistaMeseAgenda`, `AgendaService.attivitaDelPeriodo`), salvataggio congiunto di dati e stato (`AttivitaService.modifica` a 4 parametri, `BarraStatoAttivita`, `DialogoAnnullamento`), validazione telefoni `+39` / 6–15 cifre e C.F./P.IVA aziende, nuove classi di supporto in core e ui, layout responsive (`GUI.1.3`), azioni rapide scheda contatto (`GUI.4.4`) e tracciabilità aggiornata |
 | 0.6.1 | 08/12/2026 | Snellimento e revisione PR #90: aggiornati i rimandi al Documento 3 (`sezione 4` e `9.3`), chiarita l'alternativa in D4, rimossi `NFR.8` (spostato in `FUT.11`) e i riferimenti scolastici in D7 e 3.3, completata la descrizione del pattern Observer (3.3) |
+| 0.6.2 | 12/12/2026 | Sezione 1: diagramma di comunicazione dell'avvio di MPlan e composizione dei moduli (1.2, `Mplan-communication`) e aggiornamento della tabella dei diagrammi |
 
-> **Stato:** bozza. Le sezioni 1, 2 e 3 sono compilate. Mancano le immagini dei diagrammi di comunicazione, di attività, dei package, dei componenti, di deployment e delle classi, il grafo del flusso di controllo (3.6) e i valori delle metriche (3.7): si aggiungono quando il codice è definitivo.
+> **Stato:** bozza. Le sezioni 1, 2 e 3 sono compilate. Mancano le immagini dei diagrammi dei package, dei componenti, di deployment e delle classi, il grafo del flusso di controllo (3.6) e i valori delle metriche (3.7): si aggiungono quando il codice è definitivo.
 
 ---
 
@@ -40,7 +41,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 
 ## 1. Modelling
 
-I diagrammi UML sono disegnati con StarUML v5 in un solo progetto, `docs/uml/mplan.mdj`, che contiene un modello per ogni tipo di diagramma (`Mplan-use-case-diagram`, `Mplan-fsm`, `Mplan-sequence`, `Mplan-class-diagram`). Le immagini sono esportate da StarUML nella cartella **`docs/uml/export/`**, con lo stesso nome del diagramma nel progetto. I diagrammi sono distribuiti nei documenti in cui servono; la tabella indica dove si trova ciascuno.
+I diagrammi UML sono disegnati con StarUML v5 in un solo progetto, `docs/uml/mplan.mdj`, che contiene un modello per ogni tipo di diagramma (`Mplan-use-case-diagram`, `Mplan-fsm`, `Mplan-sequence`, `Mplan-communication`, `Mplan-activity`, `Mplan-class-diagram`). Le immagini sono esportate da StarUML nella cartella **`docs/uml/export/`**, con lo stesso nome del diagramma nel progetto. I diagrammi sono distribuiti nei documenti in cui servono; la tabella indica dove si trova ciascuno.
 
 | Diagramma | Cosa mostra | Dove si trova |
 |---|---|---|
@@ -49,14 +50,14 @@ I diagrammi UML sono disegnati con StarUML v5 in un solo progetto, `docs/uml/mpl
 | Macchina a stati | Navigazione tra le schermate della GUI | Documento 3, Figura 8.2 |
 | Sequenza | Creazione di un contatto azienda (UC2) | 1.1, Figura 1.1 |
 | Sequenza | Gestione di una change request (processo di sviluppo) | Documento 2, Figura 3.1 |
-| Comunicazione | Annullamento di un'attività (UC10) | 1.2 |
-| Attività | Percorso di un'attività, da quando viene fissata a quando si chiude (UC7–UC10) | 1.3 |
+| Comunicazione | Avvio di MPlan, controllo istanza unica, inizializzazione persistenza SQLite e composizione dei moduli | 1.2, Figura 1.2 |
+| Attività | Gestione operativa della giornata dall'Agenda agli interventi (UC6, UC8–UC10) | 1.3, Figura 1.3 |
 | Package | Moduli Maven e loro package | 2.4 |
 | Componenti | Strati e connettori | 2.5 |
 | Deployment | PC, JVM, browser e file del database | 2.6 |
 | Classi | Un diagramma per ogni modulo Maven | 3.1 |
 
-I diagrammi di comunicazione, di attività, dei package, dei componenti e di deployment sono ancora da disegnare: nel testo c'è uno spazio riservato. Le immagini dei diagrammi delle classi si aggiungono quando il codice è definitivo (3.1).
+I diagrammi dei package, dei componenti e di deployment sono ancora da disegnare: nel testo c'è uno spazio riservato. Le immagini dei diagrammi delle classi si aggiungono quando il codice è definitivo (3.1).
 
 ### 1.1 Creare un contatto azienda
 
@@ -66,11 +67,13 @@ I diagrammi di comunicazione, di attività, dei package, dei componenti e di dep
 
 Le linee di vita di servizio, transazioni e repository usano le interfacce (`ContattoService`, `GestoreTransazioni`, `ContattoRepository`), implementate da `ContattoServiceImpl`, `GestoreTransazioniJooq` e `JooqContattoRepository`. Il diagramma impiega attore, barre di attivazione, messaggi sincroni con ritorni (valore o effetto), asincroni (azioni utente e avviso), di creazione (`nuovo`) e persi (log), frammenti `alt`, `loop`, `break`, `opt`, `critical`, invariante di stato e `ref`, coprendo i requisiti di UC2 (FUN.1.2, FUN.1.4, FUN.15, DAT.1.4–1.7, DAT.5; collegamento requisito → caso d'uso, Documento 3, sezione 4).
 
-### 1.2 Annullare un'attività
+### 1.2 Avvio di MPlan e composizione dei moduli
 
-*[Spazio riservato: diagramma di comunicazione, StarUML]*
+![Diagramma di comunicazione dell'avvio di MPlan](../uml/export/mplan-communication-avvio.jpg)
 
-Si usa il diagramma di comunicazione (non quello di temporizzazione, mancando vincoli in tempo reale, D1). Mostrerà il salvataggio di un'attività annullata (UC10, FUN.12): dal form il salvataggio congiunto usa `AttivitaService.modifica(id, dati, ANNULLATA, motivo)` (mentre `annulla(id, motivo)` resta nel contratto del servizio); in transazione il servizio carica l'attività, verifica la transizione (`RegoleStatoAttivita`), valida il motivo, salva e notifica `RegistroModifiche` (pattern Observer, 3.3, FUN.13).
+*Figura 1.2 – Avvio di MPlan e composizione dei moduli (diagramma di comunicazione).* Si usa il diagramma di comunicazione (non quello di temporizzazione, mancando vincoli in tempo reale, D1) per evidenziare le collaborazioni tra le classi interne di `mplan-app`, `mplan-persistence` e `mplan-core` all'avvio del programma. Quando l'utente avvia MPlan (`1`), `MPlanApplication` verifica con `portaOccupata()` se la porta locale su `127.0.0.1` è già in uso (`2`, NFR.7, Q8). Se `[occupata]` (secondo avvio), crea `AperturaBrowser` (`3`) e richiama `apri()` (`4`) per riaprire il browser sull'istanza già attiva, terminando poi il nuovo processo senza inizializzare il contesto. Se `[!occupata]`, attiva `ConfigurazioneMPlan` (`5–10`): crea la cartella del database (`5.1`), istanzia `PersistenzaFactory` (`5.2`, pattern Factory, P4, D6) — che a sua volta crea `ContestoTransazione` (`5.2.1`) e `InizializzatoreSchema` (`5.2.2`) — e invoca `inizializzaSchema()` (`5.3` → `5.3.1`), che legge e suddivide `/schema.sql` (`5.3.1.1`) ed esegue in transazione ogni istruzione DDL `IF NOT EXISTS` (`5.3.1.2`, Q6). Ottiene quindi dalla factory il gestore delle transazioni e i repository (`6–8.1`, D5), crea `AttivitaServiceImpl` (`9.1`) e `RegistroModifiche` (`9.2`) registrando l'osservatore con `aggiungiOsservatore()` (`9.3`, pattern Observer, P1, FUN.13), istanzia `AperturaBrowser` (`10–10.1`) e, a server pronto, richiama `apri()` (`11`), che verifica `browserDisponibile()` (`11.1`) o segnala l'indirizzo nel log se `[!disponibile]` (`11.2`, D7).
+
+Per mantenere il diagramma leggibile e focalizzato sulle sole classi interne del progetto, gli oggetti di librerie esterne o standard Java (`SpringApplication`, `DSLContext`, `Desktop`) non compaiono come linee di vita: le chiamate `5–11` rappresentano il bootstrap orchestrato da Spring Boot tramite i metodi `@Bean` di `ConfigurazioneMPlan` e l'evento `ApplicationReadyEvent` su `AperturaBrowser`. Per la stessa ragione il diagramma mostra la catena rappresentativa fino ad `AttivitaServiceImpl` e `RegistroModifiche`, mentre `Clock`, `ContattoRepository`, `ContattoServiceImpl`, `AgendaServiceImpl` e `ChiusuraApplicazioneImpl` vengono istanziati da `ConfigurazioneMPlan` con il medesimo meccanismo. Il diagramma impiega attore, oggetti `NomeOggetto:NomeClasse`, link multi-messaggio, autocollegamenti, numerazione decimale gerarchica, guardie mutualmente esclusive, iterazione `*[...]`, valori di ritorno assegnati inline e messaggi `«create»` (omettendo le frecce di risposta come previsto dalla notazione), coprendo i requisiti e le decisioni `NFR.4`, `NFR.6`, `NFR.7`, `Q6`, `Q8`, `D2`, `D5`, `D6`, `D7`, `D9`, `FUN.13` e i pattern `P1` e `P4`.
 
 ### 1.3 Gestione operativa della giornata
 
