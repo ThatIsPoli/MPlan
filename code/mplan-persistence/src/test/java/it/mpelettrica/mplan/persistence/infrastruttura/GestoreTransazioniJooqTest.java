@@ -5,12 +5,14 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import it.mpelettrica.mplan.api.Attivita;
 import it.mpelettrica.mplan.api.Contatto;
@@ -137,6 +139,15 @@ class GestoreTransazioniJooqTest {
         }));
 
         assertTrue(contattoRepo.trova(altro.id()).isEmpty());
+    }
+
+    @Test
+    void erroreConnessioneAllAvvioTransazioneLanciaPersistenzaException(@TempDir Path dirTemp) {
+        String urlInesistente = "jdbc:sqlite:" + dirTemp.resolve("cartella-assente").resolve("mplan.db");
+        GestoreTransazioni gestoreRotto = new PersistenzaFactory(urlInesistente).creaGestoreTransazioni();
+
+        assertThrows(PersistenzaException.class, () -> gestoreRotto.inTransazione(() -> { }));
+        assertThrows(PersistenzaException.class, () -> gestoreRotto.inTransazione(() -> "valore"));
     }
 
     private static Contatto contatto(String nome) {

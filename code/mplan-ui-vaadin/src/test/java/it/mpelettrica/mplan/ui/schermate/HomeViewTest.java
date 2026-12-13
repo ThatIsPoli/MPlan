@@ -55,10 +55,10 @@ class HomeViewTest {
     void ricercaFiltraPerNomeCognomeTelefonoCfPIvaEClicRigaApreScheda() {
         Contatto mario = new Contatto(
                 UUID.randomUUID(), "Mario", "Rossi", "Via Roma 1",
-                List.of("+39 333111222"), "RSSMRA80A01A794X", null, TipoContatto.PRIVATO);
+                List.of("+39 333 111 222"), "RSSMRA80A01A794X", null, TipoContatto.PRIVATO);
         Contatto azienda = new Contatto(
-                UUID.randomUUID(), "Beta Impianti", null, "Via Bergamo 5",
-                List.of("+39 035998877"), "12345678901", "12345678901", TipoContatto.AZIENDA);
+                UUID.randomUUID(), "Beta Impianti", "   ", "Via Bergamo 5",
+                List.of("+39 035 998877"), "12345678901", "12345678901", TipoContatto.AZIENDA);
         env.contatti().aggiungiDiretto(mario);
         env.contatti().aggiungiDiretto(azienda);
 
@@ -75,10 +75,14 @@ class HomeViewTest {
         assertEquals("1 di 2 contatti",
                 env.window().findSpan().withClassName("mplan-sottotitolo-pagina").getText());
 
-        // Ricerca per telefono, CF e P.IVA.
+        // Ricerca per telefono (anche ignorando gli spazi, DAT.1.4 / FUN.3.1), CF e P.IVA.
         ricerca.setValue("0359988");
         assertEquals(1, griglia.size());
         assertEquals(azienda, griglia.getRow(0));
+
+        ricerca.setValue("+39333111222");
+        assertEquals(1, griglia.size());
+        assertEquals(mario, griglia.getRow(0));
 
         ricerca.setValue("RSSMRA80");
         assertEquals(1, griglia.size());

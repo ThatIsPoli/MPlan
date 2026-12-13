@@ -163,5 +163,52 @@ class NavigatoreTest {
         nav.aggiornaVistaAgenda(null);
         assertNull(nav.dataAgenda());
         assertNull(nav.vistaAgenda());
+
+        // Chiamata diretta a vaiAAgenda() mentre si e' gia' su agenda: resetta periodo e vista.
+        nav.aggiornaDataAgenda(LocalDate.of(2026, 11, 1));
+        nav.aggiornaVistaAgenda(VistaAgenda.MESE);
+        nav.vaiAAgenda();
+        assertInstanceOf(AgendaView.class, env.window().getCurrentView());
+        assertEquals(env.agenda().oggi(), nav.dataAgenda());
+        assertEquals(VistaAgenda.GIORNO, nav.vistaAgenda());
+    }
+
+    @Test
+    void uscitaAnnullataRimuoveListenerPendenteENonCorrompePilaSuIndietroODiretta() {
+        Contatto c = new Contatto(UUID.randomUUID(), "Elena", "Verdi", null, List.of(), null, null, null);
+        LocalDate dataPassata = LocalDate.of(2026, 11, 15);
+        Attivita a = new Attivita(
+                UUID.randomUUID(), c.id(), "Lavoro Novembre", dataPassata, null, null, null,
+                StatoAttivita.DA_FARE, null);
+        env.contatti().aggiungiDiretto(c);
+        env.attivita().aggiungiDiretta(a);
+
+        env.window().navigate(AgendaView.class);
+        env.window().findSelect(VistaAgenda.class).withAriaLabel("Vista agenda").selectItem("Mese");
+        env.window().findButton().withAriaLabel("Mese precedente").withoutClassName("mplan-cal-nav").click();
+        env.window().findDiv().withClassName("mplan-mese-voce")
+                .withCondition(d -> d.getElement().getTextRecursively().contains("Lavoro Novembre")).click();
+        assertInstanceOf(FormAttivitaView.class, env.window().getCurrentView());
+
+        // Rende il form sporco, prova ad andare in Agenda dalla topbar e annulla.
+        env.window().findTextField().withLabel("Titolo").setValue("Titolo modificato");
+        env.window().findButton().withText("Agenda").click();
+        env.window().findButton().withText("Resta nel form").click();
+
+        // Anche annullando una chiamata diretta a nav.indietro() la pila non deve essere consumata.
+        env.navigatore().indietro();
+        env.window().findButton().withText("Resta nel form").click();
+
+        // Ripristina il titolo originale (form pulito) e simula ritorno diretto (es. tasto Indietro del browser):
+        // il vecchio listener pendente di vaiAAgenda() non deve scattare ne' resettare vista/data agenda.
+        env.window().findTextField().withLabel("Titolo").setValue("Lavoro Novembre");
+        env.window().navigate(AgendaView.class);
+        assertEquals(VistaAgenda.MESE, env.navigatore().vistaAgenda());
+        assertEquals(LocalDate.of(2026, 11, 10), env.navigatore().dataAgenda());
+
+        // Rientrando e tornando con Indietro del form, la pila e' ancora coerente.
+        env.navigatore().vaiAApriAttivita(a.id());
+        env.window().findButton().withText("Indietro").atIndex(1).click();
+        assertInstanceOf(AgendaView.class, env.window().getCurrentView());
     }
 }

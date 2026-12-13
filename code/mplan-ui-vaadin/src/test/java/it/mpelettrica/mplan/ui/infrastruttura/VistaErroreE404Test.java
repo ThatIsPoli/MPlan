@@ -92,4 +92,15 @@ class VistaErroreE404Test {
         env.window().findButton().inside(vista).withText("Torna alla Home").click();
         assertInstanceOf(HomeView.class, env.window().getCurrentView());
     }
+
+    @Test
+    void errorePersistenzaAllIngressoDiUnaVistaInstradaSuVistaErrore() {
+        env.contatti().impostaErroreLettura(new PersistenzaException("database non raggiungibile"));
+
+        env.window().navigate("", VistaErrore.class);
+
+        assertEquals("Qualcosa non ha funzionato", env.window().findH1().component().getText());
+        assertTrue(env.window().findParagraph().component().getText()
+                .contains("Impossibile leggere o salvare i dati"));
+    }
 }

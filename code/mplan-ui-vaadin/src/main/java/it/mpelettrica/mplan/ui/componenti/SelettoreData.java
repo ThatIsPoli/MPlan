@@ -55,6 +55,8 @@ public final class SelettoreData extends CustomField<LocalDate> {
 
     private boolean solaLettura;
 
+    private boolean obbligatoria;
+
     /**
      * Crea un selettore di data con un fornitore esplicito della data odierna.
      *
@@ -78,6 +80,16 @@ public final class SelettoreData extends CustomField<LocalDate> {
      */
     public void impostaAriaLabel(String ariaLabel) {
         campoTesto.setAriaLabel(ariaLabel);
+    }
+
+    /**
+     * Indica se lo svuotamento del campo deve essere segnalato subito come data non valida
+     * (ad esempio nel comando "Vai a una data" dell'agenda).
+     *
+     * @param obbligatoria {@code true} per segnalare come invalido anche il campo vuoto
+     */
+    public void impostaObbligatoria(boolean obbligatoria) {
+        this.obbligatoria = obbligatoria;
     }
 
     /**
@@ -163,7 +175,12 @@ public final class SelettoreData extends CustomField<LocalDate> {
         if (testo == null || testo.isBlank()) {
             testoNonValido = false;
             dataSelezionata = null;
-            setInvalid(false);
+            if (obbligatoria) {
+                setErrorMessage(LocalizzazioneDate.DATA_NON_VALIDA);
+                setInvalid(true);
+            } else {
+                setInvalid(false);
+            }
             aggiornaCalendario();
             setModelValue(null, true);
             return;

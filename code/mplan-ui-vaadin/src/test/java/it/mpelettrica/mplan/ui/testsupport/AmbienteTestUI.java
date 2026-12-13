@@ -104,6 +104,10 @@ public final class AmbienteTestUI implements AutoCloseable {
     /**
      * Simula la pressione di un tasto su un componente su cui e' registrato uno shortcut con
      * {@code listenOn(target)}.
+     *
+     * @param uiContext contesto UI browserless attivo
+     * @param target    componente che riceve l'evento tastiera
+     * @param tasto     tasto da simulare
      */
     public static void simulaTastoSu(BrowserlessUIContext uiContext, Component target, Key tasto) {
         uiContext.activate();
@@ -147,6 +151,8 @@ public final class AmbienteTestUI implements AutoCloseable {
     /**
      * Simula un clic su un componente restituito da un {@code VirtualListTester} (che non e'
      * attaccato alla {@code UI}).
+     *
+     * @param componente componente virtuale su cui inviare l'evento clic
      */
     public static void cliccaComponenteVirtuale(Component componente) {
         ComponentUtil.fireEvent(componente, new ClickEvent<>(componente, true, 0, 0, 0, 0, 0, 0, false, false, false, false));

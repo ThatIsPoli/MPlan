@@ -100,7 +100,7 @@ class SelettoreDataTest {
     }
 
     @Test
-    void svuotareTestoDopoInputNonValidoRipulisceStatoENotificaAscoltatori() {
+    void svuotareTestoDopoInputNonValidoRipulisceStatoSeFacoltativoEMantieneErroreSeObbligatorio() {
         AtomicInteger notifiche = new AtomicInteger();
         try (BrowserlessUIContext window = BrowserlessUIContext.forComponent(() -> {
             SelettoreData s = new SelettoreData(() -> OGGI);
@@ -121,12 +121,20 @@ class SelettoreDataTest {
             assertTrue(selettore.isInvalid());
             assertEquals(1, notifiche.get());
 
-            // Poi l'utente svuota il campo: lo stato di errore deve sparire e il listener deve essere informato
-            // o comunque il valore deve restare null senza stato non valido residuo.
+            // In modalita' facoltativa (default, DAT.2.2) svuotare il campo rimuove lo stato di errore.
             window.findTextField().withAriaLabel("Data").setValue("");
             assertFalse(selettore.haTestoNonValido());
             assertFalse(selettore.isInvalid());
             assertNull(selettore.getValue());
+
+            // In modalita' obbligatoria (es. AgendaView) anche lo svuotamento dopo input invalido resta in errore.
+            selettore.impostaObbligatoria(true);
+            window.findTextField().withAriaLabel("Data").setValue("abc");
+            assertTrue(selettore.isInvalid());
+            window.findTextField().withAriaLabel("Data").setValue("");
+            assertFalse(selettore.haTestoNonValido());
+            assertTrue(selettore.isInvalid());
+            assertEquals(LocalizzazioneDate.DATA_NON_VALIDA, selettore.getErrorMessage());
         }
     }
 }

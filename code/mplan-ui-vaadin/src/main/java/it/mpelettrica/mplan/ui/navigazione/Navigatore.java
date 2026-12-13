@@ -88,20 +88,7 @@ public class Navigatore {
      * Torna alla schermata principale e dimentica le schermate visitate.
      */
     public void vaiAHome() {
-        annullaAzionePendente();
-        UI uiCorrente = ui();
-        if (ROTTA_HOME.equals(posizioneAttuale())) {
-            pilaRotte.clear();
-            uiCorrente.navigate(ROTTA_HOME);
-            return;
-        }
-        azioneNavigazionePendente = uiCorrente.addBeforeEnterListener(evento -> {
-            annullaAzionePendente();
-            if (ROTTA_HOME.equals(evento.getLocation().getPath())) {
-                pilaRotte.clear();
-            }
-        });
-        uiCorrente.navigate(ROTTA_HOME);
+        eseguiAllIngresso(ROTTA_HOME, pilaRotte::clear);
     }
 
     /**
@@ -110,18 +97,14 @@ public class Navigatore {
      * @param idContatto identificativo del contatto da mostrare; non {@code null}
      */
     public void vaiASchedaContatto(UUID idContatto) {
-        annullaAzionePendente();
-        memorizzaPosizione();
-        ui().navigate(indirizzo(ROTTA_SCHEDA_CONTATTO, PARAMETRO_CONTATTO, idContatto));
+        vaiConRitorno(indirizzo(ROTTA_SCHEDA_CONTATTO, PARAMETRO_CONTATTO, idContatto));
     }
 
     /**
      * Apre il form per inserire un nuovo contatto.
      */
     public void vaiANuovoContatto() {
-        annullaAzionePendente();
-        memorizzaPosizione();
-        ui().navigate(ROTTA_NUOVO_CONTATTO);
+        vaiConRitorno(ROTTA_NUOVO_CONTATTO);
     }
 
     /**
@@ -130,9 +113,7 @@ public class Navigatore {
      * @param idContatto identificativo del contatto da modificare; non {@code null}
      */
     public void vaiAModificaContatto(UUID idContatto) {
-        annullaAzionePendente();
-        memorizzaPosizione();
-        ui().navigate(indirizzo(ROTTA_MODIFICA_CONTATTO, PARAMETRO_CONTATTO, idContatto));
+        vaiConRitorno(indirizzo(ROTTA_MODIFICA_CONTATTO, PARAMETRO_CONTATTO, idContatto));
     }
 
     /**
@@ -141,9 +122,7 @@ public class Navigatore {
      * @param idContatto identificativo del contatto a cui appartiene l'attivita'; non {@code null}
      */
     public void vaiANuovaAttivita(UUID idContatto) {
-        annullaAzionePendente();
-        memorizzaPosizione();
-        ui().navigate(indirizzo(ROTTA_NUOVA_ATTIVITA, PARAMETRO_CONTATTO, idContatto));
+        vaiConRitorno(indirizzo(ROTTA_NUOVA_ATTIVITA, PARAMETRO_CONTATTO, idContatto));
     }
 
     /**
@@ -152,9 +131,7 @@ public class Navigatore {
      * @param idAttivita identificativo dell'attivita' da aprire; non {@code null}
      */
     public void vaiAApriAttivita(UUID idAttivita) {
-        annullaAzionePendente();
-        memorizzaPosizione();
-        ui().navigate(indirizzo(ROTTA_ATTIVITA, PARAMETRO_ATTIVITA, idAttivita));
+        vaiConRitorno(indirizzo(ROTTA_ATTIVITA, PARAMETRO_ATTIVITA, idAttivita));
     }
 
     /**
@@ -162,24 +139,14 @@ public class Navigatore {
      * vista memorizzati in precedenza vengono dimenticati quando la navigazione diventa effettiva.
      */
     public void vaiAAgenda() {
-        annullaAzionePendente();
-        UI uiCorrente = ui();
         String provenienza = posizioneAttuale();
-        if (ROTTA_AGENDA.equals(provenienza)) {
+        eseguiAllIngresso(ROTTA_AGENDA, () -> {
             dataAgenda = null;
             vistaAgenda = null;
-            uiCorrente.navigate(ROTTA_AGENDA);
-            return;
-        }
-        azioneNavigazionePendente = uiCorrente.addBeforeEnterListener(evento -> {
-            annullaAzionePendente();
-            if (ROTTA_AGENDA.equals(evento.getLocation().getPath())) {
-                dataAgenda = null;
-                vistaAgenda = null;
+            if (!ROTTA_AGENDA.equals(provenienza)) {
                 memorizzaPosizione(provenienza);
             }
         });
-        uiCorrente.navigate(ROTTA_AGENDA);
     }
 
     /**
@@ -236,32 +203,62 @@ public class Navigatore {
     }
 
     /**
+     * Annulla un eventuale aggiornamento pendente della pila o dello stato agenda quando l'utente
+     * decide di restare nella schermata corrente dopo una richiesta di uscita.
+     */
+    public void annullaNavigazionePendente() {
+        if (azioneNavigazionePendente != null) {
+            azioneNavigazionePendente.remove();
+            azioneNavigazionePendente = null;
+        }
+    }
+
+    /**
      * Toglie dalla pila le voci uguali alla schermata attuale, che restano quando l'utente usa il
      * pulsante indietro del browser, e poi va alla voce precedente o, a pila vuota, al ripiego.
      */
     private void tornaIndietroOppure(String ripiego) {
-        annullaAzionePendente();
         String posizione = posizioneAttuale();
-        while (!pilaRotte.isEmpty() && pilaRotte.peek().equals(posizione)) {
-            pilaRotte.pop();
+        Deque<String> nuovaPila = new ArrayDeque<>(pilaRotte);
+        while (!nuovaPila.isEmpty() && nuovaPila.peek().equals(posizione)) {
+            nuovaPila.pop();
         }
-        ui().navigate(pilaRotte.isEmpty() ? ripiego : pilaRotte.pop());
+        String destinazione = nuovaPila.isEmpty() ? ripiego : nuovaPila.pop();
+        eseguiAllIngresso(destinazione, () -> {
+            pilaRotte.clear();
+            pilaRotte.addAll(nuovaPila);
+        });
     }
 
-    private void memorizzaPosizione() {
-        memorizzaPosizione(posizioneAttuale());
+    private void vaiConRitorno(String destinazione) {
+        String provenienza = posizioneAttuale();
+        eseguiAllIngresso(destinazione, () -> {
+            if (!destinazione.equals(provenienza)) {
+                memorizzaPosizione(provenienza);
+            }
+        });
+    }
+
+    private void eseguiAllIngresso(String destinazione, Runnable azione) {
+        annullaNavigazionePendente();
+        UI uiCorrente = ui();
+        if (destinazione.equals(posizioneAttuale())) {
+            azione.run();
+            uiCorrente.navigate(destinazione);
+            return;
+        }
+        azioneNavigazionePendente = uiCorrente.addBeforeEnterListener(evento -> {
+            annullaNavigazionePendente();
+            if (destinazione.equals(evento.getLocation().getPathWithQueryParameters())) {
+                azione.run();
+            }
+        });
+        uiCorrente.navigate(destinazione);
     }
 
     private void memorizzaPosizione(String posizione) {
         if (!posizione.equals(pilaRotte.peek())) {
             pilaRotte.push(posizione);
-        }
-    }
-
-    private void annullaAzionePendente() {
-        if (azioneNavigazionePendente != null) {
-            azioneNavigazionePendente.remove();
-            azioneNavigazionePendente = null;
         }
     }
 

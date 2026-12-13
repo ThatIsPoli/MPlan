@@ -4,11 +4,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.nio.file.Path;
 import java.util.List;
 import java.util.UUID;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import it.mpelettrica.mplan.api.Contatto;
 import it.mpelettrica.mplan.api.PersistenzaException;
@@ -168,5 +170,17 @@ class JooqContattoRepositoryTest {
         Contatto inesistente = new Contatto(
                 UUID.randomUUID(), "Fantasma", null, null, List.of(), null, null, null);
         assertThrows(IllegalArgumentException.class, () -> repository.aggiorna(inesistente));
+    }
+
+    @Test
+    void erroreConnessioneSuTuttiAggiungiEAggiornaLanciaPersistenzaException(@TempDir Path dirTemp) {
+        String urlInesistente = "jdbc:sqlite:" + dirTemp.resolve("cartella-assente").resolve("mplan.db");
+        ContattoRepository repoRotto = new PersistenzaFactory(urlInesistente).creaContattoRepository();
+        Contatto contatto = new Contatto(
+                UUID.randomUUID(), "Mario", "Rossi", null, List.of("+39 333 111222"), null, null, null);
+
+        assertThrows(PersistenzaException.class, repoRotto::tutti);
+        assertThrows(PersistenzaException.class, () -> repoRotto.aggiungi(contatto));
+        assertThrows(PersistenzaException.class, () -> repoRotto.aggiorna(contatto));
     }
 }

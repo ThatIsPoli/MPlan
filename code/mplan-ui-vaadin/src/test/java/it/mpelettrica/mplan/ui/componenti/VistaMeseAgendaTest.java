@@ -49,9 +49,9 @@ class VistaMeseAgendaTest {
         UUID idPrima = UUID.randomUUID();
         List<VoceAgenda> voci = List.of(
                 voce(idPrima, "Att 1", giornoAffollato, StatoAttivita.DA_FARE),
-                voce(UUID.randomUUID(), "Att 2", giornoAffollato, StatoAttivita.PARZIALE),
+                voce(UUID.randomUUID(), "Att 2", giornoAffollato, StatoAttivita.ANNULLATA),
                 voce(UUID.randomUUID(), "Att 3", giornoAffollato, StatoAttivita.COMPLETATA),
-                voce(UUID.randomUUID(), "Att 4", giornoAffollato, StatoAttivita.ANNULLATA),
+                voce(UUID.randomUUID(), "Att 4", giornoAffollato, StatoAttivita.PARZIALE),
                 voce(UUID.randomUUID(), "Tris 1", giornoCon3, StatoAttivita.DA_FARE),
                 voce(UUID.randomUUID(), "Tris 2", giornoCon3, StatoAttivita.DA_FARE),
                 voce(UUID.randomUUID(), "Tris 3", giornoCon3, StatoAttivita.DA_FARE));
@@ -67,6 +67,7 @@ class VistaMeseAgendaTest {
             assertTrue(window.findButton().withText("+2 altre").exists());
             assertTrue(window.findButton().withText("+1 altra").exists());
             assertTrue(window.findDiv().withClassName("mplan-mese-fuori").exists());
+            assertTrue(window.findDiv().withClassName("mplan-attivita-annullata").exists());
 
             // Click su chip attività.
             window.findDiv().withClassName("mplan-mese-voce")

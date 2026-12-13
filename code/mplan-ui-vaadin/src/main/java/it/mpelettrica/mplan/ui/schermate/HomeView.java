@@ -151,12 +151,22 @@ public final class HomeView extends VerticalLayout implements BeforeEnterObserve
     }
 
     private static boolean corrisponde(Contatto contatto, String cercato) {
-        return Stream.concat(
-                        Stream.of(contatto.nome(), contatto.cognome(), nomeCompleto(contatto),
-                                contatto.codiceFiscale(), contatto.partitaIva()),
-                        contatto.telefoni().stream())
+        boolean corrispondeAnagrafica = Stream.of(contatto.nome(), contatto.cognome(), nomeCompleto(contatto),
+                        contatto.codiceFiscale(), contatto.partitaIva())
                 .filter(Objects::nonNull)
                 .anyMatch(valore -> valore.toLowerCase(LocalizzazioneDate.ITALIANO).contains(cercato));
+        if (corrispondeAnagrafica) {
+            return true;
+        }
+        String cercatoSenzaSpazi = cercato.replace(" ", "");
+        return contatto.telefoni().stream()
+                .filter(Objects::nonNull)
+                .anyMatch(numero -> {
+                    String minuscolo = numero.toLowerCase(LocalizzazioneDate.ITALIANO);
+                    return minuscolo.contains(cercato)
+                            || (!cercatoSenzaSpazi.isEmpty()
+                                    && minuscolo.replace(" ", "").contains(cercatoSenzaSpazi));
+                });
     }
 
     private void apriContattoConFocus() {
@@ -282,6 +292,7 @@ public final class HomeView extends VerticalLayout implements BeforeEnterObserve
      * @return il nome completo, ad esempio "Mario Rossi"
      */
     static String nomeCompleto(Contatto contatto) {
-        return contatto.cognome() == null ? contatto.nome() : contatto.nome() + " " + contatto.cognome();
+        String cognome = contatto.cognome();
+        return cognome == null || cognome.isBlank() ? contatto.nome() : contatto.nome() + " " + cognome;
     }
 }

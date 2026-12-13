@@ -187,4 +187,38 @@ class FormAttivitaViewTest {
         env.window().findButton().withText("Esci senza salvare").click();
         assertInstanceOf(HomeView.class, env.window().getCurrentView());
     }
+
+    @Test
+    void attivitaCompletataRestaModificabileNeiTestiEAnnullaSceltaNascondeAnteprimaMotivo() {
+        Attivita completata = env.attivita().aggiungiDiretta(new Attivita(
+                UUID.randomUUID(), contatto.id(), "Intervento finito",
+                LocalDate.of(2026, 12, 10), null, "Descrizione iniziale", null,
+                StatoAttivita.COMPLETATA, null));
+
+        env.window().navigate(HomeView.class);
+        env.navigatore().vaiASchedaContatto(contatto.id());
+        env.navigatore().vaiAApriAttivita(completata.id());
+
+        assertFalse(env.window().findTextField().withLabel("Titolo").component().isReadOnly());
+        assertTrue(env.window().findButton().withText("Salva").exists());
+        env.window().findTextArea().withLabel("Note").setValue("Materiali per fattura");
+        env.window().findButton().withText("Salva").click();
+
+        Attivita aggiornata = env.attivita().trova(completata.id()).orElseThrow();
+        assertEquals(StatoAttivita.COMPLETATA, aggiornata.stato());
+        assertEquals("Materiali per fattura", aggiornata.note());
+
+        // Bozza di annullamento poi revocata con "Annulla scelta" nasconde l'anteprima del motivo.
+        Attivita aperta = env.attivita().aggiungiDiretta(new Attivita(
+                UUID.randomUUID(), contatto.id(), "Da annullare forse",
+                LocalDate.of(2026, 12, 11), null, null, null, StatoAttivita.DA_FARE, null));
+        env.navigatore().vaiAApriAttivita(aperta.id());
+        env.window().findButton().withText("Annulla attività").click();
+        env.window().findTextArea().withLabel("Motivo dell'annullamento").setValue("Motivo provvisorio");
+        env.window().findButton().withText("Conferma annullamento").click();
+        assertTrue(env.window().findDiv().withClassName("mplan-motivo-bozza").exists());
+
+        env.window().findButton().withText("Annulla scelta").click();
+        assertFalse(env.window().findDiv().withClassName("mplan-motivo-bozza").exists());
+    }
 }

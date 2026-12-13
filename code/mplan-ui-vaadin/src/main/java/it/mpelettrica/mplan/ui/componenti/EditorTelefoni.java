@@ -110,6 +110,22 @@ public final class EditorTelefoni extends VerticalLayout {
         });
     }
 
+    /**
+     * Porta il focus sul primo campo di telefono attualmente in errore, se presente.
+     */
+    public void focusPrimoErrore() {
+        for (RigaTelefono riga : righeTelefono) {
+            if (riga.prefisso().isInvalid()) {
+                riga.prefisso().focus();
+                return;
+            }
+            if (riga.numero().isInvalid()) {
+                riga.numero().focus();
+                return;
+            }
+        }
+    }
+
     private void aggiungiRigaVuota() {
         aggiungiRiga(PREFISSO_PREDEFINITO, "");
     }

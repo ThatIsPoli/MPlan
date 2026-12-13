@@ -80,6 +80,11 @@ class AgendaViewTest {
         assertTrue(vaiA.isInvalid());
         assertEquals(LocalDate.of(2026, 12, 25), env.navigatore().dataAgenda());
 
+        // Svuotare il campo dopo una data non valida in agenda mantiene lo stato di errore (data obbligatoria).
+        env.window().findTextField().inside(vaiA).setValue("");
+        assertTrue(vaiA.isInvalid());
+        assertEquals(LocalDate.of(2026, 12, 25), env.navigatore().dataAgenda());
+
         // Pulsante Oggi riporta ad oggi mantenendo la vista Settimana.
         env.window().findButton().withText("Oggi").withoutClassName("mplan-cal-footer-btn").click();
         assertEquals(oggi, env.navigatore().dataAgenda());

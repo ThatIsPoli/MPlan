@@ -272,6 +272,7 @@ public final class AgendaView extends VerticalLayout implements BeforeEnterObser
         SelettoreData selettore = new SelettoreData(agendaService::oggi);
         selettore.addClassName("mplan-vai-a");
         selettore.impostaAriaLabel("Vai a una data");
+        selettore.impostaObbligatoria(true);
         selettore.addValueChangeListener(evento -> {
             if (evento.isFromClient()) {
                 vaiAData();

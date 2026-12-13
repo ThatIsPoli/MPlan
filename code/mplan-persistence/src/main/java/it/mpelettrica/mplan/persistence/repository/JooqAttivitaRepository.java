@@ -46,7 +46,7 @@ public class JooqAttivitaRepository implements AttivitaRepository {
         return contesto.dslCorrente().selectFrom(ATTIVITA)
                 .where(ATTIVITA.ID.eq(id.toString()))
                 .fetchOptional() // esegue la query
-                .map(AttivitaMapper::daRecord); // 
+                .map(AttivitaMapper::daRecord); // converte la riga del database in Attivita
     }
 
     /**

@@ -13,6 +13,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.jooq.DSLContext;
 import org.jooq.Field;
 import org.jooq.exception.DataAccessException;
@@ -31,7 +33,9 @@ import it.mpelettrica.mplan.persistence.mapping.ContattoMapper;
  */
 public class JooqContattoRepository implements ContattoRepository {
 
-	// In SQLite ogni tabella ha una colonna nascosta chiamata rowid, che indica il numero della riga
+    private static final Logger LOG = LogManager.getLogger(JooqContattoRepository.class);
+
+    // In SQLite ogni tabella ha una colonna nascosta chiamata rowid, che indica il numero della riga
     private static final Field<Object> ORDINE_INSERIMENTO = DSL.field(DSL.name("rowid"));
 
     private final ContestoTransazione contesto;
@@ -75,6 +79,7 @@ public class JooqContattoRepository implements ContattoRepository {
                 return leggiContatti(dsl, telefoni);
             });
         } catch (DataAccessException e) {
+            LOG.error("Errore di accesso ai dati durante la lettura dei contatti", e);
             throw new PersistenzaException("Errore di accesso ai dati durante la lettura dei contatti", e);
         }
     }
@@ -93,6 +98,7 @@ public class JooqContattoRepository implements ContattoRepository {
                 inserisciTelefoni(dsl, contatto);
             });
         } catch (DataAccessException e) {
+            LOG.error("Errore di accesso ai dati durante l'inserimento del contatto {}", contatto.id(), e);
             throw new PersistenzaException("Errore di accesso ai dati durante l'inserimento del contatto", e);
         }
     }
@@ -118,6 +124,7 @@ public class JooqContattoRepository implements ContattoRepository {
                 inserisciTelefoni(dsl, contatto);
             });
         } catch (DataAccessException e) {
+            LOG.error("Errore di accesso ai dati durante l'aggiornamento del contatto {}", contatto.id(), e);
             throw new PersistenzaException("Errore di accesso ai dati durante l'aggiornamento del contatto", e);
         }
     }

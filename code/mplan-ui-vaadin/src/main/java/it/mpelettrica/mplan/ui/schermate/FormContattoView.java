@@ -153,7 +153,7 @@ public final class FormContattoView extends VerticalLayout implements BeforeEnte
         if (esciSenzaConferma || !haModificheNonSalvate()) {
             return;
         }
-        SupportoForm.confermaUscitaConModifiche(evento);
+        SupportoForm.confermaUscitaConModifiche(evento, navigatore::annullaNavigazionePendente);
     }
 
     private void preparaNuovoContatto() {
@@ -233,6 +233,9 @@ public final class FormContattoView extends VerticalLayout implements BeforeEnte
             }
         }
         SupportoForm.mostraErroriSuiCampi(campiPerNome, suiCampi);
+        if (suiCampi.isEmpty()) {
+            editorTelefoni.focusPrimoErrore();
+        }
     }
 
     private void pulisciErrori() {

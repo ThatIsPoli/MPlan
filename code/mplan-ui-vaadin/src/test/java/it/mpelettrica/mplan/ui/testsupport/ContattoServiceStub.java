@@ -126,19 +126,20 @@ public final class ContattoServiceStub implements ContattoService {
         for (String numero : telefoni) {
             String pulito = pulisci(numero);
             if (pulito == null) {
+                errori.add(new ErroreValidazione("telefoni", "Telefono: il numero non può essere vuoto"));
                 continue;
             }
-            String compatto = pulito.replaceAll("\\s+", "");
+            String compatto = pulito.replace(" ", "");
             if (!compatto.matches("\\+[0-9]{6,15}")) {
                 errori.add(new ErroreValidazione(
                         "telefoni",
-                        "Numero non valido \"" + pulito + "\": usa il prefisso + e 6-15 cifre."));
+                        "Telefono \"" + pulito + "\": prefisso con + e da 6 a 15 cifre, solo numeri e spazi"));
                 continue;
             }
             if (visti.contains(compatto)) {
                 errori.add(new ErroreValidazione(
                         "telefoni",
-                        "Numero ripetuto \"" + pulito + "\"."));
+                        "Telefono \"" + pulito + "\": numero ripetuto"));
             } else {
                 visti.add(compatto);
             }
@@ -150,26 +151,31 @@ public final class ContattoServiceStub implements ContattoService {
         String piva = pulisci(dati.getPartitaIva());
         if (dati.getTipo() == TipoContatto.AZIENDA) {
             if (cf != null && !cf.matches("[0-9]{11}")) {
-                errori.add(new ErroreValidazione("codiceFiscale", "Codice fiscale azienda: 11 cifre."));
+                errori.add(new ErroreValidazione("codiceFiscale", "Codice fiscale: 11 cifre per un'azienda"));
             }
             if (piva != null && !piva.matches("[0-9]{11}")) {
-                errori.add(new ErroreValidazione("partitaIva", "Partita IVA: 11 cifre."));
+                errori.add(new ErroreValidazione("partitaIva", "Partita IVA: 11 cifre"));
             }
-            if (cf != null && piva != null && !cf.equals(piva)) {
-                errori.add(new ErroreValidazione("codiceFiscale", "Codice fiscale e partita IVA devono coincidere."));
+            if (cf != null && piva != null && piva.matches("[0-9]{11}") && !cf.equalsIgnoreCase(piva)) {
+                errori.add(new ErroreValidazione(
+                        "partitaIva", "Per un'azienda codice fiscale e partita IVA devono coincidere"));
             }
         } else {
             if (cf != null && !cf.matches("[A-Za-z0-9]{16}|[0-9]{11}")) {
-                errori.add(new ErroreValidazione("codiceFiscale", "Codice fiscale non valido."));
+                errori.add(new ErroreValidazione(
+                        "codiceFiscale", "Codice fiscale: 16 caratteri alfanumerici oppure 11 cifre"));
             }
             if (piva != null && !piva.matches("[0-9]{11}")) {
-                errori.add(new ErroreValidazione("partitaIva", "Partita IVA non valida."));
+                errori.add(new ErroreValidazione("partitaIva", "Partita IVA: 11 cifre"));
             }
         }
     }
 
     private static Contatto costruisci(UUID id, DatiContatto dati) {
         String cf = pulisci(dati.getCodiceFiscale());
+        if (cf != null) {
+            cf = cf.toUpperCase(Locale.ROOT);
+        }
         String piva = pulisci(dati.getPartitaIva());
         if (dati.getTipo() == TipoContatto.AZIENDA) {
             if (cf == null && piva != null) {

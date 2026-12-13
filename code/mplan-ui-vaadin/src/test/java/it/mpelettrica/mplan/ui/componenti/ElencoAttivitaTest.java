@@ -57,17 +57,21 @@ class ElencoAttivitaTest {
         Attivita annullata = new Attivita(
                 idAnnullata, idContatto, "Riparazione citofono", LocalDate.of(2026, 12, 11),
                 LocalTime.of(14, 30), null, null, StatoAttivita.ANNULLATA, motivoLungo);
+        Attivita annullataBreve = new Attivita(
+                UUID.randomUUID(), idContatto, "Verifica luce", LocalDate.of(2026, 12, 12),
+                LocalTime.of(15, 0), null, null, StatoAttivita.ANNULLATA, "Pioggia forte");
 
         try (BrowserlessUIContext window = BrowserlessUIContext.forComponent(
                 () -> new ElencoAttivita(cliccate::add))) {
             ElencoAttivita elenco = window.find(ElencoAttivita.class).single();
 
-            elenco.mostraStorico(List.of(normale, annullata));
+            elenco.mostraStorico(List.of(normale, annullata, annullataBreve));
+            window.roundTrip();
             VirtualList<?> lista = window.find(VirtualList.class).single();
             assertFalse(lista.hasClassName("mplan-elenco-lungo"));
 
             var tester = window.test(lista);
-            assertEquals(2, tester.size());
+            assertEquals(3, tester.size());
 
             Div riga0 = (Div) tester.getItemComponent(0);
             assertTrue(riga0.hasClassName("mplan-stato-da-fare"));
@@ -80,10 +84,15 @@ class ElencoAttivitaTest {
             String snippet = riga1.getElement().getTextRecursively();
             assertTrue(snippet.contains("M".repeat(90) + "…"));
 
+            Div riga2 = (Div) tester.getItemComponent(2);
+            assertTrue(riga2.getElement().getTextRecursively().contains("Pioggia forte"));
+            assertFalse(riga2.getElement().getTextRecursively().contains("Pioggia forte…"));
+
             // Ora passa in modalità agenda.
             elenco.mostraAgenda(List.of(
                     new VoceAgenda("Mario Rossi", normale),
                     new VoceAgenda("Luigi Verdi", annullata)));
+            window.roundTrip();
             assertEquals(2, window.test(lista).size());
             Div rigaAgenda0 = (Div) window.test(lista).getItemComponent(0);
             String testoAgenda0 = rigaAgenda0.getElement().getTextRecursively();

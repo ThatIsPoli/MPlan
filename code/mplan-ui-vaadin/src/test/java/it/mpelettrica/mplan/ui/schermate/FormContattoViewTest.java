@@ -13,6 +13,9 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import com.vaadin.flow.component.ComponentUtil;
+import com.vaadin.flow.component.dialog.Dialog;
+
 import it.mpelettrica.mplan.api.Contatto;
 import it.mpelettrica.mplan.api.ErroreValidazione;
 import it.mpelettrica.mplan.api.TipoContatto;
@@ -178,9 +181,17 @@ class FormContattoViewTest {
         assertInstanceOf(HomeView.class, env.window().getCurrentView());
         assertTrue(env.contatti().elenca().isEmpty());
 
-        // Uscita dalla topbar con modifiche non salvate -> dialogo -> Esci senza salvare.
+        // Uscita dalla topbar con modifiche non salvate -> chiusura dialogo con Esc resta nel form.
         env.navigatore().vaiANuovoContatto();
         env.window().findTextField().withLabel("Nome").setValue("Bozza 2");
+        env.window().findButton().withText("Rubrica").click();
+        Dialog dialogo = env.window().findDialog().component();
+        assertTrue(dialogo.isOpened());
+        ComponentUtil.fireEvent(dialogo, new Dialog.DialogCloseActionEvent(dialogo, true));
+        assertFalse(dialogo.isOpened());
+        assertInstanceOf(FormContattoView.class, env.window().getCurrentView());
+
+        // Nuovo tentativo di uscita -> Esci senza salvare.
         env.window().findButton().withText("Rubrica").click();
         assertTrue(env.window().findDialog().component().isOpened());
         env.window().findButton().withText("Esci senza salvare").click();
@@ -201,19 +212,28 @@ class FormContattoViewTest {
         assertEquals("12345678901",
                 env.window().findTextField().withLabel("P.IVA / C.F.").component().getValue());
 
-        env.contatti().impostaErroriValidazioneForzati(List.of());
-        env.contatti().impostaErroreScrittura(new ValidazioneException(List.of(
-                new ErroreValidazione("nome", "Nome non valido"),
-                new ErroreValidazione("codiceFiscale", "Codice fiscale non valido"),
-                new ErroreValidazione("partitaIva", "Partita IVA non valida"))));
+        // Valore non valido in modalita' unificata: il messaggio del servizio viene adattato a "P.IVA / C.F.: ...".
+        env.window().findTextField().withLabel("P.IVA / C.F.").setValue("RSSMRA80A01H501U");
         env.window().findButton().withText("Salva").click();
 
-        assertTrue(env.window().findTextField().withLabel("Nome").component().isInvalid());
         var campoUnificato = env.window().findTextField().withLabel("P.IVA / C.F.").component();
         assertTrue(campoUnificato.isInvalid());
-        assertFalse(campoUnificato.getErrorMessage().isBlank());
+        assertEquals("P.IVA / C.F.: 11 cifre per un'azienda", campoUnificato.getErrorMessage());
 
-        // Privato con CF -> Azienda -> Privato senza toccare il campo unificato: preserva i valori.
+        // Passando da Azienda (modificato in CF 16 caratteri) a Privato: CF conserva il 16 char, P.IVA conserva il valore precedente.
+        env.window().findSelect(TipoContatto.class).withLabel("Tipo").selectItem("Privato");
+        assertEquals("RSSMRA80A01H501U",
+                env.window().findTextField().withLabel("Codice fiscale").component().getValue());
+        assertEquals("12345678901",
+                env.window().findTextField().withLabel("Partita IVA").component().getValue());
+
+        // Privato con CF e P.IVA entrambi compilati e diversi -> passando ad Azienda mantiene i due campi separati.
+        env.window().findSelect(TipoContatto.class).withLabel("Tipo").selectItem("Azienda");
+        assertTrue(env.window().findTextField().withLabel("Codice fiscale").exists());
+        assertTrue(env.window().findTextField().withLabel("Partita IVA").exists());
+        assertFalse(env.window().findTextField().withLabel("P.IVA / C.F.").exists());
+
+        // Privato con solo CF -> Azienda -> Privato senza toccare il campo unificato: preserva i valori.
         env.window().findSelect(TipoContatto.class).withLabel("Tipo").selectItem("Privato");
         env.window().findTextField().withLabel("Codice fiscale").setValue("RSSMRA80A01H501U");
         env.window().findTextField().withLabel("Partita IVA").setValue("");
@@ -226,5 +246,11 @@ class FormContattoViewTest {
                 env.window().findTextField().withLabel("Codice fiscale").component().getValue());
         assertEquals("",
                 env.window().findTextField().withLabel("Partita IVA").component().getValue());
+
+        // Errore solo sul telefono: mantiene il form aperto ed evidenzia il numero non valido.
+        env.window().findTextField().withAriaLabel("Numero di telefono").setValue("12");
+        env.window().findButton().withText("Salva").click();
+        assertInstanceOf(FormContattoView.class, env.window().getCurrentView());
+        assertTrue(env.window().findTextField().withAriaLabel("Numero di telefono").component().isInvalid());
     }
 }
