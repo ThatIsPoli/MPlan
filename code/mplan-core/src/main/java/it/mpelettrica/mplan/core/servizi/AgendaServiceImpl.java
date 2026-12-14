@@ -61,9 +61,13 @@ public class AgendaServiceImpl implements AgendaService {
         if (a.isBefore(da)) {
             throw new IllegalArgumentException("La data finale " + a + " precede la data iniziale " + da);
         }
+        // Map: id del contatto -> nome, così ogni contatto si cerca una volta sola.
         Map<UUID, String> nomi = new HashMap<>();
+        // Stream: ordina le attività del periodo e trasforma ognuna in una voce dell'agenda.
         return attivita.perPeriodo(da, a).stream()
                 .sorted(OrdinamentoAttivita.PER_AGENDA)
+                // Lambda att -> ...: crea la voce; computeIfAbsent prende il nome da nomi o, se
+                // manca, lo cerca con this::nomeDelContatto.
                 .map(att -> new VoceAgenda(nomi.computeIfAbsent(att.idContatto(), this::nomeDelContatto), att))
                 .toList();
     }
@@ -78,12 +82,26 @@ public class AgendaServiceImpl implements AgendaService {
         return LocalDate.now(clock);
     }
 
+    /**
+     * Cerca il nome completo del contatto di un'attività. La lambda di {@code orElseThrow} crea
+     * l'errore solo se il contatto manca.
+     *
+     * @param idContatto identificativo del contatto
+     * @return nome e cognome del contatto
+     * @throws IllegalStateException se il contatto non esiste
+     */
     private String nomeDelContatto(UUID idContatto) {
         Contatto contatto = contatti.trova(idContatto).orElseThrow(
                 () -> new IllegalStateException("Contatto inesistente per un'attività: " + idContatto));
         return nomeCompleto(contatto);
     }
 
+    /**
+     * Unisce nome e cognome; se il cognome manca o è vuoto restituisce solo il nome.
+     *
+     * @param contatto contatto di cui comporre il nome
+     * @return il nome da mostrare nell'agenda
+     */
     private String nomeCompleto(Contatto contatto) {
         String cognome = contatto.cognome();
         return cognome == null || cognome.isBlank() ? contatto.nome() : contatto.nome() + " " + cognome;

@@ -6,6 +6,7 @@ package it.mpelettrica.mplan.core.servizi;
  */
 final class Testi {
 
+    /** Classe di soli metodi statici: non si crea. */
     private Testi() {
     }
 

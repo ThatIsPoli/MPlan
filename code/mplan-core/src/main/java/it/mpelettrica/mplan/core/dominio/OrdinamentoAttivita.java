@@ -22,6 +22,7 @@ public final class OrdinamentoAttivita {
      * dalla specifica; per renderlo stabile tra due letture si spareggia per identificativo.
      */
     public static final Comparator<Attivita> PER_AGENDA =
+            // I :: sono lambda corte: Attivita::data vuol dire a -> a.data(), "prendi la data".
             Comparator.comparing(Attivita::data)
                     .thenComparing(Attivita::ora, Comparator.nullsFirst(Comparator.<LocalTime>naturalOrder()))
                     .thenComparing(Attivita::id);
@@ -32,6 +33,7 @@ public final class OrdinamentoAttivita {
      */
     public static final Comparator<Attivita> PER_STORICO = PER_AGENDA;
 
+    /** Classe di sole costanti: non si crea. */
     private OrdinamentoAttivita() {
     }
 }

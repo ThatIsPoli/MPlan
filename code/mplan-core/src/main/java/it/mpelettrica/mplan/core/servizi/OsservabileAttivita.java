@@ -36,7 +36,9 @@ public abstract class OsservabileAttivita {
      * @param attivita attività dopo la modifica
      */
     protected void notificaModifica(Attivita attivita) {
-        osservatori.forEach(o -> o.attivitaModificata(attivita));
+        for (OsservatoreAttivita o : osservatori) {
+            o.attivitaModificata(attivita);
+        }
     }
 
     /**
@@ -46,7 +48,9 @@ public abstract class OsservabileAttivita {
      * @param precedente stato precedente
      */
     protected void notificaCambioStato(Attivita attivita, StatoAttivita precedente) {
-        osservatori.forEach(o -> o.statoCambiato(attivita, precedente));
+        for (OsservatoreAttivita o : osservatori) {
+            o.statoCambiato(attivita, precedente);
+        }
     }
 
     /**
@@ -56,6 +60,8 @@ public abstract class OsservabileAttivita {
      * @param motivo motivo dell'annullamento
      */
     protected void notificaAnnullamento(Attivita attivita, String motivo) {
-        osservatori.forEach(o -> o.attivitaAnnullata(attivita, motivo));
+        for (OsservatoreAttivita o : osservatori) {
+            o.attivitaAnnullata(attivita, motivo);
+        }
     }
 }

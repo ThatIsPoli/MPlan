@@ -59,6 +59,13 @@ public class MPlanApplication implements AppShellConfigurator {
         // Classe anonima e non lambda: Spring non ricava il tipo dell'evento dal tipo generico di una lambda
         app.addListeners(new ApplicationListener<ApplicationEnvironmentPreparedEvent>() {
 
+            /**
+             * Spring chiama questo metodo quando le impostazioni sono pronte e gli oggetti non sono
+             * ancora stati creati: è il momento giusto per controllare se MPlan è già aperto.
+             *
+             * @param evento evento di Spring con le impostazioni lette da
+             *     {@code application.properties}
+             */
             @Override
             public void onApplicationEvent(ApplicationEnvironmentPreparedEvent evento) {
                 verificaPrimoAvvio(evento.getEnvironment());
@@ -88,6 +95,12 @@ public class MPlanApplication implements AppShellConfigurator {
         return URI.create("http://" + indirizzo + ":" + porta);
     }
 
+    /**
+     * Legge indirizzo e porta dalle impostazioni e, se la porta è già occupata da un altro MPlan,
+     * passa al secondo avvio.
+     *
+     * @param ambiente impostazioni di Spring
+     */
     private static void verificaPrimoAvvio(Environment ambiente) {
         String indirizzo = ambiente.getRequiredProperty(PROPRIETA_INDIRIZZO);
         int porta = ambiente.getRequiredProperty(PROPRIETA_PORTA, Integer.class);
@@ -96,6 +109,14 @@ public class MPlanApplication implements AppShellConfigurator {
         }
     }
 
+    /**
+     * Prova a occupare la porta con un {@link ServerSocket}: se ci riesce, la porta era libera. Il
+     * socket di prova si chiude da solo alla fine del try-with-resources.
+     *
+     * @param indirizzo indirizzo su cui ascolta il server
+     * @param porta porta del server
+     * @return {@code true} se la porta è già occupata
+     */
     private static boolean portaOccupata(String indirizzo, int porta) {
         try (ServerSocket prova = new ServerSocket()) {
             prova.bind(new InetSocketAddress(indirizzo, porta));
@@ -105,6 +126,12 @@ public class MPlanApplication implements AppShellConfigurator {
         }
     }
 
+    /**
+     * Secondo avvio: apre il browser sull'istanza già attiva e chiude questo processo prima che
+     * Spring crei il contesto.
+     *
+     * @param uri indirizzo dell'istanza già aperta
+     */
     private static void gestisciSecondoAvvio(URI uri) {
         LOGGER.info("MPlan è già aperto su {}: apro solo il browser", uri);
         new AperturaBrowser(uri).apri();

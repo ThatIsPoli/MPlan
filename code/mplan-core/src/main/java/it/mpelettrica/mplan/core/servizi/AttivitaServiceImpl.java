@@ -90,6 +90,8 @@ public class AttivitaServiceImpl extends OsservabileAttivita implements Attivita
     public Attivita crea(UUID idContatto, DatiAttivita dati) {
         Objects.requireNonNull(idContatto, "idContatto");
         DatiAttivita completi = esigiValidi(dati);
+        // Lambda: quello che sta qui dentro si salva tutto o niente. Il return passa la nuova
+        // attività a inTransazione, che la restituisce.
         Attivita creata = transazioni.inTransazione(() -> {
             esigiContattoEsistente(idContatto);
             Attivita nuova = daDati(UUID.randomUUID(), idContatto, completi, StatoAttivita.DA_FARE, null);
@@ -117,6 +119,7 @@ public class AttivitaServiceImpl extends OsservabileAttivita implements Attivita
     public Attivita modifica(UUID id, DatiAttivita dati) {
         Objects.requireNonNull(id, "id");
         DatiAttivita completi = esigiValidi(dati);
+        // Lambda: lettura, salvataggio e avviso nella stessa transazione.
         Attivita aggiornata = transazioni.inTransazione(() -> {
             Attivita attuale = carica(id);
             esigiModificabile(attuale);
@@ -155,6 +158,7 @@ public class AttivitaServiceImpl extends OsservabileAttivita implements Attivita
         Objects.requireNonNull(dati, "dati");
         Objects.requireNonNull(nuovoStato, "nuovoStato");
         DatiAttivita completi = esigiValidi(dati);
+        // Lambda: dati e stato si salvano insieme, tutto o niente.
         Attivita aggiornata = transazioni.inTransazione(() -> {
             Attivita attuale = carica(id);
             esigiModificabile(attuale);
@@ -218,6 +222,7 @@ public class AttivitaServiceImpl extends OsservabileAttivita implements Attivita
     @Override
     public Attivita annulla(UUID id, String motivo) {
         Objects.requireNonNull(id, "id");
+        // Lambda: annullamento e avviso nella stessa transazione.
         Attivita annullata = transazioni.inTransazione(() -> {
             Attivita attuale = carica(id);
             esigiTransizione(attuale, StatoAttivita.ANNULLATA);
@@ -240,6 +245,7 @@ public class AttivitaServiceImpl extends OsservabileAttivita implements Attivita
      */
     @Override
     public List<Attivita> storico(UUID idContatto) {
+        // Stream: ordina le attività del contatto dalla più vecchia alla più recente.
         return attivita.perContatto(Objects.requireNonNull(idContatto, "idContatto")).stream()
                 .sorted(OrdinamentoAttivita.PER_STORICO)
                 .toList();
@@ -257,6 +263,16 @@ public class AttivitaServiceImpl extends OsservabileAttivita implements Attivita
         return validatore.valida(conDataPredefinita(dati));
     }
 
+    /**
+     * Sceglie il motivo da salvare: se l'attività passa ad annullata il motivo è obbligatorio e
+     * viene controllato, altrimenti resta quello di prima.
+     *
+     * @param attuale attività prima della modifica
+     * @param nuovoStato stato scelto dall'utente
+     * @param motivoAnnullamento motivo scritto dall'utente, anche {@code null}
+     * @return il motivo da salvare
+     * @throws ValidazioneException se il motivo serve e manca o è troppo lungo
+     */
     private String risolviMotivo(Attivita attuale, StatoAttivita nuovoStato, String motivoAnnullamento) {
         if (nuovoStato == StatoAttivita.ANNULLATA) {
             return esigiMotivoValido(motivoAnnullamento);
@@ -264,6 +280,15 @@ public class AttivitaServiceImpl extends OsservabileAttivita implements Attivita
         return attuale.motivoAnnullamento();
     }
 
+    /**
+     * Avvisa gli osservatori solo di ciò che è cambiato: prima la modifica dei dati, poi il cambio
+     * di stato o l'annullamento. Se sono cambiati sia i dati sia lo stato partono due avvisi.
+     *
+     * @param attuale attività prima della modifica
+     * @param nuova attività salvata
+     * @param datiCambiati se titolo, data, orario, descrizione o note sono cambiati
+     * @param statoCambiato se lo stato è cambiato
+     */
     private void notificaCambiamenti(Attivita attuale, Attivita nuova,
             boolean datiCambiati, boolean statoCambiato) {
         if (datiCambiati) {
@@ -279,8 +304,19 @@ public class AttivitaServiceImpl extends OsservabileAttivita implements Attivita
         }
     }
 
+    /**
+     * Porta l'attività in un nuovo stato, se la transizione è ammessa, e avvisa gli osservatori con
+     * lo stato precedente. Lo usano {@link #segnaParziale} e {@link #segnaCompletata}.
+     *
+     * @param id identificativo dell'attività
+     * @param nuovoStato stato di arrivo
+     * @return l'attività aggiornata
+     * @throws IllegalArgumentException se l'attività non esiste
+     * @throws IllegalStateException se la transizione non è ammessa
+     */
     private Attivita cambiaStato(UUID id, StatoAttivita nuovoStato) {
         Objects.requireNonNull(id, "id");
+        // Lambda: cambio di stato e avviso nella stessa transazione.
         Attivita aggiornata = transazioni.inTransazione(() -> {
             Attivita attuale = carica(id);
             esigiTransizione(attuale, nuovoStato);
@@ -293,23 +329,50 @@ public class AttivitaServiceImpl extends OsservabileAttivita implements Attivita
         return aggiornata;
     }
 
+    /**
+     * Legge l'attività dal repository. La lambda di {@code orElseThrow} crea l'errore solo se
+     * l'attività manca.
+     *
+     * @param id identificativo dell'attività
+     * @return l'attività trovata
+     * @throws IllegalArgumentException se l'attività non esiste
+     */
     private Attivita carica(UUID id) {
         return attivita.trova(id).orElseThrow(
                 () -> new IllegalArgumentException("Attività inesistente: " + id));
     }
 
+    /**
+     * Blocca l'operazione se il contatto non esiste.
+     *
+     * @param idContatto identificativo del contatto
+     * @throws IllegalArgumentException se il contatto non esiste
+     */
     private void esigiContattoEsistente(UUID idContatto) {
         if (contatti.trova(idContatto).isEmpty()) {
             throw new IllegalArgumentException("Contatto inesistente: " + idContatto);
         }
     }
 
+    /**
+     * Blocca la modifica di un'attività annullata.
+     *
+     * @param attuale attività da modificare
+     * @throws IllegalStateException se l'attività è annullata
+     */
     private void esigiModificabile(Attivita attuale) {
         if (!RegoleStatoAttivita.modificabile(attuale.stato())) {
             throw new IllegalStateException("L'attività è annullata e non si può modificare: " + attuale.id());
         }
     }
 
+    /**
+     * Blocca un cambio di stato che la tabella di {@link RegoleStatoAttivita} non prevede.
+     *
+     * @param attuale attività da modificare
+     * @param nuovoStato stato di arrivo
+     * @throws IllegalStateException se la transizione non è ammessa
+     */
     private void esigiTransizione(Attivita attuale, StatoAttivita nuovoStato) {
         if (!RegoleStatoAttivita.puoPassareA(attuale.stato(), nuovoStato)) {
             throw new IllegalStateException("Transizione non ammessa da " + attuale.stato()
@@ -317,6 +380,13 @@ public class AttivitaServiceImpl extends OsservabileAttivita implements Attivita
         }
     }
 
+    /**
+     * Completa i dati con la data di oggi, se manca, e li controlla con il validatore.
+     *
+     * @param dati dati scritti nel form
+     * @return i dati completi, da usare per il salvataggio
+     * @throws ValidazioneException se i dati non sono validi
+     */
     private DatiAttivita esigiValidi(DatiAttivita dati) {
         DatiAttivita completi = conDataPredefinita(dati);
         List<ErroreValidazione> errori = validatore.valida(completi);
@@ -326,6 +396,13 @@ public class AttivitaServiceImpl extends OsservabileAttivita implements Attivita
         return completi;
     }
 
+    /**
+     * Pulisce il motivo dell'annullamento e blocca l'operazione se manca o è troppo lungo.
+     *
+     * @param motivo motivo scritto dall'utente, anche {@code null}
+     * @return il motivo pulito
+     * @throws ValidazioneException se il motivo non è valido
+     */
     private String esigiMotivoValido(String motivo) {
         String pulito = Testi.nullSeVuoto(motivo);
         String problema = problemaDelMotivo(pulito);
@@ -335,6 +412,12 @@ public class AttivitaServiceImpl extends OsservabileAttivita implements Attivita
         return pulito;
     }
 
+    /**
+     * Dice cosa non va nel motivo, senza lanciare eccezioni.
+     *
+     * @param pulito motivo già pulito, {@code null} se vuoto
+     * @return il messaggio d'errore, oppure {@code null} se il motivo va bene
+     */
     private String problemaDelMotivo(String pulito) {
         if (pulito == null) {
             return "Motivo: campo obbligatorio";
@@ -345,6 +428,13 @@ public class AttivitaServiceImpl extends OsservabileAttivita implements Attivita
         return null;
     }
 
+    /**
+     * Se la data manca restituisce una copia dei dati con la data di oggi, altrimenti gli stessi
+     * dati. L'oggetto ricevuto non viene mai modificato, perché appartiene al form.
+     *
+     * @param dati dati scritti nel form
+     * @return dati con la data sempre presente
+     */
     private DatiAttivita conDataPredefinita(DatiAttivita dati) {
         Objects.requireNonNull(dati, "dati");
         if (dati.getData() != null) {
@@ -359,6 +449,17 @@ public class AttivitaServiceImpl extends OsservabileAttivita implements Attivita
         return copia;
     }
 
+    /**
+     * Crea il record {@link Attivita} partendo dai dati del form, con i testi puliti e quelli vuoti
+     * a {@code null}.
+     *
+     * @param id identificativo dell'attività
+     * @param idContatto contatto a cui appartiene
+     * @param dati dati già validati
+     * @param stato stato da salvare
+     * @param motivo motivo dell'annullamento, anche {@code null}
+     * @return la nuova attività
+     */
     private Attivita daDati(UUID id, UUID idContatto, DatiAttivita dati, StatoAttivita stato, String motivo) {
         return new Attivita(id, idContatto,
                 Testi.pulisci(dati.getTitolo()),
@@ -370,6 +471,15 @@ public class AttivitaServiceImpl extends OsservabileAttivita implements Attivita
                 motivo);
     }
 
+    /**
+     * Copia un'attività cambiando solo stato e motivo. Un record non si modifica: per cambiare un
+     * campo se ne crea uno nuovo.
+     *
+     * @param origine attività da copiare
+     * @param stato nuovo stato
+     * @param motivo motivo dell'annullamento, anche {@code null}
+     * @return la copia con il nuovo stato
+     */
     private Attivita copiaConStato(Attivita origine, StatoAttivita stato, String motivo) {
         return new Attivita(origine.id(), origine.idContatto(), origine.titolo(), origine.data(),
                 origine.ora(), origine.descrizione(), origine.note(), stato, motivo);

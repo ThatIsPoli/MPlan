@@ -53,10 +53,17 @@ public class AperturaBrowser {
         }
     }
 
+    /**
+     * Controlla se Java può aprire il browser predefinito: serve un desktop grafico che supporti
+     * l'azione {@code BROWSE}.
+     *
+     * @return {@code true} se il browser si può aprire
+     */
     private boolean browserDisponibile() {
         return Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE);
     }
 
+    /** Scrive nel log l'indirizzo da aprire a mano quando il browser non si apre da solo. */
     private void segnalaIndirizzo() {
         LOGGER.warn("Impossibile aprire il browser: aprire a mano l'indirizzo {}", indirizzo);
     }
