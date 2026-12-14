@@ -26,6 +26,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.6.0 | 05/12/2026 | Allineamento al codice (branch `85-modifica-contatti`) e alla specifica 0.5.0: agenda multi-vista (`AgendaView`, `VistaAgenda`, `VistaSettimanaAgenda`, `VistaMeseAgenda`, `AgendaService.attivitaDelPeriodo`), salvataggio congiunto di dati e stato (`AttivitaService.modifica` a 4 parametri, `BarraStatoAttivita`, `DialogoAnnullamento`), validazione telefoni `+39` / 6–15 cifre e C.F./P.IVA aziende, nuove classi di supporto in core e ui, layout responsive (`GUI.1.3`), azioni rapide scheda contatto (`GUI.4.4`) e tracciabilità aggiornata |
 | 0.6.1 | 08/12/2026 | Snellimento e revisione PR #90: aggiornati i rimandi al Documento 3 (`sezione 4` e `9.3`), chiarita l'alternativa in D4, rimossi `NFR.8` (spostato in `FUT.11`) e i riferimenti scolastici in D7 e 3.3, completata la descrizione del pattern Observer (3.3) |
 | 0.6.2 | 14/12/2026 | Sezione 1: diagramma di comunicazione dell'avvio di MPlan, composizione dei moduli e caricamento iniziale della Home (1.2, `Mplan-communication`, Figura 1.2) e aggiornamento della tabella dei diagrammi |
+| 0.6.3 | 14/12/2026 | Riallineamento dei diagrammi delle classi in `docs/uml/mplan.mdj` al codice attuale (6 diagrammi, con `mplan-ui-vaadin` diviso in `mplan-ui-vaadin-componenti` e `mplan-ui-vaadin-schermate`), aggiornamento delle sezioni 1, 3.1 e 3.4, e rimozione della nota di lavoro `docs/noteCodice/differenze-class-diagram.md` |
 
 > **Stato:** bozza. Le sezioni 1, 2 e 3 sono compilate. Mancano le immagini dei diagrammi dei package, dei componenti, di deployment e delle classi, il grafo del flusso di controllo (3.6) e i valori delle metriche (3.7): si aggiungono quando il codice è definitivo.
 
@@ -55,7 +56,7 @@ I diagrammi UML sono disegnati con StarUML v5 in un solo progetto, `docs/uml/mpl
 | Package | Moduli Maven e loro package | 2.4 |
 | Componenti | Strati e connettori | 2.5 |
 | Deployment | PC, JVM, browser e file del database | 2.6 |
-| Classi | Un diagramma per ogni modulo Maven | 3.1 |
+| Classi | Sei diagrammi per i cinque moduli Maven (`mplan-ui-vaadin` in due viste: `componenti` e `schermate`) | 3.1 |
 
 I diagrammi dei package, dei componenti e di deployment sono ancora da disegnare: nel testo c'è uno spazio riservato. Le immagini dei diagrammi delle classi si aggiungono quando il codice è definitivo (3.1).
 
@@ -266,11 +267,11 @@ Questa sezione descrive il design delle classi dentro i moduli della sezione 2: 
 
 ### 3.1 Diagrammi delle classi e generazione del codice
 
-Il modello `Mplan-class-diagram` in StarUML contiene cinque diagrammi delle classi (uno per modulo Maven) con package, tipi, record (`«record»`) e relazioni. Da questi diagrammi è stata generata la prima versione del codice con Javazzar (26/11/2026, branch `79-generazione-codice-javazar`), poi completata a mano (corpi dei metodi, import espliciti, Javadoc, campi `final`, annotazioni Spring, conversione dei `record`, rimozione dei getter/setter privati generati).
+Il modello `Mplan-class-diagram` in StarUML contiene sei diagrammi delle classi (uno per ciascuno dei moduli `mplan-api`, `mplan-core`, `mplan-persistence`, `mplan-app` e due per `mplan-ui-vaadin`: `mplan-ui-vaadin-componenti` e `mplan-ui-vaadin-schermate`) con package, tipi, record (`«record»`) e relazioni. La divisione della vista grafica della GUI in due diagrammi separa il package `ui.componenti` da `ui.schermate`, `ui.infrastruttura` e `ui.navigazione`, riducendo la densità delle immagini e mantenendo dipendenze strettamente unidirezionali, senza modificare la gerarchia dei package nel modello per la generazione del codice. Da questi diagrammi è stata generata la prima versione del codice con Javazzar (26/11/2026, branch `79-generazione-codice-javazar`), poi completata a mano (corpi dei metodi, import espliciti, Javadoc, campi `final`, annotazioni Spring, conversione dei `record`, rimozione dei getter/setter privati generati).
 
-Le classi aggiunte successivamente e le modifiche rispetto a `docs/uml/mplan.mdj` sono censite in `docs/noteCodice/differenze-class-diagram.md` per il riallineamento finale dei diagrammi (le classi jOOQ generate da `schema.sql` restano segnaposto).
+I diagrammi delle classi in `docs/uml/mplan.mdj` sono riallineati allo stato attuale del codice sorgente (le classi jOOQ generate da `schema.sql` restano segnaposto).
 
-*[Spazio riservato: diagrammi delle classi dei cinque moduli, StarUML. Le immagini si aggiungono quando il codice è definitivo, dopo aver riallineato i diagrammi al codice.]*
+*[Spazio riservato: sei diagrammi delle classi (`mplan-api.jpg`, `mplan-core.jpg`, `mplan-persistence.jpg`, `mplan-app.jpg`, `mplan-ui-vaadin-componenti.jpg`, `mplan-ui-vaadin-schermate.jpg`), esportati da StarUML in `docs/uml/export/`.]*
 
 ### 3.2 Organizzazione delle classi e principi di progettazione
 
@@ -363,7 +364,7 @@ La sezione 2 ha rimandato a questa sezione il pattern interno alla GUI (D10).
 | Elemento | Descrizione |
 |---|---|
 | Problema | Organizzare le schermate Vaadin in modo semplice da capire e da modificare, sapendo che la logica sta tutta nel core (D1) |
-| Decisione | Ogni schermata estende un layout Vaadin (`@Route`), riceve servizi `mplan-api` e `Navigatore` nel costruttore, gestisce gli eventi dei componenti e mostra i risultati o gli errori sui campi (DAT.5). I componenti condivisi risiedono in `ui.componenti` (`ElencoAttivita`, `VistaSettimanaAgenda`, `VistaMeseAgenda`, `SelettoreData`, `EditorTelefoni` con prefisso `+39`, `BarraStatoAttivita` e `DialogoAnnullamento` per lo stato in bozza fino a `Salva`), mentre le utilità dei form restano in `ui.schermate` (`SezioneFiscaleContatto` per il campo unificato `P.IVA / C.F.` con fallback a due campi se discordanti; `SupportoForm` per errori e conferma uscita su navigazione esterna via `BeforeLeaveObserver`). `SchedaContattoView` offre le azioni rapide (`Clipboard` e link `tel:`, GUI.4.4). `LayoutPrincipale` (barra superiore), `Navigatore` e `GestoreErroriUI` (D4) servono tutte le schermate; `tema.css` garantisce il layout responsive (`GUI.1.3`) |
+| Decisione | Ogni schermata estende un layout Vaadin (`@Route`), riceve servizi `mplan-api` e `Navigatore` nel costruttore, gestisce gli eventi dei componenti e mostra i risultati o gli errori sui campi (DAT.5). I componenti condivisi risiedono in `ui.componenti` (`ElencoAttivita`, `VistaSettimanaAgenda`, `VistaMeseAgenda`, `SelettoreData`, `EditorTelefoni` con prefisso `+39`, `BarraStatoAttivita` e `DialogoAnnullamento` per lo stato in bozza fino a `Salva`), mentre le utilità dei form restano in `ui.schermate` (`SezioneFiscaleContatto` per il campo unificato `P.IVA / C.F.` con fallback a due campi se discordanti; `SupportoForm` per errori e conferma uscita su navigazione esterna attivata tramite `BeforeLeaveObserver` sui form). `SchedaContattoView` offre le azioni rapide (`Clipboard` e link `tel:`, GUI.4.4). `LayoutPrincipale` (barra superiore), `Navigatore` e `GestoreErroriUI` (D4) servono tutte le schermate; `tema.css` garantisce il layout responsive (`GUI.1.3`) |
 | Stato | Approvato |
 | Alternative | Model-View-Presenter, con una classe di presentazione separata per ogni schermata; Model-View-Controller con controller separati |
 | Motivazione | Le schermate contengono solo presentazione: regole, validazione e accesso ai dati sono già dietro i servizi (P2). Una classe in più per ogni schermata raddoppierebbe le classi della GUI senza togliere logica dalle viste. È anche il modo in cui Vaadin organizza le schermate |
