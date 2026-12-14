@@ -101,6 +101,22 @@ class ContattoServiceImplTest {
         assertEquals("01234567890", creato.partitaIva());
     }
 
+    /**
+     * Controlla che per un'azienda con codice fiscale e partita IVA entrambi scritti non venga
+     * copiato niente: restano tutti e due, solo puliti dagli spazi.
+     */
+    @Test
+    @DisplayName("per un'azienda con entrambi i dati fiscali non copia niente (DAT.1.6)")
+    void aziendaConEntrambiNonCopia() {
+        DatiContatto dati = dati("Elettrica Srl");
+        dati.setTipo(TipoContatto.AZIENDA);
+        dati.setCodiceFiscale("01234567890");
+        dati.setPartitaIva(" 01234567890 ");
+        Contatto creato = servizio.crea(dati);
+        assertEquals("01234567890", creato.codiceFiscale());
+        assertEquals("01234567890", creato.partitaIva());
+    }
+
     /** Controlla che per un privato i dati fiscali non vengano copiati. */
     @Test
     @DisplayName("per un privato non copia i dati fiscali")

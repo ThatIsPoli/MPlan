@@ -19,6 +19,9 @@ import it.mpelettrica.mplan.api.ChiusuraApplicazione;
  * <p>
  * La chiusura avviene in un thread separato, così la richiesta del browser che
  * ha chiesto di chiudere riceve la risposta prima dello spegnimento del server.
+ * <p>
+ * Non ha test di unità: {@code chiudi()} alla fine chiama {@code System.exit}, che
+ * spegnerebbe anche la JVM dei test.
  */
 public class ChiusuraApplicazioneImpl implements ChiusuraApplicazione {
 

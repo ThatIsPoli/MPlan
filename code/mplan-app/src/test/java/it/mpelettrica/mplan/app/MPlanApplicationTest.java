@@ -6,20 +6,22 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.lang.reflect.Method;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.URI;
+import java.util.List;
 import java.util.Properties;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import com.vaadin.flow.server.AppShellSettings;
+
 /**
  * Test delle parti di {@link MPlanApplication} che non avviano l'applicazione:
- * costruzione dell'indirizzo, controllo della porta per l'istanza unica (D7) e
- * impostazioni di {@code application.properties} (NFR.7).
+ * costruzione dell'indirizzo, controllo della porta per l'istanza unica (D7), icona della
+ * pagina e impostazioni di {@code application.properties} (NFR.7).
  * <p>
  * Il secondo avvio vero e proprio non si prova: chiama {@code System.exit(0)}.
  */
@@ -43,27 +45,41 @@ class MPlanApplicationTest {
     /**
      * Controlla che una porta già occupata venga riconosciuta.
      *
-     * @throws Exception se il metodo privato non si può chiamare
+     * @throws IOException se il socket che occupa la porta non si apre
      */
     @Test
     @DisplayName("Una porta occupata viene riconosciuta")
-    void portaOccupataRiconosciuta() throws Exception {
+    void portaOccupataRiconosciuta() throws IOException {
         try (ServerSocket occupata = new ServerSocket(0, 1, InetAddress.getByName(LOCALE))) {
-            assertTrue(portaOccupata(LOCALE, occupata.getLocalPort()));
+            assertTrue(MPlanApplication.portaOccupata(LOCALE, occupata.getLocalPort()));
         }
     }
 
     /**
      * Controlla che una porta libera non risulti occupata.
      *
-     * @throws Exception se il metodo privato non si può chiamare
+     * @throws IOException se il socket di prova non si apre
      */
     @Test
     @DisplayName("Una porta libera non risulta occupata")
-    void portaLiberaNonOccupata() throws Exception {
+    void portaLiberaNonOccupata() throws IOException {
         int porta = portaLibera();
 
-        assertFalse(portaOccupata(LOCALE, porta));
+        assertFalse(MPlanApplication.portaOccupata(LOCALE, porta));
+    }
+
+    /**
+     * Controlla che la pagina usi l'icona di MPlan. Le impostazioni di Vaadin non dicono cosa
+     * contengono, quindi si usa una sottoclasse che si segna l'icona ricevuta.
+     */
+    @Test
+    @DisplayName("La pagina usa l'icona di MPlan")
+    void paginaConIconaMPlan() {
+        ImpostazioniRegistrate impostazioni = new ImpostazioniRegistrate();
+
+        new MPlanApplication().configurePage(impostazioni);
+
+        assertEquals(List.of("icon", "mplan-tema/icona.png", "1254x1254"), impostazioni.icona);
     }
 
     /**
@@ -108,20 +124,6 @@ class MPlanApplicationTest {
     }
 
     /**
-     * Chiama il metodo privato che controlla la porta, senza avviare l'applicazione.
-     *
-     * @param indirizzo indirizzo da provare
-     * @param porta porta da provare
-     * @return il risultato di {@code MPlanApplication.portaOccupata}
-     * @throws Exception se il metodo privato non si può chiamare
-     */
-    private static boolean portaOccupata(String indirizzo, int porta) throws Exception {
-        Method metodo = MPlanApplication.class.getDeclaredMethod("portaOccupata", String.class, int.class);
-        metodo.setAccessible(true);
-        return (boolean) metodo.invoke(null, indirizzo, porta);
-    }
-
-    /**
      * Chiede al sistema una porta libera: con la porta 0 è il sistema a sceglierne una non usata.
      *
      * @return il numero della porta libera
@@ -146,5 +148,25 @@ class MPlanApplicationTest {
             proprieta.load(in);
         }
         return proprieta;
+    }
+
+    /** Impostazioni della pagina che si segnano l'icona ricevuta invece di aggiungerla. */
+    private static final class ImpostazioniRegistrate extends AppShellSettings {
+
+        private static final long serialVersionUID = 1L;
+
+        private List<String> icona = List.of();
+
+        /**
+         * Si segna i valori dell'icona invece di aggiungerla alla pagina.
+         *
+         * @param rel tipo del collegamento
+         * @param href percorso dell'immagine
+         * @param sizes dimensioni dell'immagine
+         */
+        @Override
+        public void addFavIcon(String rel, String href, String sizes) {
+            icona = List.of(rel, href, sizes);
+        }
     }
 }
