@@ -84,7 +84,7 @@ public final class LocalizzazioneDate {
         }
         try {
             return Optional.of(LocalDate.parse(testo.strip(), FORMATO_DATA_INPUT));
-        } catch (DateTimeParseException e) {
+        } catch (DateTimeParseException _) {
             return Optional.empty();
         }
     }

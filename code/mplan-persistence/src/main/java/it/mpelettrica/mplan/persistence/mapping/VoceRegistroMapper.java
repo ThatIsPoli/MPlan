@@ -51,10 +51,10 @@ public class VoceRegistroMapper {
      * @return la riga corrispondente
      */
     public static VoceRegistroRecord aRecord(VoceRegistro voce) {
-        VoceRegistroRecord record = new VoceRegistroRecord();
-        record.setIdAttivita(voce.idAttivita().toString());
-        record.setQuando(DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(voce.quando()));
-        record.setTipo(voce.tipo().name());
+        VoceRegistroRecord record = new VoceRegistroRecord(); // crea una riga vuota di jOOQ
+        record.setIdAttivita(voce.idAttivita().toString()); // converte l'UUID nella sua stringa testuale standard
+        record.setQuando(DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(voce.quando())); // formatta il LocalDateTime in una stringa "2026-12-10T21:05:05"
+        record.setTipo(voce.tipo().name()); // il nome dell'enum = tipo del record
         record.setMotivo(voce.motivo());
         return record;
     }

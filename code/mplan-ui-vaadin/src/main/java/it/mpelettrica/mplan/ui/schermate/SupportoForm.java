@@ -42,9 +42,10 @@ final class SupportoForm {
      * Rimanda la navigazione e mostra un dialogo di conferma quando il form contiene modifiche
      * non ancora salvate.
      *
-     * @param evento l'evento di uscita dalla schermata da rimandare
+     * @param evento    l'evento di uscita dalla schermata da rimandare
+     * @param suAnnulla azione eseguita se l'utente decide di restare nel form; puo' essere {@code null}
      */
-    static void confermaUscitaConModifiche(BeforeLeaveEvent evento) {
+    static void confermaUscitaConModifiche(BeforeLeaveEvent evento, Runnable suAnnulla) {
         ContinueNavigationAction azione = evento.postpone();
         Dialog dialogo = new Dialog();
         dialogo.addClassName("mplan-dialogo");
@@ -55,23 +56,25 @@ final class SupportoForm {
         messaggio.addClassName("mplan-dialogo-testo");
         dialogo.add(messaggio);
 
+        Runnable annulla = () -> {
+            dialogo.close();
+            azione.cancel();
+            if (suAnnulla != null) {
+                suAnnulla.run();
+            }
+        };
+
         Button esci = new Button("Esci senza salvare", _ -> {
             dialogo.close();
             azione.proceed();
         });
         esci.addThemeVariants(ButtonVariant.ERROR);
 
-        Button resta = new Button("Resta nel form", _ -> {
-            dialogo.close();
-            azione.cancel();
-        });
+        Button resta = new Button("Resta nel form", _ -> annulla.run());
         resta.addThemeVariants(ButtonVariant.PRIMARY);
         resta.setAutofocus(true);
 
-        dialogo.addDialogCloseActionListener(_ -> {
-            dialogo.close();
-            azione.cancel();
-        });
+        dialogo.addDialogCloseActionListener(_ -> annulla.run());
 
         dialogo.getFooter().add(esci, resta);
         dialogo.open();

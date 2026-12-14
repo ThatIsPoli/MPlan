@@ -74,7 +74,8 @@ public class ContattoMapper {
      * @return le righe corrispondenti
      */
     public static List<TelefonoContattoRecord> aRecordTelefoni(UUID idContatto, List<String> telefoni) {
-        return telefoni.stream().map(numero -> aRecordTelefono(idContatto, numero)).toList();
+    	//Con uno stream Java trasforma ogni stringa numero in un TelefonoContattoRecord che contiene la coppia (idContatto, numero)
+    	return telefoni.stream().map(numero -> aRecordTelefono(idContatto, numero)).toList();
     }
 
     private static TelefonoContattoRecord aRecordTelefono(UUID idContatto, String numero) {

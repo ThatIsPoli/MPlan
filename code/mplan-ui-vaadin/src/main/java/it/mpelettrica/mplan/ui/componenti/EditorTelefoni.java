@@ -110,6 +110,22 @@ public final class EditorTelefoni extends VerticalLayout {
         });
     }
 
+    /**
+     * Porta il focus sul primo campo di telefono attualmente in errore, se presente.
+     */
+    public void focusPrimoErrore() {
+        for (RigaTelefono riga : righeTelefono) {
+            if (riga.prefisso().isInvalid()) {
+                riga.prefisso().focus();
+                return;
+            }
+            if (riga.numero().isInvalid()) {
+                riga.numero().focus();
+                return;
+            }
+        }
+    }
+
     private void aggiungiRigaVuota() {
         aggiungiRiga(PREFISSO_PREDEFINITO, "");
     }
@@ -130,29 +146,32 @@ public final class EditorTelefoni extends VerticalLayout {
                 aggiungiRiga(PREFISSO_PREDEFINITO, testo.substring(PREFISSO_PREDEFINITO.length()));
                 return;
             }
+            aggiungiRiga("", testo);
+            return;
         }
         aggiungiRiga(PREFISSO_PREDEFINITO, testo);
     }
 
     private void aggiungiRiga(String valorePrefisso, String valoreNumero) {
-        TextField campoPrefisso = new TextField();
-        campoPrefisso.setAriaLabel("Prefisso telefonico");
-        campoPrefisso.setPlaceholder(PREFISSO_PREDEFINITO);
-        campoPrefisso.setValue(valorePrefisso == null || valorePrefisso.isBlank()
-                ? PREFISSO_PREDEFINITO
-                : valorePrefisso);
-        campoPrefisso.addClassName("mplan-telefoni-prefisso");
-        campoPrefisso.addBlurListener(_ -> {
-            if (campoPrefisso.getValue().isBlank()) {
-                campoPrefisso.setValue(PREFISSO_PREDEFINITO);
-            }
-        });
-
         TextField campoNumero = new TextField();
         campoNumero.setAriaLabel("Numero di telefono");
         campoNumero.setPlaceholder("Numero di telefono");
         campoNumero.setValue(valoreNumero == null ? "" : valoreNumero);
         campoNumero.addClassName("mplan-telefoni-campo");
+
+        TextField campoPrefisso = new TextField();
+        campoPrefisso.setAriaLabel("Prefisso telefonico");
+        campoPrefisso.setPlaceholder(PREFISSO_PREDEFINITO);
+        boolean numeroConPrefissoEsteso = valoreNumero != null && valoreNumero.strip().startsWith("+");
+        campoPrefisso.setValue(valorePrefisso == null || valorePrefisso.isBlank()
+                ? (numeroConPrefissoEsteso ? "" : PREFISSO_PREDEFINITO)
+                : valorePrefisso);
+        campoPrefisso.addClassName("mplan-telefoni-prefisso");
+        campoPrefisso.addBlurListener(_ -> {
+            if (campoPrefisso.getValue().isBlank() && !campoNumero.getValue().strip().startsWith("+")) {
+                campoPrefisso.setValue(PREFISSO_PREDEFINITO);
+            }
+        });
 
         RigaTelefono rigaTelefono = new RigaTelefono(campoPrefisso, campoNumero);
 

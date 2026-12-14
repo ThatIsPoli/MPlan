@@ -183,7 +183,7 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
         if (esciSenzaConferma || !haModificheNonSalvate()) {
             return;
         }
-        SupportoForm.confermaUscitaConModifiche(evento);
+        SupportoForm.confermaUscitaConModifiche(evento, navigatore::annullaNavigazionePendente);
     }
 
     private boolean caricaAttivita(UUID id) {
