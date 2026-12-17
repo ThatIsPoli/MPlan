@@ -1,0 +1,161 @@
+name: Release Windows Installer
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      app_version:
+        description: 'Versione di prova per build manuale del .exe (senza creare Release)'
+        required: true
+        default: '0.1.0'
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 27
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '27'
+          cache: maven
+          cache-dependency-path: code/**/pom.xml
+
+      - name: Resolve release version
+        shell: pwsh
+        run: |
+          if ("${{ github.event_name }}" -eq "push") {
+            $tagName = $env:GITHUB_REF_NAME
+            $appVersion = $tagName -replace '^v', ''
+          } else {
+            $appVersion = "${{ inputs.app_version }}".Trim() -replace '^v', ''
+            $tagName = "v$appVersion"
+          }
+
+          if ($appVersion -match '^(\d+\.\d+\.\d+)') {
+            $jpackageVersion = $matches[1]
+          } elseif ($appVersion -match '^(\d+\.\d+)') {
+            $jpackageVersion = "$($matches[1]).0"
+          } else {
+            throw "Versione non valida per jpackage: '$appVersion'. Usa formato vX.Y.Z (es. v0.1.0)."
+          }
+
+          $isPrerelease = if ($appVersion -match '^0\.' -or $appVersion -match '-') { 'true' } else { 'false' }
+
+          "TAG_NAME=$tagName" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "APP_VERSION=$appVersion" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "JPACKAGE_VERSION=$jpackageVersion" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "IS_PRERELEASE=$isPrerelease" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+          Write-Host "Tag: $tagName | App version: $appVersion | jpackage: $jpackageVersion | Pre-release: $isPrerelease"
+
+      - name: Install WiX Toolset v5
+        shell: pwsh
+        run: |
+          dotnet tool update wix --global --version 5.0.2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $dotnetTools = Join-Path $env:USERPROFILE ".dotnet\tools"
+          $dotnetTools | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+          $env:PATH = "$dotnetTools;$env:PATH"
+          wix extension add --global WixToolset.Util.wixext/5.0.2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          wix extension add --global WixToolset.UI.wixext/5.0.2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          wix --version
+
+      - name: Align Maven version with tag
+        working-directory: code
+        shell: pwsh
+        run: |
+          mvn -B org.codehaus.mojo:versions-maven-plugin:2.18.0:set "-DnewVersion=$env:APP_VERSION" "-DprocessAllModules=true" "-DgenerateBackupPoms=false"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build and test application
+        working-directory: code
+        shell: pwsh
+        run: |
+          mvn -B clean package
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Package Windows installer (.exe)
+        shell: pwsh
+        run: |
+          $inputDir = "code\mplan-app\target\jpackage-input"
+          $distDir = "dist"
+          $jarName = "mplan-app-$env:APP_VERSION.jar"
+          $jarPath = "code\mplan-app\target\$jarName"
+
+          if (-not (Test-Path $jarPath)) {
+            throw "JAR non trovato: $jarPath"
+          }
+
+          Remove-Item -Recurse -Force $inputDir, $distDir -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Force $inputDir, $distDir | Out-Null
+          Copy-Item $jarPath (Join-Path $inputDir $jarName)
+
+          jpackage `
+            --type exe `
+            --name "MPlan" `
+            --app-version "$env:JPACKAGE_VERSION" `
+            --vendor "MP elettrica s.a.s." `
+            --description "Gestione contatti e interventi per MP elettrica s.a.s." `
+            --copyright "MIT License - Team MPlan" `
+            --input "$inputDir" `
+            --main-jar "$jarName" `
+            --icon "code\mplan-app\src\main\packaging\icona.ico" `
+            --java-options "--enable-native-access=ALL-UNNAMED" `
+            --win-per-user-install `
+            --win-shortcut `
+            --win-menu `
+            --win-menu-group "MPlan" `
+            --win-upgrade-uuid "924ec41e-61d3-4cb4-b2ad-8930f9d723b1" `
+            --dest "$distDir"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $generatedExe = Join-Path $distDir "MPlan-$env:JPACKAGE_VERSION.exe"
+          $finalExe = Join-Path $distDir "MPlan-$env:APP_VERSION-setup.exe"
+          if (-not (Test-Path $generatedExe)) {
+            throw "Installer non generato: $generatedExe"
+          }
+          if ($generatedExe -ne $finalExe) {
+            Move-Item -Force $generatedExe $finalExe
+          }
+          Get-Item $finalExe
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MPlan-${{ env.APP_VERSION }}-windows-setup
+          path: dist/MPlan-${{ env.APP_VERSION }}-setup.exe
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: MPlan ${{ env.TAG_NAME }}
+          prerelease: ${{ env.IS_PRERELEASE == 'true' }}
+          generate_release_notes: true
+          body: |
+            ## Installazione rapida (Windows)
+            1. Scarica **`MPlan-${{ env.APP_VERSION }}-setup.exe`** dagli asset qui sotto.
+            2. Avvia l'installer (non richiede Java preinstallato né permessi da amministratore).
+            3. Se Windows SmartScreen mostra l'avviso *"Windows ha protetto il PC"* (il pacchetto non ha firma digitale commerciale), clicca **Ulteriori informazioni → Esegui comunque**.
+
+            ## Note d'uso
+            - L'app si apre automaticamente nel browser predefinito su `http://127.0.0.1:8642`.
+            - I dati e i log restano salvati localmente in `%USERPROFILE%\MPlan\` (`mplan.db` e `logs\`) e vengono conservati tra un aggiornamento e l'altro.
+            - Per chiudere il programma usa il pulsante **"Chiudi applicazione"** nella barra superiore dell'app.
+
+            ---
+          files: dist/MPlan-${{ env.APP_VERSION }}-setup.exe
