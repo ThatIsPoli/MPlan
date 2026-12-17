@@ -115,6 +115,7 @@ jobs:
             --icon "code\mplan-app\src\main\packaging\icona.ico" `
             --java-options "--enable-native-access=ALL-UNNAMED" `
             --win-per-user-install `
+            --win-with-ui `
             --win-shortcut `
             --win-menu `
             --win-menu-group "MPlan" `
