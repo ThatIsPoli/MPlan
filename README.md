@@ -52,6 +52,17 @@ L'interfaccia grafica parla solo con `mplan-api`. Il core non conosce né la gra
 
 I diagrammi UML sono in `docs/uml/` (file StarUML) e le immagini esportate in `docs/uml/export/`.
 
+## Installare su Windows (Release)
+
+Per provare l'applicazione senza compilare il codice, scaricare l'installer `MPlan-<versione>-setup.exe` dalla pagina **Releases** del repository:
+
+1. Avviare l'installer (include già Java 27 e non richiede permessi da amministratore).
+2. Se Windows SmartScreen mostra l'avviso *"Windows ha protetto il PC"* (il pacchetto non dispone di firma digitale commerciale), cliccare **Ulteriori informazioni → Esegui comunque**.
+3. Avviare **MPlan** dal collegamento sul Desktop o nel Menu Start: l'app apre automaticamente il browser locale su `http://127.0.0.1:8642`.
+4. Per chiudere il programma usare il pulsante **"Chiudi applicazione"** nella barra superiore (chiudere solo la scheda del browser lascia il server locale attivo in background).
+
+I dati e i log restano in `%USERPROFILE%\MPlan\` e vengono conservati tra un aggiornamento e l'altro.
+
 ## Come compilare ed eseguire
 
 Servono **Java 27** (JDK) e **Maven 3.9** o successivo. Non servono altri programmi: il database è un file SQLite creato al primo avvio e l'interfaccia funziona anche senza connessione a Internet.
@@ -94,7 +105,7 @@ java -jar code/mplan-app/target/mplan-app-0.0.1-SNAPSHOT.jar --mplan.database=C:
 
 Da Eclipse Vaadin parte in modalità di sviluppo e mostra la sua barra degli strumenti in basso a destra. Il jar creato da `mvn package` parte invece in modalità di produzione.
 
-**Eseguire i test**: `mvn test` dalla cartella `code/`. I test JUnit sono ancora da scrivere.
+**Eseguire i test**: `mvn test` dalla cartella `code/` (eseguito automaticamente anche dalla CI ad ogni pull request verso `main`).
 
 ## Come si lavora sul repository
 
