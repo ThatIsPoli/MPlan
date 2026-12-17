@@ -22,6 +22,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.1.14 | 03/12/2026 | Chiusura dello sprint 8 e sprint backlog dello sprint 9 (2.4) |
 | 0.1.15 | 04/12/2026 | Figura 3.1 corretta: ritorno con nome di ogni chiamata sincrona, barre di attivazione e chiusura della issue come avviso all'assegnatario (3.2); diagramma di sequenza dell'applicazione completato nello Sprint 9 (2.4, 2.6); rimando alla generazione del codice nel Documento 4 (2.5); attività svolte (4.1) |
 | 0.1.16 | 10/12/2026 | Chiusura dello sprint 9 e sprint backlog dello sprint 10 (2.4); diagrammi di attività e di comunicazione pianificati (2.6); attività svolte (4.1) |
+| 0.1.17 | 17/12/2026 | Chiusura dello sprint 10 e sprint backlog dello sprint 11, con la prima release per il committente (2.4); diagrammi di attività e di comunicazione completati (2.6); attività svolte (4.1) |
 
 > **Stato:** bozza. I punti segnati **[DA COMPLETARE]** richiedono dati che il team deve ancora inserire.
 
@@ -109,11 +110,17 @@ Lo sprint backlog di ogni sprint è una tabella, compilata all'inizio dello spri
 | | | Revisione delle modifiche (pull request #90) e rimozione delle bozze delle schermate dalla specifica | Product Owner | Completato |
 | | | Diagramma di sequenza dell'applicazione in StarUML (Documento 4, 1.1) e notazione corretta in quello della change request (3.2) | Product Owner | Completato |
 | | | Completamento del Documento 4 (Design) | Product Owner | Prosegue nello Sprint 10 |
-| Sprint 10 | 10/12/2026 – 17/12/2026 | Test JUnit di `mplan-app`, `mplan-api` e `mplan-core` (VIN.5) | Product Owner | In corso |
-| | | Test JUnit di `mplan-persistence` e `mplan-ui-vaadin` (VIN.5) | Scrum Master | In corso |
-| | | Diagramma di attività in StarUML (Documento 4) | Product Owner | In corso |
-| | | Diagramma di comunicazione in StarUML (Documento 4) | Scrum Master | In corso |
-| Sprint 11 e successivi | Dal 17/12/2026, ogni giovedì | Da compilare all'inizio di ogni sprint; il diagramma delle classi si aggiorna dopo i test, nel caso cambi il codice | Assegnato a inizio sprint | – |
+| Sprint 10 | 10/12/2026 – 17/12/2026 | Test JUnit di `mplan-app`, `mplan-api` e `mplan-core` (VIN.5) | Product Owner | Completato |
+| | | Test JUnit di `mplan-persistence` e `mplan-ui-vaadin` (VIN.5) | Scrum Master | Completato |
+| | | Diagramma di attività in StarUML (Documento 4, 1.3) | Product Owner | Completato |
+| | | Diagramma di comunicazione in StarUML (Documento 4, 1.2) | Scrum Master | Completato |
+| | | Revisione incrociata dei test (pull request #103 e #104) | Entrambi | Completato |
+| | | Rifinitura dei test dopo la revisione e la spiegazione del docente (issue #105) | Entrambi | Rimandata a uno sprint successivo |
+| | | Aggiornamento del diagramma delle classi dopo le modifiche al codice (issue #106) | Scrum Master | Prosegue nello Sprint 11 |
+| Sprint 11 | 17/12/2026 – 24/12/2026 | Prima release su GitHub per il committente (Project Plan, 13.2): l'applicazione funziona, mentre il diagramma delle classi aggiornato e la rifinitura dei test entrano nella release successiva | Scrum Master | In corso |
+| | | Diagramma dei package in StarUML (Documento 4, 2.4), con verifica delle dipendenze in STAN | Product Owner | In corso |
+| | | Diagramma dei componenti in StarUML (Documento 4, 2.5) | Scrum Master | In corso |
+| Sprint 12 e successivi | Dal 24/12/2026, ogni giovedì | Da compilare all'inizio di ogni sprint | Assegnato a inizio sprint | – |
 
 ### 2.5 Approccio basato su modelli (MDA)
 
@@ -134,7 +141,7 @@ Il processo seguito è quello previsto dal Project Plan, con queste differenze:
 | Board Kanban | Monitoraggio dell'avanzamento con issue e board (2.2) | Usata durante il progetto; in alcuni periodi l'aggiornamento non è stato puntuale |
 | Revisione delle pull request | Revisione incrociata a ogni pull request (2.2) | Svolta di norma; per le modifiche minori l'approvazione è stata concordata direttamente tra i due membri, senza una revisione dettagliata |
 | Richieste di modifica | Valutazione dell'impatto e approvazione di entrambi (12) | Svolte, nei commenti delle issue oppure di persona |
-| Milestone M2 – Design | Tutti i diagrammi UML entro il 26/11/2026 (2.3) | Alla scadenza mancavano i diagrammi di sequenza dell'applicazione, comunicazione o timing, attività, componenti e package, che si realizzano man mano che gli argomenti sono trattati a lezione. Il diagramma di sequenza è stato completato nello Sprint 9 (Documento 4, 1.1); quelli di attività e di comunicazione sono nello Sprint 10 |
+| Milestone M2 – Design | Tutti i diagrammi UML entro il 26/11/2026 (2.3) | Alla scadenza mancavano i diagrammi di sequenza dell'applicazione, comunicazione o timing, attività, componenti e package, che si realizzano man mano che gli argomenti sono trattati a lezione. Il diagramma di sequenza è stato completato nello Sprint 9 (Documento 4, 1.1), quelli di comunicazione e di attività nello Sprint 10 (Documento 4, 1.2 e 1.3); restano quelli dei componenti e dei package |
 | Interfaccia grafica | Swing, scelta iniziale del team | Sostituita con Vaadin nello Sprint 7, in vista dell'uso futuro da cellulare (specifica dei requisiti, FUT.1; Documento 4, D7) |
 
 ---
@@ -208,8 +215,8 @@ Le richieste al docente si fanno con una issue a lui assegnata, come previsto da
 
 | Membro | Ruolo in Scrum | Ruolo di sviluppo | Attività svolte finora |
 |---|---|---|---|
-| Matteo Poli | Product Owner / Customer Representative | Sviluppatore | Documenti: specifica dei requisiti (Documento 3), gestione del progetto (Documento 2), sezioni 1 e 3 del Design (Documento 4). Diagrammi: macchine a stati e diagrammi di sequenza. Codice e diagramma delle classi di `mplan-core`, `mplan-api` e `mplan-app` |
-| Michele Bisignano | Scrum Master / Agile Coordinator | Sviluppatore | Documenti: Project Plan (Documento 1), sezione 2 del Design (Documento 4). Diagrammi: casi d'uso. Codice e diagramma delle classi di `mplan-persistence` e `mplan-ui-vaadin`; grafica dell'interfaccia |
+| Matteo Poli | Product Owner / Customer Representative | Sviluppatore | Documenti: specifica dei requisiti (Documento 3), gestione del progetto (Documento 2), sezioni 1 e 3 del Design (Documento 4). Diagrammi: macchine a stati, diagrammi di sequenza e di attività. Codice, diagramma delle classi e test JUnit di `mplan-core`, `mplan-api` e `mplan-app` |
+| Michele Bisignano | Scrum Master / Agile Coordinator | Sviluppatore | Documenti: Project Plan (Documento 1), sezione 2 del Design (Documento 4). Diagrammi: casi d'uso e di comunicazione. Codice, diagramma delle classi e test JUnit di `mplan-persistence` e `mplan-ui-vaadin`; grafica dell'interfaccia |
 
 ### 4.2 Schema organizzativo
 
