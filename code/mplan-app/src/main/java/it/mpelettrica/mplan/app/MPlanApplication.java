@@ -111,13 +111,14 @@ public class MPlanApplication implements AppShellConfigurator {
 
     /**
      * Prova a occupare la porta con un {@link ServerSocket}: se ci riesce, la porta era libera. Il
-     * socket di prova si chiude da solo alla fine del try-with-resources.
+     * socket di prova si chiude da solo alla fine del try-with-resources. È visibile nel package
+     * per poterlo provare nei test.
      *
      * @param indirizzo indirizzo su cui ascolta il server
      * @param porta porta del server
      * @return {@code true} se la porta è già occupata
      */
-    private static boolean portaOccupata(String indirizzo, int porta) {
+    static boolean portaOccupata(String indirizzo, int porta) {
         try (ServerSocket prova = new ServerSocket()) {
             prova.bind(new InetSocketAddress(indirizzo, porta));
             return false;

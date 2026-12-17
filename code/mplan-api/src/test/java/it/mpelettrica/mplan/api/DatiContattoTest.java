@@ -10,8 +10,27 @@ import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/** Test della gestione dei telefoni in {@link DatiContatto}. */
+/** Test di {@link DatiContatto}: i campi del form e la gestione dei telefoni. */
 class DatiContattoTest {
+
+    /** Controlla che i valori impostati con i setter si rileggano uguali con i getter. */
+    @Test
+    @DisplayName("I dati impostati si rileggono uguali")
+    void datiImpostatiSiRileggono() {
+        DatiContatto dati = new DatiContatto();
+        dati.setNome("Elettrica");
+        dati.setCognome("Srl");
+        dati.setIndirizzo("Via Roma 1");
+        dati.setCodiceFiscale("01234567890");
+        dati.setPartitaIva("01234567890");
+        dati.setTipo(TipoContatto.AZIENDA);
+        assertEquals("Elettrica", dati.getNome());
+        assertEquals("Srl", dati.getCognome());
+        assertEquals("Via Roma 1", dati.getIndirizzo());
+        assertEquals("01234567890", dati.getCodiceFiscale());
+        assertEquals("01234567890", dati.getPartitaIva());
+        assertEquals(TipoContatto.AZIENDA, dati.getTipo());
+    }
 
     /** Controlla che appena creato abbia la lista dei telefoni vuota, non {@code null}. */
     @Test

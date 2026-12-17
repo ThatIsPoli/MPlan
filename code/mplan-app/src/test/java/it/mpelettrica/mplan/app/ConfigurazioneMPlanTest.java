@@ -3,8 +3,10 @@ package it.mpelettrica.mplan.app;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Clock;
@@ -17,6 +19,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.springframework.context.support.GenericApplicationContext;
 
 import it.mpelettrica.mplan.api.AgendaService;
 import it.mpelettrica.mplan.api.Attivita;
@@ -25,6 +28,7 @@ import it.mpelettrica.mplan.api.Contatto;
 import it.mpelettrica.mplan.api.ContattoService;
 import it.mpelettrica.mplan.api.DatiAttivita;
 import it.mpelettrica.mplan.api.DatiContatto;
+import it.mpelettrica.mplan.api.PersistenzaException;
 import it.mpelettrica.mplan.api.TipoContatto;
 import it.mpelettrica.mplan.core.dominio.TipoModifica;
 import it.mpelettrica.mplan.core.dominio.VoceRegistro;
@@ -81,6 +85,24 @@ class ConfigurazioneMPlanTest {
         assertTrue(Files.exists(file));
     }
 
+    /**
+     * Controlla che, se la cartella del database non si può creare, arrivi una
+     * {@link PersistenzaException}. Al posto della cartella c'è un file normale con lo stesso nome.
+     * Lambda: la creazione della factory che deve fallire.
+     *
+     * @throws IOException se il file che blocca la cartella non si crea
+     */
+    @Test
+    @DisplayName("Cartella del database non creabile")
+    void cartellaNonCreabile() throws IOException {
+        Path blocco = Files.createFile(cartella.resolve("blocco"));
+        String percorso = blocco.resolve("mplan.db").toString();
+
+        PersistenzaException e = assertThrows(PersistenzaException.class,
+                () -> configurazione.persistenzaFactory(percorso));
+        assertTrue(e.getMessage().startsWith("Impossibile creare la cartella del database"));
+    }
+
     /** Controlla che un secondo avvio sullo stesso database trovi i dati salvati prima. */
     @Test
     @DisplayName("Il secondo avvio conserva i dati esistenti")
@@ -130,6 +152,18 @@ class ConfigurazioneMPlanTest {
                 configurazione.contattoRepository(factory), clock);
 
         assertEquals(OGGI, agenda.oggi());
+    }
+
+    /**
+     * Controlla che venga creato l'oggetto che chiude l'applicazione. {@code chiudi()} non si
+     * chiama, perché alla fine spegne la JVM con {@code System.exit}.
+     */
+    @Test
+    @DisplayName("Crea la chiusura dell'applicazione")
+    void chiusuraApplicazioneCreata() {
+        try (GenericApplicationContext contesto = new GenericApplicationContext()) {
+            assertInstanceOf(ChiusuraApplicazioneImpl.class, configurazione.chiusuraApplicazione(contesto));
+        }
     }
 
     /** Controlla che venga creato l'oggetto che apre il browser. */

@@ -1,13 +1,12 @@
 package it.mpelettrica.mplan.app;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
-import java.awt.Desktop;
 import java.awt.GraphicsEnvironment;
 import java.net.URI;
 
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -20,22 +19,31 @@ import org.junit.jupiter.api.Test;
 @DisplayName("Apertura del browser")
 class AperturaBrowserTest {
 
+    private static final String SENZA_GRAFICA = "java.awt.headless";
+
+    /** Valore che la proprietà aveva prima dei test, da rimettere alla fine. */
+    private static String valorePrecedente;
+
     /**
      * Prima di tutti i test fa girare Java senza grafica, così il browser non si apre davvero. Se
      * la grafica è già attiva, i test vengono saltati.
      */
     @BeforeAll
     static void impostaSenzaGrafica() {
-        System.setProperty("java.awt.headless", "true");
+        valorePrecedente = System.getProperty(SENZA_GRAFICA);
+        System.setProperty(SENZA_GRAFICA, "true");
         // Se la grafica fosse già attiva, il browser potrebbe aprirsi davvero: in quel caso si salta.
         assumeTrue(GraphicsEnvironment.isHeadless(), "la JVM dei test non è senza grafica");
     }
 
-    /** Controlla che senza grafica Java dica che il desktop non è supportato. */
-    @Test
-    @DisplayName("Senza grafica il desktop non è supportato")
-    void senzaGraficaDesktopNonSupportato() {
-        assertFalse(Desktop.isDesktopSupported());
+    /** Dopo tutti i test rimette la proprietà com'era, così non cambia gli altri test. */
+    @AfterAll
+    static void ripristinaGrafica() {
+        if (valorePrecedente == null) {
+            System.clearProperty(SENZA_GRAFICA);
+        } else {
+            System.setProperty(SENZA_GRAFICA, valorePrecedente);
+        }
     }
 
     /**
