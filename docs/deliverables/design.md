@@ -271,7 +271,7 @@ Il modello `Mplan-class-diagram` in StarUML contiene sei diagrammi delle classi 
 
 I diagrammi delle classi in `docs/uml/mplan.mdj` sono riallineati allo stato attuale del codice sorgente (le classi jOOQ generate da `schema.sql` restano segnaposto). Per semplicità, nei diagrammi delle classi si è scelto di non riportare i metodi getter e setter standard (come quelli di `DatiContatto` e `DatiAttivita`), in quanto vengono generati automaticamente da Eclipse.
 
-*[Spazio riservato: sei diagrammi delle classi (`mplan-api.jpg`, `mplan-core.jpg`, `mplan-persistence.jpg`, `mplan-app.jpg`, `mplan-ui-vaadin-componenti.jpg`, `mplan-ui-vaadin-schermate.jpg`), esportati da StarUML in `docs/uml/export/`.]*
+*[Spazio riservato: sei diagrammi delle classi (`mplan-api-full.jpg`, `mplan-core-full.jpg`, `mplan-persistence-full.jpg`, `mplan-app-full.jpg`, `mplan-ui-vaadin-componenti-full.jpg`, `mplan-ui-vaadin-schermate-full.jpg`), esportati da StarUML in `docs/uml/export/`.]*
 
 ### 3.2 Organizzazione delle classi e principi di progettazione
 
