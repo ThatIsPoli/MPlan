@@ -5,27 +5,16 @@
 */
 package it.mpelettrica.mplan.ui.schermate;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
-import com.vaadin.flow.component.HasValidation;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.card.Card;
-import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.component.textfield.TextArea;
-import com.vaadin.flow.component.textfield.TextField;
-import com.vaadin.flow.data.binder.Binder;
-import com.vaadin.flow.data.binder.Result;
-import com.vaadin.flow.data.binder.ValueContext;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.BeforeLeaveEvent;
@@ -45,14 +34,13 @@ import it.mpelettrica.mplan.api.ErroreValidazione;
 import it.mpelettrica.mplan.api.StatoAttivita;
 import it.mpelettrica.mplan.api.ValidazioneException;
 import it.mpelettrica.mplan.ui.componenti.BarraStatoAttivita;
-import it.mpelettrica.mplan.ui.componenti.LocalizzazioneDate;
-import it.mpelettrica.mplan.ui.componenti.SelettoreData;
 import it.mpelettrica.mplan.ui.infrastruttura.LayoutPrincipale;
 import it.mpelettrica.mplan.ui.navigazione.Navigatore;
 
 /**
  * Form per inserire una nuova attivita' di un contatto o aprirne una esistente (GUI.5, FUN.4, FUN.5),
- * con i campi di DAT.2 divisi in tre sezioni: quando, cosa e note.
+ * con i campi di DAT.2 divisi in tre sezioni: quando, cosa e note. I campi sono gestiti da
+ * {@link SezioneDatiAttivita}.
  * <p>
  * Per un'attivita' esistente mostra anche la barra dello stato (GUI.5.2) con l'annullamento (GUI.6).
  * Un'attivita' annullata e' in sola lettura (FUN.6.2); una completata resta modificabile nei testi
@@ -69,8 +57,6 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
 
     private static final long serialVersionUID = 1L;
 
-    private static final int LUNGHEZZA_TESTO = 5000;
-
     private static final int DURATA_NOTIFICA_MS = 3000;
 
     private UUID idContatto;
@@ -81,19 +67,9 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
 
     private boolean esciSenzaConferma;
 
-    private StatoForm statoIniziale;
-
     private final H1 titoloPagina = new H1();
 
-    private final TextField campoTitolo = new TextField("Titolo");
-
-    private final SelettoreData campoData;
-
-    private final TextField campoOra = new TextField("Ora");
-
-    private final TextArea campoDescrizione = new TextArea("Descrizione");
-
-    private final TextArea campoNote = new TextArea("Note");
+    private final SezioneDatiAttivita sezioneDati;
 
     private final Div riquadroMotivo = new Div();
 
@@ -109,10 +85,6 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
 
     private final BarraStatoAttivita barraStato;
 
-    private final Binder<DatiAttivita> binder;
-
-    private final Map<String, HasValidation> campiPerNome;
-
     /**
      * Crea il form dell'attivita'; i dati vengono caricati all'ingresso nella schermata.
      *
@@ -127,14 +99,10 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
         this.contattoService = contattoService;
         this.agendaService = agendaService;
         this.navigatore = navigatore;
-        this.campoData = new SelettoreData(agendaService::oggi);
+        this.sezioneDati = new SezioneDatiAttivita(agendaService::oggi);
         this.barraStato = new BarraStatoAttivita(this::aggiornaAnteprimaStato);
         this.btnSalva = new Button("Salva", _ -> salva());
-        this.binder = new Binder<>();
-        this.campiPerNome = mappaCampi();
         configuraPagina();
-        configuraCampi();
-        configuraBinder();
         add(SupportoForm.creaIntestazioneForm(titoloPagina, this::tornaIndietro), creaForm());
     }
 
@@ -148,7 +116,7 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
     @Override
     public void beforeEnter(BeforeEnterEvent evento) {
         esciSenzaConferma = false;
-        pulisciErrori();
+        sezioneDati.pulisciErrori();
         RouteParameters parametri = evento.getRouteParameters();
         Optional<UUID> attivita = parametri.get(Navigatore.PARAMETRO_ATTIVITA).map(UUID::fromString);
         if (attivita.isPresent()) {
@@ -195,9 +163,9 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
         idAttivita = attivita.id();
         idContatto = attivita.idContatto();
         titoloPagina.setText(conContatto("Attività", idContatto));
-        binder.readBean(copiaInDati(attivita));
+        sezioneDati.mostra(attivita);
         mostraStato(attivita);
-        memorizzaStatoIniziale();
+        sezioneDati.memorizzaStatoIniziale();
         return true;
     }
 
@@ -206,17 +174,15 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
         idAttivita = null;
         statoCorrente = StatoAttivita.DA_FARE;
         titoloPagina.setText("Nuova attività – " + HomeView.nomeCompleto(contatto));
-        DatiAttivita dati = new DatiAttivita();
-        dati.setData(agendaService.oggi());
-        binder.readBean(dati);
+        sezioneDati.preparaNuova(agendaService.oggi());
         barraStato.impostaStatoSalvato(StatoAttivita.DA_FARE);
         barraStato.setVisible(false);
         riquadroMotivo.removeClassName("mplan-motivo-bozza");
         riquadroMotivo.setVisible(false);
         riquadroMotivo.setText("");
         aggiornaModificabilitaCampi();
-        memorizzaStatoIniziale();
-        campoTitolo.focus();
+        sezioneDati.memorizzaStatoIniziale();
+        sezioneDati.mettiFuocoSulTitolo();
     }
 
     /**
@@ -265,21 +231,18 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
         // Stessa regola di RegoleStatoAttivita.modificabile nel core, che la UI non puo' importare:
         // tutti gli stati sono modificabili nei testi tranne ANNULLATA.
         boolean modificabile = statoCorrente != StatoAttivita.ANNULLATA;
-        binder.setReadOnly(!modificabile);
+        sezioneDati.setSolaLettura(!modificabile);
         btnSalva.setVisible(modificabile);
     }
 
     private void salva() {
-        pulisciErrori();
-        boolean binderValido = binder.validate().isOk();
-        DatiAttivita dati = leggiDati();
+        sezioneDati.pulisciErrori();
+        boolean binderValido = sezioneDati.valida();
+        DatiAttivita dati = sezioneDati.leggiDati();
         List<ErroreValidazione> errori = attivitaService.valida(dati);
-        List<ErroreValidazione> erroriDaMostrare = filtraErroriGiaSegnalati(errori);
-        if (!erroriDaMostrare.isEmpty()) {
-            SupportoForm.mostraErroriSuiCampi(campiPerNome, erroriDaMostrare);
-        }
+        sezioneDati.mostraErroriNonGiaSegnalati(errori);
         if (!binderValido || !errori.isEmpty()) {
-            SupportoForm.evidenziaPrimoNonValido(campiPerNome.values());
+            sezioneDati.evidenziaPrimoNonValido();
             return;
         }
         try {
@@ -290,8 +253,8 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
             Notification.show(messaggio, DURATA_NOTIFICA_MS, Notification.Position.TOP_CENTER);
             tornaIndietro();
         } catch (ValidazioneException e) {
-            SupportoForm.mostraErroriSuiCampi(campiPerNome, e.getErrori());
-            SupportoForm.evidenziaPrimoNonValido(campiPerNome.values());
+            sezioneDati.mostraErrori(e.getErrori());
+            sezioneDati.evidenziaPrimoNonValido();
         }
     }
 
@@ -304,32 +267,6 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
                 barraStato.getStatoScelto(), barraStato.getMotivoAnnullamentoScelto()).stato();
     }
 
-    private DatiAttivita leggiDati() {
-        DatiAttivita dati = new DatiAttivita();
-        dati.setTitolo(nullSeVuoto(campoTitolo.getValue()));
-        dati.setData(campoData.isInvalid() ? null : campoData.getValue());
-        dati.setOra(campoOra.isInvalid() ? null : convertiOra(campoOra.getValue()));
-        dati.setDescrizione(nullSeVuoto(campoDescrizione.getValue()));
-        dati.setNote(nullSeVuoto(campoNote.getValue()));
-        return dati;
-    }
-
-    private LocalTime convertiOra(String testo) {
-        Result<LocalTime> esito = LocalizzazioneDate.convertitoreOra()
-                .convertToModel(testo, new ValueContext(binder, campoOra));
-        if (esito.isError()) {
-            return null;
-        }
-        return esito.getOrThrow(IllegalStateException::new);
-    }
-
-    private List<ErroreValidazione> filtraErroriGiaSegnalati(List<ErroreValidazione> errori) {
-        return errori.stream()
-                .filter(errore -> !(campoData.isInvalid() && "data".equals(errore.campo())))
-                .filter(errore -> !(campoOra.isInvalid() && "ora".equals(errore.campo())))
-                .toList();
-    }
-
     /**
      * Torna alla schermata di provenienza; se il form e' stato aperto scrivendone l'indirizzo,
      * torna alla scheda del contatto dell'attivita'.
@@ -339,58 +276,15 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
         navigatore.indietroOppureScheda(idContatto);
     }
 
-    private void memorizzaStatoIniziale() {
-        statoIniziale = leggiStatoForm();
-    }
-
     private boolean haModificheNonSalvate() {
-        if (statoCorrente == StatoAttivita.ANNULLATA || statoIniziale == null) {
+        if (statoCorrente == StatoAttivita.ANNULLATA || !sezioneDati.haStatoIniziale()) {
             return false;
         }
-        return barraStato.haCambioStatoPendente()
-                || campoData.haTestoNonValido()
-                || !statoIniziale.equals(leggiStatoForm());
-    }
-
-    private StatoForm leggiStatoForm() {
-        return new StatoForm(
-                campoData.getValue(),
-                testoOVuoto(campoOra.getValue()),
-                testoOVuoto(campoTitolo.getValue()),
-                testoOVuoto(campoDescrizione.getValue()),
-                testoOVuoto(campoNote.getValue()));
-    }
-
-    private static String nullSeVuoto(String valore) {
-        return valore == null || valore.isEmpty() ? null : valore;
-    }
-
-    private void pulisciErrori() {
-        SupportoForm.pulisciErroriSuiCampi(campiPerNome);
-    }
-
-    private static DatiAttivita copiaInDati(Attivita attivita) {
-        DatiAttivita dati = new DatiAttivita();
-        dati.setTitolo(attivita.titolo());
-        dati.setData(attivita.data());
-        dati.setOra(attivita.ora());
-        dati.setDescrizione(attivita.descrizione());
-        dati.setNote(attivita.note());
-        return dati;
+        return barraStato.haCambioStatoPendente() || sezioneDati.haModifiche();
     }
 
     private static String testoOVuoto(String testo) {
         return testo == null ? "" : testo;
-    }
-
-    private Map<String, HasValidation> mappaCampi() {
-        Map<String, HasValidation> campi = new LinkedHashMap<>();
-        campi.put("data", campoData);
-        campi.put("ora", campoOra);
-        campi.put("titolo", campoTitolo);
-        campi.put("descrizione", campoDescrizione);
-        campi.put("note", campoNote);
-        return campi;
     }
 
     private void configuraPagina() {
@@ -401,52 +295,10 @@ public final class FormAttivitaView extends VerticalLayout implements BeforeEnte
         riquadroMotivo.setVisible(false);
     }
 
-    private void configuraCampi() {
-        campoTitolo.setRequiredIndicatorVisible(true);
-        campoData.setLabel("Data");
-        LocalizzazioneDate.applicaOra(campoOra);
-        campoDescrizione.setHelperText("Al massimo " + LUNGHEZZA_TESTO + " caratteri.");
-        campoNote.setHelperText("Anche i materiali necessari. Al massimo " + LUNGHEZZA_TESTO + " caratteri.");
-    }
-
-    private void configuraBinder() {
-        binder.forField(campoTitolo).withNullRepresentation("")
-                .bind(dati -> dati.getTitolo(), (dati, valore) -> dati.setTitolo(valore));
-        binder.forField(campoData)
-                .withValidator(_ -> !campoData.haTestoNonValido(), LocalizzazioneDate.DATA_NON_VALIDA)
-                .bind(dati -> dati.getData(), (dati, valore) -> dati.setData(valore));
-        binder.forField(campoOra).withConverter(LocalizzazioneDate.convertitoreOra())
-                .bind(dati -> dati.getOra(), (dati, valore) -> dati.setOra(valore));
-        binder.forField(campoDescrizione).withNullRepresentation("")
-                .bind(dati -> dati.getDescrizione(), (dati, valore) -> dati.setDescrizione(valore));
-        binder.forField(campoNote).withNullRepresentation("")
-                .bind(dati -> dati.getNote(), (dati, valore) -> dati.setNote(valore));
-    }
-
     private Card creaForm() {
-        FormLayout quando = SupportoForm.creaSezione();
-        quando.addFormRow(campoData, campoOra);
-
-        FormLayout cosa = SupportoForm.creaSezione();
-        cosa.add(campoTitolo, 2);
-        cosa.add(campoDescrizione, 2);
-
-        FormLayout note = SupportoForm.creaSezione();
-        note.add(campoNote, 2);
-
-        return SupportoForm.creaRiquadroForm(
-                barraStato, riquadroMotivo,
-                SupportoForm.creaTitoloSezione("Quando"), quando,
-                SupportoForm.creaTitoloSezione("Cosa"), cosa,
-                SupportoForm.creaTitoloSezione("Note e materiali"), note,
-                SupportoForm.creaPulsantiForm(btnSalva, this::tornaIndietro));
-    }
-
-    private record StatoForm(
-            LocalDate data,
-            String ora,
-            String titolo,
-            String descrizione,
-            String note) {
+        Card riquadro = SupportoForm.creaRiquadroForm(barraStato, riquadroMotivo);
+        riquadro.add(sezioneDati.componenti());
+        riquadro.add(SupportoForm.creaPulsantiForm(btnSalva, this::tornaIndietro));
+        return riquadro;
     }
 }
