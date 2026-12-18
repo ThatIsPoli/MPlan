@@ -27,8 +27,9 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.6.1 | 08/12/2026 | Snellimento e revisione PR #90: aggiornati i rimandi al Documento 3 (`sezione 4` e `9.3`), chiarita l'alternativa in D4, rimossi `NFR.8` (spostato in `FUT.11`) e i riferimenti scolastici in D7 e 3.3, completata la descrizione del pattern Observer (3.3) |
 | 0.6.2 | 14/12/2026 | Sezione 1: diagramma di comunicazione dell'avvio di MPlan, composizione dei moduli e caricamento iniziale della Home (1.2, `Mplan-communication`, Figura 1.2) e aggiornamento della tabella dei diagrammi |
 | 0.6.3 | 14/12/2026 | Riallineamento dei diagrammi delle classi in `docs/uml/mplan.mdj` al codice attuale (6 diagrammi, con `mplan-ui-vaadin` diviso in `mplan-ui-vaadin-componenti` e `mplan-ui-vaadin-schermate`), aggiornamento delle sezioni 1, 3.1 e 3.4, e rimozione della nota di lavoro `docs/noteCodice/differenze-class-diagram.md` |
+| 0.6.4 | 18/12/2026 | Sezione 2.5: diagramma dei componenti di MPlan (strati, sottosistemi interni, porte, interfacce ball-and-socket, connettori di assemblaggio e delega, dipendenze `«use»`; `Mplan-component-diagram`, Figura 2.5) e aggiornamento dei riferimenti in sezione 1 e nello stato del documento |
 
-> **Stato:** bozza. Le sezioni 1, 2 e 3 sono compilate. Mancano le immagini dei diagrammi dei package, dei componenti, di deployment e delle classi, il grafo del flusso di controllo (3.6) e i valori delle metriche (3.7): si aggiungono quando il codice è definitivo.
+> **Stato:** bozza. Le sezioni 1, 2 e 3 sono compilate. Mancano il diagramma di deployment, le immagini dei diagrammi delle classi (3.1), il grafo del flusso di controllo (3.6) e i valori delle metriche (3.7): si aggiungono quando il codice è definitivo.
 
 ---
 
@@ -42,7 +43,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 
 ## 1. Modelling
 
-I diagrammi UML sono disegnati con StarUML v5 in un solo progetto, `docs/uml/mplan.mdj`, che contiene un modello per ogni tipo di diagramma (`Mplan-use-case-diagram`, `Mplan-fsm`, `Mplan-sequence`, `Mplan-communication`, `Mplan-activity`, `Mplan-class-diagram`). Le immagini sono esportate da StarUML nella cartella **`docs/uml/export/`**, con lo stesso nome del diagramma nel progetto. I diagrammi sono distribuiti nei documenti in cui servono; la tabella indica dove si trova ciascuno.
+I diagrammi UML sono disegnati con StarUML v5 in un solo progetto, `docs/uml/mplan.mdj`, che contiene un modello per ogni tipo di diagramma (`Mplan-use-case-diagram`, `Mplan-fsm`, `Mplan-sequence`, `Mplan-communication`, `Mplan-activity`, `Mplan-package-diagram`, `Mplan-component-diagram`, `Mplan-class-diagram`). Le immagini sono esportate da StarUML nella cartella **`docs/uml/export/`**, con lo stesso nome del diagramma nel progetto. I diagrammi sono distribuiti nei documenti in cui servono; la tabella indica dove si trova ciascuno.
 
 | Diagramma | Cosa mostra | Dove si trova |
 |---|---|---|
@@ -53,12 +54,12 @@ I diagrammi UML sono disegnati con StarUML v5 in un solo progetto, `docs/uml/mpl
 | Sequenza | Gestione di una change request (processo di sviluppo) | Documento 2, Figura 3.1 |
 | Comunicazione | Avvio di MPlan, composizione dei moduli e caricamento iniziale della Home | 1.2, Figura 1.2 |
 | Attività | Gestione operativa della giornata dall'Agenda agli interventi (UC6, UC8–UC10) | 1.3, Figura 1.3 |
-| Package | Moduli Maven e loro package | 2.4 |
-| Componenti | Strati e connettori | 2.5 |
+| Package | Moduli Maven e loro package | 2.4, Figura 2.4 |
+| Componenti | Strati, sottosistemi interni, interfacce e connettori | 2.5, Figura 2.5 |
 | Deployment | PC, JVM, browser e file del database | 2.6 |
 | Classi | Sei diagrammi per i cinque moduli Maven (`mplan-ui-vaadin` in due viste: `componenti` e `schermate`) | 3.1 |
 
-I diagrammi dei componenti e di deployment sono ancora da disegnare: nel testo c'è uno spazio riservato. Le immagini dei diagrammi delle classi si aggiungono quando il codice è definitivo (3.1).
+Il diagramma di deployment è ancora da disegnare: nel testo c'è uno spazio riservato. Le immagini dei diagrammi delle classi si aggiungono quando il codice è definitivo (3.1).
 
 ### 1.1 Creare un contatto azienda
 
@@ -229,7 +230,11 @@ Punto di vista: **componenti e connettori** (Tabella 11.4), descritto con lo sch
 | **Varianti** | Visibilità limitata al solo strato adiacente, con persistenza dipendente dal core per inversione delle dipendenze |
 | **Esempi** | Modello a sette strati ISO OSI (libro, 11.4) |
 
-*[Spazio riservato: diagramma dei componenti, StarUML]*
+![Diagramma dei componenti di MPlan](../uml/export/mplan-component-diagram.jpg)
+
+*Figura 2.5 – Architettura a strati, sottosistemi interni, interfacce e connettori di MPlan (diagramma dei componenti).* Il diagramma rappresenta la vista a runtime dei quattro moduli attivi (`mplan-ui-vaadin`, `mplan-core`, `mplan-persistence` e `mplan-app`) insieme ai due componenti di confine (`Browser` e `Database SQLite`), disposti verticalmente secondo lo stile a strati e con la stessa codifica cromatica della Figura 2.4. Il modulo `mplan-api` non compare come rettangolo separato perché a runtime vive nei contratti pubblici esposti e richiesti tramite notazione *ball-and-socket*: `ContattoService`, `AttivitaService` e `AgendaService` (forniti da `mplan-core` secondo il pattern Façade, P2) e `ChiusuraApplicazione` (fornito da `mplan-app`, `ChiusuraApplicazioneImpl`), insieme ai record immutabili e alle eccezioni condivise (D2, D3, D4). Analogamente, l'inversione delle dipendenze (D1, D5) è resa visibile dalle interfacce di `core.repository` (`GestoreTransazioni`, `ContattoRepository`, `AttivitaRepository`, `RegistroRepository`), richieste da `mplan-core` (socket) e fornite da `mplan-persistence` (lollipop). All'esterno, il `Browser` richiede il connettore `HTTP (127.0.0.1)` fornito da `mplan-ui-vaadin` (NFR.7, D7), mentre `mplan-persistence` accede a `Database SQLite` tramite `JDBC / SQL` (D6).
+
+I tre moduli di strato sono scomposti internamente per ruoli, collegando le **porte** esterne ai sotto-componenti tramite **connettori di delega** (*delegation connector*): in `mplan-ui-vaadin`, `InfrastrutturaUI` gestisce ingresso HTTP e chiusura mentre `Schermate` consuma i tre servizi ed entrambi usano `ComponentiENavigazione`; in `mplan-core`, `ServiziApplicativi` realizza i tre servizi e si collega internamente con **connettori di assemblaggio** (*assembly connector*) a `RegoleDominio` (interfaccia `Validatore<T>`) e a `RegistroModifiche` (interfaccia `OsservatoreAttivita`, pattern Observer, P1), il quale delega verso `RegistroRepository`; in `mplan-persistence`, `InfrastrutturaDB` realizza `GestoreTransazioni` e gestisce la porta `JDBC / SQL`, `RepositoryJooq` realizza i tre repository usando `InfrastrutturaDB` e `MappingJooq`, e `PersistenzaFactory` (P4) funge da punto di costruzione interno. Infine `mplan-app` agisce da *composition root* (avvio Spring Boot, `ConfigurazioneMPlan` e `AperturaBrowser`), collegato agli altri moduli e al `Browser` mediante dipendenze `«use»`. Il diagramma impiega componenti (`«component»`, semplici e composti), porte, interfacce fornite (lollipop) e richieste (socket) in notazione *ball-and-socket*, connettori di assemblaggio, connettori di delega e dipendenze d'uso (`«use»`).
 
 ### 2.6 Vista di allocazione: deployment
 
