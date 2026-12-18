@@ -39822,7 +39822,7 @@
 							"left": 528,
 							"top": 936,
 							"width": 260,
-							"height": 95,
+							"height": 111,
 							"showNamespace": true,
 							"nameCompartment": {
 								"$ref": "AAAAAAGh85BJ/1AE0lE="
@@ -43381,7 +43381,7 @@
 											"fillColor": "#e3e3e3",
 											"font": "Arial;13;1",
 											"left": 606,
-											"top": 993,
+											"top": 1009,
 											"width": 104,
 											"height": 13,
 											"text": "RuntimeException"
@@ -43418,7 +43418,7 @@
 									"fillColor": "#e3e3e3",
 									"font": "Arial;13;0",
 									"left": 601,
-									"top": 986,
+									"top": 1002,
 									"width": 114,
 									"height": 25,
 									"stereotypeLabel": {
@@ -43510,7 +43510,7 @@
 							"font": "Arial;13;0",
 							"containerChangeable": true,
 							"left": 601,
-							"top": 986,
+							"top": 1002,
 							"width": 114,
 							"height": 25,
 							"autoResize": true,
@@ -44159,7 +44159,7 @@
 							"tail": {
 								"$ref": "AAAAAAGh84++Rk+zpTY="
 							},
-							"points": "513:797;513:919;619:919;619:986",
+							"points": "498:797;498:1014;601:1014",
 							"showVisibility": true,
 							"nameLabel": {
 								"$ref": "AAAAAAGh85CCTVAieMA="
@@ -44252,7 +44252,7 @@
 							"tail": {
 								"$ref": "AAAAAAGh84/ZVU/DThE="
 							},
-							"points": "891:797;891:919;701:919;701:986",
+							"points": "891:797;891:1014;715:1014",
 							"showVisibility": true,
 							"nameLabel": {
 								"$ref": "AAAAAAGh85CL0lAmfFQ="
