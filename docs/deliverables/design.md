@@ -58,7 +58,7 @@ I diagrammi UML sono disegnati con StarUML v5 in un solo progetto, `docs/uml/mpl
 | Deployment | PC, JVM, browser e file del database | 2.6 |
 | Classi | Sei diagrammi per i cinque moduli Maven (`mplan-ui-vaadin` in due viste: `componenti` e `schermate`) | 3.1 |
 
-I diagrammi dei package, dei componenti e di deployment sono ancora da disegnare: nel testo c'è uno spazio riservato. Le immagini dei diagrammi delle classi si aggiungono quando il codice è definitivo (3.1).
+I diagrammi dei componenti e di deployment sono ancora da disegnare: nel testo c'è uno spazio riservato. Le immagini dei diagrammi delle classi si aggiungono quando il codice è definitivo (3.1).
 
 ### 1.1 Creare un contatto azienda
 
@@ -209,7 +209,9 @@ Ogni modulo è un progetto Maven ed Eclipse (con `.project` e `src/test/java` se
 
 **Regole di dipendenza:** `mplan-ui-vaadin` → `mplan-api` ← `mplan-core` ← `mplan-persistence`; `mplan-app` → tutti. Il compilatore impedisce alla GUI di accedere al database o al core e impedisce al core di importare jOOQ, SQLite, Vaadin o Spring; che `java.sql` resti confinato in `mplan-persistence` si verifica con la revisione del codice.
 
-*[Spazio riservato: diagramma dei package, StarUML]*
+![Diagramma dei package di MPlan](../uml/export/mplan-package-diagram.jpg)
+
+*Figura 2.4 – Package di MPlan e loro dipendenze (diagramma dei package).* Ogni modulo Maven è rappresentato dal suo package radice dentro `it.mpelettrica.mplan`: `ui`, `core` e `persistence` contengono i loro sottopackage, mentre `api` e `app` non ne hanno. Le frecce sono dipendenze «import»: tra moduli collegano i package radice, dentro un modulo collegano i sottopackage. Il diagramma conferma le regole di dipendenza: `ui` usa solo `api`, `core` usa solo `api`, `persistence` usa `core` e `api`, `app` usa `core`, `persistence` e `api`, e `api` non dipende da nessun package del progetto. `persistence.jooq` contiene il codice generato da jOOQ a partire da `schema.sql`. Le dipendenze sono state verificate sul codice compilato con STAN (grafo *Composition*, analisi di `src/main/java` dei cinque moduli): non ci sono cicli tra package.
 
 ### 2.5 Vista componenti e connettori: stile a strati
 
