@@ -126,6 +126,7 @@ I criteri seguiti sono:
 | 3.1 Diagrammi delle classi | [Spazio riservato: sei diagrammi delle classi | Figura 3.1 – Diagramma delle classi di `mplan-api`: | Inserite le sei immagini (Figure 3.1–3.6) |
 | 3.2 Classi | `SezioneFiscaleContatto` e `SupportoForm` (package-private) | `SezioneFiscaleContatto`, `SezioneDatiAttivita` e `SupportoForm` (package-private) | Mancava la classe del refactoring (anche in 3.3 e 3.4) |
 | 3.3 Pattern | Façade | Facade | Stesso nome in tutto il documento |
+| 3.3 Facade di `Navigatore` | Le schermate non conoscono le rotte né il meccanismo di navigazione di Vaadin | Per spostarsi le schermate chiamano `Navigatore`; il rinvio alla Home quando un dato non esiste usa `forwardTo` di Vaadin | Tre schermate chiamano `forwardTo` direttamente |
 | 3.4 GUI | La sezione 2 ha rimandato a questa sezione il pattern interno alla GUI (D10). | *(tolto)* | Rumore |
 | 3.6 Complessità | [Da completare: grafo del flusso di controllo (CFG) di `trovaCausa`] | Figura 3.7 – Grafo del flusso di controllo di `trovaCausa`. | Aggiunto il grafo, nello stile delle slide |
 | 3.6 Formula | M = E − N + 2P = E − N + 2. Il libro scrive la stessa misura come CV = e − n + p + 1 | la complessità è M = E − N + P + 1, dove P è il numero di grafi | Una formula sola, quella del libro |
@@ -183,4 +184,6 @@ Le spiegazioni erano state scritte prima del codice: ora descrivono il codice at
 | api, app | La chiusura si sceglie dalla Home | La chiusura è nella barra superiore, in ogni schermata | È così nell'applicazione e nella specifica |
 | app | "il `main` di prova che c'è adesso nel codice" | Controllo del secondo avvio: apre solo il browser e termina | Il `main` di prova non c'è più |
 | pattern | `alCambioStato` | `alCambioScelta` | Nome usato nel codice |
+| pattern | `PER_STORICO` e `PER_AGENDA` sono due `Comparator` intercambiabili | Strategy solo tramite `Comparator`; i due ordini oggi sono uguali | Nel codice `PER_STORICO` è lo stesso oggetto di `PER_AGENDA` |
+| pattern, ui | `Navigatore` nasconde la navigazione di Vaadin | Nasconde gli indirizzi e la pila delle pagine visitate | Come nel Documento 4, 3.3 |
 | ui | Descriveva `AgendaGiornalieraView`, Vaadin 24 e la disposizione del vecchio diagramma | Riscritta sulle classi attuali e sui due diagrammi, nello stile delle altre | Parlava di classi che non esistono più |

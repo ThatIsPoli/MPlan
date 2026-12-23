@@ -64,7 +64,7 @@ I componenti non chiamano i servizi. Quando succede qualcosa avvisano la scherma
 
 ## 5. La navigazione
 
-`Navigatore` ha un metodo per ogni schermata (`vaiAHome`, `vaiASchedaContatto`, `vaiAAgenda` e gli altri), così le schermate non conoscono gli indirizzi. È un oggetto di Spring con `@UIScope`: ce n'è uno per ogni scheda del browser.
+`Navigatore` ha un metodo per ogni schermata (`vaiAHome`, `vaiASchedaContatto`, `vaiAAgenda` e gli altri), così le schermate non devono costruire gli indirizzi. Solo quando il contatto o l'attività richiesti non esistono la schermata rimanda alla Home da sola, con `forwardTo` di Vaadin. È un oggetto di Spring con `@UIScope`: ce n'è uno per ogni scheda del browser.
 
 - **Tornare indietro.** Prima di ogni spostamento mette l'indirizzo attuale in una pila (`pilaRotte`). `indietro()` riprende l'ultimo; se la pila è vuota va alla Home. `indietroOppureScheda(idContatto)` in quel caso va alla scheda del contatto.
 - **Ricordare l'agenda.** Conserva l'ultimo giorno e l'ultima vista mostrati (`dataAgenda`, `vistaAgenda`). Tornando da un'attività si ritrova l'agenda com'era (GUI.1.1), mentre dalla barra superiore si apre su oggi (FUN.10.4).
@@ -86,7 +86,7 @@ I pattern sono descritti nel design (3.3). Nella GUI si trovano:
 
 | Pattern | Dove |
 |---|---|
-| Facade | `Navigatore` nasconde alle schermate gli indirizzi e la navigazione di Vaadin |
+| Facade | `Navigatore` nasconde alle schermate gli indirizzi e la pila delle pagine visitate |
 | Delegation | Le schermate affidano parti del lavoro a sezioni e componenti, per esempio `FormAttivitaView` a `SezioneDatiAttivita` |
 | Observer | Con i listener di Vaadin: `BeforeEnterObserver`, `BeforeLeaveObserver`, `ErrorHandler` |
 
