@@ -8,25 +8,25 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.1.0 | 10/10/2026 | Versione iniziale |
 | 0.1.1 | 11/10/2026 | Sistemazione di alcuni errori |
 | 0.2.0 | 16/10/2026 | Conferma dei punti da verificare |
-| 0.2.1 | 17/10/2026 | Piccole correzioni sintattiche e relative ad ambiguità |
+| 0.2.1 | 17/10/2026 | Piccole correzioni di sintassi e di ambiguità |
 | 0.3.0 | 17/10/2026 | Inserimento dello use case diagram  |
-| 0.3.1 | 18/10/2026 | Risolto l'ultimo punto aperto: la fatturazione non è svolta dal sistema |
+| 0.3.1 | 18/10/2026 | Fatturazione esclusa dal sistema: era l'ultimo punto aperto |
 | 0.3.2 | 24/10/2026 | Qualità del software allineate a ISO/IEC 9126 |
 | 0.3.3 | 05/11/2026 | Macchine a stati complete (8.1 e 8.2) |
-| 0.4.0 | 12/11/2026 | Storico del contatto come elenco cronologico in stile chat (FUN.9, FUN.9.1, FUN.9.2, GUI.4.3); eliminato il requisito sul filtro dello storico per mese o giorno, con rinumerazione dei figli di FUN.9; calendario generale realizzato come agenda giornaliera che si apre sul giorno corrente (FUN.10.4) e permette di andare a una data indicando giorno, mese e anno (FUN.11, GUI.7.3); correzioni di ambiguità, contraddizioni e rimandi in avanti |
-| 0.4.1 | 14/11/2026 | Rimossi i simboli di affidabilità della fonte (! e @), non più usati: tutti i punti aperti sono stati confermati dal committente |
-| 0.4.2 | 14/11/2026 | Corretto il riferimento al libro di testo (1.4); tolti i rimandi a un riferimento eliminato (1.5, 1.6, 5.3); spiegazione degli identificatori completata (1.6); sostituibilità aggiunta alla portabilità (10.1) |
-| 0.4.3 | 16/11/2026 | Commit collegati all'ID tramite issue e branch (1.7); evento `modifica(dati)` al posto di `aggiorna(dati)` nella macchina a stati dell'attività, come il metodo del servizio (8.1) |
-| 0.4.4 | 19/11/2026 | Interfaccia grafica usata dal browser dello stesso PC (1.3, 3.1, A2); sicurezza riformulata: i dati non escono dal PC e l'applicazione accetta connessioni solo dallo stesso PC (NFR.7, 9.4, 10.2); criterio di portabilità con il browser già incluso in Windows 11 (10.1) |
-| 0.4.5 | 26/11/2026 | L'agenda giornaliera si apre con un pulsante della Home al posto del menu a tendina (GUI.2.2, scenario di UC6) |
-| 0.4.6 | 30/11/2026 | Aggiornate le Figure 4.1, 8.1 e 8.2 e, di conseguenza, le Tabelle 8.1 e 8.2: barra superiore presente in ogni schermata, ritorno dall'agenda alla schermata di provenienza. Bozze grafiche della scheda contatto e della Home al posto degli schemi indicativi (Figure 8.3 e 8.4) |
-| 0.4.7 | 30/11/2026 | Tolta la Figura 3.1 (l'architettura è nel Documento 4); scenari allineati all'applicazione: tolto quello di UC1, caso d'uso astratto, e aggiornati UC3, UC4, UC6, UC7, UC8, UC9 e UC10 (4, 4.1) |
-| 0.4.8 | 30/11/2026 | Requisiti allineati all'applicazione: barra superiore e chiusura (GUI.1.1, GUI.1.2, GUI.2.2, glossario), attività negli elenchi e nel form (GUI.4.3, GUI.5, GUI.7.1), agenda (FUN.10.4, GUI.7.3), ricerca (FUN.3.1), formati e valori ammessi (DAT.1.4, DAT.2.2, DAT.2.3, DAT.5); FUN.14 non realizzato nella v1; riferimenti alle bozze nel piano di validazione (12.1) |
-| 0.4.9 | 04/12/2026 | Riservatezza dei dati (NFR.7) spostata dalla qualità in uso alla funzionalità, come sicurezza (*security*), secondo ISO/IEC 9126; nella qualità in uso la sicurezza (*safety*) è il rischio di danni al lavoro della ditta (10.1, 10.2) |
-| 0.5.0 | 05/12/2026 | Allineamento al codice: agenda multi-vista Giorno/Settimana/Mese (FUN.10, FUN.11, GUI.7, UC6), regole dati su telefoni con prefisso `+` e coincidenza C.F./P.IVA per aziende (DAT.1.4–1.6, DAT.5), salvataggio congiunto di dati e stato al clic su Salva (UC9, UC10, GUI.5, GUI.6, Tabella 8.1), layout responsive per smartphone (GUI.1.3, Should), azioni rapide Chiama e Copia (GUI.4.4, Could), nuovi requisiti futuri FUT.5–FUT.11 (cloud, calendari esterni, Google Maps, backup/esportazione, notifiche push, rubrica telefono, REST API) |
-| 0.5.1 | 08/12/2026 | Snellimento dopo la revisione: rimossi rumore, rimandi in avanti nelle sezioni 1–3, `Reg.` e riferimenti al regolamento del corso; ripristinate le frasi su IEEE 830 (1.1), le fonti delle assunzioni (3.5) e la definizione di v1 (3.6); spostato REST API in `FUT.11` (W); aggiornati Tabella 8.1, didascalie delle Figure 8.1 e 8.2 e rimandi a `9.3` |
-| 0.5.2 | 10/12/2026 | Tolte le bozze della scheda contatto e della Home (Figure 8.3 e 8.4) e il relativo PDF; aggiornati i rimandi in 5.3 e 8; nella prova su carta (12.1) le bozze sono disegnate a mano e non pubblicate |
-| 0.5.3 | 23/12/2026 | Java incluso nell'installer (A2, 10.1); accettazione della grafica e della facilità d'uso della prima release (12.3); tolta la storia delle versioni dal testo (2.3, FUN.10); diagramma di comunicazione indicato in modo univoco (8). Controllo con i sette peccati di Meyer: termine "team" definito nel glossario (1.3), layout responsive reso coerente con NFR.7 (1.2, 2.3, GUI.1.3), requisiti riscritti senza ambiguità, ripetizioni e rimandi inutili (3.6, 4.1, 5, FUN.1.4–FUN.13, GUI.1.1, GUI.4.4, NFR.1.2, NFR.3, 6.2, 7, 10.1) ed eliminazione dei contatti tra le esclusioni (7.2) |
+| 0.4.0 | 12/11/2026 | Storico in stile chat senza filtro per periodo (FUN.9); agenda giornaliera con scelta della data (FUN.10, FUN.11) |
+| 0.4.1 | 14/11/2026 | Tolti i simboli di affidabilità della fonte: il committente ha confermato tutti i punti aperti |
+| 0.4.2 | 14/11/2026 | Correzioni ai riferimenti e agli identificatori; sostituibilità nella portabilità (10.1) |
+| 0.4.3 | 16/11/2026 | Evento `modifica(dati)` nella macchina a stati dell'attività (8.1) |
+| 0.4.4 | 19/11/2026 | Interfaccia usata dal browser dello stesso PC; sicurezza riformulata (NFR.7) |
+| 0.4.5 | 26/11/2026 | Agenda aperta con un pulsante della Home (GUI.2.2) |
+| 0.4.6 | 30/11/2026 | Figure 4.1, 8.1 e 8.2 aggiornate; bozze grafiche delle schermate |
+| 0.4.7 | 30/11/2026 | Scenari dei casi d'uso allineati all'applicazione (4.1) |
+| 0.4.8 | 30/11/2026 | Requisiti allineati all'applicazione; FUN.14 non realizzato nella v1 |
+| 0.4.9 | 04/12/2026 | Riservatezza dei dati (NFR.7) sotto la funzionalità, secondo ISO/IEC 9126 |
+| 0.5.0 | 05/12/2026 | Allineamento al codice: agenda con tre viste, regole su telefoni e C.F./P.IVA, dati e stato salvati insieme, nuovi requisiti futuri (FUT.5–FUT.11) |
+| 0.5.1 | 08/12/2026 | Snellimento dopo la revisione; REST API tra i requisiti futuri (FUT.11) |
+| 0.5.2 | 10/12/2026 | Tolte le bozze grafiche delle schermate |
+| 0.5.3 | 23/12/2026 | Java incluso nell'installer (A2), accettazione della prima release (12.3), controllo con i sette peccati di Meyer, ripetizioni tolte e test raggruppati (9.3) |
 
 ---
 
@@ -62,13 +62,7 @@ Questo documento specifica i requisiti del software **MPlan**, in forma ispirata
 
 MPlan è un'applicazione per tenere traccia dei **clienti e dei cantieri** di un'azienda che esegue interventi presso terzi, e di tutte le **attività** svolte o da svolgere per ciascuno di essi. Permette di registrare cosa c'è da fare, cosa è stato fatto e quali materiali servono per le visite successive, di consultare lo storico di ogni contatto e di vedere le attività di ogni periodo in un'agenda (viste giornaliera, settimanale e mensile).
 
-**Rientra nella prima versione (v1):**
-- rubrica di clienti e cantieri;
-- creazione, aggiornamento e annullamento delle attività, con note sui materiali in testo libero;
-- storico per contatto e agenda con viste giornaliera, settimanale e mensile;
-- interfaccia grafica che si adatta anche alle finestre strette (layout responsive);
-- salvataggio persistente dei dati sul PC;
-- funzionamento su PC (Windows), senza account distinti.
+La prima versione (v1) realizza queste funzioni su un PC Windows, senza account distinti; i dati si salvano sul PC e l'interfaccia si adatta anche alle finestre strette (layout responsive).
 
 **Non rientra nella v1** (vedi sezione 7): gestione di magazzino, giacenze, soglie minime e costi dei materiali; compilazione ed emissione delle fatture; ruoli e utente master; accesso effettivo da cellulare in mobilità e da più dispositivi; autenticazione; hosting su cloud; sincronizzazione con calendari esterni e rubrica del telefono; controllo della posizione con Google Maps; backup automatico/esportazione e notifiche push.
 
@@ -94,7 +88,7 @@ MPlan è un'applicazione per tenere traccia dei **clienti e dei cantieri** di un
 | Scheda contatto | Schermata con i dati principali di un contatto e, sotto, il suo storico |
 | Form contatto | Modulo per inserire un nuovo contatto o modificarne uno esistente |
 | Form attività | Modulo per inserire una nuova attività o modificarne una esistente, compreso il cambio di stato |
-| Agenda | Schermata che mostra le attività di tutti i contatti nelle viste giornaliera, settimanale e mensile; si apre sul giorno corrente in vista giornaliera; con frecce si passa al periodo precedente o successivo e, indicando giorno, mese e anno, si va direttamente a una data mantenendo la vista attiva. Realizza il "calendario generale" chiesto dal committente |
+| Agenda | Schermata che mostra le attività di tutti i contatti nelle viste giornaliera, settimanale e mensile. Realizza il "calendario generale" chiesto dal committente |
 | Home | Schermata iniziale: contiene la rubrica |
 | Barra superiore | Barra presente in ogni schermata, con i comandi per aprire la rubrica e l'agenda e per chiudere l'applicazione |
 | Registro delle modifiche | Elenco delle modifiche e degli annullamenti delle attività, con data, tipo e motivo |
@@ -103,13 +97,11 @@ MPlan è un'applicazione per tenere traccia dei **clienti e dei cantieri** di un
 | v1 | Prima versione, oggetto di questa specifica |
 | MoSCoW | Tecnica di priorità: Must, Should, Could, Won't |
 
-Nel documento "committente" indica sempre l'azienda che commissiona il software, mentre "cliente" indica sempre chi riceve gli interventi.
-
 ### 1.4 Riferimenti
 
 - *Requisiti per il progetto di ingegneria del software, A.A. 2026/27*, v1.0.0 (A. Gargantini, S. Bonfanti).
 - H. van Vliet, *Software Engineering: Principles and Practice*, 3ª ed., Wiley, 2008.
-- IEEE Std 830-1998, *Recommended Practice for Software Requirements Specifications*, IEEE, 1998: <https://ieeexplore.ieee.org/document/720574>. Il testo completo è a pagamento; lo standard è stato sostituito da ISO/IEC/IEEE 29148:2011.
+- IEEE Std 830-1998, *Recommended Practice for Software Requirements Specifications*, IEEE, 1998: <https://ieeexplore.ieee.org/document/720574>. Sostituito da ISO/IEC/IEEE 29148:2011.
 - ISO/IEC 9126-1:2001, *Software engineering – Product quality – Part 1: Quality model*, e ISO/IEC TR 9126-4:2004, *Part 4: Quality in use metrics*. Sono stati sostituiti da ISO/IEC 25010, ma sono il modello di qualità scelto nel Project Plan (9.1).
 - Intervista di elicitazione del 08/10/2026: `intervista-01-domande-risposte.md`, `intervista-01-riassunto-esigenze-cliente.md`.
 
@@ -139,19 +131,18 @@ Nel documento "committente" indica sempre l'azienda che commissiona il software,
 
 ### 2.1 Tecnica usata e documenti prodotti
 
-I requisiti sono stati raccolti con un'**intervista strutturata** al committente (08/10/2026) da due membri del team; domande, risposte e sintesi sono raccolte nei due file citati in 1.4 (`intervista-01-domande-risposte.md` e `intervista-01-riassunto-esigenze-cliente.md`).
+I requisiti sono stati raccolti con un'**intervista strutturata** al committente (08/10/2026) da due membri del team; domande, risposte e sintesi sono nei due file citati in 1.4.
 
 ### 2.2 Limiti e come sono stati gestiti
 
 - Le parti incomplete dell'intervista sono state integrate con gli appunti del team; le risposte inizialmente parziali o proposte sono state confermate dal committente (sezione 11).
 - Per le richieste mutate durante l'intervista (come il calendario) vale l'ultima versione, con le scelte descritte in 2.3.
-- I temi non emersi (costi, magazzino, giacenze, soglie) restano fuori dall'ambito (sezione 7).
 
 ### 2.3 Scelte del team dopo l'intervista
 
 - La **v1** è un'applicazione per PC **senza account distinti**, con **archivio dati locale**; **utente master** e ruoli sono esclusi.
 - La **GUI** si adatta anche alle finestre strette, ma nella v1 si usa solo dal PC: l'uso da cellulare e da più dispositivi, in rete o su cloud, è un'evoluzione futura.
-- Il calendario generale chiesto dal committente è un'**agenda** con le viste giornaliera, settimanale e mensile: si apre su oggi in vista giornaliera, si cambia periodo con le frecce e si può andare direttamente a una data. Lo **storico** di un contatto è invece un elenco cronologico in stile chat, senza selezione di mese e anno.
+- Il calendario generale chiesto dal committente è un'**agenda** con le viste giornaliera, settimanale e mensile. Lo **storico** di un contatto è invece un elenco cronologico in stile chat, senza selezione di mese e anno.
 - Ogni attività ha **un solo orario indicativo**, senza orario di fine.
 
 ### 2.4 Obiettivi del committente
@@ -201,11 +192,7 @@ Il progetto adotta questi vincoli tecnici: Java, progetti Eclipse con Maven, dat
 
 ### 3.6 Ripartizione per versione
 
-| Versione | Contenuto |
-|---|---|
-| **v1** | Requisiti con priorità M, S e C di questa specifica, tranne FUN.14: per PC, layout responsive, senza account distinti, archivio dati locale |
-| **Evoluzioni** | Sezione 7.1: cellulare, più dispositivi, password unica, cloud, sincronizzazione calendari e rubrica telefono, Google Maps, backup/esportazione, notifiche push, REST API |
-| **Fuori scope** | Sezione 7.2: utente master, magazzino, giacenze, costi, fatturazione |
+La v1 comprende i requisiti con priorità M, S e C di questa specifica, tranne FUN.14. Le evoluzioni previste sono in 7.1, le esclusioni in 7.2.
 
 ---
 
@@ -235,15 +222,17 @@ I casi d'uso sono descritti con i soli termini del glossario (1.3). La colonna *
 
 Gli scenari descrivono il flusso nominale di interazione per ciascun caso d'uso, escluso UC1 che è astratto e si realizza con UC2 e UC3, e costituiscono la base per i criteri di accettazione (sezione 12).
 
+*Flusso alternativo comune a UC2, UC3, UC7 e UC8:* se un campo obbligatorio manca o un formato è errato (DAT.5), il sistema segnala l'errore e mantiene i dati inseriti senza salvare.
+
 | ID | Scenario principale | Risultato atteso |
 |---|---|---|
-| **UC2** | 1. Dalla Home l'utente seleziona "Nuovo contatto".<br>2. Compila i dati anagrafici inserendo almeno la denominazione/nome obbligatorio (DAT.1.1).<br>3. Conferma il salvataggio.<br>*Flusso alternativo:* se un campo obbligatorio manca o un formato è errato (DAT.5), il sistema segnala l'errore e mantiene i dati inseriti senza salvare. | Il nuovo contatto viene memorizzato con persistenza e compare nell'elenco della rubrica. |
-| **UC3** | 1. L'utente individua il contatto tramite la rubrica (include UC4).<br>2. Dalla scheda contatto seleziona "Modifica contatto".<br>3. Aggiorna i campi anagrafici desiderati e conferma il salvataggio.<br>*Flusso alternativo:* se un campo obbligatorio manca o un formato è errato (DAT.5), il sistema segnala l'errore e mantiene i dati inseriti senza salvare. | La scheda e la rubrica mostrano i dati del contatto aggiornati. |
+| **UC2** | 1. Dalla Home l'utente seleziona "Nuovo contatto".<br>2. Compila i dati anagrafici inserendo almeno la denominazione/nome obbligatorio (DAT.1.1).<br>3. Conferma il salvataggio. | Il nuovo contatto viene memorizzato con persistenza e compare nell'elenco della rubrica. |
+| **UC3** | 1. L'utente individua il contatto tramite la rubrica (include UC4).<br>2. Dalla scheda contatto seleziona "Modifica contatto".<br>3. Aggiorna i campi anagrafici desiderati e conferma il salvataggio. | La scheda e la rubrica mostrano i dati del contatto aggiornati. |
 | **UC4** | 1. Dalla schermata Home l'utente visualizza l'elenco della rubrica.<br>2. Scorre l'elenco (o lo restringe con la ricerca, FUN.3.1) e clicca sulla riga del contatto desiderato. | Il contatto viene selezionato, rendendo disponibili le sue informazioni per l'apertura della scheda (UC5), la modifica anagrafica (UC3) o la creazione di attività (UC7). |
 | **UC5** | 1. L'utente seleziona un contatto dalla rubrica (include UC4).<br>2. Si apre la scheda contatto: in alto compaiono i dati anagrafici (con azioni rapide per copiare l'indirizzo o avviare una chiamata, GUI.4.4), sotto lo storico degli interventi, posizionato sulle attività più recenti (in fondo all'elenco).<br>3. L'utente scorre l'elenco verso l'alto per vedere man mano le attività precedenti. | Sono consultabili tutte e sole le attività del contatto, in ordine cronologico dalla più vecchia (in alto) alla più recente (in basso), come i messaggi di una chat. |
 | **UC6** | 1. Da qualunque schermata l'utente seleziona "Agenda" nella barra superiore.<br>2. L'applicazione mostra il giorno corrente nella vista giornaliera con le attività di tutti i contatti ordinate per orario di inizio (e quelle senza orario in cima).<br>3. L'utente può cambiare vista tra giorno, settimana e mese, premere le frecce per passare al periodo precedente o successivo, oppure selezionare un giorno dalle viste settimanale/mensile per aprirne il dettaglio giornaliero.<br>*Flusso alternativo (data specifica o Oggi):* 3a. L'utente indica giorno, mese e anno nel selettore della data (o preme "Oggi"); l'agenda mostra quel periodo mantenendo la vista attiva. Se la data non è valida, il sistema segnala l'errore e resta sul periodo visualizzato (DAT.5). | L'agenda si aggiorna mostrando le attività del periodo e della vista selezionati. |
-| **UC7** | 1. L'utente seleziona il contatto per cui creare l'attività (include UC4).<br>2. Dalla scheda contatto seleziona "Nuova attività".<br>3. Inserisce il titolo obbligatorio dell'intervento; data odierna preimpostata, orario, descrizione e note facoltativi.<br>4. Conferma il salvataggio.<br>*Flusso alternativo:* se un campo obbligatorio manca o un formato è errato (DAT.5), il sistema segnala l'errore e mantiene i dati inseriti senza salvare. | L'attività nasce con stato *da fare* e viene registrata sia nello storico del contatto sia nell'agenda del giorno corrispondente. |
-| **UC8** | 1. L'utente apre un'attività esistente e non annullata tramite lo storico (UC5) o tramite l'agenda (UC6).<br>2. Compila o aggiorna la descrizione dei lavori svolti e le note sui materiali mancanti; se serve corregge anche titolo, data e orario.<br>3. Conferma il salvataggio.<br>*Flusso alternativo:* se un campo obbligatorio manca o un formato è errato (DAT.5), il sistema segnala l'errore e mantiene i dati inseriti senza salvare. Se l'attività è annullata si può solo consultare (FUN.6.2). | I dati aggiornati dell'attività vengono memorizzati e rimangono consultabili. |
+| **UC7** | 1. L'utente seleziona il contatto per cui creare l'attività (include UC4).<br>2. Dalla scheda contatto seleziona "Nuova attività".<br>3. Inserisce il titolo obbligatorio dell'intervento; data odierna preimpostata, orario, descrizione e note facoltativi.<br>4. Conferma il salvataggio. | L'attività nasce con stato *da fare* e viene registrata sia nello storico del contatto sia nell'agenda del giorno corrispondente. |
+| **UC8** | 1. L'utente apre un'attività esistente e non annullata tramite lo storico (UC5) o tramite l'agenda (UC6).<br>2. Compila o aggiorna la descrizione dei lavori svolti e le note sui materiali mancanti; se serve corregge anche titolo, data e orario.<br>3. Conferma il salvataggio.<br>*Flusso alternativo:* se l'attività è annullata si può solo consultare (FUN.6.2). | I dati aggiornati dell'attività vengono memorizzati e rimangono consultabili. |
 | **UC9** | *(Punto di estensione: cambio stato in UC8)*<br>1. L'utente apre un'attività con stato *da fare* o *parziale*; il sistema mostra lo stato e i pulsanti dei soli cambi ammessi (FUN.6.3).<br>2. L'utente seleziona "Segna parziale" (solo da *da fare*) o "Segna completata" (scelta in bozza, annullabile prima di salvare).<br>3. L'utente conferma il salvataggio del form ("Salva").<br>*Flusso alternativo:* se l'utente esce o chiude l'applicazione senza premere "Salva", né i dati né il cambio di stato vengono salvati. | Lo stato dell'attività (insieme a eventuali modifiche ai dati) viene salvato e recepito sia nello storico che nell'agenda. |
 | **UC10** | *(Punto di estensione: annullamento in UC8)*<br>1. L'utente apre un'attività con stato *da fare* o *parziale* e seleziona "Annulla attività".<br>2. Il sistema richiede la motivazione obbligatoria dell'annullamento e una conferma esplicita nel dialogo dedicato (GUI.6).<br>3. L'utente inserisce la motivazione, conferma il dialogo e poi conferma il salvataggio definitivo nel form ("Salva").<br>*Flusso alternativo:* se la motivazione è vuota o supera il limite il sistema segnala l'errore e non procede; se l'utente torna indietro o chiude l'applicazione senza premere "Salva", l'attività resta com'era. | L'attività viene contrassegnata in modo definitivo come *annullata* con la relativa motivazione; non viene eliminata ma resta visibile con marcatura grafica dedicata (GUI.8). |
 
@@ -272,7 +261,7 @@ Gli scenari descrivono il flusso nominale di interazione per ciascun caso d'uso,
 | **FUN.6** | Ogni attività deve avere uno stato tra: *da fare*, *parziale*, *completata*, *annullata*.<br>*Rationale:* il committente ha citato *completata*, *parziale* e *annullata* e considera opzionale indicare lo stato; lo stato iniziale *da fare* è stato aggiunto dal team perché ogni attività nasce prima dell'intervento. | M | D3.5, Impl., O1 |
 | FUN.6.1 | L'utente deve poter segnare un'attività come *parziale* o *completata*. | M | D3.5 |
 | FUN.6.2 | Lo stato *annullata* deve essere definitivo: un'attività annullata non può essere modificata né tornare ad altri stati.<br>*Rationale:* semplifica lo storico, che resta una registrazione fedele di ciò che è avvenuto. | M | Impl. |
-| FUN.6.3 | Il sistema deve ammettere solo queste transizioni di stato: da *da fare* a *parziale*; da *da fare* o *parziale* a *completata*; da *da fare* o *parziale* ad *annullata*. Un'attività *completata* non può essere annullata.<br>*Rationale:* la Figura 8.1 illustra queste transizioni. | M | Impl. |
+| FUN.6.3 | Il sistema deve ammettere solo queste transizioni di stato: da *da fare* a *parziale*; da *da fare* o *parziale* a *completata*; da *da fare* o *parziale* ad *annullata*. Un'attività *completata* non può essere annullata. | M | Impl. |
 | **FUN.7** | Il sistema deve permettere di registrare un lavoro di più giorni con più attività dello stesso contatto, una per ogni giorno lavorato.<br>*Rationale:* il committente non ha chiesto una funzione di pianificazione di cantiere. | M | D3.6 |
 | **FUN.8** | Il sistema deve permettere di annotare materiali usati, mancanti o necessari come testo libero nelle note dell'attività. | M | D4.1, O1, O3 |
 | FUN.8.1 | L'utente deve poter scrivere ciò che serve per la visita successiva nelle note dell'attività del giorno stesso, senza creare quella del giorno dopo. | M | D4.2, O3 |
@@ -326,7 +315,7 @@ Le schermate e le transizioni sono illustrate nella Figura 8.2. La colonna *Font
 | ID | Requisito / Rationale | Pri. | Fonte |
 |---|---|---|---|
 | **GUI.1** | L'applicazione deve avere le schermate: *Home* (rubrica), *Form contatto*, *Scheda contatto*, *Form attività*, *Agenda*. | M | D5.3, D5.1, D6.2; FUN.3, FUN.9, FUN.10 |
-| GUI.1.1 | La navigazione deve rispettare queste regole: dalla barra superiore, presente in ogni schermata, si accede alla Home e all'Agenda; dalla Home si accede alla Scheda contatto e al Form contatto (nuovo contatto); dalla Scheda contatto si accede al Form contatto (modifica) e al Form attività; dall'Agenda si accede al Form attività; da ogni schermata si torna alla schermata di provenienza.<br>*Rationale:* la Figura 8.2 illustra queste regole. | M | Impl. |
+| GUI.1.1 | La navigazione deve rispettare queste regole: dalla barra superiore, presente in ogni schermata, si accede alla Home e all'Agenda; dalla Home si accede alla Scheda contatto e al Form contatto (nuovo contatto); dalla Scheda contatto si accede al Form contatto (modifica) e al Form attività; dall'Agenda si accede al Form attività; da ogni schermata si torna alla schermata di provenienza. | M | Impl. |
 | GUI.1.2 | Da ogni schermata deve essere possibile chiudere l'applicazione.<br>*Rationale:* chiudere la scheda del browser non ferma il programma. | M | Impl. |
 | GUI.1.3 | **Layout responsive.** L'interfaccia grafica dovrebbe adattarsi alla larghezza della finestra, fino a quella di uno smartphone, senza scorrimento orizzontale della pagina.<br>*Rationale:* prepara l'uso da cellulare, che nella v1 non è possibile perché si accettano connessioni solo dallo stesso PC (NFR.7). | S | Team |
 | **GUI.2** | **Home.** La schermata iniziale deve mostrare la rubrica: l'elenco di tutti i contatti e cantieri salvati. | M | D5.3; FUN.3 |
@@ -360,7 +349,7 @@ Le schermate e le transizioni sono illustrate nella Figura 8.2. La colonna *Font
 | **NFR.2** | **Affidabilità.** Dopo ogni operazione di salvataggio i dati devono essere scritti in modo persistente, così da non perderli in caso di chiusura inattesa.<br>*Rationale:* il lavoro di una giornata non deve andare perso. | M | Team |
 | **NFR.3** | **Efficienza.** L'apertura di una scheda contatto deve richiedere meno di 2 secondi con 5000 attività salvate in totale, anche se tutte dello stesso contatto.<br>*Rationale:* il committente vuole consultare la storia per anni (D9.2). | M | Team |
 | **NFR.4** | **Portabilità.** L'applicazione deve funzionare su Windows 11. | M | D9.1 |
-| **NFR.5** | **Manutenibilità.** Le funzioni su contatti, attività e agenda devono essere eseguibili senza la GUI, così che il sistema possa evolvere verso l'uso da cellulare e da più dispositivi (FUT.1, FUT.2) sostituendo o aggiungendo solo l'interfaccia. Il criterio di verifica è in 10.1. | M | D9.1, Team |
+| **NFR.5** | **Manutenibilità.** Le funzioni su contatti, attività e agenda devono essere eseguibili senza la GUI, così che il sistema possa evolvere verso l'uso da cellulare e da più dispositivi (FUT.1, FUT.2) sostituendo o aggiungendo solo l'interfaccia. | M | D9.1, Team |
 | **NFR.6** | **Funzionamento offline.** L'applicazione deve funzionare senza connessione a Internet e senza servizi da installare. | M | D9.2 |
 | **NFR.7** | **Sicurezza.** I dati devono essere salvati solo in locale e non devono essere inviati ad altri computer; l'applicazione deve accettare connessioni solo dallo stesso PC (A1).<br>*Rationale:* il committente ha detto che solo il suo team di lavoro deve accedere tramite pc. | M | D8.2 |
 
@@ -430,8 +419,6 @@ Nel testo dei requisiti il verbo segue la priorità: *deve* per i Must, *dovrebb
 | FUT.10 | I contatti della rubrica potranno essere sincronizzati con la rubrica del telefono. | W | Team |
 | FUT.11 | Il sistema potrà esporre un'interfaccia conforme al protocollo REST API su HTTP/JSON per l'integrazione con futuri client esterni o servizi terzi (FUT.1, FUT.5, FUT.6). | W | Team |
 
-Le evoluzioni saranno specificate in dettaglio quando verranno pianificate.
-
 ### 7.2 Esclusioni
 
 | Funzione esclusa | Motivo |
@@ -442,8 +429,7 @@ Le evoluzioni saranno specificate in dettaglio quando verranno pianificate.
 | Lista dei materiali generata automaticamente | Il committente chiede per ora solo una nota (D4.2) |
 | Gestione dell'accesso del team di lavoro (credenziali, permessi) | Il committente ha detto che solo il suo team di lavoro deve poter accedere tramite pc (D8.2). Non è necessaria in una v1 senza account distinti; vedi NFR.7 e FUT.3 |
 | Filtro dello storico per periodo e selezione di mese e anno nella scheda contatto | Lo storico si scorre (FUN.9.1); la scelta di una data è solo nell'agenda (FUN.11). |
-| Mezza giornata e giornata intera come durata di un'attività | Sostituite da un solo orario indicativo (DAT.2.3); modifica rispetto a D3.2 |
-| Orario di fine delle attività | Non previsto (DAT.2.3) |
+| Durata di un'attività (mezza giornata, giornata intera) e orario di fine | Sostituite da un solo orario indicativo (DAT.2.3); modifica rispetto a D3.2 |
 | Eliminazione definitiva delle attività | Si usa l'annullamento (FUN.12.2) |
 | Eliminazione di un contatto | Il suo storico deve restare consultabile (FUN.15.1) |
 
@@ -451,7 +437,7 @@ Le evoluzioni saranno specificate in dettaglio quando verranno pianificate.
 
 ## 8. Modelli di comportamento
 
-I diagrammi di stato (8.1 e 8.2) sono realizzati con StarUML, salvati in `docs/uml/` ed esportati in `docs/uml/export/`. Gli altri diagrammi (classi, sequenza, comunicazione, attività, componenti, package) fanno parte del Documento 4 (Design).
+Questa sezione contiene le due macchine a stati di MPlan. Gli altri diagrammi UML e la cartella delle immagini sono nel Documento 4 (sezione 1).
 
 ### 8.1 Stati di un'attività
 
@@ -537,109 +523,25 @@ I diagrammi di stato (8.1 e 8.2) sono realizzati con StarUML, salvati in `docs/u
 
 ### 9.3 Tracciabilità in avanti: requisito → test
 
-Ogni requisito ha un identificatore di test segnaposto `T-<ID requisito>` e un metodo di verifica proposto. I casi di test saranno descritti nel Documento 5 (Testing) mantenendo questi identificatori, così da poter rispondere alla domanda "quale requisito copre questo test?". I requisiti futuri (FUT) non sono verificati nella v1.
+Ogni requisito ha un test con identificatore `T-<ID requisito>`: per esempio il test di FUN.1.4 è `T-FUN.1.4`. La tabella indica il metodo di verifica proposto. I casi di test saranno descritti nel Documento 5 (Testing) con questi identificatori, così da sapere quale requisito copre ogni test. I requisiti futuri (FUT) non sono verificati nella v1.
 
 **[DA COMPLETARE]** Identificatori e metodi della tabella sono provvisori: vanno confermati con i test del Documento 5.
 
-| Requisito | Test (segnaposto) | Metodo proposto |
-|---|---|---|
-| FUN.1 | T-FUN.1 | Test di sistema |
-| FUN.1.1 | T-FUN.1.1 | Test di sistema |
-| FUN.1.2 | T-FUN.1.2 | Test di sistema |
-| FUN.1.3 | T-FUN.1.3 | Test di sistema |
-| FUN.1.4 | T-FUN.1.4 | Test di sistema |
-| FUN.2 | T-FUN.2 | Test di sistema |
-| FUN.3 | T-FUN.3 | Test di sistema |
-| FUN.3.1 | T-FUN.3.1 | Test di sistema |
-| FUN.4 | T-FUN.4 | Test di sistema |
-| FUN.4.1 | T-FUN.4.1 | Test di sistema |
-| FUN.4.2 | T-FUN.4.2 | Test di sistema |
-| FUN.4.3 | T-FUN.4.3 | Test di sistema |
-| FUN.5 | T-FUN.5 | Test di sistema |
-| FUN.5.1 | T-FUN.5.1 | Test di sistema |
-| FUN.6 | T-FUN.6 | Test di sistema |
-| FUN.6.1 | T-FUN.6.1 | Test di sistema |
-| FUN.6.2 | T-FUN.6.2 | Test di sistema |
-| FUN.6.3 | T-FUN.6.3 | Test di sistema |
-| FUN.7 | T-FUN.7 | Test di sistema |
-| FUN.8 | T-FUN.8 | Test di sistema |
-| FUN.8.1 | T-FUN.8.1 | Test di sistema |
-| FUN.9 | T-FUN.9 | Test di sistema |
-| FUN.9.1 | T-FUN.9.1 | Prova d'uso |
-| FUN.9.2 | T-FUN.9.2 | Test di unità |
-| FUN.10 | T-FUN.10 | Test di sistema |
-| FUN.10.1 | T-FUN.10.1 | Test di sistema |
-| FUN.10.2 | T-FUN.10.2 | Test di sistema |
-| FUN.10.3 | T-FUN.10.3 | Test di sistema |
-| FUN.10.4 | T-FUN.10.4 | Test di sistema |
-| FUN.11 | T-FUN.11 | Test di sistema |
-| FUN.12 | T-FUN.12 | Test di sistema |
-| FUN.12.1 | T-FUN.12.1 | Test di sistema |
-| FUN.12.2 | T-FUN.12.2 | Test di sistema |
-| FUN.13 | T-FUN.13 | Test di sistema |
-| FUN.14 | T-FUN.14 | Nessuno: non realizzato nella v1 |
-| FUN.15 | T-FUN.15 | Test di sistema |
-| FUN.15.1 | T-FUN.15.1 | Test di sistema |
-| DAT.1 | T-DAT.1 | Test di unità |
-| DAT.1.1 | T-DAT.1.1 | Test di unità |
-| DAT.1.2 | T-DAT.1.2 | Test di unità |
-| DAT.1.3 | T-DAT.1.3 | Test di unità |
-| DAT.1.4 | T-DAT.1.4 | Test di unità |
-| DAT.1.5 | T-DAT.1.5 | Test di unità |
-| DAT.1.6 | T-DAT.1.6 | Test di unità |
-| DAT.1.7 | T-DAT.1.7 | Test di unità |
-| DAT.2 | T-DAT.2 | Test di unità |
-| DAT.2.1 | T-DAT.2.1 | Test di unità |
-| DAT.2.2 | T-DAT.2.2 | Test di unità |
-| DAT.2.3 | T-DAT.2.3 | Test di unità |
-| DAT.2.4 | T-DAT.2.4 | Test di unità |
-| DAT.2.5 | T-DAT.2.5 | Test di unità |
-| DAT.2.6 | T-DAT.2.6 | Test di unità |
-| DAT.3 | T-DAT.3 | Test di unità |
-| DAT.3.1 | T-DAT.3.1 | Test di unità |
-| DAT.4 | T-DAT.4 | Test di unità |
-| DAT.5 | T-DAT.5 | Test di unità |
-| GUI.1 | T-GUI.1 | Prova d'uso |
-| GUI.1.1 | T-GUI.1.1 | Prova d'uso |
-| GUI.1.2 | T-GUI.1.2 | Prova d'uso |
-| GUI.1.3 | T-GUI.1.3 | Prova d'uso |
-| GUI.2 | T-GUI.2 | Prova d'uso |
-| GUI.2.1 | T-GUI.2.1 | Prova d'uso |
-| GUI.2.2 | T-GUI.2.2 | Prova d'uso |
-| GUI.2.3 | T-GUI.2.3 | Prova d'uso |
-| GUI.3 | T-GUI.3 | Prova d'uso |
-| GUI.3.1 | T-GUI.3.1 | Prova d'uso |
-| GUI.4 | T-GUI.4 | Prova d'uso |
-| GUI.4.1 | T-GUI.4.1 | Prova d'uso |
-| GUI.4.2 | T-GUI.4.2 | Prova d'uso |
-| GUI.4.3 | T-GUI.4.3 | Prova d'uso |
-| GUI.4.4 | T-GUI.4.4 | Prova d'uso |
-| GUI.5 | T-GUI.5 | Prova d'uso |
-| GUI.5.1 | T-GUI.5.1 | Prova d'uso |
-| GUI.5.2 | T-GUI.5.2 | Prova d'uso |
-| GUI.6 | T-GUI.6 | Prova d'uso |
-| GUI.7 | T-GUI.7 | Prova d'uso |
-| GUI.7.1 | T-GUI.7.1 | Prova d'uso |
-| GUI.7.2 | T-GUI.7.2 | Prova d'uso |
-| GUI.7.3 | T-GUI.7.3 | Prova d'uso |
-| GUI.8 | T-GUI.8 | Prova d'uso |
-| NFR.1 | T-NFR.1 | Prova d'uso |
-| NFR.1.1 | T-NFR.1.1 | Prova d'uso |
-| NFR.1.2 | T-NFR.1.2 | Prova d'uso |
-| NFR.2 | T-NFR.2 | Test di sistema |
-| NFR.3 | T-NFR.3 | Test di efficienza |
-| NFR.4 | T-NFR.4 | Prova su PC Windows |
-| NFR.5 | T-NFR.5 | Ispezione |
-| NFR.6 | T-NFR.6 | Prova su PC Windows |
-| NFR.7 | T-NFR.7 | Ispezione e prova su PC Windows |
-| VIN.1 | T-VIN.1 | Ispezione |
-| VIN.2 | T-VIN.2 | Ispezione |
-| VIN.3 | T-VIN.3 | Ispezione |
-| VIN.4 | T-VIN.4 | Ispezione |
-| VIN.5 | T-VIN.5 | Ispezione |
-| VIN.6 | T-VIN.6 | Ispezione |
-| VIN.7 | T-VIN.7 | Ispezione |
-| VIN.8 | T-VIN.8 | Ispezione |
+| Requisiti (compresi quelli derivati, come FUN.1.1 da FUN.1) | Metodo proposto |
+|---|---|
+| Da FUN.1 a FUN.13 e FUN.15, tranne FUN.9.1 e FUN.9.2 | Test di sistema |
+| FUN.9.1 | Prova d'uso |
+| FUN.9.2 | Test di unità |
+| FUN.14 | Nessuno: non realizzato nella v1 |
+| Da DAT.1 a DAT.5 | Test di unità |
+| Da GUI.1 a GUI.8 | Prova d'uso |
+| NFR.1, NFR.1.1, NFR.1.2 | Prova d'uso |
+| NFR.2 | Test di sistema |
+| NFR.3 | Test di efficienza |
+| NFR.4, NFR.6 | Prova su PC Windows |
+| NFR.5 | Ispezione |
+| NFR.7 | Ispezione e prova su PC Windows |
+| Da VIN.1 a VIN.8 | Ispezione |
 
 ---
 
@@ -655,7 +557,7 @@ Le qualità seguono lo standard ISO/IEC 9126, come il Project Plan (9.1): le sei
 | **Affidabilità** | Il lavoro di una giornata non deve andare perso (recuperabilità) e un dato non valido non deve far chiudere il programma (tolleranza ai guasti) | NFR.2, FUN.15, DAT.5 | Test: dopo una chiusura forzata successiva a un salvataggio, tutte le attività salvate sono presenti alla riapertura (0 attività perse). Un dato non valido produce un messaggio di errore senza chiusura anomala |
 | **Usabilità** | Il committente vuole poche informazioni da compilare e nessuna complicazione (D9.4): il software deve essere facile da capire e da usare, anche in una finestra stretta (GUI.1.3) | NFR.1, FUN.4.2, GUI.1.3, GUI.5.1 | Prova d'uso: un utente crea un'attività (UC7), la aggiorna (UC8) e consulta l'agenda (UC6) senza assistenza; con la finestra larga quanto uno smartphone la pagina non scorre in orizzontale |
 | **Efficienza** | Lo storico cresce per anni (comportamento nel tempo) | NFR.3 | Test: l'apertura di una scheda contatto richiede meno di 2 secondi con 5000 attività salvate, tutte dello stesso contatto |
-| **Manutenibilità** | È prevista l'evoluzione a cellulare e più dispositivi (modificabilità) e le funzioni si verificano con test JUnit (testabilità, VIN.5) | NFR.5, VIN.5 | Ispezione: le funzioni su contatti, attività e agenda si eseguono da test automatici senza avviare la GUI; per ogni requisito Must funzionale esiste almeno un test JUnit e la copertura è riportata nel Documento 5 |
+| **Manutenibilità** | È prevista l'evoluzione a cellulare e più dispositivi (modificabilità) e le funzioni si verificano con test JUnit (testabilità, VIN.5) | NFR.5, VIN.5 | Ispezione: le funzioni su contatti, attività e agenda si eseguono da test automatici senza avviare la GUI; per ogni requisito Must funzionale esiste almeno un test JUnit, tranne quelli verificati con una prova d'uso (9.3), e la copertura è riportata nel Documento 5 |
 | **Portabilità** | Funzionamento su Windows senza installare servizi esterni (installabilità) e possibilità di sostituire un componente, ad esempio il database, senza modificare il resto (sostituibilità) | NFR.4, NFR.5, NFR.6, VIN.3 | Prova: su un PC Windows 11 senza Java, dopo aver usato l'installer, l'applicazione si avvia, l'interfaccia si apre nel browser già incluso nel sistema e si eseguono UC2–UC10 senza connessione a Internet. Ispezione: la logica usa l'archivio dei dati solo tramite interfacce, quindi un'altra implementazione si collega senza cambiare la logica né la GUI |
 
 ### 10.2 Qualità in uso (ISO/IEC 9126-4)
@@ -663,8 +565,8 @@ Le qualità seguono lo standard ISO/IEC 9126, come il Project Plan (9.1): le sei
 | Qualità | Perché conta per MPlan | Requisiti | Criterio di verifica |
 |---|---|---|---|
 | **Efficacia** | L'utente deve riuscire a registrare e a ritrovare ciò che ha fatto | UC2–UC10; FUN.4, FUN.9, FUN.10 | Accettazione: il committente esegue senza assistenza gli scenari principali della sezione 4.1 e il risultato atteso si verifica (12.2) |
-| **Produttività** | Registrare il lavoro deve costare poco tempo | NFR.1.1, NFR.1.2 | Prova d'uso: creare un'attività dalla Home richiede al massimo 6 click e UC6, UC7 e UC8 si completano in al massimo 2 minuti (NFR.1.1, NFR.1.2) |
-| **Sicurezza** (*safety*) | Usare l'applicazione non deve danneggiare il lavoro della ditta: un intervento registrato non deve andare perso né sparire dallo storico, perché serve per la fattura. MPlan non comanda dispositivi e non può causare danni a persone o cose | FUN.15, NFR.2, FUN.12.2 | Test: dopo una chiusura forzata successiva a un salvataggio le attività salvate sono tutte presenti (10.1, affidabilità) e un'attività annullata resta nello storico con il suo motivo (10.1, funzionalità) |
+| **Produttività** | Registrare il lavoro deve costare poco tempo | NFR.1.1, NFR.1.2 | Prova d'uso: creare un'attività dalla Home richiede al massimo 6 click e UC6, UC7 e UC8 si completano in al massimo 2 minuti |
+| **Sicurezza** (*safety*) | Usare l'applicazione non deve danneggiare il lavoro della ditta: un intervento registrato non deve andare perso né sparire dallo storico, perché serve per la fattura. MPlan non comanda dispositivi e non può causare danni a persone o cose | FUN.15, NFR.2, FUN.12.2 | Gli stessi test di affidabilità e funzionalità (10.1) |
 | **Soddisfazione** | Il committente deve ritenere il software adatto al proprio lavoro | NFR.1 | Accettazione finale: il committente conferma che l'applicazione è adatta all'uso e l'esito è scritto nel registro della validazione (12.3) |
 
 ---

@@ -62,23 +62,28 @@ I criteri seguiti sono:
 | 3.2 Passo 5, revisione | se non servono commenti, si completa insieme il lavoro rimasto. | Se servono correzioni, il reviewer le scrive nella pull request, il responsabile le fa sullo stesso branch e il reviewer ricontrolla; altrimenti approva. | Non si capiva chi facesse cosa |
 | 3.2 Ramo principale | Il ramo principale `main` è protetto: non si fa push diretto e ogni modifica entra con una pull request approvata dall'altro membro | Sul ramo principale `main` non si caricano modifiche direttamente: ogni modifica si fa sul branch di una issue ed entra in `main` con una pull request. | Stessa regola in tutti i documenti: niente modifiche dirette e review quasi sempre richiesta |
 | 3.4 Commit | L'ID del requisito o del documento non si ripete nel titolo né nella descrizione del commit | quando una modifica riguarda un requisito lo riporta la issue | Più breve, e non promette l'ID in ogni issue |
-| 4.2 Responsabilità | ogni compito ha un solo responsabile ed è sempre rivisto dall'altro membro | Di norma ogni compito ha un responsabile, ma entrambi possono contribuire alla stessa issue. | Ripetizione, e "sempre" non era vero |
-| 4.4 Comunicazione | Il team si incontra di persona ogni giovedì (2.1) e prevede un allineamento quotidiano di 15 minuti (2.2) | Oltre agli incontri previsti da Scrum (2.2), che si svolgono di persona in Università, il team si tiene in contatto con i messaggi | Ripeteva la 2.1 e la 2.2 |
+| 4.2 Responsabilità | ogni compito ha un solo responsabile ed è sempre rivisto dall'altro membro | Ogni compito ha la propria issue e un responsabile (2.4), ma entrambi possono contribuire alla stessa issue. | Ripetizione, e "sempre" non era vero |
+| 4.3 (prima 4.4) Comunicazione | Il team si incontra di persona ogni giovedì (2.1) e prevede un allineamento quotidiano di 15 minuti (2.2) | Oltre agli incontri previsti da Scrum (2.2), che si svolgono di persona in Università, il team si tiene in contatto con i messaggi | Ripeteva la 2.1 e la 2.2 |
 | 2.3 Milestone M4 | la misura di copertura (se generata) | la misura di copertura calcolata con JaCoCo | Come nel Project Plan, 13.1 |
 | 2.4 Sprint 12 | Documento di Maintenance: In corso | Completato | Il documento è finito |
 | 2.4 Sprint 12 | *(non c'era)* | Revisione di tutti i documenti | È un lavoro fatto in questo sprint |
 | 4.1 Attività svolte | *(non c'era)* | Maintenance (Documento 6); revisione di tutti i documenti. | Lavori di questo sprint |
+| 3.2 Figura 3.1 | Ogni operazione che una persona fa su GitHub è una chiamata sincrona (punta piena) con il suo ritorno tratteggiato | *(tolto)* | È notazione UML, si vede dal diagramma; tolta anche la valutazione dell'impatto, che è già nel passo 2 |
+| 3.3 Comandi | In alternativa si può utilizzare l'applicativo GitHub Desktop con le sue azioni equivalenti. | *(tolto)* | GitHub Desktop è già nella tabella degli strumenti (3.1) |
+| 4.1 Attività svolte | Colonna "Ruolo di sviluppo", con "Sviluppatore" per entrambi | *(tolta)* | È già nella 2.2 |
+| 4.3 Ripartizione del lavoro | Ogni sprint il lavoro si divide in compiti individuali, ciascuno con la propria issue, come nella tabella di 2.4. | *(tolta, unita alla 4.2)* | Ripeteva la 2.4; la Comunicazione passa da 4.4 a 4.3 |
+| Tabella delle versioni | Testi lunghi, con tutti i dettagli di ogni modifica | Una frase breve per ogni versione; le versioni ci sono tutte | Più leggibile: i dettagli sono già nelle sezioni |
 
 ## 3. Documento 3: Specifica dei requisiti
 
 | Dove | Prima | Dopo | Perché |
 |---|---|---|---|
-| 1.2 Obiettivi | interfaccia grafica responsive, visualizzabile anche su schermo di smartphone; | interfaccia grafica che si adatta anche alle finestre strette (layout responsive); | Contraddizione: nella v1 il telefono non può collegarsi (NFR.7) |
+| 1.2 Obiettivi | interfaccia grafica responsive, visualizzabile anche su schermo di smartphone; | l'interfaccia si adatta anche alle finestre strette (layout responsive). | Contraddizione: nella v1 il telefono non può collegarsi (NFR.7) |
 | 1.3 Glossario | *(non c'era)* | Team · Usato da solo, indica sempre il team di sviluppo di MPlan | Ambiguità: "team" aveva due significati |
 | 2.3 Scelte | alla v0.4.0 era prevista la sola vista giornaliera; nella v0.5.0 sono state reintrodotte | Il calendario generale chiesto dal committente è un'agenda con le viste giornaliera, settimanale e mensile | La storia sta già nella tabella delle versioni |
 | 3.5 Assunzione A1 | usato a turno dal team senza account distinti | usato a turno dagli utenti senza account distinti | Ambiguità su "team" |
 | 3.5 Assunzione A2 | Il PC esegue Windows 11 con il browser di sistema e Java 27 | Java non va installato, perché è incluso nell'installer; se l'installer non si può usare, il programma si compila dal codice (Documento 4, 2.6) | L'installer contiene già Java |
-| 3.6 v1 | (quelli C solo se resta tempo) | Requisiti con priorità M, S e C di questa specifica, tranne FUN.14 | Contraddizione: i requisiti C sono già fatti |
+| 3.6 v1 | (quelli C solo se resta tempo) | La v1 comprende i requisiti con priorità M, S e C di questa specifica, tranne FUN.14. | Contraddizione: i requisiti C sono già fatti |
 | 4.1 UC2 | se uno o più campi obbligatori mancano o hanno formato errato (DAT.5) | se un campo obbligatorio manca o un formato è errato (DAT.5) | Vale per tutti i formati, come in DAT.5 |
 | 5 Requisiti | Legenda: priorità M/S/C/W = Must/Should/Could/Won't. | *(tolto)* | Rumore: è già nella 1.5 |
 | FUN.1.4 | indicare con un flag se il contatto è un privato | indicare se il contatto è un privato | Sovraspecificazione: dice come, non cosa |
@@ -102,24 +107,37 @@ I criteri seguiti sono:
 | 7.1 FUT.1 | in rete/mobilità (oltre al layout responsive già presente nella v1, GUI.1.3). | potrà essere usato da cellulare, collegandosi in rete. | Ripetizione |
 | 7.1 FUT.2 | ad esempio da ogni persona del team con il proprio dispositivo. | ad esempio da ogni utente con il proprio. | Ambiguità su "team" (vale anche per FUT.4) |
 | 7.2 Esclusioni | *(non c'era)* | Eliminazione di un contatto · Il suo storico deve restare consultabile (FUN.15.1) | Silenzio: la funzione non c'è e non era scritto |
-| 8 Diagrammi | (classi, sequenza, comunicazione o timing, attività | (classi, sequenza, comunicazione, attività | Abbiamo scelto il diagramma di comunicazione |
+| 8 Diagrammi | (classi, sequenza, comunicazione o timing, attività | Gli altri diagrammi UML e la cartella delle immagini sono nel Documento 4 (sezione 1). | Abbiamo scelto il diagramma di comunicazione, e l'elenco completo è già nel Documento 4 |
 | 10.1 Usabilità | Prova d'uso: una persona del team crea un'attività | Prova d'uso: un utente crea un'attività (UC7) … con la finestra larga quanto uno smartphone la pagina non scorre in orizzontale | Come NFR.1.2 e GUI.1.3 |
 | 10.1 Portabilità | su un PC Windows 11 con la sola Java installata | su un PC Windows 11 senza Java, dopo aver usato l'installer | L'installer include Java |
 | 12.3 Accettazione | *(non c'era)* | 17/12/2026 – 22/12/2026 · Prima release (0.1.0): grafica e facilità d'uso · Committente e Product Owner · Positivo: accettate senza richieste di modifica | Il committente ha accettato grafica e facilità d'uso della prima release |
+| 10.1 Manutenibilità | per ogni requisito Must funzionale esiste almeno un test JUnit | per ogni requisito Must funzionale esiste almeno un test JUnit, tranne quelli verificati con una prova d'uso (9.3) | Contraddizione: in 9.3 FUN.9.1, che è Must, ha solo una prova d'uso |
+| 9.3 Requisiti e test | 97 righe, una per requisito, con l'identificatore `T-<ID requisito>` | 13 righe, raggruppate per metodo di verifica | L'identificatore si ricava sempre dall'ID del requisito. I metodi non sono cambiati: vanno confermati con il Documento 5 |
+| 1.2 Ambito | Rientra nella prima versione (v1): rubrica di clienti e cantieri; … | La prima versione (v1) realizza queste funzioni su un PC Windows, senza account distinti | Le funzioni sono già nel paragrafo sopra e in 3.2 |
+| 1.3 Glossario | Agenda: … si apre sul giorno corrente in vista giornaliera; con frecce si passa al periodo precedente o successivo | Schermata che mostra le attività di tutti i contatti nelle viste giornaliera, settimanale e mensile. | I dettagli sono in FUN.10 e FUN.11; tolta anche la frase su committente e cliente, già definiti nella tabella |
+| 1.4, 2.1, 2.2 | Il testo completo è a pagamento · nomi dei file dell'intervista · I temi non emersi (costi, magazzino, giacenze, soglie) restano fuori dall'ambito | *(tolti)* | Superfluo il primo, già in 1.4 e 7.2 gli altri |
+| 2.3 Scelte | si apre su oggi in vista giornaliera, si cambia periodo con le frecce e si può andare direttamente a una data. | *(tolto)* | È in FUN.10 e FUN.11 |
+| 3.6 Versioni | Tabella con v1, evoluzioni e fuori scope | Una frase con i rimandi a 7.1 e 7.2 | Ripeteva la 1.2 e la sezione 7 |
+| 4.1 Scenari | Lo stesso flusso alternativo sugli errori in UC2, UC3, UC7 e UC8 | Flusso alternativo comune a UC2, UC3, UC7 e UC8: | Scritto una volta sola |
+| FUN.6.3, GUI.1.1, NFR.5 | la Figura 8.1 illustra queste transizioni. · la Figura 8.2 illustra queste regole. · Il criterio di verifica è in 10.1. | *(tolti)* | Non spiegavano il requisito |
+| 7.1 Evoluzioni | Le evoluzioni saranno specificate in dettaglio quando verranno pianificate. | *(tolto)* | Frase ovvia |
+| 7.2 Esclusioni | Una riga per la durata di un'attività e una per l'orario di fine | Durata di un'attività (mezza giornata, giornata intera) e orario di fine | Stesso motivo per entrambe (DAT.2.3) |
+| 10.2 Sicurezza (*safety*) | Test: dopo una chiusura forzata successiva a un salvataggio le attività salvate sono tutte presenti | Gli stessi test di affidabilità e funzionalità (10.1) | Ripeteva i criteri della 10.1 |
+| Tabella delle versioni | Testi lunghi, con tutti i dettagli di ogni modifica | Una frase breve per ogni versione; le versioni ci sono tutte | Più leggibile: i dettagli sono già nelle sezioni |
 
 ## 4. Documento 4: Design
 
 | Dove | Prima | Dopo | Perché |
 |---|---|---|---|
 | Stato | bozza. Le sezioni 1, 2 e 3 sono compilate. | completo, da ricontrollare nella revisione finale dei documenti (Documento 2, 2.3). | Le parti mancanti ora ci sono |
-| 1 Modelling | *(non c'era)* | Le sigle usate nel documento sono: Q per gli scenari di qualità (2.1), D per le decisioni architetturali (2.2) e P per i design pattern (3.3). | Riferimento in avanti: si usavano prima di spiegarle |
+| 1 Modelling | *(non c'era)* | Le sigle usate nel documento sono: Q per gli scenari di qualità (2.1), D per le decisioni (2.2; D10, sul design della GUI, in 3.4) e P per i design pattern (3.3). | Riferimento in avanti: si usavano prima di spiegarle |
 | 1.3 Diagramma di attività | Quando apre un'attività l'interfaccia ne controlla lo stato | Il diagramma segue la giornata dell'utente: … 2. Apertura di un'attività. L'interfaccia ne controlla lo stato | Stesso contenuto, diviso in 5 passi |
 | 2.1 Q5 | con uno storico di almeno 5.000 attività. | con 5000 attività salvate, tutte dello stesso contatto. | Uguale a NFR.3 |
 | 2.1 Q6 | con la sola JVM Java 27 e il browser di sistema | Installazione con l'installer e primo avvio su un PC Windows 11 con il solo browser di sistema, senza Java | L'installer include Java |
 | 2.2 D8 | se resta tempo si aggiungono test JUnit delle schermate | test delle schermate con gli strumenti di Vaadin, senza browser | I test delle schermate esistono già (corretto anche in D10) |
 | 2.3 Librerie | JUnit 5 · Test di unità (VIN.5) | JUnit 6.0.3 · Test di unità e di integrazione (VIN.5, D8) · … · Vaadin Browserless Test | Versione reale e libreria che mancava |
 | 2.4 Moduli | aggregati da un POM padre senza `.project` nella radice del repository | dove si trova anche il POM padre che li raccoglie; nella radice del repository non c'è nessun `.project` | Non corrispondeva al repository |
-| 2.4 Figura 2.4 | *(non c'era)* | (avvia anche `ui`, ma senza importarne le classi) | Sembrava in contraddizione con la tabella dei moduli |
+| 2.4 Figura 2.4 | *(non c'era)* | `app` avvia anche `ui`, ma senza importarne le classi, quindi tra i due non c'è una freccia. | Sembrava in contraddizione con la tabella dei moduli |
 | 2.5 Componenti | Il diagramma rappresenta la vista a runtime dei quattro moduli attivi | Il diagramma mostra a runtime i quattro moduli attivi, disposti a strati, e i due componenti di confine | Due paragrafi da 413 parole ora sono un elenco per modulo |
 | 2.6 Deployment | [Spazio riservato: diagramma di deployment, StarUML] | la versione minima è Java 22, la prima con le variabili senza nome (`_`) usate nel codice. I test sono superati con Java 23, 25 e 27 | La vista è descritta a parole, con installer e versioni di Java |
 | 2.6 Log | File di log nella cartella dell'applicazione | File di log nella cartella `MPlan\logs` dell'utente | È così nel codice |
@@ -132,6 +150,18 @@ I criteri seguiti sono:
 | 3.6 Grafo | [Da completare: grafo del flusso di controllo (CFG) di `trovaCausa`] | Figura 3.7 – Grafo del flusso di controllo di `problemaDelMotivo`. | Aggiunto il grafo, nello stile delle slide |
 | 3.6 Formula | M = E − N + 2P = E − N + 2. Il libro scrive la stessa misura come CV = e − n + p + 1 | la complessità è M = E − N + P + 1, dove E è il numero di archi, N il numero di nodi e P il numero di grafi | Una formula sola, quella del libro |
 | 3.7 Metriche | [Da completare: valori misurati sul codice definitivo con STAN e SonarLint | Le misure sono fatte con STAN, plug-in di Eclipse, sul codice di produzione (`src/main/java`) dei cinque moduli | Ora ci sono i valori veri: Ca, Ce, I, A, D, cicli e complessità media |
+| 1 Modelli | Elenco degli otto modelli StarUML (`Mplan-use-case-diagram`, `Mplan-fsm`, …) | che contiene un modello per ogni tipo di diagramma. | Si vedono aprendo il file |
+| 1.2, 2.5 Notazione | Il diagramma impiega attore, oggetti `NomeOggetto:NomeClasse`, link multi-messaggio … · Elementi usati nel diagramma: componenti (`«component»`, semplici e composti) | *(tolti)* | È notazione. L'elenco resta per sequenza e attività, dove il docente chiede di usare molti elementi |
+| 2.2 D4 | `ValidatoreContatto` verifica lunghezze, telefoni (`+` iniziale e 6–15 cifre, spazi ignorati nei duplicati) e coerenza C.F./P.IVA per aziende. | `ValidatoreContatto` e `ValidatoreAttivita` applicano le regole dei requisiti DAT. | Le regole sono nel Documento 3, 5.2 |
+| 2.2 D7 | (palette neutra chiara, font `Geist` e `Geist Mono` locali e logo `icona.png`) | *(tolto)* | Dettagli di grafica, non di architettura |
+| 2.2 D10 | Riga nella tabella "Altre decisioni" | *(tolta)* | Diceva da sola di non essere una decisione architetturale; la scheda di D10 resta in 3.4 |
+| 2.4 Figura 2.4 | `ui` usa solo `api`, `core` usa solo `api`, `persistence` usa `core` e `api` | Il diagramma conferma le regole di dipendenza | Le regole sono scritte subito sopra |
+| 2.6 Deployment | Riga "Browser" separata | Solo tra il browser, che mostra le schermate, e la JVM sullo stesso PC (`127.0.0.1`) | Unita alla riga "Comunicazioni" |
+| 3, 3.5 | Elenco di cosa contiene la sezione 3 · Le prime cinque righe riguardano l'organizzazione del codice | *(tolti)* | Riassumevano quello che si legge subito dopo |
+| 3.1 Diagrammi delle classi | Per mantenere i diagrammi leggibili a livello di design, i metodi privati non sono riportati nei moduli non grafici … | Per tenerli leggibili non riportano: … i metodi getter e setter standard, generati da Eclipse; | Stesso contenuto in un elenco breve |
+| 3.3 Pattern | Differenze di `PersistenzaFactory` dal modello del libro; metodi usati nella delega (`inizializza`, `applicaADati`, …) | la soluzione è vicina all'Abstract Factory | Frasi più corte: i metodi sono nei diagrammi delle classi |
+| 3.4 D10 | I componenti condivisi risiedono in `ui.componenti` (`ElencoAttivita`, `VistaSettimanaAgenda`, …) | I componenti condivisi sono in `ui.componenti`, le parti usate solo dai form in `ui.schermate` (3.2). | L'elenco delle classi è già in 3.2 |
+| Tabella delle versioni | Testi lunghi, con tutti i dettagli di ogni modifica | Una frase breve per ogni versione; le versioni ci sono tutte | Più leggibile: i dettagli sono già nelle sezioni |
 
 ## 5. Documento 6: Maintenance (nuovo)
 
