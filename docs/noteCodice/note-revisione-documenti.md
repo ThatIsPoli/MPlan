@@ -8,7 +8,8 @@ I criteri seguiti sono:
 - controllare la specifica con i sette peccati di Meyer (van Vliet, 9.3.1), indicati nella colonna "Perché";
 - togliere le ripetizioni e i dettagli inutili;
 - non citare numeri di issue, branch e pull request: sono stati tolti anche dalle tabelle delle versioni dei Documenti 3 e 4;
-- usare immagini per gli schemi, salvate in `docs/uml/export/`.
+- usare immagini per gli schemi, salvate in `docs/uml/export/`;
+- segnare con la sigla DA COMPLETARE le parti ancora parziali o da confermare.
 
 ---
 
@@ -38,6 +39,8 @@ I criteri seguiti sono:
 | 10.1 Strumenti | *(non c'era)* | Copertura dei test · JaCoCo · … · Metriche · STAN · … · Automazione · GitHub Actions | Li usiamo, ma non erano elencati |
 | 13.1 Consegna | Suite di test JUnit 5 e report | Suite di test JUnit 6 e report | Versione reale |
 | 13.2 Consegna al committente | è prevista come attività distinta dalla consegna accademica e subordinata alla disponibilità di un pacchetto eseguibile verificato. | La prima consegna a MP elettrica s.a.s. è la release 0.1.0 del 17/12/2026, con un installer per Windows. La consegna finale avviene dopo la manutenzione, nella milestone M6 (2.3). | La prima consegna è già avvenuta |
+| 13.1 Copertura | report di copertura, se generato. | report di copertura generato da JaCoCo. | JaCoCo lo genera a ogni esecuzione dei test, e il docente chiede una misura di copertura |
+| 13.1 Presentazione | in formato PPTX o PDF. | in formato PDF. | Scelta fatta |
 
 ## 2. Documento 2: Gestione del progetto
 
@@ -61,6 +64,10 @@ I criteri seguiti sono:
 | 3.4 Commit | L'ID del requisito o del documento non si ripete nel titolo né nella descrizione del commit | quando una modifica riguarda un requisito lo riporta la issue | Più breve, e non promette l'ID in ogni issue |
 | 4.2 Responsabilità | ogni compito ha un solo responsabile ed è sempre rivisto dall'altro membro | Di norma ogni compito ha un responsabile, ma entrambi possono contribuire alla stessa issue. | Ripetizione, e "sempre" non era vero |
 | 4.4 Comunicazione | Il team si incontra di persona ogni giovedì (2.1) e prevede un allineamento quotidiano di 15 minuti (2.2) | Oltre agli incontri previsti da Scrum (2.2), che si svolgono di persona in Università, il team si tiene in contatto con i messaggi | Ripeteva la 2.1 e la 2.2 |
+| 2.3 Milestone M4 | la misura di copertura (se generata) | la misura di copertura calcolata con JaCoCo | Come nel Project Plan, 13.1 |
+| 2.4 Sprint 12 | Documento di Maintenance: In corso | Completato | Il documento è finito |
+| 2.4 Sprint 12 | *(non c'era)* | Revisione di tutti i documenti | È un lavoro fatto in questo sprint |
+| 4.1 Attività svolte | *(non c'era)* | Maintenance (Documento 6); revisione di tutti i documenti. | Lavori di questo sprint |
 
 ## 3. Documento 3: Specifica dei requisiti
 
@@ -162,3 +169,18 @@ I criteri seguiti sono:
 |---|---|---|---|
 | Versione di JUnit | `<junit.jupiter.version>5.11.0</junit.jupiter.version>` | `<junit.jupiter.version>6.0.3</junit.jupiter.version>` | Spring Boot imponeva già la 6.0.3: ora la versione dichiarata è quella usata |
 | Commenti nei `pom.xml` dei moduli | `<!-- Testing: JUnit 5 (VIN.5) -->` | `<!-- Testing: JUnit 6 (VIN.5) -->` | Stessa correzione nei cinque moduli |
+
+## 9. Spiegazioni del class diagram
+
+Le spiegazioni erano state scritte prima del codice: ora descrivono il codice attuale.
+
+| Dove | Prima | Dopo | Perché |
+|---|---|---|---|
+| api, app, core, persistence | Sezione finale "Cosa resta da fare" | *(tolta)* | I lavori elencati sono già stati fatti |
+| api, core | `attivitaDelGiorno(giorno)` | `attivitaDelPeriodo(da, a)` | L'agenda ha anche le viste settimanale e mensile |
+| core, persistence | `perGiorno(giorno)` | `perPeriodo(da, a)` | Stesso motivo, nei repository |
+| api, core | *(non c'era)* | `modifica(id, dati, nuovoStato, motivoAnnullamento)` | Il form salva dati e stato insieme |
+| api, app | La chiusura si sceglie dalla Home | La chiusura è nella barra superiore, in ogni schermata | È così nell'applicazione e nella specifica |
+| app | "il `main` di prova che c'è adesso nel codice" | Controllo del secondo avvio: apre solo il browser e termina | Il `main` di prova non c'è più |
+| pattern | `alCambioStato` | `alCambioScelta` | Nome usato nel codice |
+| ui | Descriveva `AgendaGiornalieraView`, Vaadin 24 e la disposizione del vecchio diagramma | Riscritta sulle classi attuali e sui due diagrammi, nello stile delle altre | Parlava di classi che non esistono più |

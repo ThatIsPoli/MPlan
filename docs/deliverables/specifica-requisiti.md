@@ -539,6 +539,8 @@ I diagrammi di stato (8.1 e 8.2) sono realizzati con StarUML, salvati in `docs/u
 
 Ogni requisito ha un identificatore di test segnaposto `T-<ID requisito>` e un metodo di verifica proposto. I casi di test saranno descritti nel Documento 5 (Testing) mantenendo questi identificatori, così da poter rispondere alla domanda "quale requisito copre questo test?". I requisiti futuri (FUT) non sono verificati nella v1.
 
+**[DA COMPLETARE]** Identificatori e metodi della tabella sono provvisori: vanno confermati con i test del Documento 5.
+
 | Requisito | Test (segnaposto) | Metodo proposto |
 |---|---|---|
 | FUN.1 | T-FUN.1 | Test di sistema |

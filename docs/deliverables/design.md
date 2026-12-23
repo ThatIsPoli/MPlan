@@ -30,7 +30,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.6.4 | 18/12/2026 | Sezione 2.5: diagramma dei componenti di MPlan (strati, sottosistemi interni, porte, interfacce ball-and-socket, connettori di assemblaggio e delega, dipendenze `«use»`; `Mplan-component-diagram`, Figura 2.5) e aggiornamento dei riferimenti in sezione 1 e nello stato del documento |
 | 0.6.5 | 23/12/2026 | `SezioneDatiAttivita`, estratta da `FormAttivitaView` con il refactoring, aggiunta all'organizzazione delle classi (3.2), alla delega (3.3) e al design della GUI (3.4); immagini dei diagrammi delle classi e tipi generati (3.1), grafo del flusso di controllo (3.6), metriche misurate con STAN (3.7); Java incluso nell'installer, versioni compatibili e cartella dei log (Q6, D7, 2.6); test delle schermate (D8, D10); vista di allocazione descritta solo a parole (1, 2.6); testi delle Figure 1.3 e 2.5 divisi in punti; versione di JUnit (2.3); sigle spiegate nella sezione 1; soglia di Q5 uguale a quella di NFR.3 |
 
-> **Stato:** completo, da ricontrollare nella revisione finale dei documenti (Documento 2, 2.3).
+> **Stato:** completo, da ricontrollare nella revisione finale dei documenti (Documento 2, 2.3). **[DA COMPLETARE]**
 
 ---
 

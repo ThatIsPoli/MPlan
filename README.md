@@ -4,7 +4,7 @@ MPlan è un'applicazione per gestire i clienti e gli interventi elettrici di **M
 
 Il progetto è sviluppato per il corso di Ingegneria del Software (Università degli Studi di Bergamo, A.A. 2026/27).
 
-> **Stato:** prima versione consegnata al committente; in corso la manutenzione e la revisione dei documenti.
+> **Stato:** prima versione consegnata al committente; in corso la manutenzione e la revisione dei documenti. **[DA COMPLETARE]**
 
 ## Cosa fa
 
@@ -47,7 +47,7 @@ L'interfaccia grafica parla solo con `mplan-api`. Il core non conosce né la gra
 - **Documento 2**: Gestione del progetto
 - **Documento 3**: Specifica dei requisiti
 - **Documento 4**: Design (architettura e design pattern)
-- **Documento 5**: Testing (in preparazione)
+- **Documento 5**: Testing **[DA COMPLETARE]**
 - **Documento 6**: Maintenance
 
 I diagrammi UML sono in `docs/uml/` (file StarUML) e le immagini esportate in `docs/uml/export/`.

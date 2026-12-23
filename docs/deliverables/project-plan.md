@@ -398,8 +398,8 @@ La consegna accademica comprende:
 - Codice sorgente Java e configurazione Maven.
 - Documentazione tecnica completa.
 - Diagrammi UML e relativi file sorgente StarUML.
-- Suite di test JUnit 6 e report di copertura, se generato.
-- Presentazione finale in formato PPTX o PDF.
+- Suite di test JUnit 6 e report di copertura generato da JaCoCo.
+- Presentazione finale in formato PDF.
 
 La release deve essere preparata almeno cinque giorni prima dell'appello.
 

@@ -1,6 +1,6 @@
 # Il modulo api di MPlan, spiegato semplice
 
-Questo documento spiega il class diagram `mplan-api` del file StarUML (`docs/uml/mplan.mdj`): cosa c'è in api, come si legge il diagramma e perché ogni elemento è fatto così. Completa le firme che nella spiegazione del core erano ancora provvisorie.
+Questo documento spiega il class diagram `mplan-api` del file StarUML (`docs/uml/mplan.mdj`): cosa c'è in api, come si legge il diagramma e perché ogni elemento è fatto così.
 
 ## 1. A cosa serve api
 
@@ -46,14 +46,15 @@ I tipi di Java usati nelle firme (`UUID`, `LocalDate`, `LocalTime`, `List`, `Opt
 | `trova(id)` | Carica un'attività dal suo id. Serve al Form attività: con Vaadin ogni schermata ha un indirizzo (rotta) e, quando il form si apre dallo storico o dall'agenda, riceve solo l'id dell'attività (GUI.4.2, GUI.7.2) |
 | `crea(idContatto, dati)` | Nuova attività sul contatto della scheda aperta (FUN.4) |
 | `modifica(id, dati)` | Aggiorna titolo, data, orario, descrizione e note (FUN.5) |
+| `modifica(id, dati, nuovoStato, motivoAnnullamento)` | Aggiorna i dati e lo stato insieme, in un solo salvataggio. È quello che usa il Form attività |
 | `segnaParziale(id)`, `segnaCompletata(id)` | Cambio di stato (FUN.6.1) |
 | `annulla(id, motivo)` | Annullamento con il motivo (FUN.12) |
 | `storico(idContatto)` | Tutte le attività del contatto, già in ordine (FUN.9) |
 | `valida(dati)` | Errori campo per campo, senza salvare (D4) |
 
-**AgendaService**: `attivitaDelGiorno(giorno)` restituisce le righe dell'agenda (FUN.10) e `oggi()` il giorno su cui aprirla (FUN.10.4).
+**AgendaService**: `attivitaDelPeriodo(da, a)` restituisce le righe dell'agenda per un giorno, una settimana o un mese (FUN.10) e `oggi()` il giorno su cui aprirla (FUN.10.4).
 
-**ChiusuraApplicazione** ha un solo metodo, `chiudi()`. Dalla Home il comando `chiudi` chiude l'applicazione (Tabella 8.2 della specifica), ma con Vaadin chiudere la scheda del browser non basta: va fermato il server interno (design, D7). Può farlo solo `mplan-app`, che avvia Spring Boot, mentre la GUI vede solo api. Per questo l'interfaccia sta in api e la implementa `ChiusuraApplicazioneImpl` di `mplan-app`. Non si chiama `...Service` perché non lavora sui dati.
+**ChiusuraApplicazione** ha un solo metodo, `chiudi()`. Il comando `chiudi` della barra superiore chiude l'applicazione (Tabella 8.2 della specifica), ma con Vaadin chiudere la scheda del browser non basta: va fermato il server interno (design, D7). Può farlo solo `mplan-app`, che avvia Spring Boot, mentre la GUI vede solo api. Per questo l'interfaccia sta in api e la implementa `ChiusuraApplicazioneImpl` di `mplan-app`. Non si chiama `...Service` perché non lavora sui dati.
 
 I servizi restituiscono dati che la GUI può solo leggere: ogni cambiamento passa da un metodo del servizio (D3).
 
@@ -93,7 +94,7 @@ Le due enumerazioni restano campi nel riquadro (`-stato`, `-tipo`), come `tipo` 
 
 `DatiContatto` e `DatiAttivita` contengono ciò che l'utente ha scritto nel form, anche se non è valido (D3). Sono classi normali e non record perché il form le riempie un campo alla volta: il `Binder` di Vaadin collega ogni campo del form a una coppia di getter e setter. Getter e setter non sono disegnati, per non raddoppiare le righe: Javazzar li genera da solo, uno per ogni campo.
 
-`DatiAttivita` non ha lo stato né il contatto: lo stato cambia solo con `segnaParziale`, `segnaCompletata` e `annulla` (FUN.6.3), e il contatto si passa a parte in `crea`.
+`DatiAttivita` non ha lo stato né il contatto: lo stato si passa a parte in `modifica`, oppure si cambia con `segnaParziale`, `segnaCompletata` e `annulla` (FUN.6.3), e il contatto si passa a parte in `crea`.
 
 ## 6. Gli errori
 
@@ -114,16 +115,8 @@ Tutte e due estendono `RuntimeException` (grigia, da `java.lang`): sono eccezion
 
 ## 8. Esempio completo: la GUI apre un'attività dall'agenda
 
-1. L'agenda chiama `agendaService.oggi()` e poi `attivitaDelGiorno(giorno)`. Per ogni `VoceAgenda` mostra `attivita().ora()`, `nomeContatto()` e `attivita().titolo()` (GUI.7.1).
+1. L'agenda chiama `agendaService.oggi()` e poi `attivitaDelPeriodo(da, a)`. Per ogni `VoceAgenda` mostra `attivita().ora()`, `nomeContatto()` e `attivita().titolo()` (GUI.7.1).
 2. L'utente sceglie un'attività e la GUI apre la rotta del Form attività con l'id dell'attività.
 3. Il form chiama `attivitaService.trova(id)` e riempie un `DatiAttivita` con i valori letti.
-4. L'utente scrive le note e salva. Il form chiama `valida(dati)` e, se la lista è vuota, `modifica(id, dati)`.
+4. L'utente scrive le note e salva. Il form chiama `valida(dati)` e, se la lista è vuota, `modifica(id, dati, nuovoStato, motivoAnnullamento)`.
 5. Se `modifica` lancia comunque una `ValidazioneException`, il form legge `getErrori()` e mostra i messaggi accanto ai campi.
-
-## 9. Cosa resta da fare
-
-- Dopo la generazione con Javazzar:
-  - trasformare i quattro record e scrivere i controlli dei `null`;
-  - in `ValidazioneException` lasciare un solo `getErrori()`: Javazzar ne genera uno dal campo `errori`, oltre a quello disegnato;
-  - rendere `final` il campo `errori` e assegnarlo nel costruttore.
-- Esportare l'immagine del diagramma per il Documento 4.
