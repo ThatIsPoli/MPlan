@@ -128,8 +128,9 @@ I criteri seguiti sono:
 | 3.3 Pattern | Façade | Facade | Stesso nome in tutto il documento |
 | 3.3 Facade di `Navigatore` | Le schermate non conoscono le rotte né il meccanismo di navigazione di Vaadin | Per spostarsi le schermate chiamano `Navigatore`; il rinvio alla Home quando un dato non esiste usa `forwardTo` di Vaadin | Tre schermate chiamano `forwardTo` direttamente |
 | 3.4 GUI | La sezione 2 ha rimandato a questa sezione il pattern interno alla GUI (D10). | *(tolto)* | Rumore |
-| 3.6 Complessità | [Da completare: grafo del flusso di controllo (CFG) di `trovaCausa`] | Figura 3.7 – Grafo del flusso di controllo di `trovaCausa`. | Aggiunto il grafo, nello stile delle slide |
-| 3.6 Formula | M = E − N + 2P = E − N + 2. Il libro scrive la stessa misura come CV = e − n + p + 1 | la complessità è M = E − N + P + 1, dove P è il numero di grafi | Una formula sola, quella del libro |
+| 3.6 Metodo di esempio | Due metodi di `GestoreErroriUI`: `trovaCausa` (M = 4) e `messaggioPer` (M = 5) | Un solo metodo di `AttivitaServiceImpl`: `problemaDelMotivo` (M = 3) | Più semplice da spiegare e legato a un requisito (DAT.3.1); al prof basta una piccola parte |
+| 3.6 Grafo | [Da completare: grafo del flusso di controllo (CFG) di `trovaCausa`] | Figura 3.7 – Grafo del flusso di controllo di `problemaDelMotivo`. | Aggiunto il grafo, nello stile delle slide |
+| 3.6 Formula | M = E − N + 2P = E − N + 2. Il libro scrive la stessa misura come CV = e − n + p + 1 | la complessità è M = E − N + P + 1, dove E è il numero di archi, N il numero di nodi e P il numero di grafi | Una formula sola, quella del libro |
 | 3.7 Metriche | [Da completare: valori misurati sul codice definitivo con STAN e SonarLint | Le misure sono fatte con STAN, plug-in di Eclipse, sul codice di produzione (`src/main/java`) dei cinque moduli | Ora ci sono i valori veri: Ca, Ce, I, A, D, cicli e complessità media |
 
 ## 5. Documento 6: Maintenance (nuovo)

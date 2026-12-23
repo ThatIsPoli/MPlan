@@ -28,7 +28,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.6.2 | 14/12/2026 | Sezione 1: diagramma di comunicazione dell'avvio di MPlan, composizione dei moduli e caricamento iniziale della Home (1.2, `Mplan-communication`, Figura 1.2) e aggiornamento della tabella dei diagrammi |
 | 0.6.3 | 14/12/2026 | Riallineamento dei diagrammi delle classi in `docs/uml/mplan.mdj` al codice attuale (6 diagrammi, con `mplan-ui-vaadin` diviso in `mplan-ui-vaadin-componenti` e `mplan-ui-vaadin-schermate`), aggiornamento delle sezioni 1, 3.1 e 3.4, e rimozione della nota di lavoro `docs/noteCodice/differenze-class-diagram.md` |
 | 0.6.4 | 18/12/2026 | Sezione 2.5: diagramma dei componenti di MPlan (strati, sottosistemi interni, porte, interfacce ball-and-socket, connettori di assemblaggio e delega, dipendenze `«use»`; `Mplan-component-diagram`, Figura 2.5) e aggiornamento dei riferimenti in sezione 1 e nello stato del documento |
-| 0.6.5 | 23/12/2026 | `SezioneDatiAttivita`, estratta da `FormAttivitaView` con il refactoring, aggiunta all'organizzazione delle classi (3.2), alla delega (3.3) e al design della GUI (3.4); immagini dei diagrammi delle classi e tipi generati (3.1), grafo del flusso di controllo (3.6), metriche misurate con STAN (3.7); Java incluso nell'installer, versioni compatibili e cartella dei log (Q6, D7, 2.6); test delle schermate (D8, D10); vista di allocazione descritta solo a parole (1, 2.6); testi delle Figure 1.3 e 2.5 divisi in punti; versione di JUnit (2.3); sigle spiegate nella sezione 1; soglia di Q5 uguale a quella di NFR.3 |
+| 0.6.5 | 23/12/2026 | `SezioneDatiAttivita`, estratta da `FormAttivitaView` con il refactoring, aggiunta all'organizzazione delle classi (3.2), alla delega (3.3) e al design della GUI (3.4); immagini dei diagrammi delle classi e tipi generati (3.1), complessità ciclomatica di un solo metodo, `problemaDelMotivo`, con il grafo del flusso di controllo (3.6), metriche misurate con STAN (3.7); Java incluso nell'installer, versioni compatibili e cartella dei log (Q6, D7, 2.6); test delle schermate (D8, D10); vista di allocazione descritta solo a parole (1, 2.6); testi delle Figure 1.3 e 2.5 divisi in punti; versione di JUnit (2.3); sigle spiegate nella sezione 1; soglia di Q5 uguale a quella di NFR.3 |
 
 > **Stato:** completo, da ricontrollare nella revisione finale dei documenti (Documento 2, 2.3). **[DA COMPLETARE]**
 
@@ -442,51 +442,38 @@ Le prime cinque righe riguardano l'organizzazione del codice (package, visibilit
 
 ### 3.6 Complessità ciclomatica
 
-Si calcola la complessità ciclomatica di McCabe di due metodi di `GestoreErroriUI`, il gestore degli errori della GUI (D4). Il grafo del flusso di controllo ha un nodo per ogni istruzione o blocco e un arco per ogni passaggio possibile; la complessità è M = E − N + P + 1, dove P è il numero di grafi: per un solo metodo P = 1, quindi M = E − N + 2.
-
-Il primo metodo cerca un tipo di eccezione lungo la catena delle cause:
+Come esempio si calcola la complessità ciclomatica di McCabe di `problemaDelMotivo`, un metodo privato di `AttivitaServiceImpl` che controlla il motivo di un annullamento. È stato scelto perché è breve e applica una regola dei requisiti (DAT.3.1): il motivo è obbligatorio e ha al massimo 1000 caratteri. Il metodo restituisce il messaggio d'errore, oppure `null` se il motivo va bene:
 
 ```java
-private static <T extends Throwable> Optional<T> trovaCausa(Throwable errore, Class<T> tipo) {
-    Throwable corrente = errore;
-    while (corrente != null) {
-        if (tipo.isInstance(corrente)) {
-            return Optional.of(tipo.cast(corrente));
-        }
-        if (corrente.getCause() == corrente) {
-            break;
-        }
-        corrente = corrente.getCause();
+private String problemaDelMotivo(String pulito) {
+    if (pulito == null) {
+        return "Motivo: campo obbligatorio";
     }
-    return Optional.empty();
+    if (pulito.length() > MAX_MOTIVO) {
+        return "Motivo: al massimo " + MAX_MOTIVO + " caratteri";
+    }
+    return null;
 }
 ```
 
-![Grafo del flusso di controllo di trovaCausa](../uml/export/grafo-trova-causa.png)
+Il grafo del flusso di controllo ha un nodo per ogni istruzione o blocco e un arco per ogni passaggio possibile; la complessità è M = E − N + P + 1, dove E è il numero di archi, N il numero di nodi e P il numero di grafi. Per un solo metodo P = 1, quindi M = E − N + 2.
 
-*Figura 3.7 – Grafo del flusso di controllo di `trovaCausa`.* I numeri dei nodi sono quelli della tabella.
+![Grafo del flusso di controllo di problemaDelMotivo](../uml/export/grafo-problema-del-motivo.png)
+
+*Figura 3.7 – Grafo del flusso di controllo di `problemaDelMotivo`.* I numeri dei nodi sono quelli della tabella.
 
 | Nodo | Istruzione |
 |---|---|
-| 1 | `Throwable corrente = errore;` |
-| 2 | `while (corrente != null)` |
-| 3 | `if (tipo.isInstance(corrente))` |
-| 4 | `return Optional.of(tipo.cast(corrente));` |
-| 5 | `if (corrente.getCause() == corrente)` |
-| 6 | `corrente = corrente.getCause();` |
-| 7 | `return Optional.empty();` |
-| 8 | Uscita dal metodo |
+| 1 | `if (pulito == null)` |
+| 2 | `return "Motivo: campo obbligatorio";` |
+| 3 | `if (pulito.length() > MAX_MOTIVO)` |
+| 4 | `return "Motivo: al massimo " + MAX_MOTIVO + " caratteri";` |
+| 5 | `return null;` |
+| 6 | Uscita dal metodo |
 
-Archi: 1→2; 2→3 (condizione vera) e 2→7 (falsa); 3→4 e 3→5; 4→8; 5→7 (`break`) e 5→6; 6→2; 7→8. Sono 10 archi e 8 nodi, quindi M = 10 − 8 + 2 = **4**. Lo stesso valore si ottiene contando le condizioni (il `while` e i due `if`) e aggiungendo 1. I quattro percorsi indipendenti sono: errore `null` (1-2-7-8); tipo trovato subito (1-2-3-4-8); eccezione che ha se stessa come causa (1-2-3-5-7-8); passaggio alla causa successiva (1-2-3-5-6-2-…). Sono anche i quattro casi minimi da coprire con i test di questo metodo.
+Archi: 1→2 (condizione vera) e 1→3 (falsa); 3→4 (vera) e 3→5 (falsa); 2→6, 4→6 e 5→6. Sono 7 archi e 6 nodi, quindi M = 7 − 6 + 2 = **3**. Lo stesso valore si ottiene contando le condizioni (i due `if`) e aggiungendo 1. I tre percorsi indipendenti sono: motivo mancante (1-2-6); motivo troppo lungo (1-3-4-6); motivo valido (1-3-5-6). Sono anche i tre casi minimi da coprire con i test di questo metodo.
 
-Il secondo metodo, `messaggioPer`, sceglie il messaggio per l'utente con quattro `if` in sequenza, ognuno con il suo `return`, e un `return` finale. Il grafo ha 10 nodi (quattro condizioni, cinque `return` e l'uscita) e 13 archi, quindi M = 13 − 10 + 2 = **5**, pari alle quattro condizioni più 1. La lambda dentro lo stream degli errori è un metodo a parte e non cambia il calcolo.
-
-| Metodo | Nodi (N) | Archi (E) | M |
-|---|---|---|---|
-| `trovaCausa` | 8 | 10 | 4 |
-| `messaggioPer` | 10 | 13 | 5 |
-
-Entrambi i valori sono sotto la soglia di 10 proposta da McCabe: i metodi si leggono e si provano senza fatica.
+Il valore è sotto la soglia di 10 proposta da McCabe: il metodo si legge e si prova senza fatica.
 
 ### 3.7 Metriche del codice
 
@@ -521,6 +508,6 @@ Le misure sono fatte con STAN, plug-in di Eclipse, sul codice di produzione (`sr
 | Cicli tra package | 0 | Nessuna dipendenza circolare (2.4) |
 | Distanza dall'albero, m(G) = 2(e − n + 1) / ((n − 1)(n − 2)) | 0,29 | Con n = 13 package ed e = 31 dipendenze; 0 è un albero, 1 un grafo in cui tutti sono collegati con tutti |
 | Dipendenza media tra i package (ACD) | 23,72% | In media un package dipende, anche in modo indiretto, da meno di un quarto degli altri |
-| Complessità ciclomatica media dei metodi | 1,45 | La maggior parte dei metodi è semplice; due esempi sono calcolati in 3.6 |
+| Complessità ciclomatica media dei metodi | 1,45 | La maggior parte dei metodi è semplice; un esempio è calcolato in 3.6 |
 
 La struttura non è un albero, perché `api` e `core.repository` sono usati da più package, ma resta più vicina a un albero che a un grafo completo. STAN non dà segnalazioni rosse; quelle gialle rimaste sono commentate nel Documento 6 (4.2).
