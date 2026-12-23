@@ -48,7 +48,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- JUnit 5 per test di integrazione su SQLite in memoria (Design D8) -->
+        <!-- JUnit 6 per test di integrazione su SQLite in memoria (Design D8) -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>

@@ -16,7 +16,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>27</maven.compiler.release>
         <log4j.version>2.26.1</log4j.version>
-        <junit.jupiter.version>5.11.0</junit.jupiter.version>
+        <junit.jupiter.version>6.0.3</junit.jupiter.version>
         <sqlite.version>3.46.1.0</sqlite.version>
         <jooq.version>3.19.11</jooq.version>
         <!-- GUI web e avvio (Design D7, 2.3): versioni compatibili con Java 27 -->
@@ -115,7 +115,7 @@
                 <version>${jooq.version}</version>
             </dependency>
 
-            <!-- Testing: JUnit 5 (VIN.5) -->
+            <!-- Testing: JUnit 6 (VIN.5) -->
             <dependency>
                 <groupId>org.junit.jupiter</groupId>
                 <artifactId>junit-jupiter</artifactId>

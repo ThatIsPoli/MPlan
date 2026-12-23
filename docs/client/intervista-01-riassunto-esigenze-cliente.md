@@ -2,7 +2,7 @@
 
 **Progetto:** MPlan  
 **Fonte:** intervista del 08/10/2026 (`intervista-01-domande-risposte.md`)  
-**Stato del documento:** bozza da validare con il cliente e con il team
+**Stato del documento:** validato con il cliente e con il team (12/11/2026); le decisioni della sezione 4 sono aggiornate al Documento 3, 2.3
 
 ---
 
@@ -48,12 +48,12 @@ Vuole un'applicazione semplice che gli permetta di riassumere il lavoro della gi
 
 ## 4. Decisioni del team per la prima versione
 
-- Applicazione **desktop per PC (Windows)**, **mono-utente**.
+- Applicazione **per PC (Windows)**, **mono-utente**, usata dal browser dello stesso PC.
 - **Nessun sistema di accesso** nella prima versione.
 - **Database embedded locale**, in linea con il regolamento del corso. Il cliente vuole poter consultare la storia per anni.
 - **Fuori scope**: utente master e ruoli, mobile e accesso da più dispositivi nella prima versione.
 - **Evoluzioni future**: mobile e accesso da più dispositivi, con una password unica generale da non condividere con estranei al sistema.
-- **Calendario** (punti 10, 11 e 13): non si realizza un calendario con viste a mese o a settimana. Lo storico del cliente è un elenco di tutte le sue attività in ordine cronologico, come i messaggi di una chat, senza selezione di mese e anno; il calendario generale è un'agenda giornaliera che si apre sul giorno corrente, con frecce per andare avanti e indietro nel tempo e la possibilità di andare direttamente a un giorno indicando giorno, mese e anno (specifica dei requisiti, v0.4.0).
+- **Calendario** (punti 10, 11 e 13): il calendario generale è un'agenda con le viste giornaliera, settimanale e mensile. Si apre su oggi in vista giornaliera, si cambia periodo con le frecce e si può andare direttamente a una data. Lo storico del cliente è invece un elenco di tutte le sue attività in ordine cronologico, come i messaggi di una chat, senza selezione di mese e anno (Documento 3, 2.3).
 
 ---
 
