@@ -22,7 +22,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 
 ## 1. Introduzione
 
-Questo documento descrive la manutenzione di **MPlan**: che cosa è stato cambiato nel software già funzionante, perché, e come il codice è stato migliorato con il refactoring. Non è un elenco di tutte le modifiche: sono riportate le più importanti, con il loro motivo. I test sono descritti nel Documento 5 (Testing).
+Questo documento descrive la manutenzione di **MPlan**: che cosa è stato cambiato nel software già funzionante, perché, e come il codice è stato migliorato con il refactoring. Non è un elenco di tutte le modifiche: sono riportate le più importanti, con il loro motivo.
 
 La prima consegna al committente è la release 0.1.0 del 17/12/2026, seguita dall'assistenza nell'uso dell'applicazione (Documento 2, 2.4). La manutenzione in senso stretto comincia da lì. Il documento comprende anche le modifiche fatte dal 03/12/2026 alla consegna, perché riguardano un'applicazione che funzionava già. La consegna finale, al committente e al docente, avviene dopo la manutenzione (Documento 2, 2.3).
 
@@ -84,7 +84,7 @@ Il refactoring migliora la struttura del codice senza cambiare quello che fa il 
 | Campi di `FormAttivitaView` | 23 (giallo) | 15 |
 | Segnalazioni rosse in tutto il progetto | 1 | 0 |
 
-Restano 11 segnalazioni gialle, cioè valori fuori da quelli consigliati ma ancora accettabili. Abbiamo scelto di lasciarle: dividere altre classi solo per abbassare un numero non avrebbe reso il codice più chiaro.
+Dal punto di vista del **debito tecnico** (van Vliet, 14.3.4), questo intervento ripaga subito il debito accumulato per consegnare in tempo la prima release (`0.1.0`), eliminando l'unica segnalazione rossa. Restano 11 segnalazioni gialle, cioè valori fuori da quelli consigliati ma ancora accettabili: abbiamo scelto consapevolmente di non intervenire su questo residuo, perché dividere altre classi solo per abbassare un numero non avrebbe reso il codice più chiaro.
 
 ---
 
@@ -100,6 +100,6 @@ Lo consideriamo parte della manutenzione: chi modifica il programma in futuro de
 
 ## 6. Verifica
 
-Dopo il refactoring di `FormAttivitaView` tutti i test già scritti sono ancora superati, senza modificarli: il comportamento dell'applicazione non è cambiato. I test e i loro risultati sono nel Documento 5.
+Dopo il refactoring di `FormAttivitaView` tutti i test già scritti sono ancora superati, senza modificarli: il comportamento dell'applicazione non è cambiato.
 
 L'analisi con STAN, ripetuta subito dopo, non riporta segnalazioni rosse né dipendenze circolari tra i package.

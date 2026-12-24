@@ -324,7 +324,6 @@ Di norma chi sviluppa una modifica non è l'unico a controllarla: prima del merg
 | Testing | JUnit 6.0.3 | Test di unità, di integrazione e delle schermate |
 | Copertura dei test | JaCoCo | Misura di quanto codice è eseguito dai test |
 | Metriche | STAN | Misure sul codice e dipendenze tra i package, da Eclipse |
-| Analisi statica | SonarLint | Individuazione di problemi nel codice |
 | Versionamento | Git | Gestione delle versioni |
 | Collaborazione | GitHub | Repository, issue, Pull Request e board Kanban |
 | Automazione | GitHub Actions | Esecuzione dei test a ogni Pull Request e creazione dell'installer per Windows |
