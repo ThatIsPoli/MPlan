@@ -55,7 +55,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- JUnit 5 e Vaadin Browserless Test (senza browser) -->
+        <!-- JUnit 6 e Vaadin Browserless Test (senza browser) -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>

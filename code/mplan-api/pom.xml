@@ -17,7 +17,7 @@
     <name>MPlan - API</name>
 
     <dependencies>
-        <!-- JUnit 5 per i test -->
+        <!-- JUnit 6 per i test -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>

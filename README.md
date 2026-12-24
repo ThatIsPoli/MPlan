@@ -1,10 +1,10 @@
 # MPlan
 
-MPlan è un sistema per la verifica delle attività e la gestione dei clienti per gli interventi elettrici, pensato per **MP elettrica s.a.s.**
+MPlan è un'applicazione per gestire i clienti e gli interventi elettrici di **MP elettrica s.a.s.**
 
 Il progetto è sviluppato per il corso di Ingegneria del Software (Università degli Studi di Bergamo, A.A. 2026/27).
 
-> **Stato:** in sviluppo, fase di implementazione.
+> **Stato:** prima versione consegnata al committente; in corso la manutenzione e la revisione dei documenti. **[DA COMPLETARE]**
 
 ## Cosa fa
 
@@ -17,14 +17,12 @@ L'elenco completo dei requisiti è nella specifica (Documento 3, cartella `docs/
 
 ## Tecnologie
 
-- Java con Maven (progetto multi-modulo)
+- Java 27 con Maven (progetto multi-modulo)
 - interfaccia grafica web con Vaadin, usata dal browser del PC
 - Spring Boot per avviare l'applicazione
 - database SQLite, usato tramite jOOQ
-- JUnit 5 per i test, log4j2 per i log
+- JUnit 6.0.3 per i test, log4j2 per i log
 - StarUML per i diagrammi UML
-
-**27** versione di Java richiesta; l'interfaccia si apre nel browser del PC.
 
 ## Struttura del progetto
 
@@ -49,6 +47,8 @@ L'interfaccia grafica parla solo con `mplan-api`. Il core non conosce né la gra
 - **Documento 2**: Gestione del progetto
 - **Documento 3**: Specifica dei requisiti
 - **Documento 4**: Design (architettura e design pattern)
+- **Documento 5**: Testing **[DA COMPLETARE]**
+- **Documento 6**: Maintenance
 
 I diagrammi UML sono in `docs/uml/` (file StarUML) e le immagini esportate in `docs/uml/export/`.
 
@@ -61,11 +61,11 @@ Per provare l'applicazione senza compilare il codice, scaricare l'installer `MPl
 3. Avviare **MPlan** dal collegamento sul Desktop o nel Menu Start: l'app apre automaticamente il browser locale su `http://127.0.0.1:8642`.
 4. Per chiudere il programma usare il pulsante **"Chiudi applicazione"** nella barra superiore (chiudere solo la scheda del browser lascia il server locale attivo in background).
 
-I dati e i log restano in `%USERPROFILE%\MPlan\` e vengono conservati tra un aggiornamento e l'altro.
+I dati e i log restano in `%USERPROFILE%\MPlan\` e vengono conservati tra un aggiornamento e l'altro. Se l'installer non funziona sul proprio PC, si può compilare il codice come spiegato sotto.
 
 ## Come compilare ed eseguire
 
-Servono **Java 27** (JDK) e **Maven 3.9** o successivo. Non servono altri programmi: il database è un file SQLite creato al primo avvio e l'interfaccia funziona anche senza connessione a Internet.
+Servono **Java 27** (JDK) e **Maven 3.9** o successivo. Per usare un Java precedente (dal 22 in poi) va abbassato il valore `release` in `code/pom.xml`.
 
 **Compilare** (dalla cartella `code/`):
 
@@ -85,11 +85,6 @@ java -jar code/mplan-app/target/mplan-app-0.0.1-SNAPSHOT.jar
 - Se l'applicazione è già aperta, un secondo avvio apre solo il browser sulla finestra esistente.
 - Per chiuderla si usa il pulsante "Chiudi applicazione" nella barra superiore.
 
-**Dove sono i dati**:
-
-- database: `%USERPROFILE%\MPlan\mplan.db`;
-- log: `%USERPROFILE%\MPlan\logs\`.
-
 Per provare l'applicazione senza toccare i propri dati si può indicare un altro file di database:
 
 ```
@@ -101,9 +96,7 @@ java -jar code/mplan-app/target/mplan-app-0.0.1-SNAPSHOT.jar --mplan.database=C:
 1. Registrare il JDK 27 in *Window → Preferences → Java → Installed JREs*.
 2. *File → Import → Maven → Existing Maven Projects* e scegliere la cartella `code/`: si importano il progetto padre e i cinque moduli.
 3. La prima volta eseguire `mvn package` sul progetto padre (*Run As → Maven build…*, goal `package`), poi *Maven → Update Project*. Il comando genera le classi jOOQ di `mplan-persistence`.
-4. Avviare MPlan con la configurazione **MPlan**, già inclusa nel progetto (`code/mplan-app/MPlan.launch`): si trova tra i preferiti del pulsante *Run* oppure in *Run → Run Configurations… → Java Application → MPlan*. Usa `MPlanApplication` e passa a Java `--enable-native-access=ALL-UNNAMED`, che evita gli avvisi della libreria nativa di SQLite in console. Per usare un database di prova si aggiunge `--mplan.database=...` in *Arguments → Program arguments*.
-
-Da Eclipse Vaadin parte in modalità di sviluppo e mostra la sua barra degli strumenti in basso a destra. Il jar creato da `mvn package` parte invece in modalità di produzione.
+4. Avviare MPlan con la configurazione **MPlan**, già inclusa nel progetto (`code/mplan-app/MPlan.launch`): si trova tra i preferiti del pulsante *Run* oppure in *Run → Run Configurations… → Java Application → MPlan*.
 
 **Eseguire i test**: `mvn test` dalla cartella `code/` (eseguito automaticamente anche dalla CI ad ogni pull request verso `main`).
 
@@ -111,9 +104,8 @@ Da Eclipse Vaadin parte in modalità di sviluppo e mostra la sua barra degli str
 
 - ogni compito ha una issue, collegata a una milestone
 - si lavora su un branch separato, con nome `<numero-issue>-<nome-breve>`
-- il lavoro entra in `main` con una pull request approvata dall'altro membro
-- il ramo `main` è protetto: niente push diretti
-- i commit hanno la forma `tipo: testo`, ad esempio `docs: chiarisce le transizioni di stato`; l'ID del requisito sta nella issue, a cui il commit è collegato tramite il branch
+- su `main` non si fanno push diretti: il lavoro ci arriva con una pull request, quasi sempre rivista dall'altro membro
+- i commit hanno la forma `tipo: testo`, ad esempio `docs: chiarisce le transizioni di stato`
 
 ## Team
 

@@ -101,7 +101,7 @@ Per questo molte classi non hanno attributi nel riquadro. Quando il tipo di un c
 
 **Corsivo e `#`.** Un nome in corsivo indica una classe astratta: non si possono creare oggetti di quella classe, serve solo da superclasse. Nel core è astratta solo `OsservabileAttivita`. Il `#` davanti a un'operazione vuol dire protetta: la possono usare solo la classe stessa e le sue sottoclassi, come i tre metodi `notifica...` che `AttivitaServiceImpl` eredita.
 
-**{readOnly}.** Il valore non si può cambiare. `PER_STORICO` e `PER_AGENDA` diventano costanti `public static final`, mentre i quattro campi di `VoceRegistro` diventano i componenti del record (punto 8). Javazzar però non scrive `final`: per lui `{readOnly}` vuol dire solo "senza setter". `public`, `final` e il valore delle due costanti si aggiungono a mano (punto 12).
+**{readOnly}.** Il valore non si può cambiare. `PER_STORICO` e `PER_AGENDA` diventano costanti `public static final`, mentre i quattro campi di `VoceRegistro` diventano i componenti del record (punto 8). Javazzar però non scrive `final`: per lui `{readOnly}` vuol dire solo "senza setter". `public`, `final` e il valore delle due costanti si aggiungono a mano.
 
 **Il rettangolino tratteggiato con la T.** È il parametro di tipo di una classe generica, come in `List<T>`. `Validatore<T>` vuol dire "valida dati di un tipo che sceglie chi lo implementa":
 
@@ -123,7 +123,7 @@ Contiene solo interfacce. Dicono cosa serve al core per salvare e leggere, senza
 
 **ContattoRepository**: `trova(id)`, `tutti()`, `aggiungi(contatto)`, `aggiorna(contatto)`. `aggiungi` serve per i contatti nuovi e `aggiorna` per quelli già salvati. Lo usano tutti e tre i servizi: `ContattoServiceImpl` per salvare i contatti, `AttivitaServiceImpl` per controllare che il contatto di una nuova attività esista, `AgendaServiceImpl` per leggere i nomi da mostrare nell'agenda.
 
-**AttivitaRepository**: `trova(id)`, `perContatto(idContatto)` per lo storico, `perGiorno(giorno)` per l'agenda, `aggiungi(attivita)`, `aggiorna(attivita)`. Non c'è un metodo per cancellare: è così che il progetto garantisce che le attività non si eliminano mai (FUN.12.2). `perContatto` riceve solo l'id del contatto, perché con la specifica 0.4.0 lo storico non ha più il filtro per periodo. Un overload `trova(idContatto)` accanto a `trova(id)` non è possibile: tutti e due riceverebbero un solo `UUID` e avrebbero la stessa firma.
+**AttivitaRepository**: `trova(id)`, `perContatto(idContatto)` per lo storico, `perPeriodo(da, a)` per l'agenda, `aggiungi(attivita)`, `aggiorna(attivita)`. Non c'è un metodo per cancellare: è così che il progetto garantisce che le attività non si eliminano mai (FUN.12.2). `perContatto` riceve solo l'id del contatto, perché con la specifica 0.4.0 lo storico non ha più il filtro per periodo. Un overload `trova(idContatto)` accanto a `trova(id)` non è possibile: tutti e due riceverebbero un solo `UUID` e avrebbero la stessa firma.
 
 **RegistroRepository**: `aggiungi(voce)` aggiunge una voce al registro delle modifiche (FUN.13), che si scrive solo in coda. `trovaPerAttivita(idAttivita)` rilegge le voci di un'attività: nessuna schermata la usa, ma serve ai test per controllare che il registro venga davvero scritto.
 
@@ -156,7 +156,7 @@ private final Validatore<DatiAttivita> validatore;   // in AttivitaServiceImpl
 **OrdinamentoAttivita** contiene i due modi di ordinare le attività:
 
 - `PER_STORICO`: dalla più vecchia alla più recente come in una chat, e nello stesso giorno prima quelle senza orario (FUN.9, FUN.9.2);
-- `PER_AGENDA`: prima quelle senza orario, poi per orario (FUN.10.2, FUN.10.3).
+- `PER_AGENDA`: per data e, nello stesso giorno, prima quelle senza orario e poi per orario (FUN.10.2, FUN.10.3). Oggi i due ordini coincidono, ma restano due nomi perché rispondono a requisiti diversi.
 
 Si usano così: `lista.sort(OrdinamentoAttivita.PER_AGENDA)`. Il repository restituisce i dati senza ordinarli, così la regola sta in un posto solo.
 
@@ -177,6 +177,7 @@ Hanno un costruttore esplicito che riceve tutti i pezzi di cui hanno bisogno, pe
 | `trova(id)` | Carica un'attività dal suo id, per il Form attività aperto dallo storico o dall'agenda (GUI.4.2, GUI.7.2) |
 | `crea(idContatto, dati)` | `idContatto` è il contatto della scheda aperta, `dati` è ciò che l'utente ha scritto. Prima controlla con `contatti.trova(idContatto)` che il contatto esista (DAT.2.6). Restituisce l'attività creata, con stato *da fare* |
 | `modifica(id, dati)` | Aggiorna i testi, per esempio la descrizione scritta dopo il lavoro |
+| `modifica(id, dati, nuovoStato, motivoAnnullamento)` | Aggiorna i dati e lo stato nella stessa transazione, per il Form attività, dove lo stato resta in bozza fino a `Salva` |
 | `segnaParziale(id)`, `segnaCompletata(id)` | Basta l'id: lo stato di arrivo è già nel nome |
 | `annulla(id, motivo)` | Il motivo è obbligatorio (DAT.3.1): se è vuoto o supera i 1000 caratteri il servizio lancia `ValidazioneException`, che la GUI mostra. L'attività resta nello storico |
 | `storico(idContatto)` | Tutte le attività del contatto, già ordinate con `PER_STORICO` |
@@ -187,7 +188,7 @@ Usa `AttivitaRepository`, `ContattoRepository`, `GestoreTransazioni`, un `Valida
 
 Il controllo del contatto sta nel core e non nel database perché DAT.2.6 si verifica con un test di unità sui repository in memoria (D8), dove la chiave esterna del database non c'è.
 
-**AgendaServiceImpl**: `attivitaDelGiorno(giorno)` restituisce una `VoceAgenda` per ogni attività di quel giorno, ordinate con `PER_AGENDA`. `VoceAgenda` è un record di api con l'attività e il nome del contatto, che il servizio legge con `ContattoRepository`. Così ogni riga dell'agenda mostra orario, contatto e titolo (GUI.7.1) e la GUI non deve cercare il contatto di ogni attività. La GUI chiama `attivitaDelGiorno` con le frecce e con "Vai a...". `oggi()` dice qual è il giorno corrente, perché l'agenda si apre su oggi (FUN.10.4). Così la GUI non legge l'orologio del PC e tutto resta provabile con un `Clock` fermo.
+**AgendaServiceImpl**: `attivitaDelPeriodo(da, a)` restituisce una `VoceAgenda` per ogni attività del periodo, ordinata con `PER_AGENDA`. `VoceAgenda` è un record di api con l'attività e il nome del contatto, che il servizio legge con `ContattoRepository`. Così ogni riga dell'agenda mostra orario, contatto e titolo (GUI.7.1) e la GUI non deve cercare il contatto di ogni attività. La GUI chiama `attivitaDelPeriodo` ogni volta che cambia il giorno o la vista. `oggi()` dice qual è il giorno corrente, perché l'agenda si apre su oggi (FUN.10.4). Così la GUI non legge l'orologio del PC e tutto resta provabile con un `Clock` fermo.
 
 **Gli id.** `ContattoServiceImpl` e `AttivitaServiceImpl` creano l'id del nuovo oggetto con `UUID.randomUUID()` dentro `crea`. Non serve un generatore passato nel costruttore come il `Clock`: nessuna regola dipende dal valore dell'id e nei test l'id si legge dall'oggetto restituito. Non c'è nemmeno un controllo dei doppioni, perché la chiave primaria della tabella rifiuta già un id ripetuto (design, D3).
 
@@ -219,19 +220,9 @@ Degli altri pattern visti a lezione:
 
 ## 11. Esempio completo: l'utente annulla un'attività
 
-1. La GUI chiama `attivitaService.annulla(id, "cliente assente")`. Vede solo l'interfaccia di api.
+1. L'utente sceglie l'annullamento, scrive il motivo e preme `Salva`. La GUI chiama `attivitaService.modifica(id, dati, ANNULLATA, "cliente assente")`. Vede solo l'interfaccia di api.
 2. `AttivitaServiceImpl` carica l'attività con `attivita.trova(id)`.
-3. Controlla `RegoleStatoAttivita.puoPassareA(statoAttuale, ANNULLATA)`. Se la risposta è no, lancia `IllegalStateException`, perché la GUI non offre l'annullamento di un'attività completata o già annullata.
+3. Controlla che il passaggio sia ammesso con `RegoleStatoAttivita.puoPassareA(stato, ANNULLATA)`. Se la risposta è no, lancia `IllegalStateException`, perché la GUI non offre l'annullamento di un'attività completata o già annullata.
 4. Dentro `transazioni.inTransazione(...)` salva l'attività con `attivita.aggiorna(...)` e avvisa gli osservatori con `notificaAnnullamento(attivita, motivo)`, che chiama `attivitaAnnullata(attivita, motivo)` su ognuno.
 5. `RegistroModifiche` crea una `VoceRegistro` di tipo `ANNULLAMENTO` e la salva con `registro.aggiungi(voce)`.
 6. Il repository vero, in `mplan-persistence`, scrive nel database. Il core non sa come.
-
-## 12. Cosa resta da fare
-
-- Nel core non resta niente da disegnare: il diagramma di `mplan-api` ora c'è ed è spiegato in `api-spiegazione.md`. Il codice del core si scrive dopo la generazione con Javazzar.
-- Dopo la generazione, nel codice del core:
-  - `VoceRegistro` va trasformata a mano in record, come i quattro record di api, perché Javazzar genera una classe normale con i metodi `getX()`;
-  - i campi delle associazioni diventano `final` e si assegnano nel costruttore; si tolgono i getter e i setter generati;
-  - `PER_STORICO` e `PER_AGENDA` diventano `public static final` con il loro valore;
-  - si aggiunge `<T>` davanti a `inTransazione` e il tipo a `implements Validatore` (punto 6);
-  - si aggiungono gli import che mancano (in Eclipse Ctrl+Shift+O): Javazzar mette solo `java.util.*`, `java.time.*` e le classi disegnate nel modello.

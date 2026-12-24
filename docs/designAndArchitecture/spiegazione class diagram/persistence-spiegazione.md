@@ -113,12 +113,12 @@ Come deciso in `design.md` (D6), la struttura delle tabelle è descritta in **un
 
 ## 5. Radice `persistence`: `PersistenzaFactory`
 
-È la **Factory / Façade** con cui `mplan-app` (in produzione) e i test di integrazione (`D8`) avviano l'intero strato di persistenza senza conoscere né jOOQ, né i convertitori, né la gestione interna delle transazioni (*Information Hiding*).
+È la **Factory / Facade** con cui `mplan-app` (in produzione) e i test di integrazione (`D8`) avviano l'intero strato di persistenza senza conoscere né jOOQ, né i convertitori, né la gestione interna delle transazioni (*Information Hiding*).
 
 | Elemento | Dettaglio |
 |---|---|
 | **Associazioni** | `-contesto 1 → ContestoTransazione`, `-inizializzatore 1 → InizializzatoreSchema` |
-| **Costruttore** | `PersistenzaFactory(urlJdbc: String)` — configura SQLite (incluso `PRAGMA foreign_keys = ON` per far rispettare i collegamenti tra tabelle, e gestione sicura degli URL `:memory:` nei test affinché il DB in RAM non venga distrutto tra inizializzazione e query), collega `TraduttoreEccezioni` alla configurazione jOOQ e prepara `ContestoTransazione` e `InizializzatoreSchema` |
+| **Costruttore** | `PersistenzaFactory(urlJdbc: String)`: configura SQLite (incluso `PRAGMA foreign_keys = ON` per far rispettare i collegamenti tra tabelle, e gestione sicura degli URL `:memory:` nei test affinché il DB in RAM non venga distrutto tra inizializzazione e query), collega `TraduttoreEccezioni` alla configurazione jOOQ e prepara `ContestoTransazione` e `InizializzatoreSchema` |
 | **Operazioni** | `inizializzaSchema(): void`, `creaGestoreTransazioni(): GestoreTransazioni`, `creaContattoRepository(): ContattoRepository`, `creaAttivitaRepository(): AttivitaRepository`, `creaRegistroRepository(): RegistroRepository` |
 | **Dipendenze (`..>`)** | `TraduttoreEccezioni`, `GestoreTransazioniJooq`, `JooqContattoRepository`, `JooqAttivitaRepository`, `JooqRegistroRepository`, `DataSource` |
 
@@ -181,17 +181,17 @@ Le tre classi implementano i contratti di `core.repository` tramite **composizio
 ### `JooqContattoRepository` *(`..|> ContattoRepository`)*
 - **Costruttore:** `JooqContattoRepository(contesto: ContestoTransazione)`.
 - **Operazioni:**
-  - `trova(id: UUID): Optional<Contatto>` — carica la riga di `CONTATTO` e i suoi numeri da `TELEFONO_CONTATTO`.
-  - `tutti(): List<Contatto>` — legge tutti i contatti e tutti i numeri di telefono in **due query complessive** (raggruppati per `id_contatto`), evitando di eseguire una query separata per ogni contatto della rubrica.
-  - `aggiungi(contatto: Contatto): void` — inserisce il contatto e gli eventuali numeri di telefono in modo atomico.
-  - `aggiorna(contatto: Contatto): void` — aggiorna i dati anagrafici e sincronizza i numeri di telefono del contatto in modo atomico (anche se chiamato fuori da `GestoreTransazioni`).
+  - `trova(id: UUID): Optional<Contatto>`: carica la riga di `CONTATTO` e i suoi numeri da `TELEFONO_CONTATTO`.
+  - `tutti(): List<Contatto>`: legge tutti i contatti e tutti i numeri di telefono in **due query complessive** (raggruppati per `id_contatto`), evitando di eseguire una query separata per ogni contatto della rubrica.
+  - `aggiungi(contatto: Contatto): void`: inserisce il contatto e gli eventuali numeri di telefono in modo atomico.
+  - `aggiorna(contatto: Contatto): void`: aggiorna i dati anagrafici e sincronizza i numeri di telefono del contatto in modo atomico (anche se chiamato fuori da `GestoreTransazioni`).
 
 ### `JooqAttivitaRepository` *(`..|> AttivitaRepository`)*
 - **Costruttore:** `JooqAttivitaRepository(contesto: ContestoTransazione)`.
 - **Operazioni:**
   - `trova(id: UUID): Optional<Attivita>`
-  - `perContatto(idContatto: UUID): List<Attivita>` — sfrutta l'indice su `id_contatto` per rispettare `NFR.3`/`Q5`. Non ordina i risultati: l'ordinamento `PER_STORICO` sta in `OrdinamentoAttivita` dentro `mplan-core`.
-  - `perGiorno(giorno: LocalDate): List<Attivita>` — sfrutta l'indice su `data`; l'ordinamento `PER_AGENDA` resta nel core.
+  - `perContatto(idContatto: UUID): List<Attivita>`: sfrutta l'indice su `id_contatto` per rispettare `NFR.3`/`Q5`. Non ordina i risultati: l'ordinamento `PER_STORICO` sta in `OrdinamentoAttivita` dentro `mplan-core`.
+  - `perPeriodo(da: LocalDate, a: LocalDate): List<Attivita>`: sfrutta l'indice su `data`; l'ordinamento `PER_AGENDA` resta nel core.
   - `aggiungi(attivita: Attivita): void`
   - `aggiorna(attivita: Attivita): void`
 - **Nessuna eliminazione:** coerentemente con `AttivitaRepository` e `FUN.12.2`, non esiste alcun metodo per cancellare un'attività.
@@ -199,8 +199,8 @@ Le tre classi implementano i contratti di `core.repository` tramite **composizio
 ### `JooqRegistroRepository` *(`..|> RegistroRepository`)*
 - **Costruttore:** `JooqRegistroRepository(contesto: ContestoTransazione)`.
 - **Operazioni:**
-  - `aggiungi(voce: VoceRegistro): void` — aggiunge una voce in coda alla tabella `VOCE_REGISTRO`.
-  - `trovaPerAttivita(idAttivita: UUID): List<VoceRegistro>` — recupera tutte le voci dell'attività richiesta usando l'indice su `id_attivita` (ordinate cronologicamente).
+  - `aggiungi(voce: VoceRegistro): void`: aggiunge una voce in coda alla tabella `VOCE_REGISTRO`.
+  - `trovaPerAttivita(idAttivita: UUID): List<VoceRegistro>`: recupera tutte le voci dell'attività richiesta usando l'indice su `id_attivita` (ordinate cronologicamente).
 
 ---
 
@@ -213,7 +213,7 @@ Le tre classi implementano i contratti di `core.repository` tramite **composizio
   - *Composizione invece di ereditarietà e Legge di Demetra:* nessuna classe base condivisa per i repository; ogni classe parla solo con i propri collaboratori diretti.
 - **Pattern utilizzati (dalle slide del corso):**
   - **Adapter:** i tre `Jooq*Repository` e `GestoreTransazioniJooq` adattano le API di jOOQ ai contratti di `core.repository`.
-  - **Factory + Façade:** `PersistenzaFactory` nasconde la configurazione interna di SQLite/jOOQ e costruisce i collaboratori già collegati.
+  - **Factory + Facade:** `PersistenzaFactory` nasconde la configurazione interna di SQLite/jOOQ e costruisce i collaboratori già collegati.
   - **Delegation:** i repository delegano traduzione dati ai `*Mapper` e gestione del canale/transazione a `ContestoTransazione`.
   - **Interceptor / Observer (nativo jOOQ):** `TraduttoreEccezioni` ascolta gli errori SQL e li converte centralmente.
   - **Singleton non usato:** intenzionalmente evitato per permettere nei test JUnit l'avvio di più database indipendenti in memoria (`D8`).
@@ -231,15 +231,3 @@ Riprendendo l'esempio del §11 di `core-spiegazione.md` dal punto di vista della
 4. Nella stessa transazione, `RegistroModifiche` chiama `registro.aggiungi(voce)`: `JooqRegistroRepository` ottiene lo stesso canale da `ContestoTransazione`, usa `VoceRegistroMapper.aRecord` e inserisce la riga in `VOCE_REGISTRO`.
 5. **Se tutto riesce:** `GestoreTransazioniJooq` esegue il commit e pulisce `ContestoTransazione`. Entrambe le tabelle vengono salvate su disco insieme (`Q4`).
 6. **Se SQLite fallisce** (ad esempio durante l'inserimento in `VOCE_REGISTRO`): `TraduttoreEccezioni` registra l'errore tecnico su `log4j2` e lancia `PersistenzaException`; `GestoreTransazioniJooq` annulla l'intera transazione (rollback anche dell'`UPDATE` su `ATTIVITA`), lasciando il database coerente. L'eccezione attraversa `mplan-core` senza che il core importi JDBC e viene gestita dalla GUI per avvisare l'utente (`D4`).
-
----
-
-## 11. Cosa resta da fare
-
-- Nel diagramma non resta niente da disegnare: `schema.sql` e la generazione jOOQ nel `pom.xml` ci sono già.
-- Dopo la generazione con Javazzar, nel codice della persistence:
-  - cancellare la cartella `persistence/jooq` (punto 3);
-  - rendere `final` i campi delle associazioni, assegnarli nel costruttore e togliere i getter e i setter generati;
-  - scrivere `private final ThreadLocal<DSLContext> corrente = new ThreadLocal<>();` in `ContestoTransazione`, perché Javazzar non scrive né `final` né il valore;
-  - aggiungere `<T>` davanti a `inTransazione` e `eseguiConContesto`;
-  - aggiungere gli import che mancano (in Eclipse Ctrl+Shift+O).

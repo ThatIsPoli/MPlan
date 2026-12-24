@@ -17,6 +17,7 @@
 | **0.3.3** | 19/11/2026 | GUI web con Vaadin e Spring Boot al posto di Swing (1.3, 6.4, 8.3, 10.1); sicurezza allineata alla specifica (9.1). |
 | **1.0.0** | 19/11/2026  | Rimozione di contenuti superflui. Aggiunto Vaadin |
 | **1.0.1** | 04/12/2026 | Sicurezza spostata sotto la funzionalità come nella ISO/IEC 9126; nella qualità in uso la sicurezza riguarda i danni al lavoro della ditta (9.1). |
+| **1.0.2** | 23/12/2026 | Agenda con le tre viste (1.2); sintesi del progetto (1.5); revisione delle Pull Request con le eccezioni concordate e nessuna modifica diretta su `main` (2.2, 4.2, 5.3, 9.2); scadenza della M6 (2.3); strumenti aggiunti e versione di JUnit (10.1); durata e competenze (7); prima consegna al committente (13.2); ripetizioni tolte e termini chiariti (1.1, 4.1, 5.3, 6.4, 8.2, 8.4, 9.1). |
 
 ---
 
@@ -40,11 +41,11 @@
 
 ### 1.1 Background e contesto
 
-MPlan nasce nel corso di Ingegneria del Software (A.A. 2026/27). Il committente, MP elettrica s.a.s., esegue interventi presso clienti privati e cantieri e oggi non ha uno strumento per tenere traccia di cosa è stato fatto, cosa resta da fare e quali materiali servono per le visite successive.
+MPlan nasce nel corso di Ingegneria del Software (A.A. 2026/27). Il committente, MP elettrica s.a.s., esegue interventi presso clienti privati e cantieri. Oggi segna gli appuntamenti su un calendario, ma non ha uno strumento per tenere traccia di cosa è stato fatto, cosa resta da fare e quali materiali servono per le visite successive.
 
 ### 1.2 Obiettivi del progetto
 
-1. Realizzare la versione 1 di MPlan: applicazione per PC (Windows) con archivio dati locale, per gestire clienti, cantieri e attività, con storico per contatto e agenda giornaliera.
+1. Realizzare la versione 1 di MPlan: applicazione per PC (Windows) con archivio dati locale, per gestire clienti, cantieri e attività, con storico per contatto e agenda giornaliera, settimanale e mensile.
 2. Consegnare entro gennaio 2027 i documenti e i diagrammi UML richiesti dal corso.
 3. Applicare in modo documentato le tecniche del corso: requisiti, modellazione, progettazione, test, manutenzione e gestione del progetto.
 
@@ -64,7 +65,7 @@ I responsabili del progetto sono **Matteo Poli** e **Michele Bisignano**.
 
 ### 1.5 Sintesi
 
-Realizzazione di un applicativo al fine di supportare la schedulazione del lavoro della società MP elettrica s.a.s. e di sostenere l'esame di ingegneria del software.
+In circa tre mesi un team di due persone realizza, con un processo ispirato a Scrum, un'applicazione Java che permette a MP elettrica s.a.s. di sapere cosa è stato fatto e cosa resta da fare per ogni cliente. Lo stesso lavoro, con i suoi documenti, è il progetto d'esame del corso.
 
 ---
 
@@ -80,7 +81,7 @@ Il progetto adotta un approccio agile ispirato a **SCRUM**, con iterazioni setti
 - **Incontro settimanale:** ogni giovedì, con una sessione congiunta di tre ore dedicata alla pianificazione, alla revisione del codice e alla retrospettiva.
 - **Daily Scrum:** allineamento quotidiano di 15 minuti, dalle 10:15 alle 10:30, compatibilmente con gli impegni accademici dei componenti del team.
 - **Gestione del lavoro:** assegnazione delle attività e monitoraggio dell'avanzamento tramite issue e board Kanban.
-- **Revisione:** revisione incrociata ad ogni pull request.
+- **Revisione:** revisione incrociata delle pull request, tranne piccole eccezioni concordate (9.2).
  
 ### 2.3 Milestone di progetto
 
@@ -94,7 +95,7 @@ Le milestone sono su GitHub con relativa scadenza. Le consegne settimanali sono 
 | **M3** – Sviluppo del codice | 19/11/2026 | 09/12/2026 | UC2–UC10 funzionano da GUI; il codice è unito in `main` e compila con Maven. |
 | **M4** – Sviluppo dei test | 19/11/2026 | 16/12/2026 | Test JUnit superati e Documento di Testing con tracciabilità. |
 | **M5** – Manutenzione | 16/12/2026 | 23/12/2026 | Modifica applicata, test ancora superati e Documento di Maintenance. |
-| **M6** – Revisione dei documenti e consegna | 23/12/2026 | 01/01/2027 | Revisione incrociata completata, tracciabilità controllata, consegna effettuata. |
+| **M6** – Revisione dei documenti e consegna | 23/12/2026 | 08/01/2027 | Revisione incrociata completata, tracciabilità controllata, consegna effettuata. |
 
 
 ---
@@ -137,8 +138,8 @@ Il codice Java deve rispettare le convenzioni di denominazione e formattazione c
 - Packages: nomi in minuscolo.
 - Attributi: visibilità privata, salvo necessità progettuali motivate.
 - Commenti: Javadoc su tutti i membri ed elementi pubblici (classi, interfacce, metodi e costanti).
-- Incapsulamento e information hiding applicati in modo rigoroso.
-- Metodi e classi con responsabilità chiare e ben definite.
+- Incapsulamento e information hiding: i dettagli interni non sono visibili fuori dalla classe o dal modulo.
+- Una sola responsabilità per ogni classe e per ogni metodo.
 - Gestione esplicita delle condizioni di errore e delle eccezioni.
 
 ### 4.2 Gestione del versionamento
@@ -147,9 +148,9 @@ Il codice e la documentazione vengono gestiti mediante Git e GitHub.
 
 Le procedure adottate sono:
 
-- Utilizzo di branch dedicati per lo sviluppo delle funzionalità.
+- Utilizzo di un branch dedicato per ogni issue: sul branch principale `main` non si caricano modifiche direttamente.
 - Apertura di Pull Request per integrare le modifiche nel branch principale.
-- Revisione obbligatoria da parte dell'altro componente del team.
+- Revisione da parte dell'altro componente del team, tranne piccole eccezioni concordate (9.2).
 - Esecuzione dei controlli di compilazione e test prima del merge.
 - Aggiornamento della documentazione quando vengono modificate funzionalità, interfacce o architettura.
 - Utilizzo di tag Git per identificare le versioni significative.
@@ -187,7 +188,7 @@ L'avanzamento viene monitorato mediante GitHub Projects, utilizzando issue e una
 
 Le issue vengono chiuse dopo il completamento del lavoro e la verifica dei relativi criteri di accettazione.
 
-Le Pull Request vengono sottoposte a revisione da parte dell'altro componente del team. La revisione settimanale consente di verificare gli incrementi realizzati, aggiornare la board e pianificare lo sprint successivo.
+La revisione settimanale consente di verificare gli incrementi realizzati, aggiornare la board e pianificare lo sprint successivo.
 
 ---
 
@@ -215,11 +216,11 @@ Le Pull Request vengono sottoposte a revisione da parte dell'altro componente de
 
 **Impatto:** progettazione e sviluppo basati su assunzioni errate, con conseguente necessità di modifiche pesanti del codice e del design.
 
-**Mitigazione:** risoluzione e chiarimento dei punti aperti entro l'apertura della milestone M3 – Sviluppo del codice. **Esito:** rischio mitigato; tutti i punti aperti sono stati risolti e la revisione dei requisiti con il committente ha avuto esito positivo il 12/11/2026
+**Mitigazione:** risoluzione e chiarimento dei punti aperti entro l'apertura della milestone M3 – Sviluppo del codice. **Esito:** rischio mitigato; tutti i punti aperti sono stati risolti e la revisione dei requisiti con il committente ha avuto esito positivo il 12/11/2026.
 
 ### 6.4 Mancanza di familiarità con i framework
 
-**Descrizione:** limitata esperienza pratica dei membri del team con alcune librerie Java, in particolare con Vaadin e Spring Boot, scelti per la GUI web (Documento 4, D7).
+**Descrizione:** limitata esperienza pratica dei membri del team con alcune librerie Java, in particolare con Vaadin e Spring Boot, scelti per la GUI web, e con jOOQ, scelto per l'accesso ai dati (Documento 4, D6 e D7).
 
 **Impatto:** rallentamento dello sviluppo, codice disordinato o poco manutenibile e potenziale mancato rispetto delle stime di tempo per l'interfaccia.
 
@@ -229,7 +230,9 @@ Le Pull Request vengono sottoposte a revisione da parte dell'altro componente de
 
 ## 7\. Staffing
 
-Il team è composto da due persone, con l'impegno stimato in 11.1.
+Il team è composto da due persone, presenti per tutta la durata del progetto, dal 01/10/2026 all'08/01/2027. I ruoli sono descritti in 3.2 e l'impegno stimato in 11.1.
+
+Le competenze richieste sono la programmazione in Java, la modellazione UML e l'uso di Git. Vaadin, Spring Boot e jOOQ non erano conosciuti all'inizio: ogni membro li ha studiati per conto proprio durante il progetto (6.4).
 
 ---
 
@@ -241,7 +244,7 @@ I requisiti vengono elicitati mediante un'intervista strutturata al referente de
 
 ### 8.2 Progettazione
 
-La progettazione viene realizzata utilizzando StarUML v5 (use case, class, state, activity, sequence, package, component, communication/timing).
+La progettazione viene realizzata utilizzando StarUML v5 (use case, class, state, activity, sequence, package, component, communication).
 
 ### 8.3 Implementazione
 
@@ -250,9 +253,7 @@ Il sistema viene implementato in Java, utilizzando Eclipse come ambiente di svil
 
 ### 8.4 Controllo della configurazione
 
-Git e GitHub vengono utilizzati per gestire versioni, modifiche e integrazione del codice.
-
-La documentazione tecnica e i diagrammi UML vengono aggiornati quando cambiano requisiti, interfacce o struttura architetturale.
+Versioni e modifiche si gestiscono con Git e GitHub, con le procedure descritte in 4.2 e 12.
 
 ---
 
@@ -266,7 +267,7 @@ Gli obiettivi di qualità sono definiti secondo le caratteristiche di qualità d
 
 - *Accuratezza*: il sistema deve memorizzare correttamente ogni attività.
 - *Adeguatezza*: il sistema deve soddisfare i requisiti specificati.
-- *Integrità dei dati*: durante qualsiasi operazione deve essere preservata la coerenza dei dati e impedire modifiche incompatibili con le regole di business.
+- *Integrità dei dati*: ogni operazione deve mantenere i dati coerenti e impedire modifiche incompatibili con le regole di business.
 - *Sicurezza*: solo il team di lavoro del committente deve poter accedere ai dati; nella versione 1 i dati restano solo sul PC e l'applicazione accetta connessioni solo dallo stesso PC.
 
 **Affidabilità**
@@ -276,12 +277,12 @@ Gli obiettivi di qualità sono definiti secondo le caratteristiche di qualità d
 
 **Usabilità**
 
-- *Apprendibilità*: le persone del team devono riuscire a usare le funzioni principali senza aiuto.
+- *Apprendibilità*: gli utenti devono riuscire a usare le funzioni principali senza aiuto.
 - *Operabilità*: creare un'attività deve richiedere pochi passaggi e poche informazioni da compilare.
 
 **Efficienza**
 
-- *Comportamento rispetto al tempo*: l'apertura della scheda di un contatto deve richiedere meno di 2 secondi con almeno 5000 attività salvate.
+- *Comportamento rispetto al tempo*: l'apertura della scheda di un contatto deve richiedere meno di 2 secondi con 5000 attività salvate in totale (Documento 3, NFR.3).
 
 **Manutenibilità**
 
@@ -304,7 +305,7 @@ Gli obiettivi di qualità sono definiti secondo le caratteristiche di qualità d
 
 La qualità viene verificata congiuntamente dai due componenti.
 
-La persona che sviluppa una modifica non può essere l'unico revisore della relativa Pull Request. L'altro componente deve verificare il codice e i criteri di accettazione prima del merge.
+Di norma chi sviluppa una modifica non è l'unico a controllarla: prima del merge l'altro componente verifica il codice e i criteri di accettazione. Fanno eccezione le modifiche minori, per cui basta un accordo diretto tra i due componenti.
 
 ---
 
@@ -320,10 +321,12 @@ La persona che sviluppa una modifica non può essere l'unico revisore della rela
 | Modellazione | StarUML v5 | Creazione dei diagrammi UML |
 | Database | SQLite Database Engine | Persistenza relazionale embedded |
 | Accesso ai dati | jOOQ | Query SQL scritte in Java, con classi generate dallo schema del database |
-| Testing | JUnit 5 | Test unitari e di integrazione |
-| Analisi statica | SonarLint | Individuazione di problemi nel codice |
+| Testing | JUnit 6.0.3 | Test di unità, di integrazione e delle schermate |
+| Copertura dei test | JaCoCo | Misura di quanto codice è eseguito dai test |
+| Metriche | STAN | Misure sul codice e dipendenze tra i package, da Eclipse |
 | Versionamento | Git | Gestione delle versioni |
 | Collaborazione | GitHub | Repository, issue, Pull Request e board Kanban |
+| Automazione | GitHub Actions | Esecuzione dei test a ogni Pull Request e creazione dell'installer per Windows |
 | Documentazione | Markdown | Redazione dei documenti tecnici |
 | Logging | Apache Log4j | Tracciamento eventi a runtime e gestione log applicativi |
 | GUI | Vaadin | GUI web scritta in Java, usata dal browser del PC |
@@ -394,8 +397,8 @@ La consegna accademica comprende:
 - Codice sorgente Java e configurazione Maven.
 - Documentazione tecnica completa.
 - Diagrammi UML e relativi file sorgente StarUML.
-- Suite di test JUnit 5 e report di copertura, se generato.
-- Presentazione finale in formato PPTX o PDF.
+- Suite di test JUnit 6 e report di copertura generato da JaCoCo.
+- Presentazione finale in formato PDF.
 
 La release deve essere preparata almeno cinque giorni prima dell'appello.
 
@@ -403,7 +406,7 @@ Durante l'esame orale verrà effettuata una dimostrazione dal vivo delle funzion
 
 ### 13.2 Consegna al committente
 
-La consegna operativa a MP elettrica s.a.s. è prevista come attività distinta dalla consegna accademica e subordinata alla disponibilità di un pacchetto eseguibile verificato.
+La prima consegna a MP elettrica s.a.s. è la release 0.1.0 del 17/12/2026, con un installer per Windows. La consegna finale avviene dopo la manutenzione, nella milestone M6 (2.3).
 
 
 - **Installazione e configurazione**: Installazione assistita sul dispositivo usato dal committente.
