@@ -27,6 +27,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.5.1 | 08/12/2026 | Snellimento dopo la revisione; REST API tra i requisiti futuri (FUT.11) |
 | 0.5.2 | 10/12/2026 | Tolte le bozze grafiche delle schermate |
 | 0.5.3 | 23/12/2026 | Java incluso nell'installer (A2), accettazione della prima release (12.3), controllo con i sette peccati di Meyer, ripetizioni tolte e test raggruppati (9.3) |
+| 0.5.4 | 26/12/2026 | Confermati metodi e tracciabilità requisito → test (9.3) con il Documento 5 |
 
 ---
 
@@ -523,25 +524,23 @@ Questa sezione contiene le due macchine a stati di MPlan. Gli altri diagrammi UM
 
 ### 9.3 Tracciabilità in avanti: requisito → test
 
-Ogni requisito ha un test con identificatore `T-<ID requisito>`: per esempio il test di FUN.1.4 è `T-FUN.1.4`. La tabella indica il metodo di verifica proposto. I casi di test saranno descritti nel Documento 5 (Testing) con questi identificatori, così da sapere quale requisito copre ogni test. I requisiti futuri (FUT) non sono verificati nella v1.
+Ogni requisito ha un identificatore di verifica nella forma `T-<ID requisito>`: per esempio il test di FUN.1.4 è `T-FUN.1.4`. La tabella riassume i metodi effettivi adottati; l'elenco delle classi JUnit, delle prove manuali e dei relativi esiti è nel Documento 5 (sezione 6). I requisiti futuri (FUT) non sono verificati nella v1.
 
-**[DA COMPLETARE]** Identificatori e metodi della tabella sono provvisori: vanno confermati con i test del Documento 5.
-
-| Requisiti (compresi quelli derivati, come FUN.1.1 da FUN.1) | Metodo proposto |
+| Requisiti (compresi quelli derivati, come FUN.1.1 da FUN.1) | Metodo effettivo |
 |---|---|
-| Da FUN.1 a FUN.13 e FUN.15, tranne FUN.9.1 e FUN.9.2 | Test di sistema |
-| FUN.9.1 | Prova d'uso |
-| FUN.9.2 | Test di unità |
+| Da FUN.1 a FUN.13 e FUN.15, tranne FUN.9.1 e FUN.9.2 | Test di unità e di integrazione (DB e UI browserless); prova manuale per FUN.15 |
+| FUN.9.1 | Prova d'uso su browser reale |
+| FUN.9.2 | Test di unità e di integrazione UI browserless |
 | FUN.14 | Nessuno: non realizzato nella v1 |
-| Da DAT.1 a DAT.5 | Test di unità |
-| Da GUI.1 a GUI.8 | Prova d'uso |
-| NFR.1, NFR.1.1, NFR.1.2 | Prova d'uso |
-| NFR.2 | Test di sistema |
-| NFR.3 | Test di efficienza |
-| NFR.4, NFR.6 | Prova su PC Windows |
-| NFR.5 | Ispezione |
-| NFR.7 | Ispezione e prova su PC Windows |
-| Da VIN.1 a VIN.8 | Ispezione |
+| Da DAT.1 a DAT.5 | Test di unità e di integrazione (DB e UI browserless) |
+| Da GUI.1 a GUI.8 | Test di unità e di integrazione UI browserless; prove d'uso su browser reale per resa visiva, layout responsive (GUI.1.3), azioni rapide (GUI.4.4) e chiusura (GUI.1.2) |
+| NFR.1, NFR.1.1, NFR.1.2 | Test di integrazione UI browserless (NFR.1.1), prova d'uso e accettazione |
+| NFR.2 | Test di unità, di integrazione (DB e verticale) e prova manuale di chiusura forzata |
+| NFR.3 | Test di efficienza su SQLite e prova manuale su browser |
+| NFR.4, NFR.6 | Test di unità/integrazione e prova di installazione offline su PC Windows 11 |
+| NFR.5 | Ispezione e test di unità isolati su `mplan-core` |
+| NFR.7 | Test di unità su configurazione, ispezione e prova di rete su PC Windows |
+| Da VIN.1 a VIN.8 | Ispezione e build automatica CI |
 
 ---
 
