@@ -117,6 +117,42 @@ class ConfigurazioneMPlanTest {
     }
 
     /**
+     * Controlla che un secondo avvio sullo stesso database ritrovi anche attività annullate con
+     * motivo e relative voci nel registro delle modifiche (FUN.13, FUN.15, NFR.2).
+     */
+    @Test
+    @DisplayName("Il secondo avvio conserva attività annullate e registro modifiche")
+    void secondoAvvioConservaAttivitaERegistro() {
+        String percorso = cartella.resolve("mplan.db").toString();
+        PersistenzaFactory primaFactory = configurazione.persistenzaFactory(percorso);
+        GestoreTransazioni primeTransazioni = configurazione.gestoreTransazioni(primaFactory);
+        ContattoRepository primiContatti = configurazione.contattoRepository(primaFactory);
+        AttivitaRepository primeAttivita = configurazione.attivitaRepository(primaFactory);
+        RegistroRepository primoRegistro = configurazione.registroRepository(primaFactory);
+        ContattoService primoContattoService = configurazione.contattoService(primiContatti, primeTransazioni);
+        AttivitaService primoAttivitaService = configurazione.attivitaService(primeAttivita, primiContatti,
+                primeTransazioni, primoRegistro, clock);
+
+        Contatto contatto = primoContattoService.crea(datiContatto("Elena"));
+        Attivita creata = primoAttivitaService.crea(contatto.id(), datiAttivita("Controllo impianto"));
+        Attivita annullata = primoAttivitaService.annulla(creata.id(), "Cantiere fermo");
+
+        PersistenzaFactory secondaFactory = configurazione.persistenzaFactory(percorso);
+        GestoreTransazioni secondeTransazioni = configurazione.gestoreTransazioni(secondaFactory);
+        ContattoRepository secondiContatti = configurazione.contattoRepository(secondaFactory);
+        AttivitaRepository secondeAttivita = configurazione.attivitaRepository(secondaFactory);
+        RegistroRepository secondoRegistro = configurazione.registroRepository(secondaFactory);
+        AttivitaService secondoAttivitaService = configurazione.attivitaService(secondeAttivita, secondiContatti,
+                secondeTransazioni, secondoRegistro, clock);
+
+        assertEquals(List.of(annullata), secondoAttivitaService.storico(contatto.id()));
+        List<VoceRegistro> voci = secondoRegistro.trovaPerAttivita(creata.id());
+        assertEquals(1, voci.size());
+        assertEquals(TipoModifica.ANNULLAMENTO, voci.get(0).tipo());
+        assertEquals("Cantiere fermo", voci.get(0).motivo());
+    }
+
+    /**
      * Controlla che {@code RegistroModifiche} sia collegato al servizio delle attività, quindi che
      * le modifiche finiscano nel registro.
      */
