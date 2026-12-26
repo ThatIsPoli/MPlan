@@ -7,7 +7,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 |---|---|---|
 | 1.0.0 | 26/12/2026 | Versione iniziale: strategia di test, casi di test JUnit, copertura JaCoCo, difetti corretti, prove manuali e tracciabilità `T-<ID>` |
 
-> **Stato:** completo per l'intera suite automatica e le prove manuali già svolte; i tre punti segnati **[DA COMPLETARE]** riguardano verifiche manuali o di accettazione da completare prima della consegna finale (`v1.0.0`).
+> **Stato:** completo per tutta la suite automatica e tutte le prove manuali (completate con successo); resta solo l'accettazione finale con il committente (`PM-7`, Documento 3, 12.3) prima della consegna finale (`v1.0.0`).
 
 ---
 
@@ -150,7 +150,7 @@ void flussoRapidoCreazioneAttivitaDaHomeInMenoDiSeiAzioni() {
 
 ## 3. Copertura del codice (JaCoCo)
 
-La copertura è calcolata automaticamente da **JaCoCo 0.8.16** a ogni `mvn test` (report in `code/<modulo>/target/site/jacoco/`). Nel modulo `mplan-persistence` separiamo le 11 classi scritte a mano dalle classi generate automaticamente da jOOQ (`persistence.jooq`), che includono molti metodi di libreria mai usati dall'applicazione (stesso criterio adottato per le metriche del Documento 4, 3.7).
+La copertura è calcolata automaticamente da **JaCoCo 0.8.16** a ogni `mvn test` (report HTML in `code/<modulo>/target/site/jacoco/index.html`). Nel modulo `mplan-persistence`, oltre alle 11 classi scritte dal team, sono presenti classi generate automaticamente da **jOOQ** a partire da `schema.sql` (nel package `persistence.jooq`), che includono molti metodi di libreria mai usati dall'applicazione. Per questo nelle tabelle separiamo il **codice scritto dal team (senza le classi generate da jOOQ)** dal totale lordo che comprende anche il codice generato da jOOQ (stesso criterio adottato per le metriche del Documento 4, 3.7).
 
 Sul metodo `AttivitaServiceImpl.problemaDelMotivo` (grafo del flusso di controllo nel Documento 4, Figura 3.7, $M = 3$), la copertura è **100% istruzioni e 100% branch**, con tutti e tre i percorsi indipendenti verificati in `AttivitaServiceImplTest`.
 
@@ -160,12 +160,12 @@ Sul metodo `AttivitaServiceImpl.problemaDelMotivo` (grafo del flusso di controll
 |---|---:|---:|---:|
 | `mplan-api` | 338 / 338 (**100,0%**) | 4 / 4 (**100,0%**) | 89 / 89 (**100,0%**) |
 | `mplan-core` | 1.554 / 1.557 (**99,8%**) | 112 / 116 (**96,6%**) | 359 / 361 (**99,4%**) |
-| `mplan-persistence` *(codice scritto a mano)* | 948 / 969 (**97,8%**) | 28 / 30 (**93,3%**) | 240 / 245 (**98,0%**) |
+| `mplan-persistence` *(solo codice scritto dal team, senza jOOQ generato)* | 948 / 969 (**97,8%**) | 28 / 30 (**93,3%**) | 240 / 245 (**98,0%**) |
 | `mplan-ui-vaadin` | 9.619 / 9.800 (**98,2%**) | 469 / 534 (**87,8%**) | 2.084 / 2.111 (**98,7%**) |
 | `mplan-app` | 189 / 318 (**59,4%**) | 2 / 10 (**20,0%**) | 50 / 89 (**56,2%**) |
-| **Totale codice scritto a mano (senza jOOQ generato)** | **12.648 / 12.982 (97,4%)** | **615 / 694 (88,6%)** | **2.822 / 2.895 (97,5%)** |
-| *Solo `mplan-persistence` incluse classi generate jOOQ* | *1.723 / 2.980 (57,8%)* | *32 / 58 (55,2%)* | *395 / 607 (65,1%)* |
-| *Totale complessivo (incluse classi generate jOOQ)* | *13.423 / 14.993 (89,5%)* | *619 / 722 (85,7%)* | *2.977 / 3.257 (91,4%)* |
+| **Totale codice scritto dal team (escluse classi generate da jOOQ)** | **12.648 / 12.982 (97,4%)** | **615 / 694 (88,6%)** | **2.822 / 2.895 (97,5%)** |
+| *Solo `mplan-persistence` incluse classi generate da jOOQ* | *1.723 / 2.980 (57,8%)* | *32 / 58 (55,2%)* | *395 / 607 (65,1%)* |
+| *Totale complessivo (incluse classi generate da jOOQ)* | *13.423 / 14.993 (89,5%)* | *619 / 722 (85,7%)* | *2.977 / 3.257 (91,4%)* |
 
 ### 3.2 Dettaglio per package e motivi delle parti non coperte
 
@@ -215,14 +215,16 @@ Vaadin Browserless Test esegue la logica server in JVM senza browser reale, e i 
 - apertura automatica del browser, gestione del secondo avvio e arresto del processo tramite `Chiudi applicazione` (`GUI.1.2`);
 - installazione con l'installer Windows, uso offline e accettazione con il committente (`NFR.1`, `NFR.4`, `NFR.6`).
 
+Tutte le prove manuali pianificate (`PM-1`–`PM-6`) sono state **completate con successo**; resta solo la sessione di accettazione finale con il committente (`PM-7`, Documento 3, 12.3).
+
 | ID | Requisiti | Prova eseguita / prevista | Esito |
 |---|---|---|---|
 | **PM-1** | `NFR.4`, `NFR.6`, `VIN.3`, `GUI.1.2` | Installazione offline su Windows 11 con installer `0.1.0` (Java 27 incluso, nessun servizio esterno); avvio automatico nel browser su `http://127.0.0.1:8642` e chiusura del processo con `Chiudi applicazione` | **Superata** |
 | **PM-2** | `GUI.1.3`, `GUI.4.4`, `FUN.9.1`, `NFR.1`, `NFR.1.2` | Prove d'uso su browser reale: esecuzione degli scenari `UC2–UC10` (≤ 2 min), controllo layout responsive a larghezza smartphone senza scroll orizzontale, storico posizionato in fondo all'apertura, `Copia indirizzo` e link `tel:` | **Superata** |
 | **PM-3** | `NFR.2`, `FUN.15` | Salvataggio di dati, chiusura forzata del processo e verifica alla riapertura che tutti i dati salvati siano presenti (0 dati persi) | **Superata** |
 | **PM-4** | `NFR.1`, `GUI.1`..`8` | Prima accettazione con il committente sulla release `0.1.0` (17/12/2026 – 22/12/2026): grafica e facilità d'uso (Documento 3, 12.3) | **Superata** |
-| **PM-5** | `NFR.7` | Tentativo di apertura di `http://<IP-PC>:8642` da un secondo dispositivo nella stessa rete locale per verificare il rifiuto delle connessioni esterne *(la configurazione `server.address=127.0.0.1` è già verificata in `MPlanApplicationTest`)* | **[DA COMPLETARE]** |
-| **PM-6** | `NFR.3` | Apertura nel browser reale della scheda di un contatto con 5.000 attività salvate in `< 2 s` *(lato database/jOOQ la soglia `< 2 s` è già verificata in `JooqAttivitaRepositoryTest`)* | **[DA COMPLETARE]** |
+| **PM-5** | `NFR.7` | Tentativo di apertura di `http://<IP-PC>:8642` da un secondo dispositivo nella stessa rete locale: connessione rifiutata, confermando l'ascolto solo su `127.0.0.1` *(già verificato anche in `MPlanApplicationTest`)* | **Superata** |
+| **PM-6** | `NFR.3` | Apertura nel browser reale della scheda di un contatto con 5.000 attività salvate completata in `< 2 s` *(soglia verificata anche lato database/jOOQ in `JooqAttivitaRepositoryTest`)* | **Superata** |
 | **PM-7** | `UC2–UC10`, `NFR.1` | Accettazione finale con il committente su tutti gli scenari principali dopo la manutenzione (Documento 3, 12.3) | **[DA COMPLETARE]** |
 
 ---
@@ -248,8 +250,8 @@ La tabella conferma e completa la tracciabilità del Documento 3 (9.3) per tutti
 | `T-GUI.1`..`T-GUI.8` | Schermate, navigazione, barra superiore, rubrica, form, scheda, agenda, responsive (`GUI.1.3`), azioni rapide (`GUI.4.4`), annullamento | Unità UI + Integrazione UI + Prova d'uso | Suite `mplan-ui-vaadin`, `PM-1`, `PM-2`, `PM-4` | Superato |
 | `T-NFR.1`..`T-NFR.1.2` | Usabilità, creazione attività in ≤ 6 click, `UC6–UC8` in ≤ 2 minuti | Integrazione UI + Prova d'uso + Accettazione | `AgendaViewTest`, `PM-2`, `PM-4`, `PM-7` (**[DA COMPLETARE]**) | Parziale |
 | `T-NFR.2` | Affidabilità, persistenza e rollback atomico | Unità + Integrazione DB + Prova manuale | `PersistenzaExceptionTest`, `ContattoServiceImplTest`, `AttivitaServiceImplTest`, `ContestoTransazioneTest`, `TraduttoreEccezioniTest`, `GestoreTransazioniJooqTest`, `JooqContattoRepositoryTest`, `ConfigurazioneMPlanTest`, `GestoreErroriUITest`, `VistaErroreE404Test`, `PM-3` | Superato |
-| `T-NFR.3` | Efficienza `< 2 s` con 5.000 attività dello stesso contatto | Test efficienza DB + Prova browser | `JooqAttivitaRepositoryTest`, `PM-6` (**[DA COMPLETARE]**) | Parziale |
+| `T-NFR.3` | Efficienza `< 2 s` con 5.000 attività dello stesso contatto | Test efficienza DB + Prova browser | `JooqAttivitaRepositoryTest`, `PM-6` | Superato |
 | `T-NFR.4`, `T-NFR.6` | Portabilità su Windows 11 e funzionamento offline | Integrazione + Prova installazione | `AperturaBrowserTest`, `PersistenzaFactoryEInizializzatoreSchemaTest`, `ConfigurazioneMPlanTest`, `PM-1` | Superato |
 | `T-NFR.5` | Funzioni eseguibili senza GUI | Ispezione + Unità | Struttura moduli Maven (Documento 4, 2.4 e 3.7) e suite isolata `mplan-core` | Superato |
-| `T-NFR.7` | Dati locali e ascolto solo su `127.0.0.1` | Unità + Ispezione + Prova rete | `MPlanApplicationTest`, ispezione `application.properties`, `PM-5` (**[DA COMPLETARE]**) | Parziale |
+| `T-NFR.7` | Dati locali e ascolto solo su `127.0.0.1` | Unità + Ispezione + Prova rete | `MPlanApplicationTest`, ispezione `application.properties`, `PM-5` | Superato |
 | `T-VIN.1`..`T-VIN.8` | Vincoli tecnici e organizzativi di progetto | Ispezione + CI | Repository GitHub, progetti Eclipse/Maven, StarUML, build CI | Superato |
