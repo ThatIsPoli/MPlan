@@ -76,7 +76,7 @@ I testi sono un esempio. Non vanno letti né imparati a memoria: servono a capir
 >
 > Per sviluppare abbiamo usato Eclipse e Maven, per i diagrammi StarUML.
 >
-> Per la qualità abbiamo usato JUnit per i test, JaCoCo per misurare quanto codice coprono e STAN per controllare le dipendenze e trovare le classi troppo grandi. SonarLint segnala i problemi mentre si scrive. Per lavorare insieme abbiamo usato Git e GitHub.
+> Per la qualità abbiamo usato JUnit per i test, JaCoCo per misurare quanto codice coprono e STAN per controllare le dipendenze e trovare le classi troppo grandi. Per lavorare insieme abbiamo usato Git e GitHub.
 
 ### Slide 5. Software configuration management (Michele, 1:00)
 
@@ -174,11 +174,9 @@ I testi sono un esempio. Non vanno letti né imparati a memoria: servono a capir
 
 > I test automatici sono fatti con JUnit 6: sono 378 test, tutti superati, e provano la logica, il salvataggio nel database e anche le schermate, senza aprire il browser. Partono da soli a ogni pull request.
 >
-> Sul codice scritto a mano coprono il 97,4 per cento delle istruzioni e l'88,6 per cento dei rami. Il modulo più basso è quello di avvio: contiene l'apertura del browser e la chiusura del programma, che sono difficili da provare in automatico. Le abbiamo provate a mano.
+> Sul codice scritto a mano coprono il 97,4 per cento delle istruzioni e l'88,5 per cento dei rami. Il modulo più basso è quello di avvio: contiene l'apertura del browser e la chiusura del programma, che sono difficili da provare in automatico. Le abbiamo provate a mano.
 >
 > A mano abbiamo provato anche l'uso vero dell'applicazione, per esempio quanto è chiara una schermata e il layout su finestra stretta. Ogni requisito ha il suo modo di verifica, allineato tra specifica e documento di testing.
-
-**[DA COMPLETARE]** Aggiornare la Slide 12 nel PDF `MPlan-presentazione.pdf` con i dati definitivi del Documento 5 (`378 test, 0 fallimenti; 97,4% istruzioni, 88,6% rami`).
 
 ### Slide 13. Manutenzione (Matteo, 1:20)
 
@@ -326,6 +324,5 @@ I diagrammi di app e delle due parti dell'interfaccia sono in `docs/uml/export/`
 ## 6. Da completare prima dell'orale
 
 - **[DA COMPLETARE]** Slide 5: statistiche finali di GitHub.
-- **[DA COMPLETARE]** Slide 12 nel PDF `MPlan-presentazione.pdf`: riportare i numeri finali del Documento 5 (`378 test`, `97,4%` istruzioni, `88,6%` rami).
 - Provare tutto con il cronometro almeno due volte, demo compresa.
 - Preparare il database di prova e le quattro schermate di riserva.
