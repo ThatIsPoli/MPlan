@@ -174,7 +174,7 @@ I testi sono un esempio. Non vanno letti né imparati a memoria: servono a capir
 
 > I test automatici sono fatti con JUnit 6: sono 378 test, tutti superati, e provano la logica, il salvataggio nel database e anche le schermate, senza aprire il browser. Partono da soli a ogni pull request.
 >
-> Sul codice scritto a mano coprono il 97,4 per cento delle istruzioni e l'88,5 per cento dei rami. Il modulo più basso è quello di avvio: contiene l'apertura del browser e la chiusura del programma, che sono difficili da provare in automatico. Le abbiamo provate a mano.
+> Sul codice scritto a mano coprono il 97,3 per cento delle istruzioni e l'88,0 per cento dei rami. Il modulo più basso è quello di avvio: contiene l'apertura del browser e la chiusura del programma, che sono difficili da provare in automatico. Le abbiamo provate a mano.
 >
 > A mano abbiamo provato anche l'uso vero dell'applicazione, per esempio quanto è chiara una schermata e il layout su finestra stretta. Ogni requisito ha il suo modo di verifica, allineato tra specifica e documento di testing.
 
