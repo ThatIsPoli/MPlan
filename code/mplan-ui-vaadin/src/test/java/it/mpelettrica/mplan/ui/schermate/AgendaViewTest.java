@@ -134,7 +134,7 @@ class AgendaViewTest {
 
     @Test
     void flussoRapidoCreazioneAttivitaDaHomeInMenoDiSeiAzioni() {
-        // Verifica Q9: dalla Home al salvataggio della nuova attivita' in 4 clic + digitazione titolo.
+        // Verifica Q9: dalla Home al salvataggio della nuova attivita' in 3 clic + digitazione titolo.
         env.window().navigate(HomeView.class);
 
         // 1. Click riga contatto -> 2. Nuova attività -> (digitazione titolo) -> 3. Salva.

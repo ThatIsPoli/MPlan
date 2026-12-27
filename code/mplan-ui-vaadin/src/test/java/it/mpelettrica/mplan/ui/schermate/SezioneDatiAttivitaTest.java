@@ -142,7 +142,6 @@ class SezioneDatiAttivitaTest {
             assertTrue(window.findTextField().withLabel("Ora").component().isInvalid());
             assertTrue(window.findTextArea().withLabel("Descrizione").component().isInvalid());
 
-            sezione.evidenziaPrimoNonValido();
             sezione.pulisciErrori();
             assertFalse(selettoreData.isInvalid());
             assertFalse(window.findTextField().withLabel("Ora").component().isInvalid());

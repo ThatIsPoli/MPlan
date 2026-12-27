@@ -56,16 +56,14 @@ class EditorTelefoniTest {
             assertEquals(List.of("+39 3331234567", "+44 7911123456", "+39 3339998887", "+39 035111222"),
                     editor.getNumeri());
 
-            // Prefisso estero non valido citato nell'errore e focus sul primo campo invalido.
+            // Prefisso estero non valido citato nell'errore.
             editor.impostaNumeri(List.of("+abc 123456"));
             editor.mostraErrore("Numero non valido \"+abc 123456\": usa il prefisso +.");
             assertTrue(window.findTextField().withAriaLabel("Numero di telefono").component().isInvalid());
             assertTrue(window.findTextField().withAriaLabel("Prefisso telefonico").component().isInvalid());
             assertTrue(window.findSpan().withTextContaining("Numero non valido").exists());
-            editor.focusPrimoErrore();
 
             editor.pulisciErrore();
-            editor.focusPrimoErrore();
             assertFalse(window.findTextField().withAriaLabel("Numero di telefono").component().isInvalid());
             assertFalse(window.findTextField().withAriaLabel("Prefisso telefonico").component().isInvalid());
             assertFalse(window.findSpan().withTextContaining("Numero non valido").exists());
