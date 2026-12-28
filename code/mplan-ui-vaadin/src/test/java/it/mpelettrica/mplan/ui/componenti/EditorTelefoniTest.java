@@ -68,6 +68,11 @@ class EditorTelefoniTest {
             assertFalse(window.findTextField().withAriaLabel("Prefisso telefonico").component().isInvalid());
             assertFalse(window.findSpan().withTextContaining("Numero non valido").exists());
 
+            // Elemento vuoto in impostaNumeri produce una riga vuota predefinita.
+            editor.impostaNumeri(List.of("   "));
+            assertEquals(1, window.findTextField().withAriaLabel("Numero di telefono").components().size());
+            assertTrue(editor.getNumeri().isEmpty());
+
             // impostaNumeri(null) ripristina una riga vuota.
             editor.impostaNumeri(null);
             assertEquals(1, window.findTextField().withAriaLabel("Numero di telefono").components().size());

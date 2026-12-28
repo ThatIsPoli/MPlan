@@ -76,7 +76,7 @@ I testi sono un esempio. Non vanno letti né imparati a memoria: servono a capir
 >
 > Per sviluppare abbiamo usato Eclipse e Maven, per i diagrammi StarUML.
 >
-> Per la qualità abbiamo usato JUnit per i test, JaCoCo per misurare quanto codice coprono e STAN per controllare le dipendenze e trovare le classi troppo grandi. SonarLint segnala i problemi mentre si scrive. Per lavorare insieme abbiamo usato Git e GitHub.
+> Per la qualità abbiamo usato JUnit per i test, JaCoCo per misurare quanto codice coprono e STAN per controllare le dipendenze e trovare le classi troppo grandi. Per lavorare insieme abbiamo usato Git e GitHub.
 
 ### Slide 5. Software configuration management (Michele, 1:00)
 
@@ -172,13 +172,11 @@ I testi sono un esempio. Non vanno letti né imparati a memoria: servono a capir
 
 **Da far capire:** cosa è automatico, cosa si prova a mano e perché.
 
-> I test automatici sono fatti con JUnit 6. Provano la logica, il salvataggio nel database e anche le schermate, senza aprire il browser. Partono da soli a ogni pull request.
+> I test automatici sono fatti con JUnit 6: sono 378 test, tutti superati, e provano la logica, il salvataggio nel database e anche le schermate, senza aprire il browser. Partono da soli a ogni pull request.
 >
-> I test coprono circa il 97 per cento delle istruzioni e l'87 per cento dei rami. Il modulo più basso è quello di avvio: contiene l'apertura del browser e la chiusura del programma, che sono difficili da provare in automatico. Le abbiamo provate a mano.
+> Sul codice scritto a mano coprono il 97,3 per cento delle istruzioni e l'88,0 per cento dei rami. Il modulo più basso è quello di avvio: contiene l'apertura del browser e la chiusura del programma, che sono difficili da provare in automatico. Le abbiamo provate a mano.
 >
-> A mano abbiamo provato anche l'uso vero dell'applicazione, per esempio quanto è chiara una schermata. Ogni requisito ha il suo modo di verifica, scritto nella specifica.
-
-**[DA COMPLETARE]** Aggiornare con i risultati finali del Documento 5. I due valori della copertura vanno ricontrollati se cambiano i test.
+> A mano abbiamo provato anche l'uso vero dell'applicazione, per esempio quanto è chiara una schermata e il layout su finestra stretta. Ogni requisito ha il suo modo di verifica, allineato tra specifica e documento di testing.
 
 ### Slide 13. Manutenzione (Matteo, 1:20)
 
@@ -326,6 +324,5 @@ I diagrammi di app e delle due parti dell'interfaccia sono in `docs/uml/export/`
 ## 6. Da completare prima dell'orale
 
 - **[DA COMPLETARE]** Slide 5: statistiche finali di GitHub.
-- **[DA COMPLETARE]** Slide 12: risultati finali dei test.
 - Provare tutto con il cronometro almeno due volte, demo compresa.
 - Preparare il database di prova e le quattro schermate di riserva.

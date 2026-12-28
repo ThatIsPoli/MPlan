@@ -1,5 +1,6 @@
 package it.mpelettrica.mplan.core.servizi;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -18,7 +19,10 @@ import org.junit.jupiter.api.Test;
 @DisplayName("OsservabileAttivita (pattern Observer)")
 class OsservabileAttivitaTest {
 
-    /** Soggetto minimo che rende pubblici i metodi di notifica. */
+    /**
+     * Soggetto minimo: serve perché {@link OsservabileAttivita} è astratta. I metodi di notifica sono
+     * {@code protected} e si possono chiamare perché il test è nello stesso package.
+     */
     private static final class Soggetto extends OsservabileAttivita {
     }
 
@@ -27,13 +31,15 @@ class OsservabileAttivitaTest {
 
     private final Soggetto soggetto = new Soggetto();
 
-    /** Controlla che senza osservatori le notifiche non facciano niente. */
+    /** Controlla che senza osservatori le notifiche non diano errori. Lambda: le tre notifiche. */
     @Test
-    @DisplayName("senza osservatori le notifiche non fanno nulla")
+    @DisplayName("senza osservatori le notifiche non danno errori")
     void senzaOsservatori() {
-        soggetto.notificaModifica(ATTIVITA);
-        soggetto.notificaCambioStato(ATTIVITA, StatoAttivita.DA_FARE);
-        soggetto.notificaAnnullamento(ATTIVITA, "motivo");
+        assertDoesNotThrow(() -> {
+            soggetto.notificaModifica(ATTIVITA);
+            soggetto.notificaCambioStato(ATTIVITA, StatoAttivita.DA_FARE);
+            soggetto.notificaAnnullamento(ATTIVITA, "motivo");
+        });
     }
 
     /** Controlla che ogni notifica arrivi a tutti gli osservatori con i suoi dati. */

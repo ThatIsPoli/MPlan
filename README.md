@@ -47,7 +47,7 @@ L'interfaccia grafica parla solo con `mplan-api`. Il core non conosce né la gra
 - **Documento 2**: Gestione del progetto
 - **Documento 3**: Specifica dei requisiti
 - **Documento 4**: Design (architettura e design pattern)
-- **Documento 5**: Testing **[DA COMPLETARE]**
+- **Documento 5**: Testing
 - **Documento 6**: Maintenance
 
 I diagrammi UML sono in `docs/uml/` (file StarUML) e le immagini esportate in `docs/uml/export/`.

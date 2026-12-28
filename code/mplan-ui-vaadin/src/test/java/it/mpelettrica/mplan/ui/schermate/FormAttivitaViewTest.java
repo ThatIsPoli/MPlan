@@ -137,6 +137,11 @@ class FormAttivitaViewTest {
         assertFalse(env.window().findButton().withText("Salva").exists());
         assertTrue(env.window().findDiv().withClassName("mplan-motivo-annullamento")
                 .withText("Motivo dell'annullamento: Cantiere chiuso").exists());
+
+        // Uscire da un'attività annullata tramite topbar torna subito alla destinazione senza dialogo.
+        env.window().findButton().withText("Rubrica").click();
+        assertFalse(env.window().findDialog().exists());
+        assertInstanceOf(HomeView.class, env.window().getCurrentView());
     }
 
     @Test

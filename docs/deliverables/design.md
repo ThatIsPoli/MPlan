@@ -29,6 +29,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.6.3 | 14/12/2026 | Diagrammi delle classi riallineati al codice (3.1) |
 | 0.6.4 | 18/12/2026 | Diagramma dei componenti (2.5) |
 | 0.6.5 | 23/12/2026 | `SezioneDatiAttivita` nel design (3.2–3.4), complessità ciclomatica di un solo metodo (3.6), metriche di STAN (3.7), versioni di Java compatibili (2.6), ripetizioni tolte |
+| 0.6.6 | 27/12/2026 | Link alle versioni semplificate dei diagrammi delle classi (`Mplan-class-diagram-semplici`, 3.1) |
 
 > **Stato:** completo, da ricontrollare nella revisione finale dei documenti (Documento 2, 2.3). **[DA COMPLETARE]**
 
@@ -44,7 +45,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 
 ## 1. Modelling
 
-I diagrammi UML sono disegnati con StarUML v5 in un solo progetto, `docs/uml/mplan.mdj`, che contiene un modello per ogni tipo di diagramma. Le immagini sono esportate da StarUML nella cartella **`docs/uml/export/`**, con lo stesso nome del diagramma nel progetto (quelle dei diagrammi delle classi finiscono con `-full`). La tabella indica dove si trova ogni diagramma.
+I diagrammi UML sono disegnati con StarUML v5 in un solo progetto, `docs/uml/mplan.mdj`, che contiene un modello per ogni tipo di diagramma. Le immagini sono esportate da StarUML nella cartella **`docs/uml/export/`**, con lo stesso nome del diagramma nel progetto; per i diagrammi delle classi sono esportate due versioni, quella completa (`-full`) e quella semplificata (senza suffisso). La tabella indica dove si trova ogni diagramma.
 
 | Diagramma | Cosa mostra | Dove si trova |
 |---|---|---|
@@ -293,7 +294,7 @@ Questa sezione descrive il design delle classi dentro i moduli della sezione 2.
 
 ### 3.1 Diagrammi delle classi e generazione del codice
 
-Il modello `Mplan-class-diagram` in StarUML contiene sei diagrammi delle classi (uno per ciascuno dei moduli `mplan-api`, `mplan-core`, `mplan-persistence`, `mplan-app` e due per `mplan-ui-vaadin`: `mplan-ui-vaadin-componenti` e `mplan-ui-vaadin-schermate`) con package, tipi, record (`«record»`) e relazioni. La GUI è divisa in due diagrammi solo per renderli leggibili. Da questi diagrammi è stata generata la prima versione del codice con Javazzar (26/11/2026), poi completata a mano (corpi dei metodi, import espliciti, Javadoc, campi `final`, annotazioni Spring, conversione dei `record`, rimozione dei getter/setter privati generati). I tipi generati sono 57 tra classi, interfacce, enum e record dei cinque moduli; quelli aggiunti dopo, come `AgendaView`, `LayoutPrincipale` e `SezioneDatiAttivita`, sono scritti a mano.
+Il modello `Mplan-class-diagram` in StarUML contiene sei diagrammi delle classi completi (uno per ciascuno dei moduli `mplan-api`, `mplan-core`, `mplan-persistence`, `mplan-app` e due per `mplan-ui-vaadin`: `mplan-ui-vaadin-componenti` e `mplan-ui-vaadin-schermate`) con package, tipi, record (`«record»`) e relazioni; il modello `Mplan-class-diagram-semplici` contiene le corrispondenti sei versioni semplificate (senza suffisso `-full`) per una consultazione più rapida. La GUI è divisa in due diagrammi solo per renderli leggibili. Da questi diagrammi è stata generata la prima versione del codice con Javazzar (26/11/2026), poi completata a mano (corpi dei metodi, import espliciti, Javadoc, campi `final`, annotazioni Spring, conversione dei `record`, rimozione dei getter/setter privati generati). I tipi generati sono 57 tra classi, interfacce, enum e record dei cinque moduli; quelli aggiunti dopo, come `AgendaView`, `LayoutPrincipale` e `SezioneDatiAttivita`, sono scritti a mano.
 
 I diagrammi sono allineati al codice attuale. Per tenerli leggibili non riportano:
 
@@ -301,31 +302,43 @@ I diagrammi sono allineati al codice attuale. Per tenerli leggibili non riportan
 - le costanti private, come `LOGGER`;
 - i metodi privati, tranne quelli di `mplan-ui-vaadin` che rappresentano azioni dell'utente, eventi o aggiornamenti importanti della vista.
 
-Le classi jOOQ generate da `schema.sql` sono segnaposto. Le immagini sono grandi: per leggere i dettagli conviene aprirle da `docs/uml/export/`.
+Le classi jOOQ generate da `schema.sql` sono segnaposto. Le immagini sono grandi: per leggere i dettagli conviene aprirle da `docs/uml/export/`, oppure usare il link alla versione semplificata sotto ciascuna figura.
 
 ![Diagramma delle classi mplan-api](../uml/export/mplan-api-full.jpg)
 
 *Figura 3.1 – Diagramma delle classi di `mplan-api`:* il contratto usato da tutti gli altri moduli: servizi, record, dati di input ed eccezioni.
 
+[Apri versione semplificata](../uml/export/mplan-api.jpg)
+
 ![Diagramma delle classi mplan-core](../uml/export/mplan-core-full.jpg)
 
 *Figura 3.2 – Diagramma delle classi di `mplan-core`:* servizi, interfacce dei repository e regole di dominio.
+
+[Apri versione semplificata](../uml/export/mplan-core.jpg)
 
 ![Diagramma delle classi mplan-persistence](../uml/export/mplan-persistence-full.jpg)
 
 *Figura 3.3 – Diagramma delle classi di `mplan-persistence`:* repository con jOOQ, transazioni e creazione dello schema.
 
+[Apri versione semplificata](../uml/export/mplan-persistence.jpg)
+
 ![Diagramma delle classi mplan-app](../uml/export/mplan-app-full.jpg)
 
 *Figura 3.4 – Diagramma delle classi di `mplan-app`:* avvio, configurazione e collegamento degli oggetti.
+
+[Apri versione semplificata](../uml/export/mplan-app.jpg)
 
 ![Diagramma delle classi mplan-ui-vaadin-componenti](../uml/export/mplan-ui-vaadin-componenti-full.jpg)
 
 *Figura 3.5 – Diagramma delle classi di `mplan-ui-vaadin`:* package `ui.componenti`, con le parti riutilizzabili delle schermate.
 
+[Apri versione semplificata](../uml/export/mplan-ui-vaadin-componenti.jpg)
+
 ![Diagramma delle classi mplan-ui-vaadin-schermate](../uml/export/mplan-ui-vaadin-schermate-full.jpg)
 
 *Figura 3.6 – Diagramma delle classi di `mplan-ui-vaadin`:* package `ui.schermate`, `ui.infrastruttura` e `ui.navigazione`.
+
+[Apri versione semplificata](../uml/export/mplan-ui-vaadin-schermate.jpg)
 
 ### 3.2 Organizzazione delle classi e principi di progettazione
 

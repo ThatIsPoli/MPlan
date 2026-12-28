@@ -18,18 +18,18 @@ class DatiContattoTest {
     @DisplayName("I dati impostati si rileggono uguali")
     void datiImpostatiSiRileggono() {
         DatiContatto dati = new DatiContatto();
-        dati.setNome("Elettrica");
-        dati.setCognome("Srl");
+        dati.setNome("Mario");
+        dati.setCognome("Rossi");
         dati.setIndirizzo("Via Roma 1");
-        dati.setCodiceFiscale("01234567890");
+        dati.setCodiceFiscale("RSSMRA80A01E897X");
         dati.setPartitaIva("01234567890");
-        dati.setTipo(TipoContatto.AZIENDA);
-        assertEquals("Elettrica", dati.getNome());
-        assertEquals("Srl", dati.getCognome());
+        dati.setTipo(TipoContatto.PRIVATO);
+        assertEquals("Mario", dati.getNome());
+        assertEquals("Rossi", dati.getCognome());
         assertEquals("Via Roma 1", dati.getIndirizzo());
-        assertEquals("01234567890", dati.getCodiceFiscale());
+        assertEquals("RSSMRA80A01E897X", dati.getCodiceFiscale());
         assertEquals("01234567890", dati.getPartitaIva());
-        assertEquals(TipoContatto.AZIENDA, dati.getTipo());
+        assertEquals(TipoContatto.PRIVATO, dati.getTipo());
     }
 
     /** Controlla che appena creato abbia la lista dei telefoni vuota, non {@code null}. */

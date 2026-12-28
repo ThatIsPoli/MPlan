@@ -122,8 +122,19 @@ class AgendaViewTest {
     }
 
     @Test
+    void pulsanteIndietroDellAgendaTornaAllaSchermataDiProvenienza() {
+        env.window().navigate(HomeView.class);
+        env.navigatore().vaiASchedaContatto(cliente.id());
+        env.navigatore().vaiAAgenda();
+        assertInstanceOf(AgendaView.class, env.window().getCurrentView());
+
+        env.window().findButton().withText("Indietro").click();
+        assertInstanceOf(SchedaContattoView.class, env.window().getCurrentView());
+    }
+
+    @Test
     void flussoRapidoCreazioneAttivitaDaHomeInMenoDiSeiAzioni() {
-        // Verifica Q9: dalla Home al salvataggio della nuova attivita' in 4 clic + digitazione titolo.
+        // Verifica Q9: dalla Home al salvataggio della nuova attivita' in 3 clic + digitazione titolo.
         env.window().navigate(HomeView.class);
 
         // 1. Click riga contatto -> 2. Nuova attività -> (digitazione titolo) -> 3. Salva.
