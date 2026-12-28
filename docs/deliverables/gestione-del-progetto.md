@@ -26,6 +26,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.1.18 | 23/12/2026 | Chiusura dello sprint 11, sprint backlog dello sprint 12 e slittamento delle milestone M4 e M5 |
 | 0.1.19 | 23/12/2026 | Consegna finale all'08/01/2027 (2.3), approccio MDA spiegato (2.5), regole sul ramo principale e sulla revisione (3.2), ripetizioni tolte |
 | 0.1.20 | 26/12/2026 | Completati il controllo dei test JUnit e il Documento 5 – Testing (2.4, 2.6, 4.1); SonarLint non utilizzato (2.6) |
+| 0.1.21 | 28/12/2026 | Presentazione e versioni semplificate dei diagrammi delle classi nello sprint 12, primo compito dello sprint 13 (2.4) |
 
 > **Stato:** bozza. I punti segnati **[DA COMPLETARE]** sono ancora parziali o da confermare.
 
@@ -130,7 +131,10 @@ Lo sprint backlog di ogni sprint è una tabella, compilata all'inizio dello spri
 | Sprint 12 | 22/12/2026 – 31/12/2026 | Nuovo controllo di tutti i test JUnit e Documento di Testing (milestone M4) | Scrum Master | Completato |
 | | | Documento di Maintenance (milestone M5) | Product Owner | Completato |
 | | | Revisione di tutti i documenti: coerenza tra loro, con la specifica e con il codice | Product Owner | Completato |
-| Sprint 13 e successivi | Dal 31/12/2026, ogni giovedì | Da compilare all'inizio di ogni sprint | Assegnato a inizio sprint | **[DA COMPLETARE]** |
+| | | Presentazione del progetto per l'esame orale (Project Plan, 13.1) | Product Owner | Completato |
+| | | Versioni semplificate dei diagrammi delle classi (Documento 4, 3.1) | Product Owner | Completato |
+| Sprint 13 | 31/12/2026 – 07/01/2027 | Controllo e revisione di tutto il progetto: codice, test, diagrammi e documenti (milestone M6) | Entrambi | Pianificato |
+| | | Altri compiti, da scegliere all'inizio dello sprint | Assegnato a inizio sprint | **[DA COMPLETARE]** |
 
 ### 2.5 Approccio basato su modelli (MDA)
 

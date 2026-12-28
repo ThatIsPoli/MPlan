@@ -102,12 +102,12 @@ class ContattoServiceImplTest {
     }
 
     /**
-     * Controlla che per un'azienda con codice fiscale e partita IVA entrambi scritti non venga
-     * copiato niente: restano tutti e due, solo puliti dagli spazi.
+     * Controlla che per un'azienda con codice fiscale e partita IVA entrambi scritti, che devono
+     * essere uguali, restino tutti e due, solo puliti dagli spazi.
      */
     @Test
-    @DisplayName("per un'azienda con entrambi i dati fiscali non copia niente (DAT.1.6)")
-    void aziendaConEntrambiNonCopia() {
+    @DisplayName("per un'azienda con entrambi i dati fiscali li salva senza spazi (DAT.1.6)")
+    void aziendaConEntrambiSalvati() {
         DatiContatto dati = dati("Elettrica Srl");
         dati.setTipo(TipoContatto.AZIENDA);
         dati.setCodiceFiscale("01234567890");
