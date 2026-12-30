@@ -86,9 +86,7 @@ I testi sono un esempio. Non vanno letti né imparati a memoria: servono a capir
 >
 > Quando il lavoro è pronto apriamo una pull request. A quel punto GitHub Actions compila il progetto e lancia da solo tutti i test. L'altro membro del gruppo controlla le modifiche e poi si uniscono al main. Su GitHub la review c'è in circa quattro pull request su dieci: per le altre ci siamo messi d'accordo direttamente.
 >
-> Così di ogni modifica resta scritto chi l'ha fatta, quando e perché. Anche i documenti e i diagrammi seguono la stessa strada del codice.
-
-**[DA COMPLETARE]** Aggiungere una frase con i numeri finali di commit, issue e pull request.
+> Così di ogni modifica resta scritto chi l'ha fatta, quando e perché. Anche i documenti e i diagrammi seguono la stessa strada del codice. In tutto sono 369 commit senza contare i merge, 59 issue e 67 pull request unite.
 
 ### Slide 6. Software life cycle (Michele, 1:00)
 
@@ -323,6 +321,5 @@ I diagrammi di app e delle due parti dell'interfaccia sono in `docs/uml/export/`
 
 ## 6. Da completare prima dell'orale
 
-- **[DA COMPLETARE]** Slide 5: statistiche finali di GitHub.
 - Provare tutto con il cronometro almeno due volte, demo compresa.
-- Preparare il database di prova e le quattro schermate di riserva.
+- Il giorno prima, rigenerare i dati di prova del database con la data dell'orale e preparare le quattro schermate di riserva.

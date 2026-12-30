@@ -132,10 +132,10 @@ Lo sprint backlog di ogni sprint è una tabella, compilata all'inizio dello spri
 | | | Revisione di tutti i documenti: coerenza tra loro, con la specifica e con il codice | Product Owner | Completato |
 | | | Presentazione del progetto per l'esame orale (Project Plan, 13.1) | Product Owner | Completato |
 | | | Versioni semplificate dei diagrammi delle classi (Documento 4, 3.1) | Product Owner | Completato |
-| Sprint 13 | 31/12/2026 – 07/01/2027 | Controllo e revisione di tutto il progetto: codice, test, diagrammi e documenti (milestone M6) | Entrambi | In corso |
-| | | Revisione finale di Project Plan, Design e Testing (Documenti 1, 4 e 5) | Scrum Master | In corso |
-| | | Revisione finale di specifica dei requisiti, Maintenance e questo documento (Documenti 3, 6 e 2) | Product Owner | In corso |
-| | | Release finale su GitHub (Project Plan, 13.1), versione 1.0.0 con installer per Windows | Entrambi | Pianificato |
+| Sprint 13 | 31/12/2026 – 07/01/2027 | Controllo e revisione di tutto il progetto: codice, test, diagrammi e documenti (milestone M6) | Entrambi | Completato |
+| | | Revisione finale di Project Plan, Design e Testing (Documenti 1, 4 e 5) | Scrum Master | Completato |
+| | | Revisione finale di specifica dei requisiti, Maintenance e questo documento (Documenti 3, 6 e 2) | Product Owner | Completato |
+| | | Release finale su GitHub (Project Plan, 13.1), versione 1.0.0 con installer per Windows | Entrambi | Completato |
 
 ### 2.5 Approccio basato su modelli (MDA)
 
