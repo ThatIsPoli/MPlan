@@ -6,6 +6,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | Versione | Data | Modifiche |
 |---|---|---|
 | 1.0.0 | 23/12/2026 | Versione iniziale |
+| 1.0.1 | 31/12/2026 | Chiarito il periodo delle modifiche (sezione 1) e aggiunto il rimando al Documento 5 (sezione 6) |
 
 ---
 
@@ -24,7 +25,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 
 Questo documento descrive la manutenzione di **MPlan**: che cosa è stato cambiato nel software già funzionante, perché, e come il codice è stato migliorato con il refactoring. Non è un elenco di tutte le modifiche: sono riportate le più importanti, con il loro motivo.
 
-La prima consegna al committente è la release 0.1.0 del 17/12/2026, seguita dall'assistenza nell'uso dell'applicazione (Documento 2, 2.4). La manutenzione in senso stretto comincia da lì. Il documento comprende anche le modifiche fatte dal 03/12/2026 alla consegna, perché riguardano un'applicazione che funzionava già. La consegna finale, al committente e al docente, avviene dopo la manutenzione (Documento 2, 2.3).
+La prima consegna al committente è la release 0.1.0 del 17/12/2026, seguita dall'assistenza nell'uso dell'applicazione (Documento 2, 2.4). La manutenzione in senso stretto comincia da lì. Il documento comprende anche le modifiche fatte dal 03/12/2026 alla prima consegna, perché riguardano un'applicazione che funzionava già. La consegna finale, al committente e al docente, avviene dopo la manutenzione (Documento 2, 2.3).
 
 ---
 
@@ -100,6 +101,6 @@ Lo consideriamo parte della manutenzione: chi modifica il programma in futuro de
 
 ## 6. Verifica
 
-Dopo il refactoring di `FormAttivitaView` tutti i test già scritti sono ancora superati, senza modificarli: il comportamento dell'applicazione non è cambiato.
+Dopo il refactoring di `FormAttivitaView` tutti i test già scritti sono ancora superati, senza modificarli (Documento 5, sezione 4): il comportamento dell'applicazione non è cambiato.
 
 L'analisi con STAN, ripetuta subito dopo, non riporta segnalazioni rosse né dipendenze circolari tra i package.
