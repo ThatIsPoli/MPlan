@@ -28,6 +28,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.5.2 | 10/12/2026 | Tolte le bozze grafiche delle schermate |
 | 0.5.3 | 23/12/2026 | Java incluso nell'installer (A2), accettazione della prima release (12.3), controllo con i sette peccati di Meyer, ripetizioni tolte e test raggruppati (9.3) |
 | 0.5.4 | 26/12/2026 | Confermati metodi e tracciabilità requisito → test (9.3) con il Documento 5 |
+| 1.0.0 | 31/12/2026 | Versione definitiva: modifiche da confermare nell'accettazione finale (12.1) ed esito (12.3); significato di `T-<ID>` (1.5) |
 
 ---
 
@@ -115,7 +116,7 @@ La prima versione (v1) realizza queste funzioni su un PC Windows, senza account 
 | `FUN` / `DAT` / `GUI` | Requisiti funzionali, sui dati, di interfaccia grafica | Sezioni 5.1, 5.2, 5.3 |
 | `NFR` / `VIN` / `FUT` | Requisiti non funzionali, vincoli, requisiti futuri (non in v1) | Sezioni 5.4, 5.5, 7.1 |
 | `On` / `An` / `UCn` | Obiettivo (2.4), Assunzione (3.5), Caso d'uso (4) | Sezioni indicate |
-| `Dx.y` / `T-<ID>` | Domanda intervista (`intervista-01-domande-risposte.md`), Test previsto | Intervista, Sezione 9.3 |
+| `Dx.y` / `T-<ID>` | Domanda intervista (`intervista-01-domande-risposte.md`), Test o prova che verifica il requisito | Intervista, Sezione 9.3 |
 
 **Colonne delle tabelle.** Ogni riga ha: ID, requisito con eventuale *rationale* (indicato solo dove non ovvio), priorità MoSCoW (**M**ust, **S**hould, **C**ould, **W**on't) e fonte (`Dx.y`, `Ox`, `Team`, `Impl.` = requisito implicito, necessario per rendere coerenti quelli emersi, oppure requisito realizzato nella tabella GUI). La tabella dei dati (5.2) aggiunge *Valori ammessi / predefinito*.
 
@@ -586,7 +587,16 @@ Per validare si controlla con il committente che i requisiti siano quelli giusti
 |---|---|---|---|
 | Revisione dei requisiti | Si presentano al committente il riassunto delle esigenze e le priorità (sezione 6) | Committente e due membri del team | Prima di iniziare il Design |
 | Prova su carta | Si mostrano le bozze delle schermate, disegnate a mano su carta e non pubblicate nel repository, e il modulo cartaceo di esempio, e si percorrono gli scenari di UC2–UC10 | Committente e due membri del team | Dopo la revisione dei requisiti |
-| Accettazione finale | Si eseguono sul software gli scenari della sezione 4.1 e si confermano le modifiche alle schermate successive alla revisione (GUI.1.1, GUI.2.2) | Committente e team | Alla consegna |
+| Accettazione finale | Si eseguono sul software gli scenari della sezione 4.1 e si confermano le modifiche ai requisiti elencate sotto | Committente e Product Owner | Prima della consegna finale |
+
+Dopo la revisione del 12/11/2026 sono cambiati alcuni requisiti. Nell'accettazione finale il committente conferma:
+
+- la barra superiore per aprire la Home e l'Agenda e per chiudere l'applicazione (GUI.1.1, GUI.1.2, GUI.2.2);
+- l'agenda con le viste giornaliera, settimanale e mensile (FUN.10, FUN.11);
+- la ricerca di un contatto anche per telefono, codice fiscale e partita IVA (FUN.3.1);
+- le regole su telefoni, codice fiscale e partita IVA (DAT.1.4, DAT.1.5, DAT.1.6);
+- lo stato di un'attività salvato insieme ai dati, con "Salva" (GUI.5.2, GUI.6);
+- l'interfaccia adatta alle finestre strette e le azioni rapide nella scheda del contatto (GUI.1.3, GUI.4.4).
 
 ### 12.2 Criteri di accettazione
 
@@ -599,6 +609,6 @@ Gli scenari principali della sezione 4.1 sono i criteri di accettazione. Un caso
 | 12/11/2026 | Revisione dei requisiti | Committente e due membri del team | Positivo |
 | 12/11/2026 | Prova su carta | Committente e due membri del team | Positivo |
 | 17/12/2026 – 22/12/2026 | Prima release (0.1.0): grafica e facilità d'uso | Committente e Product Owner | Positivo: accettate senza richieste di modifica |
-| **[DA COMPLETARE]** | Accettazione finale | **[DA COMPLETARE]** | **[DA COMPLETARE]** |
+| 31/12/2026 | Accettazione finale | Committente e Product Owner | Positivo |
 
 La validazione e la verifica dei requisiti sono state svolte alla versione 0.4.0 (12/11/2026).
