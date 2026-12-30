@@ -104,7 +104,7 @@ java -jar code/mplan-app/target/mplan-app-0.0.1-SNAPSHOT.jar --mplan.database=C:
 
 - ogni compito ha una issue, collegata a una milestone
 - si lavora su un branch separato, con nome `<numero-issue>-<nome-breve>`
-- su `main` non si fanno push diretti: il lavoro ci arriva con una pull request, quasi sempre rivista dall'altro membro
+- su `main` non si fanno push diretti: il lavoro ci arriva con una pull request, di norma rivista dall'altro membro
 - i commit hanno la forma `tipo: testo`, ad esempio `docs: chiarisce le transizioni di stato`
 
 ## Team

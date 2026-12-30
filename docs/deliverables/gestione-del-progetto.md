@@ -27,8 +27,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.1.19 | 23/12/2026 | Consegna finale all'08/01/2027 (2.3), approccio MDA spiegato (2.5), regole sul ramo principale e sulla revisione (3.2), ripetizioni tolte |
 | 0.1.20 | 26/12/2026 | Completati il controllo dei test JUnit e il Documento 5 – Testing (2.4, 2.6, 4.1); SonarLint non utilizzato (2.6) |
 | 0.1.21 | 28/12/2026 | Presentazione e versioni semplificate dei diagrammi delle classi nello sprint 12, primo compito dello sprint 13 (2.4) |
-
-> **Stato:** bozza. I punti segnati **[DA COMPLETARE]** sono ancora parziali o da confermare.
+| 1.0.0 | 31/12/2026 | Versione definitiva: sprint backlog dello sprint 13 (2.4), revisione delle pull request (2.6) e statistiche (3.5) |
 
 ---
 
@@ -133,8 +132,10 @@ Lo sprint backlog di ogni sprint è una tabella, compilata all'inizio dello spri
 | | | Revisione di tutti i documenti: coerenza tra loro, con la specifica e con il codice | Product Owner | Completato |
 | | | Presentazione del progetto per l'esame orale (Project Plan, 13.1) | Product Owner | Completato |
 | | | Versioni semplificate dei diagrammi delle classi (Documento 4, 3.1) | Product Owner | Completato |
-| Sprint 13 | 31/12/2026 – 07/01/2027 | Controllo e revisione di tutto il progetto: codice, test, diagrammi e documenti (milestone M6) | Entrambi | Pianificato |
-| | | Altri compiti, da scegliere all'inizio dello sprint | Assegnato a inizio sprint | **[DA COMPLETARE]** |
+| Sprint 13 | 31/12/2026 – 07/01/2027 | Controllo e revisione di tutto il progetto: codice, test, diagrammi e documenti (milestone M6) | Entrambi | In corso |
+| | | Revisione finale di Project Plan, Design e Testing (Documenti 1, 4 e 5) | Scrum Master | In corso |
+| | | Revisione finale di specifica dei requisiti, Maintenance e questo documento (Documenti 3, 6 e 2) | Product Owner | In corso |
+| | | Release finale su GitHub (Project Plan, 13.1), versione 1.0.0 con installer per Windows | Entrambi | Pianificato |
 
 ### 2.5 Approccio basato su modelli (MDA)
 
@@ -172,7 +173,7 @@ Il processo seguito è quello previsto dal Project Plan, con queste differenze:
 | Incontro del giovedì e retrospettiva | Ogni settimana (2.2) | Svolti ogni settimana, tranne quella delle prove parziali e quella di Natale |
 | Settimana di Natale | Sprint da giovedì a giovedì, con l'incontro del giovedì (2.1) | Per le festività il team si è potuto incontrare solo martedì 22/12/2026: quel giorno si è chiuso lo Sprint 11 e si è pianificato lo Sprint 12, con due giorni di anticipo. Nel resto della settimana ognuno ha lavorato sul proprio compito e l'allineamento si è svolto tramite messaggi |
 | Board Kanban | Monitoraggio dell'avanzamento con issue e board (2.2) | Usata durante il progetto; in alcuni periodi l'aggiornamento non è stato puntuale |
-| Revisione delle pull request | Revisione obbligatoria a ogni pull request (fino alla versione 1.0.1) | Svolta quasi sempre; per le modifiche minori l'approvazione è stata concordata direttamente tra i due membri, senza una revisione dettagliata. La regola è stata aggiornata nel Project Plan (9.2) |
+| Revisione delle pull request | Revisione obbligatoria a ogni pull request (fino alla versione 1.0.1) | Registrata su GitHub per circa quattro pull request su dieci (3.5); per le altre l'approvazione è stata concordata direttamente tra i due membri, senza una revisione dettagliata. La regola è stata aggiornata nel Project Plan (9.2) |
 | Richieste di modifica | Valutazione dell'impatto e approvazione di entrambi (12) | Svolte, nei commenti delle issue oppure di persona |
 | Milestone M2 – Design | Tutti i diagrammi UML entro il 26/11/2026 (2.3) | Alla scadenza mancavano i diagrammi di sequenza dell'applicazione, comunicazione, attività, componenti e package, perché gli argomenti non erano ancora stati trattati a lezione. Il diagramma di sequenza è stato completato nello Sprint 9 (Documento 4, 1.1), quelli di comunicazione e di attività nello Sprint 10 (Documento 4, 1.2 e 1.3), quelli dei package e dei componenti nello Sprint 11 (Documento 4, 2.4 e 2.5) |
 | Milestone M4, M5 e M6 | Documento di Testing entro il 16/12/2026, Documento di Maintenance entro il 23/12/2026 e consegna entro il 01/01/2027 (2.3) | I test JUnit sono stati scritti nello Sprint 10 e il refactoring indicato da STAN è stato svolto nello Sprint 11, ma i due documenti sono passati allo Sprint 12, insieme a un nuovo controllo di tutti i test. Sia il Documento di Maintenance sia il Documento di Testing sono stati completati nello stesso sprint. La scadenza della consegna finale è passata all'08/01/2027 |
@@ -232,12 +233,14 @@ Sul ramo principale `main` non si caricano modifiche direttamente: ogni modifica
 
 ### 3.5 Statistiche
 
+Dati di GitHub e del ramo `main`, aggiornati al 30/12/2026.
+
 | Dato | Valore |
 |---|---|
-| Commit per membro | **[DA COMPLETARE]** |
-| Issue aperte / chiuse | **[DA COMPLETARE]** |
-| Pull request aperte / unite | **[DA COMPLETARE]** |
-| Revisioni svolte per membro | **[DA COMPLETARE]** |
+| Commit per membro, senza i merge | Matteo Poli 196, Michele Bisignano 173 |
+| Issue aperte / chiuse | 1 / 58 |
+| Pull request aperte / unite | 0 / 67 (altre 4 chiuse senza unirle) |
+| Pull request dell'altro membro riviste su GitHub | Matteo Poli 14, Michele Bisignano 13 |
 
 ### 3.6 Comunicazioni con il docente
 
@@ -251,7 +254,7 @@ Le richieste al docente si fanno con una issue a lui assegnata, come previsto da
 
 | Membro | Ruolo in Scrum (2.2) | Attività svolte |
 |---|---|---|
-| Matteo Poli | Product Owner / Customer Representative | Documenti: specifica dei requisiti (Documento 3), gestione del progetto (Documento 2), sezioni 1 e 3 del Design (Documento 4), Maintenance (Documento 6); revisione di tutti i documenti. Diagrammi: macchine a stati, diagrammi di sequenza, di attività e dei package, con l'analisi in STAN. Codice, diagramma delle classi e test JUnit di `mplan-core`, `mplan-api` e `mplan-app`; refactoring di `FormAttivitaView`. Assistenza al committente nell'uso dell'applicazione |
+| Matteo Poli | Product Owner / Customer Representative | Documenti: specifica dei requisiti (Documento 3), gestione del progetto (Documento 2), sezioni 1 e 3 del Design (Documento 4), Maintenance (Documento 6); revisione di tutti i documenti; presentazione per l'esame orale. Diagrammi: macchine a stati, diagrammi di sequenza, di attività e dei package, con l'analisi in STAN. Codice, diagramma delle classi e test JUnit di `mplan-core`, `mplan-api` e `mplan-app`; refactoring di `FormAttivitaView`. Assistenza al committente nell'uso dell'applicazione |
 | Michele Bisignano | Scrum Master / Agile Coordinator | Documenti: Project Plan (Documento 1), sezione 2 del Design (Documento 4), Testing (Documento 5). Diagrammi: casi d'uso, di comunicazione e dei componenti. Codice, diagramma delle classi e test JUnit di `mplan-persistence` e `mplan-ui-vaadin`; revisione finale della suite di test; grafica dell'interfaccia; release su GitHub con l'installer per Windows |
 
 ### 4.2 Schema organizzativo

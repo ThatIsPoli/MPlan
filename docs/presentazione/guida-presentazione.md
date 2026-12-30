@@ -84,7 +84,7 @@ I testi sono un esempio. Non vanno letti né imparati a memoria: servono a capir
 
 > Per ogni lavoro apriamo una issue, che dice cosa bisogna fare. Dalla issue creiamo un branch dedicato e lavoriamo lì, quindi il ramo principale contiene sempre una versione che funziona.
 >
-> Quando il lavoro è pronto apriamo una pull request. A quel punto GitHub Actions compila il progetto e lancia da solo tutti i test. L'altro membro del gruppo controlla le modifiche e poi si uniscono al main. La review l'abbiamo fatta quasi sempre: per alcune modifiche piccole ci siamo messi d'accordo a voce.
+> Quando il lavoro è pronto apriamo una pull request. A quel punto GitHub Actions compila il progetto e lancia da solo tutti i test. L'altro membro del gruppo controlla le modifiche e poi si uniscono al main. Su GitHub la review c'è in circa quattro pull request su dieci: per le altre ci siamo messi d'accordo direttamente.
 >
 > Così di ogni modifica resta scritto chi l'ha fatta, quando e perché. Anche i documenti e i diagrammi seguono la stessa strada del codice.
 
@@ -308,7 +308,7 @@ I diagrammi di app e delle due parti dell'interfaccia sono in `docs/uml/export/`
 | Fateci un esempio di complessità ciclomatica | `problemaDelMotivo`, che controlla il motivo di un annullamento: ha due `if`, quindi vale 3. Con archi e nodi: 7 - 6 + 2 = 3. I casi da provare sono tre: motivo mancante, troppo lungo, valido |
 | Perché il modulo app è meno coperto dai test? | Contiene l'avvio, l'apertura del browser e la chiusura del programma. Sono parti difficili da provare con JUnit, quindi le abbiamo provate a mano |
 | Avete seguito davvero MDA? | Solo in parte: il codice è stato generato una volta sola dal diagramma delle classi, poi è stato completato a mano |
-| La review l'avete fatta sempre? | Quasi sempre. Per alcune modifiche piccole ci siamo accordati a voce, e lo abbiamo scritto nel documento |
+| La review l'avete fatta sempre? | No, su GitHub c'è in circa quattro pull request su dieci. Per le altre ci siamo accordati direttamente, e lo abbiamo scritto nel documento |
 | Perché SQLite? | L'applicazione gira su un solo PC con un solo utente. Non serve un server, i dati stanno in un file |
 | Con Swing avevate già scritto qualcosa? | No, era solo la scelta iniziale. Abbiamo cambiato prima di scrivere le schermate |
 | Che cos'è la scritta grigia dietro i diagrammi? | La mette StarUML quando non è registrato. Non fa parte dei diagrammi |
