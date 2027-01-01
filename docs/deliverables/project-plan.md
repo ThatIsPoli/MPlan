@@ -1,43 +1,43 @@
-# DOCUMENTO 1: PROJECT PLAN
+# MPlan – Project Plan
 
-# Progetto MPlan
+**Documento 1 – Project Plan** (Software Engineering Management)
+Corso di Ingegneria del Software, A.A. 2026/27
 
-## Storico delle revisioni
-
-| Versione | Data |  Descrizione delle modifiche |
-| --- | --- | --- |
-| **0.1.0** | 15/10/2026 | Prima bozza del Project Plan |
-| **0.1.1** | 17/10/2026 | Correzione di alcune imprecisioni |
-| **0.2.0** | 18/10/2026 | Rivisitazione integrale del documento |
-| **0.2.1** | 24/10/2026 | Aggiunte le caratteristiche ISO/IEC 9126 mancanti negli obiettivi di qualità (9.1). |
-| **0.2.2** | 05/11/2026 | Allineamento con la specifica dei requisiti (9.1), rimosso il riferimento alle consegne in 1.2, correzione di refusi. |
-| **0.3.0** | 05/11/2026 | Aggiunta di log4j |
-| **0.3.1** | 14/11/2026 | Moduli Maven precisati nei risultati attesi (1.3); etichette delle issue rimandate al Documento 2 (2.3). |
-| **0.3.2** | 16/11/2026 | Aggiunto jOOQ per l'accesso ai dati (8.3, 10.1). |
-| **0.3.3** | 19/11/2026 | GUI web con Vaadin e Spring Boot al posto di Swing (1.3, 6.4, 8.3, 10.1); sicurezza allineata alla specifica (9.1). |
-| **1.0.0** | 19/11/2026  | Rimozione di contenuti superflui. Aggiunto Vaadin |
-| **1.0.1** | 04/12/2026 | Sicurezza spostata sotto la funzionalità come nella ISO/IEC 9126; nella qualità in uso la sicurezza riguarda i danni al lavoro della ditta (9.1). |
-| **1.0.2** | 23/12/2026 | Agenda con le tre viste (1.2); sintesi del progetto (1.5); revisione delle Pull Request con le eccezioni concordate e nessuna modifica diretta su `main` (2.2, 4.2, 5.3, 9.2); scadenza della M6 (2.3); strumenti aggiunti e versione di JUnit (10.1); durata e competenze (7); prima consegna al committente (13.2); ripetizioni tolte e termini chiariti (1.1, 4.1, 5.3, 6.4, 8.2, 8.4, 9.1). |
+| Versione | Data | Modifiche |
+|---|---|---|
+| 0.1.0 | 15/10/2026 | Prima bozza del Project Plan |
+| 0.1.1 | 17/10/2026 | Correzione di alcune imprecisioni |
+| 0.2.0 | 18/10/2026 | Rivisitazione integrale del documento |
+| 0.2.1 | 24/10/2026 | Aggiunte le caratteristiche ISO/IEC 9126 mancanti negli obiettivi di qualità (9.1). |
+| 0.2.2 | 05/11/2026 | Allineamento con la specifica dei requisiti (9.1), rimosso il riferimento alle consegne in 1.2, correzione di refusi. |
+| 0.3.0 | 05/11/2026 | Aggiunta di log4j |
+| 0.3.1 | 14/11/2026 | Moduli Maven precisati nei risultati attesi (1.3); etichette delle issue rimandate al Documento 2 (2.3). |
+| 0.3.2 | 16/11/2026 | Aggiunto jOOQ per l'accesso ai dati (8.3, 10.1). |
+| 0.3.3 | 19/11/2026 | GUI web con Vaadin e Spring Boot al posto di Swing (1.3, 6.4, 8.3, 10.1); sicurezza allineata alla specifica (9.1). |
+| 1.0.0 | 19/11/2026 | Rimozione di contenuti superflui. Aggiunto Vaadin |
+| 1.0.1 | 04/12/2026 | Sicurezza spostata sotto la funzionalità come nella ISO/IEC 9126; nella qualità in uso la sicurezza riguarda i danni al lavoro della ditta (9.1). |
+| 1.0.2 | 23/12/2026 | Agenda con le tre viste (1.2); sintesi del progetto (1.5); revisione delle Pull Request con le eccezioni concordate e nessuna modifica diretta su `main` (2.2, 4.2, 5.3, 9.2); scadenza della M6 (2.3); strumenti aggiunti e versione di JUnit (10.1); durata e competenze (7); prima consegna al committente (13.2); ripetizioni tolte e termini chiariti (1.1, 4.1, 5.3, 6.4, 8.2, 8.4, 9.1). |
+| 1.0.3 | 01/01/2027 | Revisione finale: intestazione uniformata agli altri documenti; deliverable resi indipendenti dai dettagli implementativi (1.3); consegna aggiornata con l'accettazione finale (13.1, 13.2); chiarita la revisione delle Pull Request (2.2, 4.2, 9.2) e i file `.project` (4.2); esito dei rischi (6.1, 6.2, 6.4); Javazzar in progettazione (8.2); qualità allineate alla specifica (9.1); risorse software aggiornate (10.1). |
 
 ---
 
 ## Indice
 
 1. Introduction
-2. Process model
-3. Organization of the project
-4. Standards, guidelines, procedures
-5. Management activities
-6. Potential Risks 
+2. Process Model
+3. Organization of the Project
+4. Standards, Guidelines and Procedures
+5. Management Activities
+6. Potential Risks
 7. Staffing
-8. Methods and techniques
-9. Quality assurance
+8. Methods and Techniques
+9. Quality Assurance
 10. Resources
-11. Budget and schedule
+11. Budget and Schedule
 12. Changes
 13. Delivery
 
-## 1\. Introduction
+## 1. Introduction
 
 ### 1.1 Background e contesto
 
@@ -53,11 +53,11 @@ MPlan nasce nel corso di Ingegneria del Software (A.A. 2026/27). Il committente,
 
 I principali risultati attesi sono:
 
-- Codice sorgente Java organizzato in cinque moduli Maven, raccolti da un POM padre.
-- Database relazionale SQLite.
-- Interfaccia grafica web, usata dal browser dello stesso PC, per la dimostrazione delle funzionalità principali.
-- Release finale identificata dal tag Git `v1.0.0`.
-- Soddisfacimento dei requisiti del progetto imposti dal corso.
+- Applicazione MPlan funzionante per PC Windows (con archivio dati locale e interfaccia grafica per le funzionalità principali) e relativo codice sorgente.
+- Suite di test automatici.
+- Documentazione di progetto (Documenti 1–6) e modelli UML.
+- Presentazione finale in formato PDF per l'esame orale.
+- Release finale identificata dal tag Git `v1.0.0`, con installer per Windows.
 
 ### 1.4 Responsabili del progetto
 
@@ -69,11 +69,11 @@ In circa tre mesi un team di due persone realizza, con un processo ispirato a Sc
 
 ---
 
-## 2\. Process Model
+## 2. Process Model
 
 ### 2.1 Modello di sviluppo adottato
 
-Il progetto adotta un approccio agile ispirato a **SCRUM**, con iterazioni settimanali e rilascio incrementale delle funzionalità.
+Il progetto adotta un approccio agile ispirato a **Scrum**, con iterazioni settimanali e rilascio incrementale delle funzionalità.
 
 ### 2.2 Organizzazione degli sprint
 
@@ -81,7 +81,7 @@ Il progetto adotta un approccio agile ispirato a **SCRUM**, con iterazioni setti
 - **Incontro settimanale:** ogni giovedì, con una sessione congiunta di tre ore dedicata alla pianificazione, alla revisione del codice e alla retrospettiva.
 - **Daily Scrum:** allineamento quotidiano di 15 minuti, dalle 10:15 alle 10:30, compatibilmente con gli impegni accademici dei componenti del team.
 - **Gestione del lavoro:** assegnazione delle attività e monitoraggio dell'avanzamento tramite issue e board Kanban.
-- **Revisione:** revisione incrociata delle pull request, tranne piccole eccezioni concordate (9.2).
+- **Revisione:** prima del merge ogni pull request è sempre controllata dall'altro membro, tramite review su GitHub oppure con controllo e accordo diretto tra i due componenti (9.2).
  
 ### 2.3 Milestone di progetto
 
@@ -100,7 +100,7 @@ Le milestone sono su GitHub con relativa scadenza. Le consegne settimanali sono 
 
 ---
 
-## 3\. Organization of the Project
+## 3. Organization of the Project
 
 ### 3.1 Organizzazione di riferimento
 
@@ -125,7 +125,7 @@ Entrambi i componenti partecipano con un approccio paritetico allo sviluppo, all
 
 ---
 
-## 4\. Standards, Guidelines and Procedures
+## 4. Standards, Guidelines and Procedures
 
 ### 4.1 Convenzioni di codifica
 
@@ -150,12 +150,12 @@ Le procedure adottate sono:
 
 - Utilizzo di un branch dedicato per ogni issue: sul branch principale `main` non si caricano modifiche direttamente.
 - Apertura di Pull Request per integrare le modifiche nel branch principale.
-- Revisione da parte dell'altro componente del team, tranne piccole eccezioni concordate (9.2).
+- Revisione sempre svolta dall'altro componente del team prima del merge, tramite review su GitHub oppure con controllo e accordo diretto (9.2).
 - Esecuzione dei controlli di compilazione e test prima del merge.
 - Aggiornamento della documentazione quando vengono modificate funzionalità, interfacce o architettura.
 - Utilizzo di tag Git per identificare le versioni significative.
 
-Il file `.gitignore` deve escludere i file temporanei e gli artefatti di compilazione, tra cui `target/` e `*.class`. I file di configurazione del progetto necessari alla collaborazione devono essere versionati in modo consapevole.
+Il file `.gitignore` deve escludere i file temporanei e gli artefatti di compilazione, tra cui `target/` e `*.class`, senza escludere i file `.project` dei moduli Eclipse (escludendo invece un eventuale `.project` nella radice del repository). I file di configurazione del progetto necessari alla collaborazione devono essere versionati in modo consapevole.
 
 ### 4.3 Standard della documentazione
 
@@ -168,7 +168,7 @@ I principali riferimenti sono:
 
 ---
 
-## 5\. Management Activities
+## 5. Management Activities
 
 ### 5.1 Gestione delle priorità
 
@@ -192,7 +192,7 @@ La revisione settimanale consente di verificare gli incrementi realizzati, aggio
 
 ---
 
-## 6\. Potential Risks
+## 6. Potential Risks
 
 ### 6.1 Ampliamento incontrollato del perimetro (Scope Creep)
 
@@ -200,7 +200,7 @@ La revisione settimanale consente di verificare gli incrementi realizzati, aggio
 
 **Impatto:** ritardi, aumento della complessità e riduzione del tempo disponibile per test e documentazione.
 
-**Mitigazione:** Assegnazione delle priorità con metodo MoSCoW in funzione del tempo residuo.
+**Mitigazione:** Assegnazione delle priorità con metodo MoSCoW in funzione del tempo residuo. **Esito:** rischio mitigato; le funzionalità non essenziali sono state classificate come *Won't* (Documento 3, sezione 7) e il solo requisito *Could* non realizzato (`FUN.14`) è rimasto fuori dalla v1.
 
 ### 6.2 Disallineamento tra modelli UML e codice
 
@@ -208,7 +208,7 @@ La revisione settimanale consente di verificare gli incrementi realizzati, aggio
 
 **Impatto:** documentazione non attendibile e maggiori difficoltà di manutenzione.
 
-**Mitigazione:** aggiornamento dei diagrammi in caso di modifiche architetturali e controllo della coerenza durante le Pull Request.
+**Mitigazione:** aggiornamento dei diagrammi in caso di modifiche architetturali e controllo della coerenza durante le Pull Request. **Esito:** rischio mitigato; i diagrammi delle classi sono stati riallineati al codice dopo la stabilizzazione e dopo il refactoring di `FormAttivitaView` (Documento 6, sezione 5), producendo anche le versioni semplificate (Documento 4, 3.1).
 
 ### 6.3 Mancata validazione dei requisiti con il committente
 
@@ -224,11 +224,11 @@ La revisione settimanale consente di verificare gli incrementi realizzati, aggio
 
 **Impatto:** rallentamento dello sviluppo, codice disordinato o poco manutenibile e potenziale mancato rispetto delle stime di tempo per l'interfaccia.
 
-**Mitigazione:** mantenimento di un codice essenziale, studio individuale per colmare eventuali lacune e, all'inizio della M3, una prima schermata (la Home) collegata ai servizi, per verificare subito la configurazione di Vaadin e Spring Boot prima di scrivere le altre schermate.
+**Mitigazione:** mantenimento di un codice essenziale, studio individuale per colmare eventuali lacune e, all'inizio della M3, una prima schermata (la Home) collegata ai servizi, per verificare subito la configurazione di Vaadin e Spring Boot prima di scrivere le altre schermate. **Esito:** rischio mitigato; lo studio individuale e la verifica iniziale della Home collegata ai servizi hanno consentito di completare l'applicazione e i test entro la consegna.
 
 ---
 
-## 7\. Staffing
+## 7. Staffing
 
 Il team è composto da due persone, presenti per tutta la durata del progetto, dal 01/10/2026 all'08/01/2027. I ruoli sono descritti in 3.2 e l'impegno stimato in 11.1.
 
@@ -236,7 +236,7 @@ Le competenze richieste sono la programmazione in Java, la modellazione UML e l'
 
 ---
 
-## 8\. Methods and Techniques
+## 8. Methods and Techniques
 
 ### 8.1 Analisi dei requisiti
 
@@ -244,7 +244,7 @@ I requisiti vengono elicitati mediante un'intervista strutturata al referente de
 
 ### 8.2 Progettazione
 
-La progettazione viene realizzata utilizzando StarUML v5 (use case, class, state, activity, sequence, package, component, communication).
+La progettazione viene realizzata utilizzando StarUML v5 (use case, class, state, activity, sequence, package, component, communication); dal diagramma delle classi viene generata una prima struttura del codice Java tramite l'estensione Javazzar (Documento 2, 2.5).
 
 ### 8.3 Implementazione
 
@@ -257,7 +257,7 @@ Versioni e modifiche si gestiscono con Git e GitHub, con le procedure descritte 
 
 ---
 
-## 9\. Quality Assurance
+## 9. Quality Assurance
 
 ### 9.1 Obiettivi di qualità
 
@@ -282,7 +282,7 @@ Gli obiettivi di qualità sono definiti secondo le caratteristiche di qualità d
 
 **Efficienza**
 
-- *Comportamento rispetto al tempo*: l'apertura della scheda di un contatto deve richiedere meno di 2 secondi con 5000 attività salvate in totale (Documento 3, NFR.3).
+- *Comportamento rispetto al tempo*: l'apertura della scheda di un contatto deve richiedere meno di 2 secondi con 5000 attività salvate in totale, anche se tutte dello stesso contatto (Documento 3, NFR.3).
 
 **Manutenibilità**
 
@@ -291,47 +291,48 @@ Gli obiettivi di qualità sono definiti secondo le caratteristiche di qualità d
 
 **Portabilità**
 
-- *Installabilità*: l'applicazione deve funzionare su Windows senza installare servizi esterni.
+- *Installabilità*: l'applicazione deve funzionare su Windows 11 offline, senza Java preinstallato né servizi esterni da installare (Documento 3, NFR.4, NFR.6).
 - *Sostituibilità*: i componenti devono poter essere sostituiti attraverso interfacce dedicate.
 
 **Qualità in uso**
 
 - *Efficacia*: l'utente deve riuscire a registrare e a ritrovare ciò che ha fatto, eseguendo senza assistenza gli scenari principali dei casi d'uso.
-- *Produttività*: registrare il lavoro deve costare poco tempo: creare un'attività dalla Home richiede al massimo 6 click e i casi d'uso principali si completano in al massimo 2 minuti.
+- *Produttività*: registrare il lavoro deve costare poco tempo: creare un'attività dalla Home richiede al massimo 6 click e i casi d'uso UC6, UC7 e UC8 si completano in al massimo 2 minuti (Documento 3, NFR.1.1, NFR.1.2).
 - *Sicurezza*: usare l'applicazione non deve causare danni al lavoro della ditta: un'attività registrata non deve andare persa né sparire dallo storico, perché serve per la fattura.
-- *Soddisfazione*: il committente deve ritenere l'applicazione adatta al proprio lavoro e confermarlo all'accettazione finale.
+- *Soddisfazione*: il committente deve ritenere l'applicazione adatta al proprio lavoro e confermarlo all'accettazione finale (esito positivo del 31/12/2026, Documento 3, 12.3).
 
 ### 9.2 Organizzazione della qualità
 
 La qualità viene verificata congiuntamente dai due componenti.
 
-Di norma chi sviluppa una modifica non è l'unico a controllarla: prima del merge l'altro componente verifica il codice e i criteri di accettazione. Fanno eccezione le modifiche minori, per cui basta un accordo diretto tra i due componenti.
+Chi sviluppa una modifica non è mai l'unico a controllarla: prima del merge ogni pull request viene sempre verificata dall'altro componente, tramite review registrata su GitHub oppure con controllo e accordo diretto tra i due membri (ad esempio in presenza sullo stesso PC o per modifiche minori). Le statistiche e le modalità effettive sono riportate nel Documento 2 (sezioni 2.6 e 3.5).
 
 ---
 
-## 10\. Resources
+## 10. Resources
 
 ### 10.1 Risorse software
 
 | Categoria | Strumento | Utilizzo |
 | --- | --- | --- |
 | Ambiente di sviluppo | Eclipse IDE | Scrittura, debug e verifica del codice Java |
-| Linguaggio e runtime | Java Development Kit | Compilazione ed esecuzione |
+| Linguaggio e runtime | Java Development Kit (JDK 27) | Compilazione ed esecuzione |
 | Build automation | Apache Maven | Compilazione e gestione delle dipendenze |
 | Modellazione | StarUML v5 | Creazione dei diagrammi UML |
+| Generazione codice da UML | Javazzar | Estensione di StarUML per generare la struttura iniziale delle classi Java dal class diagram |
 | Database | SQLite Database Engine | Persistenza relazionale embedded |
 | Accesso ai dati | jOOQ | Query SQL scritte in Java, con classi generate dallo schema del database |
 | Testing | JUnit 6.0.3 | Test di unità, di integrazione e delle schermate |
+| Testing GUI | Vaadin Browserless Test | Test automatici di componenti e schermate Vaadin in JVM senza browser |
 | Copertura dei test | JaCoCo | Misura di quanto codice è eseguito dai test |
 | Metriche | STAN | Misure sul codice e dipendenze tra i package, da Eclipse |
 | Versionamento | Git | Gestione delle versioni |
 | Collaborazione | GitHub | Repository, issue, Pull Request e board Kanban |
 | Automazione | GitHub Actions | Esecuzione dei test a ogni Pull Request e creazione dell'installer per Windows |
 | Documentazione | Markdown | Redazione dei documenti tecnici |
-| Logging | Apache Log4j | Tracciamento eventi a runtime e gestione log applicativi |
+| Logging | Apache Log4j 2 | Tracciamento eventi a runtime e gestione log applicativi |
 | GUI | Vaadin | GUI web scritta in Java, usata dal browser del PC |
 | Avvio e server web | Spring Boot | Avvio del programma e server web interno, raggiungibile solo dallo stesso PC |
-| Correzioni grafiche | Vaadin Copilot | Piccoli ritocchi alle schermate durante lo sviluppo; le schermate si scrivono in Java a partire dal diagramma delle classi |
 
 
 ### 10.2 Risorse umane
@@ -344,11 +345,11 @@ Nessun costo previsto.
 
 ### 10.4 Risorse hardware
 
-Un pc Windows 11 per sviluppatore.
+Un PC Windows 11 per sviluppatore.
 
 ---
 
-## 11\. Budget and Schedule
+## 11. Budget and Schedule
 
 ### 11.1 Allocazione dello sforzo
 
@@ -371,7 +372,7 @@ La pianificazione dettagliata degli sprint viene mantenuta su GitHub Projects ri
 
 ---
 
-## 12\. Changes
+## 12. Changes
 
 Le richieste di modifica e i nuovi requisiti emersi durante lo sviluppo vengono gestiti in modo controllato.
 
@@ -386,18 +387,18 @@ La procedura prevede:
 
 ---
 
-## 13\. Delivery
+## 13. Delivery
 
 ### 13.1 Consegna per l'esame
 
 La consegna accademica comprende:
 
 - Repository GitHub aggiornato.
-- Release finale identificata dal tag `v1.0.0`.
+- Release finale identificata dal tag `v1.0.0`, con installer per Windows.
 - Codice sorgente Java e configurazione Maven.
 - Documentazione tecnica completa.
 - Diagrammi UML e relativi file sorgente StarUML.
-- Suite di test JUnit 6 e report di copertura generato da JaCoCo.
+- Suite di test JUnit 6 e copertura misurata con JaCoCo (report generabile con `mvn test` e riassunto nel Documento 5, sezione 3).
 - Presentazione finale in formato PDF.
 
 La release deve essere preparata almeno cinque giorni prima dell'appello.
@@ -406,8 +407,7 @@ Durante l'esame orale verrà effettuata una dimostrazione dal vivo delle funzion
 
 ### 13.2 Consegna al committente
 
-La prima consegna a MP elettrica s.a.s. è la release 0.1.0 del 17/12/2026, con un installer per Windows. La consegna finale avviene dopo la manutenzione, nella milestone M6 (2.3).
+La prima consegna a MP elettrica s.a.s. è la release `0.1.0` del 17/12/2026, con un installer per Windows, seguita dall'affiancamento sull'uso dell'applicazione (Documento 2, 2.4) e dall'accettazione finale con esito positivo il 31/12/2026 (Documento 3, 12.3). La consegna della release finale `v1.0.0` (stesso comportamento funzionale con il refactoring interno di manutenzione, Documento 6, 4.2, e installer per Windows) avviene il 07/01/2027, in chiusura della milestone M6 (2.3).
 
-
-- **Installazione e configurazione**: Installazione assistita sul dispositivo usato dal committente.
-- **Formazione e affiancamento**: È prevista una breve formazione dedicata alle operazioni principali.
+- **Installazione e configurazione**: installazione assistita sul dispositivo usato dal committente.
+- **Formazione e affiancamento**: svolta con il committente dopo la prima consegna sulle operazioni principali (Documento 2, 2.4).
