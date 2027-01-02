@@ -153,7 +153,8 @@ class MPlanApplicationTest {
     /** Impostazioni della pagina che si segnano l'icona ricevuta invece di aggiungerla. */
     private static final class ImpostazioniRegistrate extends AppShellSettings {
 
-        private static final long serialVersionUID = 1L;
+        @SuppressWarnings("unused")
+		private static final long serialVersionUID = 1L;
 
         private List<String> icona = List.of();
 
