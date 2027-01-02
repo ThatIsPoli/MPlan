@@ -30,8 +30,7 @@ Corso di Ingegneria del Software, A.A. 2026/27
 | 0.6.4 | 18/12/2026 | Diagramma dei componenti (2.5) |
 | 0.6.5 | 23/12/2026 | `SezioneDatiAttivita` nel design (3.2–3.4), complessità ciclomatica di un solo metodo (3.6), metriche di STAN (3.7), versioni di Java compatibili (2.6), ripetizioni tolte |
 | 0.6.6 | 27/12/2026 | Link alle versioni semplificate dei diagrammi delle classi (`Mplan-class-diagram-semplici`, 3.1) |
-
-> **Stato:** completo, da ricontrollare nella revisione finale dei documenti (Documento 2, 2.3). **[DA COMPLETARE]**
+| 1.0.0 | 01/01/2027 | Versione definitiva: rimosso stato provvisorio; chiarite eccezioni di `mplan-api` e di Java (D4); aggiunti rimandi al Documento 5 (D8, 3.6), variabili senza nome `_` (3.5) e riferimenti a van Vliet (2.4–2.6) |
 
 ---
 
@@ -155,7 +154,7 @@ Le qualità seguono ISO/IEC 9126 e sono elencate in ordine di priorità. Secondo
 | Elemento | Descrizione |
 |---|---|
 | Problema | Applicare DAT.5 in un solo punto e gestire i guasti della persistenza senza coinvolgere il core in JDBC (Q2, Q4) |
-| Decisione | La validazione vive nel core tramite `Validatore<T>` (con `valida()` esposto in `mplan-api` per restituire `ErroreValidazione` per campo): `ValidatoreContatto` e `ValidatoreAttivita` applicano le regole dei requisiti DAT. Dati o motivi di annullamento non validi in `crea`, `modifica` o `annulla` lanciano `ValidazioneException` (DAT.3.1, DAT.5); il core verifica anche l'esistenza del contatto (DAT.2.6, testabile in memoria senza DB). Nella GUI restano solo il parsing sintattico `String → LocalDate/LocalTime` (`SelettoreData`, `LocalizzazioneDate`, necessario perché `DatiAttivita` è tipizzato) e un controllo anticipato del motivo in `DialogoAnnullamento`, fermo restando che il core è l'unico garante al salvataggio. Operazioni non ammesse (id inesistente, transizioni vietate, FUN.6.2–6.3) lanciano `IllegalArgumentException` o `IllegalStateException`; i guasti DB sono incapsulati in `PersistenzaException` (tutti definiti in `mplan-api`) |
+| Decisione | La validazione vive nel core tramite `Validatore<T>` (con `valida()` esposto in `mplan-api` per restituire `ErroreValidazione` per campo): `ValidatoreContatto` e `ValidatoreAttivita` applicano le regole dei requisiti DAT. Dati o motivi di annullamento non validi in `crea`, `modifica` o `annulla` lanciano `ValidazioneException` (DAT.3.1, DAT.5); il core verifica anche l'esistenza del contatto (DAT.2.6, testabile in memoria senza DB). Nella GUI restano solo il parsing sintattico `String → LocalDate/LocalTime` (`SelettoreData`, `LocalizzazioneDate`, necessario perché `DatiAttivita` è tipizzato) e un controllo anticipato del motivo in `DialogoAnnullamento`, fermo restando che il core è l'unico garante al salvataggio. Operazioni non ammesse (id inesistente, transizioni vietate, FUN.6.2–6.3) lanciano le eccezioni standard di Java `IllegalArgumentException` o `IllegalStateException`; i guasti DB sono incapsulati in `PersistenzaException` (`ValidazioneException`, `PersistenzaException` ed `ErroreValidazione` sono definiti in `mplan-api`) |
 | Stato | Approvato |
 | Presupposti | I dati sono piccoli e la validazione è veloce |
 | Alternative | Validazione completa anche nella GUI; eccezioni controllate; codici di errore |
@@ -169,7 +168,7 @@ Le qualità seguono ISO/IEC 9126 e sono elencate in ordine di priorità. Secondo
 | D5 | Transazioni come astrazione nel core, con implementazione nella persistenza (jOOQ e JDBC) | Atomicità senza che il core conosca `Connection` (Q4) |
 | D6 | Accesso ai dati con jOOQ sopra il driver JDBC di SQLite, dietro l'interfaccia repository. Lo schema è descritto in un unico file `schema.sql` in `mplan-persistence`: Maven lo usa per generare le classi jOOQ (senza database acceso) e l'applicazione lo esegue al primo avvio per creare le tabelle | La logica non scrive SQL: le query sono codice Java con controllo dei tipi e le classi generate restano solo in `mplan-persistence`; una sola descrizione dello schema evita disallineamenti (Q6); JPA richiederebbe più studio e annotazioni |
 | D7 | GUI web con Vaadin, usata dal browser dello stesso PC (scheda sotto la tabella) | Tutta la GUI in Java, nessun servizio da installare e la stessa interfaccia per cellulare e più dispositivi (FUT.1, FUT.2) |
-| D8 | Test di unità sul core (repository in memoria), test di integrazione su persistence (SQLite in memoria) e test delle schermate con gli strumenti di Vaadin, senza browser | Verifica di logica, query SQL e comportamento delle schermate (Q1, Q3). La grafica e la facilità d'uso si provano a mano, con le prove d'uso della specifica (9.3) |
+| D8 | Test di unità sul core (repository in memoria), test di integrazione su persistence (SQLite in memoria) e test delle schermate con gli strumenti di Vaadin, senza browser | Verifica di logica, query SQL e comportamento delle schermate (Q1, Q3; Documento 5, sezioni 1–4). La grafica e la facilità d'uso si provano a mano, con le prove d'uso della specifica (9.3; Documento 5, sezione 5) |
 | D9 | Orologio iniettabile (`Clock`) nei costruttori delle classi del core che usano la data (servizi delle attività e dell'agenda, registro delle modifiche) | Rende i test su date e agenda deterministici e indipendenti dall'ora del PC (Q1) |
 
 **D7 – GUI web con Vaadin**
@@ -201,7 +200,7 @@ Le versioni sono fissate nel `pom.xml` padre in `code/`; Vaadin e Spring Boot so
 
 ### 2.4 Vista a moduli
 
-Punto di vista: **scomposizione e strati** (Tabella 11.3). Interessa a sviluppatori e manutentori.
+Punto di vista: **scomposizione e strati** (van Vliet, Tabella 11.3). Interessa a sviluppatori e manutentori.
 
 | Modulo Maven | Package radice | Contenuto | Tipo | Dipende da |
 |---|---|---|---|---|
@@ -221,7 +220,7 @@ Ogni modulo è un progetto Maven ed Eclipse (con `.project` e `src/test/java` se
 
 ### 2.5 Vista componenti e connettori: stile a strati
 
-Punto di vista: **componenti e connettori** (Tabella 11.4), descritto con lo schema degli stili della sezione 11.4. Interessa a sviluppatori e manutentori.
+Punto di vista: **componenti e connettori** (van Vliet, Tabella 11.4), descritto con lo schema degli stili della sezione 11.4 di van Vliet. Interessa a sviluppatori e manutentori.
 
 | Voce | Descrizione |
 |---|---|
@@ -233,7 +232,7 @@ Punto di vista: **componenti e connettori** (Tabella 11.4), descritto con lo sch
 | **Connettori** | Richieste HTTP locali tra browser e server gestite da Vaadin; chiamata di procedura tra presentazione e servizi (`mplan-api`) e tra servizi e repository (`mplan-core`); accesso ai dati con jOOQ/JDBC verso SQLite |
 | **Struttura di controllo** | Ogni azione dell'utente nel browser diventa una richiesta al server, eseguita in modo sincrono attraverso schermate, servizi e repository; Vaadin serializza le richieste della sessione |
 | **Varianti** | Visibilità limitata al solo strato adiacente, con persistenza dipendente dal core per inversione delle dipendenze |
-| **Esempi** | Modello a sette strati ISO OSI (libro, 11.4) |
+| **Esempi** | Modello a sette strati ISO OSI (van Vliet, 11.4) |
 
 ![Diagramma dei componenti di MPlan](../uml/export/mplan-component-diagram.jpg)
 
@@ -245,7 +244,7 @@ Punto di vista: **componenti e connettori** (Tabella 11.4), descritto con lo sch
   - la porta `httpServer` delega a `Schermate` (viste `@Route`, che ricevono le richieste) e a `InfrastrutturaUI` (cornice `LayoutPrincipale`, gestione degli errori e porta `chiusura`);
   - `Schermate` richiede i tre servizi del core e usa (`«use»`) `InfrastrutturaUI` (`layout = LayoutPrincipale.class`) e `ComponentiENavigazione`, che è usato anche da `InfrastrutturaUI`.
 - **`mplan-core`** (logica):
-  - `ServiziApplicativi` realizza `ContattoService`, `AttivitaService` e `AgendaService` (pattern Facade, P2);
+  - `ServiziApplicativi` realizza `ContattoService`, `AttivitaService` e `AgendaService` (pattern Façade, P2);
   - `ServiziApplicativi` è collegato con **connettori di assemblaggio** (*assembly connector*) a `RegoleDominio` (`Validatore<T>`) e a `RegistroModifiche` (`OsservatoreAttivita`, pattern Observer, P1), e usa direttamente `RegoleDominio` (`«use»`, per `RegoleStatoAttivita` e `OrdinamentoAttivita`);
   - `RegistroModifiche` delega verso `RegistroRepository` e usa `RegoleDominio` (`«use»`, per `VoceRegistro` e `TipoModifica`);
   - le interfacce di `core.repository` (`GestoreTransazioni`, `ContattoRepository`, `AttivitaRepository`, `RegistroRepository`) sono richieste dal core e fornite da `mplan-persistence`: è l'inversione delle dipendenze (D1, D5).
@@ -258,7 +257,7 @@ Punto di vista: **componenti e connettori** (Tabella 11.4), descritto con lo sch
 
 ### 2.6 Vista di allocazione: deployment
 
-Punto di vista: **distribuzione** (Tabella 11.5). Interessa a sviluppatori e committente per **installabilità**, **sicurezza dei dati**, che restano sul PC, e **prestazioni** (IEEE 1471).
+Punto di vista: **distribuzione** (van Vliet, Tabella 11.5). Interessa a sviluppatori e committente per **installabilità**, **sicurezza dei dati**, che restano sul PC, e **prestazioni** (IEEE 1471).
 
 | Elemento | Descrizione |
 |---|---|
@@ -379,14 +378,14 @@ I pattern sono quelli del catalogo di Lethbridge e Laganière (*Object-Oriented 
 | Differenze dal modello del libro | Al posto di un solo `update`, l'osservatore ha un metodo tipizzato per evento (`attivitaModificata`, `statoCambiato`, `attivitaAnnullata`) |
 | Conseguenze | Il servizio conosce solo l'interfaccia `OsservatoreAttivita`, quindi un altro osservatore si aggiunge in `ConfigurazioneMPlan` senza toccare il servizio. La notifica avviene nella stessa transazione del salvataggio, quindi attività e voce del registro si salvano insieme o non si salvano (Q4). La lista osservatori è una `CopyOnWriteArrayList` perché il servizio è condiviso tra sessioni |
 
-**P2 – Facade**
+**P2 – Façade**
 
 | Elemento | Descrizione |
 |---|---|
 | Contesto | La GUI deve accedere alle funzionalità di un sottosistema `mplan-core` composto da servizi, validatori, regole di stato, transazioni, repository e osservatori |
 | Problema | Semplificare l'accesso al core da parte della GUI riducendo le dipendenze tra package e moduli |
 | Forze | La presentazione non deve dipendere dai dettagli interni della logica né rischiare modifiche a cascata quando il core evolve (Q2) |
-| Soluzione (ruoli e funzionamento) | `«Facade»`: le interfacce `ContattoService`, `AttivitaService` e `AgendaService` in `mplan-api`, implementate in `core.servizi`. Per ogni azione utente la schermata chiama un solo metodo del servizio (es. `crea(dati)` in Figura 1.1), che coordina validazione, transazione, salvataggio e notifiche |
+| Soluzione (ruoli e funzionamento) | `«Façade»`: le interfacce `ContattoService`, `AttivitaService` e `AgendaService` in `mplan-api`, implementate in `core.servizi`. Per ogni azione utente la schermata chiama un solo metodo del servizio (es. `crea(dati)` in Figura 1.1), che coordina validazione, transazione, salvataggio e notifiche |
 | Conseguenze | La GUI dipende solo da `mplan-api` (D2) e il compilatore le impedisce di usare le classi dietro la facciata. Il core può cambiare senza toccare la GUI (Q2) e, per provare le schermate, i servizi si possono sostituire con servizi finti |
 
 **P3 – Immutable**
@@ -409,18 +408,6 @@ I pattern sono quelli del catalogo di Lethbridge e Laganière (*Object-Oriented 
 | Soluzione (ruoli e funzionamento) | `PersistenzaFactory` configura SQLite e jOOQ dall'URL del database, inizializza lo schema e crea `JooqContattoRepository`, `JooqAttivitaRepository`, `JooqRegistroRepository` e `GestoreTransazioniJooq`, restituendoli come interfacce di `mplan-core` |
 | Differenze dal modello del libro | Nel modello del libro la factory realizza un'interfaccia `«Factory»` definita dal chiamante e ha un solo metodo, che crea sottoclassi di una stessa `«GenericClass»`. Qui le differenze sono tre: `PersistenzaFactory` è una classe concreta senza interfaccia, perché la persistenza è una sola; i prodotti sono quattro (tre repository e il gestore delle transazioni), ognuno con il proprio metodo `crea…` e senza una superclasse comune, quindi la soluzione è vicina all'Abstract Factory; la factory configura anche SQLite e jOOQ e crea lo schema, per tenere in un solo punto ciò che dipende dal database (Q3) |
 | Conseguenze | jOOQ e JDBC restano confinati in `mplan-persistence`; `mplan-app` lavora solo con tipi del core e di `mplan-api` |
-
-**Altri pattern**
-
-| Pattern | Dove | Motivazione breve |
-|---|---|---|
-| Delegation | `ContattoServiceImpl.valida` delega a `Validatore<T>.valida`; i metodi `trova` dei servizi delegano al repository; `FormContattoView` delega i campi fiscali a `SezioneFiscaleContatto` e i numeri di telefono a `EditorTelefoni`; `FormAttivitaView` delega i campi dell'attività e i loro controlli a `SezioneDatiAttivita` | Riusa il comportamento tramite associazione anziché ereditarietà, rispettando la Legge di Demetra e consentendo la sostituzione nei test. Nei form, la logica dei campi resta in classi proprie e le schermate non crescono |
-| Facade | `Navigatore` offre alle schermate metodi semplici (`vaiAHome`, `vaiASchedaContatto`, `vaiAAgenda`, `indietro`…) e nasconde le rotte di Vaadin, la costruzione degli indirizzi con i parametri e la pila delle pagine visitate | Per spostarsi le schermate chiamano `Navigatore`: se cambia un indirizzo o il modo di tornare indietro si modifica solo quella classe. C'è un'eccezione: quando il contatto o l'attività richiesti non esistono, la schermata rimanda alla Home con `forwardTo` di Vaadin |
-| Adapter | I repository `Jooq…Repository` adattano l'API di jOOQ alle interfacce `*Repository` del core (con i mapper per convertire righe e record); `TraduttoreEccezioni` trasforma gli errori di jOOQ in `PersistenzaException` | Permette al core di lavorare con i propri metodi e tipi (`aggiungi`, `trova`, `aggiorna`) senza dipendere da jOOQ (D6) |
-
-*Nota su Singleton:* servizi, repository e factory esistono in una sola istanza perché Spring chiama una sola volta ogni metodo `@Bean` di `ConfigurazioneMPlan`; il `Navigatore` esiste una volta per ogni scheda del browser (`@UIScope`). Le classi hanno un costruttore pubblico e nessun `getInstance()` statico: così i test creano istanze proprie con repository in memoria e un `Clock` fisso (Q1, D8, D9). Così si evita anche il difetto del singleton classico, che in pratica è una variabile globale.
-
-*Nota su Player-Role:* un contatto può essere un privato o un'azienda (`TipoContatto`) e il tipo si può cambiare dal form, quindi il caso ricorda il Player-Role. Non lo applichiamo perché la differenza tra i due tipi è piccola: cambiano solo i dati fiscali (codice fiscale e partita IVA) e alcune regole di validazione in `ValidatoreContatto`, mentre un contatto non ha mai due ruoli insieme. Classi ruolo separate aggiungerebbero complessità al record, al mapper e allo schema senza un vantaggio concreto; se in futuro i due tipi avranno dati e comportamenti propri, il pattern si potrà introdurre.
 
 ### 3.4 Design della GUI
 
@@ -445,7 +432,7 @@ I pattern sono quelli del catalogo di Lethbridge e Laganière (*Object-Oriented 
 | **Visibilità e Information Hiding** | Campi `private` e ove possibile `final`; metodi `notifica…` `protected`; classi di utilità (`ControlliTesto`, `Testi`) package-private; classi non estensibili `final` e classi statiche con costruttore privato |
 | **Astrazione (interfacce e classi astratte)** | Servizi, repository, `GestoreTransazioni` e `Validatore<T>` sono interfacce; `OsservabileAttivita` è classe astratta perché incapsula lo stato della lista osservatori |
 | **Riuso (ereditarietà e polimorfismo con `@Override`)** | Ereditarietà usata solo per relazioni *is-a* (`AttivitaServiceImpl` estende `OsservabileAttivita`, schermate/componenti estendono layout Vaadin, eccezioni estendono `RuntimeException`); `@Override` su tutte le implementazioni e ridefinizioni |
-| **Costrutti moderni di Java** | `record` per entità immutabili (P3); `enum` (`StatoAttivita`, `TipoContatto`, `TipoModifica`, `VistaAgenda`) con `EnumMap`/`EnumSet` in `RegoleStatoAttivita`; generici (`Validatore<T>`, `<T> T inTransazione(Supplier<T>)`); lambda, stream (`sorted`, `map`, `toList`) e `Comparator`; `Optional` nei metodi `trova`; `switch` con frecce (`case … ->`) |
+| **Costrutti moderni di Java** | `record` per entità immutabili (P3); `enum` (`StatoAttivita`, `TipoContatto`, `TipoModifica`, `VistaAgenda`) con `EnumMap`/`EnumSet` in `RegoleStatoAttivita`; generici (`Validatore<T>`, `<T> T inTransazione(Supplier<T>)`); lambda, variabili senza nome (`_`, Java 22+), stream (`sorted`, `map`, `toList`) e `Comparator`; `Optional` nei metodi `trova`; `switch` con frecce (`case … ->`) |
 | **Eccezioni** | Solo eccezioni non controllate (D4): `ValidazioneException` e `PersistenzaException` di `mplan-api`; `IllegalArgumentException` e `IllegalStateException` di Java per gli errori di programmazione |
 | **Concorrenza** | I servizi sono condivisi da tutte le sessioni e non hanno stato modificabile, salvo la lista degli osservatori (`CopyOnWriteArrayList`); il `Collator` per l'ordine della rubrica, che non è sicuro tra thread, si crea a ogni chiamata |
 
@@ -480,7 +467,7 @@ Il grafo del flusso di controllo ha un nodo per ogni istruzione o blocco e un ar
 | 5 | `return null;` |
 | 6 | Uscita dal metodo |
 
-Archi: 1→2 (condizione vera) e 1→3 (falsa); 3→4 (vera) e 3→5 (falsa); 2→6, 4→6 e 5→6. Sono 7 archi e 6 nodi, quindi M = 7 − 6 + 2 = **3**. Lo stesso valore si ottiene contando le condizioni (i due `if`) e aggiungendo 1. I tre percorsi indipendenti sono: motivo mancante (1-2-6); motivo troppo lungo (1-3-4-6); motivo valido (1-3-5-6). Sono anche i tre casi minimi da coprire con i test di questo metodo.
+Archi: 1→2 (condizione vera) e 1→3 (falsa); 3→4 (vera) e 3→5 (falsa); 2→6, 4→6 e 5→6. Sono 7 archi e 6 nodi, quindi M = 7 − 6 + 2 = **3**. Lo stesso valore si ottiene contando le condizioni (i due `if`) e aggiungendo 1. I tre percorsi indipendenti sono: motivo mancante (1-2-6); motivo troppo lungo (1-3-4-6); motivo valido (1-3-5-6). Sono anche i tre casi minimi da coprire con i test di questo metodo, tutti verificati in `AttivitaServiceImplTest` con copertura del 100% su istruzioni e branch (Documento 5, sezioni 2.3 e 3).
 
 Il valore è sotto la soglia di 10 proposta da McCabe: il metodo si legge e si prova senza fatica.
 
